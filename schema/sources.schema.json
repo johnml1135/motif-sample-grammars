@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sources.schema.json",
+  "title": "SOURCES.yaml for one sample grammar",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["language", "outgoing_licence", "sources"],
+  "properties": {
+    "language": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "name"],
+      "properties": {
+        "code": {"type": "string", "pattern": "^[a-z0-9_]+$", "description": "Matches the directory name under grammars/."},
+        "name": {"type": "string", "minLength": 1}
+      }
+    },
+    "outgoing_licence": {
+      "type": "string",
+      "enum": ["CC-BY-4.0", "CC-BY-SA-4.0", "GPL-3.0-only"],
+      "description": "SPDX id of the licence for the rest of the grammar. CI recomputes it from the sources and fails on a mismatch."
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "url", "licence", "use"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "url": {"type": "string", "pattern": "^https?://"},
+          "licence": {"type": "string", "minLength": 1, "description": "SPDX id, or LicenseRef-PublicDomain, LicenseRef-Restricted, LicenseRef-Unknown."},
+          "use": {"enum": ["copied", "consulted"]},
+          "copied": {"type": "string", "minLength": 1, "description": "What was copied (texts, entries, examples). Required when use is copied."}
+        },
+        "if": {"properties": {"use": {"const": "copied"}}},
+        "then": {"required": ["copied"]}
+      }
+    }
+  }
+}
