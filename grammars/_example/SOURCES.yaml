@@ -1,0 +1,19 @@
+language:
+  code: _example
+  name: Example placeholder
+outgoing_licence: CC-BY-SA-4.0
+sources:
+  - name: Example permissive dictionary
+    url: https://example.org/dictionary
+    licence: CC-BY-4.0
+    use: copied
+    copied: 3 placeholder entries
+  - name: Example wiki
+    url: https://example.org/wiki
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: 2 placeholder example sentences
+  - name: Example restricted corpus
+    url: https://example.org/corpus
+    licence: LicenseRef-Restricted
+    use: consulted

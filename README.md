@@ -1,3 +1,49 @@
 # motif-sample-grammars
 
-Open sample grammars built with Motif. Work in progress.
+Open sample grammars built with Motif from openly licensed sources. Each grammar has its own data licence, provenance and release. vern pins a release by tag and checks its sha256.
+
+## Layout
+
+```
+grammars/<lang>/
+  project/       the FieldWorks project
+  guide/         the Grammar Guide export
+  SOURCES.yaml   every source: name, URL, SPDX licence, use (copied|consulted), what was copied
+  README.md      generated from SOURCES.yaml; never edited by hand
+  LICENSE        full text of the outgoing licence
+```
+
+`<lang>` equals `language.code` in SOURCES.yaml. `project/` and `guide/` must be non-empty and LICENSE must be the full licence text. `grammars/_example/` is a placeholder (marked by a `.example` file, which skips those content checks) that CI exercises; it holds no real grammar and release refuses it.
+
+## Licence rule
+
+Only sources with `use: copied` count. Consulted sources are cited and never affect the outgoing licence.
+
+| Copied sources | Outgoing licence |
+| --- | --- |
+| only permissive (CC0, CC BY, MIT, Apache-2.0, public domain, ...) | CC BY 4.0 |
+| any CC BY-SA | CC BY-SA 4.0 |
+| any GPL | GPL-3.0 |
+| any NC, restricted, unknown or unrecognised licence | CI fails |
+
+`outgoing_licence` in SOURCES.yaml must equal the computed value. The lists are in `tools/licence.py`; SPDX ids match exactly, and an unlisted id counts as restricted until added there. Fail closed (no one-way path): AGPL, GPL-2.0-only, LGPL, GFDL, and CC-BY-SA-3.0 together with any GPL source. CC-BY-SA-3.0 alone gives CC BY-SA 4.0; GPL-2.0-or-later gives GPL-3.0. NLOD-2.0 counts as permissive, pending owner confirmation.
+
+## Tools
+
+```
+pip install -r requirements.txt
+python tools/check.py            # schema, licence rule, README up to date, LICENSE names the licence
+python tools/check.py --write    # regenerate READMEs
+python -m pytest -q
+python tools/release.py <tag> dist   # build the release assets locally
+```
+
+Schema: `schema/sources.schema.json`.
+
+## Releases
+
+Push a tag `<lang>-v<semver>` (for example `swh-v0.1.0`). The release workflow runs the checks, then publishes `<tag>.zip` (the contents of `grammars/<lang>/` under `<lang>/`, with fixed timestamps so the zip is usually reproducible) and `<tag>.zip.sha256` (sha256sum format) as release assets. A tag releases only if its commit is on main. vern pins the published `.sha256`, never a rebuilt zip (zip bytes can depend on the zlib build). The workflow can also be run by hand (`workflow_dispatch`) with a tag name for a dry run that uploads the assets as a workflow artifact and creates no release.
+
+## Adding a grammar
+
+Copy `grammars/_example/`, fill in SOURCES.yaml, run `python tools/check.py --write`, put the full licence text in LICENSE, open a PR.

@@ -1,0 +1,47 @@
+name: release
+on:
+  push:
+    tags: ["*-v*.*.*"]
+  pull_request:
+    paths: [".github/workflows/release.yml", "tools/release.py", "tools/check.py"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to build as a dry run (no release is created), e.g. _example-v0.0.1"
+        required: true
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Tagged commit must be on main
+        if: github.event_name == 'push'
+        run: |
+          git fetch origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - name: Build zip and sha256 (runs the checks first; refuses example grammars)
+        env:
+          TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.tag || '_example-v0.0.1' }}
+          DRY: ${{ github.event_name != 'push' && '--allow-example' || '' }}
+        run: python tools/release.py "$TAG" dist $DRY
+      - name: Dry run artifact
+        if: github.event_name != 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dry-run-assets
+          path: dist/
+      - name: Publish release assets
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/*.sha256 \
+            --title "$GITHUB_REF_NAME" --notes "Pinned release of one sample grammar. Verify with the .sha256 asset."
