@@ -12,6 +12,14 @@ sys.path.insert(0, str(Path(__file__).parent))
 from licence import DISPLAY, LicenceError, outgoing_licence  # noqa: E402
 from readme_gen import render  # noqa: E402
 
+FULL_TEXT = {  # distinctive lines of the canonical licence texts
+    "CC-BY-4.0": ["Creative Commons Attribution 4.0 International Public License"],
+    "CC-BY-SA-4.0": ["Creative Commons Attribution-ShareAlike 4.0 International Public License"],
+    "GPL-3.0-only": ["GNU GENERAL PUBLIC LICENSE", "Version 3, 29 June 2007"],
+}
+MIN_LICENCE_CHARS = 5000
+EXAMPLE_MARKER = ".example"  # exempts a placeholder from content checks; release refuses it
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -36,9 +44,15 @@ def check_grammar(gdir, write=False):
         errs.append(f"{gdir.name}: outgoing_licence is {data['outgoing_licence']} "
                     f"but the copied sources require {required}")
         return errs
-    lic = gdir / "LICENSE"
-    if not lic.is_file() or DISPLAY[required] not in lic.read_text(encoding="utf-8"):
-        errs.append(f"{gdir.name}: LICENSE missing or does not name {DISPLAY[required]}")
+    if not (gdir / EXAMPLE_MARKER).exists():
+        for sub in ("project", "guide"):
+            d = gdir / sub
+            if not d.is_dir() or not any(p.is_file() for p in d.rglob("*")):
+                errs.append(f"{gdir.name}: {sub}/ missing or empty")
+        lic = gdir / "LICENSE"
+        text = lic.read_text(encoding="utf-8") if lic.is_file() else ""
+        if len(text) < MIN_LICENCE_CHARS or not all(m in text for m in FULL_TEXT[required]):
+            errs.append(f"{gdir.name}: LICENSE is not the full {DISPLAY[required]} text")
     readme = gdir / "README.md"
     want = render(data)
     if write:

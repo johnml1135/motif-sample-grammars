@@ -13,7 +13,7 @@ grammars/<lang>/
   LICENSE        full text of the outgoing licence
 ```
 
-`<lang>` equals `language.code` in SOURCES.yaml. `grammars/_example/` is a placeholder that CI exercises; it holds no real grammar.
+`<lang>` equals `language.code` in SOURCES.yaml. `project/` and `guide/` must be non-empty and LICENSE must be the full licence text. `grammars/_example/` is a placeholder (marked by a `.example` file, which skips those content checks) that CI exercises; it holds no real grammar and release refuses it.
 
 ## Licence rule
 
@@ -26,7 +26,7 @@ Only sources with `use: copied` count. Consulted sources are cited and never aff
 | any GPL | GPL-3.0 |
 | any NC, restricted, unknown or unrecognised licence | CI fails |
 
-`outgoing_licence` in SOURCES.yaml must equal the computed value. The lists are in `tools/licence.py`; an unlisted SPDX id counts as restricted until added there.
+`outgoing_licence` in SOURCES.yaml must equal the computed value. The lists are in `tools/licence.py`; SPDX ids match exactly, and an unlisted id counts as restricted until added there. Fail closed (no one-way path): AGPL, GPL-2.0-only, LGPL, GFDL, and CC-BY-SA-3.0 together with any GPL source. CC-BY-SA-3.0 alone gives CC BY-SA 4.0; GPL-2.0-or-later gives GPL-3.0. NLOD-2.0 counts as permissive, pending owner confirmation.
 
 ## Tools
 
@@ -42,7 +42,7 @@ Schema: `schema/sources.schema.json`.
 
 ## Releases
 
-Push a tag `<lang>-v<semver>` (for example `swh-v0.1.0`). The release workflow runs the checks, then publishes `<tag>.zip` (the contents of `grammars/<lang>/` under `<lang>/`, with fixed timestamps so the zip is reproducible) and `<tag>.zip.sha256` (sha256sum format) as release assets.
+Push a tag `<lang>-v<semver>` (for example `swh-v0.1.0`). The release workflow runs the checks, then publishes `<tag>.zip` (the contents of `grammars/<lang>/` under `<lang>/`, with fixed timestamps so the zip is usually reproducible) and `<tag>.zip.sha256` (sha256sum format) as release assets. A tag releases only if its commit is on main. vern pins the published `.sha256`, never a rebuilt zip (zip bytes can depend on the zlib build). The workflow can also be run by hand (`workflow_dispatch`) with a tag name for a dry run that uploads the assets as a workflow artifact and creates no release.
 
 ## Adding a grammar
 

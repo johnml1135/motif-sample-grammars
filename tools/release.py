@@ -9,7 +9,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from check import ROOT, check_grammar  # noqa: E402
+from check import EXAMPLE_MARKER, ROOT, check_grammar  # noqa: E402
 
 TAG = re.compile(r"^(?P<lang>[a-z0-9_]+(?:-[a-z0-9_]+)*)-v(?P<ver>\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)$")
 
@@ -21,11 +21,13 @@ def parse_tag(tag):
     return m["lang"], m["ver"]
 
 
-def build(tag, outdir):
+def build(tag, outdir, allow_example=False):
     lang, _ = parse_tag(tag)
     gdir = ROOT / "grammars" / lang
     if not gdir.is_dir():
         raise ValueError(f"no grammars/{lang}/ for tag {tag}")
+    if (gdir / EXAMPLE_MARKER).exists() and not allow_example:
+        raise ValueError(f"grammars/{lang} is an example placeholder and cannot be released")
     errs = check_grammar(gdir)
     if errs:
         raise ValueError("; ".join(errs))
@@ -45,7 +47,8 @@ def build(tag, outdir):
 
 if __name__ == "__main__":
     try:
-        z, d = build(sys.argv[1], sys.argv[2])
+        # --allow-example is for the workflow's dry run only, never a real release
+        z, d = build(sys.argv[1], sys.argv[2], "--allow-example" in sys.argv)
     except ValueError as e:
         print("FAIL", e)
         sys.exit(1)

@@ -9,11 +9,14 @@ NOTICE = (
 )
 
 
+def _c(text):
+    return str(text).replace("|", "\\|").replace("\n", " ")
+
+
 def _table(sources):
     lines = ["| Name | Licence | What was copied |", "| --- | --- | --- |"]
     for s in sources:
-        lines.append(f"| [{s['name']}]({s['url']}) | {s['licence']} | "
-                     f"{s['copied'].replace('|', '/')} |")
+        lines.append(f"| [{_c(s['name'])}]({s['url']}) | {_c(s['licence'])} | {_c(s['copied'])} |")
     return lines
 
 
@@ -37,7 +40,7 @@ def render(data):
     L += ["", "## Sources consulted (cited, not copied)", ""]
     if consulted:
         L += ["| Name | Licence |", "| --- | --- |"]
-        L += [f"| [{s['name']}]({s['url']}) | {s['licence']} |" for s in consulted]
+        L += [f"| [{_c(s['name'])}]({s['url']}) | {_c(s['licence'])} |" for s in consulted]
     else:
         L.append("None.")
     return "\n".join(L) + "\n"

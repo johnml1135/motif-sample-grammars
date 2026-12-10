@@ -55,6 +55,10 @@ def test_readme_has_exact_notice_and_sections():
     assert "Example restricted corpus" not in out.split("## Sources consulted")[0]
 
 
+def full_licence(spdx):
+    return "\n".join(check.FULL_TEXT[spdx]) + "\n" + "filler text\n" * 600
+
+
 def make_grammar(tmp_path, monkeypatch, licences, outgoing):
     monkeypatch.setattr(check, "ROOT", tmp_path)
     (tmp_path / "schema").mkdir()
@@ -66,7 +70,10 @@ def make_grammar(tmp_path, monkeypatch, licences, outgoing):
             "sources": [{"name": f"s{i}", "url": "https://x.org", "licence": lic, "use": use,
                          "copied": "x"} for i, (lic, use) in enumerate(licences)]}
     (g / "SOURCES.yaml").write_text(yaml.safe_dump(data))
-    (g / "LICENSE").write_text(L.DISPLAY.get(outgoing, outgoing))
+    (g / "LICENSE").write_text(full_licence(outgoing))
+    for sub in ("project", "guide"):
+        (g / sub).mkdir()
+        (g / sub / "f.txt").write_text("x")
     return g
 
 
@@ -108,8 +115,8 @@ def test_parse_tag():
 
 
 def test_release_builds_deterministic_zip_and_sha(tmp_path):
-    z1, d1 = release.build("_example-v0.0.1", tmp_path / "a")
-    z2, d2 = release.build("_example-v0.0.1", tmp_path / "b")
+    z1, d1 = release.build("_example-v0.0.1", tmp_path / "a", allow_example=True)
+    z2, d2 = release.build("_example-v0.0.1", tmp_path / "b", allow_example=True)
     assert d1 == d2
     sha = (tmp_path / "a" / "_example-v0.0.1.zip.sha256").read_text()
     assert sha == f"{d1}  _example-v0.0.1.zip\n"
@@ -120,3 +127,79 @@ def test_release_builds_deterministic_zip_and_sha(tmp_path):
 def test_release_unknown_grammar():
     with pytest.raises(ValueError):
         release.build("nope-v1.0.0", "/nonexistent-unused")
+
+
+@pytest.mark.parametrize("lic", ["", "cc-by-4.0", " CC-BY-4.0", "CC-BY-4.0 ", "GPL-2.0-only", "AGPL-3.0-only",
+                                 "AGPL-3.0-or-later", "LGPL-3.0-only", "LGPL-2.1-or-later", "GFDL-1.3-only",
+                                 "GFDL-1.3-or-later", "Some-Unlisted-1.0"])
+def test_fail_closed_ids(lic):
+    with pytest.raises(L.LicenceError):
+        L.outgoing_licence([src(lic)])
+
+
+def test_gpl2_or_later_is_gpl3():
+    assert L.outgoing_licence([src("GPL-2.0-or-later")]) == L.GPL_3
+
+
+def test_by_sa_3_alone_is_by_sa_4():
+    assert L.outgoing_licence([src("CC-BY-SA-3.0")]) == L.CC_BY_SA_4
+
+
+def test_by_sa_3_with_gpl_fails():
+    with pytest.raises(L.LicenceError):
+        L.outgoing_licence([src("CC-BY-SA-3.0"), src("GPL-3.0-only")])
+
+
+def test_by_sa_4_with_gpl_is_gpl3():
+    assert L.outgoing_licence([src("CC-BY-SA-4.0"), src("GPL-3.0-or-later")]) == L.GPL_3
+
+
+def test_agpl_consulted_is_fine():
+    assert L.outgoing_licence([src("AGPL-3.0-only", "consulted")]) == L.CC_BY_4
+
+
+def test_missing_licence_fails_schema(tmp_path, monkeypatch):
+    g = make_grammar(tmp_path, monkeypatch, [("CC-BY-4.0", "copied")], "CC-BY-4.0")
+    d = yaml.safe_load((g / "SOURCES.yaml").read_text())
+    d["sources"][0]["licence"] = ""
+    (g / "SOURCES.yaml").write_text(yaml.safe_dump(d))
+    assert any("schema" in e for e in check.check_grammar(g))
+
+
+def test_missing_or_empty_project_and_guide_fail(tmp_path, monkeypatch):
+    g = make_grammar(tmp_path, monkeypatch, [("CC-BY-4.0", "copied")], "CC-BY-4.0")
+    check.check_grammar(g, write=True)
+    (g / "project/f.txt").unlink()
+    (g / "guide/f.txt").unlink()
+    (g / "guide").rmdir()
+    errs = check.check_grammar(g)
+    assert any("project/" in e for e in errs) and any("guide/" in e for e in errs)
+
+
+@pytest.mark.parametrize("text", ["CC BY 4.0", "Creative Commons Attribution 4.0 International Public License"])
+def test_stub_licence_fails(tmp_path, monkeypatch, text):
+    g = make_grammar(tmp_path, monkeypatch, [("CC-BY-4.0", "copied")], "CC-BY-4.0")
+    check.check_grammar(g, write=True)
+    (g / "LICENSE").write_text(text)
+    assert any("full" in e for e in check.check_grammar(g))
+
+
+def test_wrong_full_licence_fails(tmp_path, monkeypatch):
+    g = make_grammar(tmp_path, monkeypatch, [("CC-BY-SA-4.0", "copied")], "CC-BY-SA-4.0")
+    check.check_grammar(g, write=True)
+    (g / "LICENSE").write_text(full_licence("CC-BY-4.0"))
+    assert any("full" in e for e in check.check_grammar(g))
+
+
+def test_readme_escapes_pipes():
+    data = {"language": {"code": "xx", "name": "Xx"}, "outgoing_licence": "CC-BY-4.0",
+            "sources": [{"name": "a|b", "url": "https://x.org", "licence": "CC-BY-4.0",
+                         "use": "copied", "copied": "c|d"},
+                        {"name": "e|f", "url": "https://x.org", "licence": "MIT", "use": "consulted"}]}
+    out = readme_gen.render(data)
+    assert "[a\\|b]" in out and "c\\|d" in out and "[e\\|f]" in out
+
+
+def test_release_refuses_example_unless_dry_run(tmp_path):
+    with pytest.raises(ValueError, match="example"):
+        release.build("_example-v0.0.1", tmp_path)
