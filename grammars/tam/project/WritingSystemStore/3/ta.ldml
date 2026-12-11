@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ldml>
+  <identity>
+    <version number="$Revision$" />
+    <generation date="2026-10-13T23:01:14Z" />
+    <language type="ta" />
+    <special xmlns:sil="urn://www.sil.org/ldml/0.1">
+      <sil:identity defaultRegion="IN" />
+    </special>
+  </identity>
+  <characters>
+    <exemplarCharacters>[\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB5\u0BB7-\u0BB9\u0BBE-\u0BC2\u0BC6-\u0BC8\u0BCA-\u0BCD]</exemplarCharacters>
+    <exemplarCharacters type="auxiliary">[\u200C\u200D]</exemplarCharacters>
+    <exemplarCharacters type="index">[\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB5]</exemplarCharacters>
+    <exemplarCharacters type="punctuation">[!-#\&amp;-*,-/\:;?@\[\]\u00A7\u2010\u2011\u2013\u2014\u2018\u2019\u201C\u201D\u2020\u2021\u2026\u2032\u2033]</exemplarCharacters>
+    <special xmlns:sil="urn://www.sil.org/ldml/0.1">
+      <sil:exemplarCharacters type="numbers">[%+-.0-9\u0BE6-\u0BEF\u2011\u2030]</sil:exemplarCharacters>
+    </special>
+  </characters>
+  <delimiters>
+    <quotationStart>“</quotationStart>
+    <quotationEnd>”</quotationEnd>
+    <alternateQuotationStart>‘</alternateQuotationStart>
+    <alternateQuotationEnd>’</alternateQuotationEnd>
+    <special xmlns:sil="urn://www.sil.org/ldml/0.1">
+      <sil:quotation-marks>
+        <sil:quotationContinue></sil:quotationContinue>
+      </sil:quotation-marks>
+    </special>
+  </delimiters>
+  <layout>
+    <orientation>
+      <characterOrder>left-to-right</characterOrder>
+    </orientation>
+  </layout>
+  <collations>
+    <defaultCollation>standard</defaultCollation>
+    <collation type="standard">
+      <cr><![CDATA[[normalization on]
+				[reorder Taml Deva Beng Guru Gujr Orya Telu Knda Mlym Sinh]
+				&ஔ<ஂ<ஃ
+				&ஹ<க்ஷ
+				&[before 1]க<க்
+				&[before 1]ங<ங்
+				&[before 1]ச<ச்
+				&[before 1]ஞ<ஞ்
+				&[before 1]ட<ட்
+				&[before 1]ண<ண்
+				&[before 1]த<த்
+				&[before 1]ந<ந்
+				&[before 1]ப<ப்
+				&[before 1]ம<ம்
+				&[before 1]ய<ய்
+				&[before 1]ர<ர்
+				&[before 1]ல<ல்
+				&[before 1]வ<வ்
+				&[before 1]ழ<ழ்
+				&[before 1]ள<ள்
+				&[before 1]ற<ற்
+				&[before 1]ன<ன்
+				&[before 1]ஜ<ஜ்
+				&[before 1]ஶ<ஶ்
+				&[before 1]ஷ<ஷ்
+				&[before 1]ஸ<ஸ்
+				&[before 1]ஹ<ஹ்
+				&[before 1]க்ஷ<க்ஷ்]]></cr>
+    </collation>
+  </collations>
+  <special xmlns:sil="urn://www.sil.org/ldml/0.1">
+    <sil:external-resources>
+      <sil:font name="Noto Sans Tamil" types="default">
+        <sil:url>https://github.com/googlefonts/noto-fonts/raw/main/hinted/ttf/NotoSansTamil/NotoSansTamil-Regular.ttf</sil:url>
+      </sil:font>
+      <sil:font name="Noto Serif Tamil">
+        <sil:url>https://github.com/googlefonts/noto-fonts/raw/main/hinted/ttf/NotoSerifTamil/NotoSerifTamil-Regular.ttf</sil:url>
+      </sil:font>
+      <sil:font name="ThiruValluvar">
+        <sil:url>https://lff.api.languagetechnology.org/family/thiruvalluvar</sil:url>
+      </sil:font>
+      <sil:kbd id="basic_kbdintam" type="kmp">
+        <sil:url>https://keyman.com/go/keyboard/basic_kbdintam/download/kmp</sil:url>
+      </sil:kbd>
+      <sil:kbd id="basic_kbdtam99" type="kmp">
+        <sil:url>https://keyman.com/go/keyboard/basic_kbdtam99/download/kmp</sil:url>
+      </sil:kbd>
+      <sil:kbd id="ekwtamil99uni" type="kmp">
+        <sil:url>https://keyman.com/go/keyboard/ekwtamil99uni/download/kmp</sil:url>
+      </sil:kbd>
+      <sil:kbd id="nlci_tamil_winscript" type="kmp">
+        <sil:url>https://keyman.com/go/keyboard/nlci_tamil_winscript/download/kmp</sil:url>
+      </sil:kbd>
+    </sil:external-resources>
+  </special>
+</ldml>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WritingSystemChangeLog
+	Version="1">
+	<Changes>
+		<Add
+			Producer="SIL.Motif.SampleProjects"
+			ProducerVersion="Version 0.2.0 (apparent build date: 13-Oct-2026)"
+			TimeStamp="2026-10-13T23:01:07Z">
+			<Id>en</Id>
+		</Add>
+		<Add
+			Producer="SIL.Motif.SampleProjects"
+			ProducerVersion="Version 0.2.0 (apparent build date: 13-Oct-2026)"
+			TimeStamp="2026-10-13T23:01:08Z">
+			<Id>es</Id>
+		</Add>
+		<Add
+			Producer="SIL.Motif.SampleProjects"
+			ProducerVersion="Version 0.2.0 (apparent build date: 13-Oct-2026)"
+			TimeStamp="2026-10-13T23:01:09Z">
+			<Id>de</Id>
+		</Add>
+		<Add
+			Producer="SIL.Motif.SampleProjects"
+			ProducerVersion="Version 0.2.0 (apparent build date: 13-Oct-2026)"
+			TimeStamp="2026-10-13T23:01:10Z">
+			<Id>fr</Id>
+		</Add>
+		<Add
+			Producer="SIL.Motif.SampleProjects"
+			ProducerVersion="Version 0.2.0 (apparent build date: 13-Oct-2026)"
+			TimeStamp="2026-10-13T23:01:15Z">
+			<Id>ta</Id>
+		</Add>
+	</Changes>
+</WritingSystemChangeLog>

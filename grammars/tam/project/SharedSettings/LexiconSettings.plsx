@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ProjectLexiconSettings>
+  <WritingSystems>
+    <WritingSystem id="en">
+      <Abbreviation>Eng</Abbreviation>
+      <LanguageName>English</LanguageName>
+    </WritingSystem>
+    <WritingSystem id="es">
+      <Abbreviation>Spa</Abbreviation>
+      <LanguageName>Spanish</LanguageName>
+    </WritingSystem>
+    <WritingSystem id="de">
+      <Abbreviation>Ger</Abbreviation>
+      <LanguageName>German</LanguageName>
+    </WritingSystem>
+    <WritingSystem id="fr">
+      <Abbreviation>Fre</Abbreviation>
+      <LanguageName>French</LanguageName>
+    </WritingSystem>
+    <WritingSystem id="ta">
+      <Abbreviation>Tam</Abbreviation>
+      <LanguageName>Tamil</LanguageName>
+    </WritingSystem>
+  </WritingSystems>
+</ProjectLexiconSettings>
