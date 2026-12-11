@@ -1,0 +1,60 @@
+language:
+  code: tam
+  name: Tamil
+outgoing_licence: CC-BY-SA-4.0
+sources:
+  - name: Tamil Indian Revised Version Bible (eBible tam2017), Bridge Connectivity Solutions 2017, 2019
+    url: https://ebible.org/tam2017/copyright.htm
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: individual words in a 300-word frequency-ordered list Text (no sentences); 4 proper-name entries; corpus frequency was used to choose lemma forms
+  - name: Biblica Open Indian Tamil Contemporary Version (eBible tamtcv), Biblica, Inc. 2005, 2020, 2022 (original work by Biblica, Inc., www.biblica.com and open.bible; the Biblica trademark is not used)
+    url: https://ebible.org/tamtcv/copyright.htm
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: individual words in the 300-word frequency list Text; corpus frequency used to choose lemma forms
+  - name: Tamil Wikipedia (tawiki pages-articles dump of 2026-10-01; text is also under GFDL, the CC BY-SA option is taken; text contributed before June 2023 was CC BY-SA 3.0, tagged 4.0 on Wikimedia's current terms)
+    url: https://en.wikipedia.org/wiki/Tamil_Wikipedia
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: corpus frequency used to choose lemma forms; a few individual words in the 300-word Text
+  - name: Wiktionary via kaikki.org Wiktextract (entries tagged kaikki@14277cb7 and, for the older download, kaikki@6c34b416; text also under GFDL, the CC BY-SA option is taken; cite Ylonen, LREC 2022)
+    url: https://kaikki.org/
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: about 1,820 lexical entries (lemma, part of speech, English gloss), each tagged in its Bibliography
+  - name: Sarveswaran 2024, Morphology and Syntax of the Tamil Language (arXiv 2401.08367)
+    url: https://arxiv.org/abs/2401.08367
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: pronoun and case forms and affix paradigm tables entered as lexical entries, affixes and rules (facts and tables, no prose)
+  - name: ThamizhiMorph (sarves/thamizhi-morph, revision adbacced)
+    url: https://github.com/sarves/thamizhi-morph
+    licence: Apache-2.0
+    use: copied
+    copied: 186 tagged lexical entries, plus paradigm-derived stems and affixes
+  - name: Lane-authored entries and glosses (Motif tam lane)
+    url: https://github.com/johnml1135/motif-sample-grammars
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: about 880 entries whose lemma forms were chosen by corpus frequency (the Bible and Wikipedia rows above) or described from the grammar literature, with glosses written by the lane, and the Grammar Guide prose; released by the lane under the outgoing licence
+  - name: Arden 1910, A Progressive Grammar of the Tamil Language
+    url: https://archive.org/details/progressivegramm00ardeiala
+    licence: LicenseRef-PublicDomain
+    use: consulted
+  - name: Lehmann 1989, A Grammar of Modern Tamil; Schiffman 1999, A Reference Grammar of Spoken Tamil; Asher 1982, Tamil; Steever (ed.), The Dravidian Languages
+    url: https://openlibrary.org/search?q=schiffman+reference+grammar+of+spoken+tamil
+    licence: LicenseRef-Restricted
+    use: consulted
+  - name: hunspell-ta 1.0.0 (Thamizha.com, AU-KBC), a speller used only as a benchmark; nothing was copied
+    url: https://src.fedoraproject.org/rpms/hunspell-ta
+    licence: GPL-2.0-or-later
+    use: consulted
+  - name: AI4Bharat Sangraha
+    url: https://huggingface.co/datasets/ai4bharat/sangraha
+    licence: CC-BY-4.0
+    use: consulted
+  - name: Leipzig Corpora Collection, Tamil news 2020 (100K), used only as a held-out measurement outside the project
+    url: https://wortschatz.uni-leipzig.de/en/download/Tamil
+    licence: CC-BY-4.0
+    use: consulted
