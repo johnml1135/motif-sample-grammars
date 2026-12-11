@@ -18,7 +18,7 @@ sources:
     licence: CC-BY-SA-4.0
     use: copied
     copied: corpus frequency used to choose lemma forms; a few individual words in the 300-word Text
-  - name: Wiktionary via kaikki.org Wiktextract (entries tagged kaikki@14277cb7 and, for the older download, kaikki@6c34b416; text also under GFDL, the CC BY-SA option is taken; cite Ylonen, LREC 2022)
+  - name: Wiktionary via kaikki.org Wiktextract (entries tagged kaikki@14277cb7 and, for the older download, kaikki@6c34b416 (that pin is inferred from entry creation dates, the old file was not kept); text also under GFDL, the CC BY-SA option is taken; cite Ylonen, LREC 2022)
     url: https://kaikki.org/
     licence: CC-BY-SA-4.0
     use: copied
