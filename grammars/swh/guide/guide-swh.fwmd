@@ -1,0 +1,924 @@
+---
+fwmd: 1
+record: "/lists/GDR/GDR-1"
+guid: 01a21828-ec99-a964-6919-d70c99e91e7b
+parent: ""
+position: 1
+---
+
+::: {field=title}
+Swahili Grammar Guide: outline and index
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+This Guide is the readable account of the Swahili grammar. It follows the nine headings of the owner's grammar outline (2026-11-27): 1 orthography and segments, 2 phonological rules, 3 word classes and inflection classes, 4 templates and slots, 5 derivation and extensions, 6 clitics, 7 exceptions, 8 ad hoc rules, 9 records. They are the sections GDR-59 to GDR-67. From now on a decision is filed by the object it changes.
+
+Every section from GDR-2 to GDR-58 keeps its number and is filed under exactly one heading: the heading section lists its sections, and each section opens with a Filed under line. Motif build fe2299b4a cannot move an existing section (guide edit refuses a changed parent or position), so the 57 sections still sit under this part in the tree; the outline lives in the headings and the Filed under lines.
+
+The Guide was moved into Motif on 2026-11-26 with guide add, guide edit and guide decide (Proposals AaIYKODewqLuQt0W6QR4UQ and AaIYQpMQ8iZcZTRS87EOPA), and restructured to this outline on 2026-11-27. Guide writes now go through the native verbs; the earlier status "native Guide write unavailable" is obsolete.
+
+### Decisions
+
+- re-parenting the 57 sections under the outline headings or keeping the sections where they are and filing them by heading, I am choosing filing by heading (nine heading sections, member lists and Filed under lines), because guide edit refuses a changed parent or position and a delete-and-re-add would give the sections new GDR numbers. Rung: documentation structure, not grammar; the lower option (re-add under new numbers) was not tried because it breaks the numbering rule.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-2"
+guid: 01a21828-f8c8-7958-a838-086374291ba3
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 2
+---
+
+::: {field=title}
+SWH6-H1: alila
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 9, Records (GDR-67).
+
+**accepted, real word**
+
+Reject the whole word or preserve its real reading: I am choosing acceptance, because GNO + OM.5 + l (eat) + IND is supported by the recorded source rules and the lead explicitly accepted this homograph in SWH-6.
+
+Source: https://mis.piass.ac.rw/librarian/applctDoc/889_01%20Swahili%20A%20Foundation%20for%20Speaking%2C%20Reading%20and%20Writing.pdf ; https://staticweb.hum.uu.nl/medewerkers/alexis.dimitriadis/papers/swaOM-cls33.pdf
+
+Compositional inference from short-verb a-tense/object-marker rules; not direct word attestation; zero corpus tokens. The previously intended malformed past/perfect reading remains a separate typed diagnostic; it cannot make every reading of this spelling invalid.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-3"
+guid: 01a21829-06f0-a7ba-e18c-37849b6f4b79
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 3
+---
+
+::: {field=title}
+SWH6-H2: walila
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 9, Records (GDR-67).
+
+**accepted, real word**
+
+Reject the whole word or preserve its real reading: I am choosing acceptance, because GNO + OM.5 + l (eat) + IND is supported by the recorded source rules and the lead explicitly accepted this homograph in SWH-6.
+
+Source: https://mis.piass.ac.rw/librarian/applctDoc/889_01%20Swahili%20A%20Foundation%20for%20Speaking%2C%20Reading%20and%20Writing.pdf ; https://staticweb.hum.uu.nl/medewerkers/alexis.dimitriadis/papers/swaOM-cls33.pdf
+
+Compositional inference from short-verb a-tense/object-marker rules; not direct word attestation; zero corpus tokens. The previously intended malformed past/perfect reading remains a separate typed diagnostic; it cannot make every reading of this spelling invalid.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-4"
+guid: 01a21829-17a2-fd37-d472-ebd165320b34
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 4
+---
+
+::: {field=title}
+SWH6-H3: alinywa
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 9, Records (GDR-67).
+
+**accepted, real word**
+
+Reject the whole word or preserve its real reading: I am choosing acceptance, because GNO + OM.5 + nyw (drink) + IND is supported by the recorded source rules and the lead explicitly accepted this homograph in SWH-6.
+
+Source: https://mis.piass.ac.rw/librarian/applctDoc/889_01%20Swahili%20A%20Foundation%20for%20Speaking%2C%20Reading%20and%20Writing.pdf ; https://staticweb.hum.uu.nl/medewerkers/alexis.dimitriadis/papers/swaOM-cls33.pdf
+
+Compositional inference from short-verb a-tense/object-marker rules; not direct word attestation; zero corpus tokens. The previously intended malformed past/perfect reading remains a separate typed diagnostic; it cannot make every reading of this spelling invalid.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-5"
+guid: 01a21829-2320-832f-292a-039865d9a6e8
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 5
+---
+
+::: {field=title}
+SWH6-H4: walinywa
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 9, Records (GDR-67).
+
+**accepted, real word**
+
+Reject the whole word or preserve its real reading: I am choosing acceptance, because GNO + OM.5 + nyw (drink) + IND is supported by the recorded source rules and the lead explicitly accepted this homograph in SWH-6.
+
+Source: https://mis.piass.ac.rw/librarian/applctDoc/889_01%20Swahili%20A%20Foundation%20for%20Speaking%2C%20Reading%20and%20Writing.pdf ; https://staticweb.hum.uu.nl/medewerkers/alexis.dimitriadis/papers/swaOM-cls33.pdf
+
+Compositional inference from short-verb a-tense/object-marker rules; not direct word attestation; zero corpus tokens. The previously intended malformed past/perfect reading remains a separate typed diagnostic; it cannot make every reading of this spelling invalid.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-6"
+guid: 01a21829-2eb6-3068-c692-0f2dc369984d
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 6
+---
+
+::: {field=title}
+SWH6-H5: amenywa
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 9, Records (GDR-67).
+
+**accepted, real word**
+
+Reject the whole word or preserve its real reading: I am choosing acceptance, because GNO + meny (peel) + PASS + IND is supported by the recorded source rules and the lead explicitly accepted this homograph in SWH-6.
+
+Source: https://swahili-dictionary.com/swahili-english/menya_menya
+
+TUKI attests passive base menywa; prefixed full word is compositional, zero corpus tokens. The previously intended malformed past/perfect reading remains a separate typed diagnostic; it cannot make every reading of this spelling invalid.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-7"
+guid: 01a21829-3bc7-3120-aec1-404e545df7fb
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 7
+---
+
+::: {field=title}
+SWH6-H6: wamenywa
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 9, Records (GDR-67).
+
+**accepted, real word**
+
+Reject the whole word or preserve its real reading: I am choosing acceptance, because GNO + meny (peel) + PASS + IND is supported by the recorded source rules and the lead explicitly accepted this homograph in SWH-6.
+
+Source: https://swahili-dictionary.com/swahili-english/menya_menya
+
+TUKI attests passive base menywa; prefixed full word is compositional, zero corpus tokens. The previously intended malformed past/perfect reading remains a separate typed diagnostic; it cannot make every reading of this spelling invalid.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-8"
+guid: 01a21829-4d42-16ee-8437-c3ce0333fbcf
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 8
+---
+
+::: {field=title}
+SWH6-N1: source labels and stored noun classes
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 3, Word classes and inflection classes (GDR-61). Also a Records section: the A1 to A5 word-type disposition rules.
+
+Map every dictionary class XI noun to the nearest u-prefix class or require its attested inflectional pairing: I am choosing attested pairings. The existing model distinguishes G11/10, G11/6 and singular-only G14. A no-plural tag by itself does not justify changing XI into XIV; missing or incompatible evidence remains deferred. The all-class reader therefore expands only explicit supported pairs, with native source-form verification before Apply.
+
+SWH6-A1 — Broad English spelling evidence or conservative homograph handling, I am choosing conservative homograph handling, because the independent historical-population sample found fur split from fursa, wait in corrupted Swahili, and a word used in an institutional name. Short/competing Swahili function words remain NONE; lexical English evidence alone will require at least five letters and no mid-sentence capitalisation evidence. This gives up automatic dispositions for some real English words to avoid disposing Swahili gaps as English. Native Guide import remains pending the documented missing writer.
+
+SWH6-A2 — Any one-letter neighbour or only mechanical duplication/transposition, I am choosing mechanical duplication/transposition, because the retained sample proposed umeonesha for legitimate umetonesha and changed lexical targets for maelekzo and yaliyokubwa. A proposed correction must retain its own evidence; a generic typo label does not excuse a wrong target. Ordinary single-letter insertions/deletions and doubled vowels at morphological boundaries remain NONE. Native Guide import remains pending.
+
+SWH6-A3 — All-capital shape or corpus expansion evidence, I am choosing corpus expansion evidence, because SANLG/IST identify vehicle makes/models, CED is a registration block and JEZZ denotes merchandise. A source phrase whose significant initials match the parenthesised abbreviation supports acronym; capitalisation alone does not. Existing individually reviewed dispositions remain explicit. Source extraction and the fresh audit will measure the narrower rule; no sample-word blacklist is used. Native Guide import remains pending.
+
+SWH6-A4 — Transpositions across any word boundary or internal transpositions, I am choosing internal transpositions that preserve the first two letters and final letter, because the second diagnostic sample changed legitimate akitumai (hoping) to akitumia (using) and proposed an infinitive for uksababisha. This excludes some real typos as the price of preserving productive prefixes and final vowels. For function words, fewer than five letters, any mid-sentence capitalisation or a competing Swahili dictionary form now requires context and remains NONE. The first two independent diagnostic samples and all errors are retained; seed20261207 is the next fixed sample after this general rule change. Native Guide import remains pending.
+
+SWH6-A5 — Ignore opening quotes for name clues or retain every capitalised source witness, I am choosing every capitalised source witness, because the prior mid-sentence counter deliberately skipped quotation/parenthesis starts and consequently disposed song titles Colours/Terror/Benefactor and uppercase ENABLE as English common words. The new evidence scans all115238source texts without any sample-word filter and records92201capitalised types with original spelling/source. Any such clue defers an otherwise lexical-English disposition. This deliberately withdraws some real English words too; it is an uncertainty guard, not a claim that every capitalised word is a name. The fresh fixed seed is20261209; observed preparation scores49/50names,48/50foreign,49/50typos,50/50acronyms will only count as final after the measured population is verified. Native Guide import remains pending the missing supported writer.
+
+### Decisions
+
+- add each missing noun as one stem of the class its corpus forms show: loans and invariable nouns in G9/10 (euro, hotel-type, shekeli, amana), ki-/vi- words as a G7/8 stem without ki (tita, puri), m-/mi- words as G3/4 (vinyo, tanange), ma- words as G5/6 or G9/6 (dimba, limbuko, bifu), u- words as G11/10 (kimwi). Rung 5 separate entries; rung 3 inflection class or adding a derivation or a second MSA on an existing stem (B), or leaving the word to a disposition (C), I am choosing add each missing noun as one stem of the class its corpus forms show: loans and invariable nouns in G9/10 (euro, hotel-type, shekeli, amana), ki-/vi- words as a G7/8 stem without ki (tita, puri), m-/mi- words as G3/4 (vinyo, tanange), ma- words as G5/6 or G9/6 (dimba, limbuko, bifu), u- words as G11/10 (kimwi). Rung 5 separate entries; rung 3 inflection class, because A or B or C, I am choosing A: Black (flex-conceptual-intro 2.1.2.6, lines 1195-1226) says each noun root is tagged with the one class it takes; every added form is absent from the lexicon (no entry, no derivation reaches it), and the stems that already exist with a class (nywele, kwato, ukwato, zushi, ndani, jira, panga) were left for the morphology item. Gained types and tokens are in out/lead/c1-scratch-report.md.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-9"
+guid: 01a21829-63a1-8da7-b791-fa6bcb62b19f
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 9
+---
+
+::: {field=title}
+SWH6-N2: source-supported analyses and duplicate-form warnings
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 3, Word classes and inflection classes (GDR-61).
+
+Merge entries to silence a shared form/gloss warning or preserve their distinct attested grammatical analyses: I am choosing preservation, because the new entries have different POS, inflection classes or gender features from their neighbours. The read-only review found 19 new same-root/gloss groups, with zero collisions of root, morph type, POS, inflection class and complete closed-feature specification. Examples include numeral kumi versus noun kumi/makumi, G11/10 versus G11/6 bawa/mabawa, and generic versus vowel-conditioned G7/8 kiunganishi/viunganishi. All imported targets pass through the exact new MSA and generate their source form; no previous gold reading is lost. Merging or retiring old analyses would need a separate measured proposal.
+
+Motif's duplicate-entry warning count rises 68→86 from the accepted B594 handoff. This warning is retained and reported, not claimed repaired. Evidence: eval/swh6-controls/new-lexical-warning-review.json. Native Guide import remains unavailable through the documented supported tools.
+
+### Decisions
+
+- enter the non-noun lexemes (adverbs, conjunctions, interjection, invariable adjectives, pronouns nyinyi and nyie, verb roots) as one stem each, and a homograph of an existing entry that differs in POS (eti, hatarishi, nyofu, nyenyekevu, no) as its own entry; a homograph that differs only in noun class (vuli, zoefu) is parked, not added or a second MSA on the existing entry (B, a second analysis on one lexeme), I am choosing enter the non-noun lexemes (adverbs, conjunctions, interjection, invariable adjectives, pronouns nyinyi and nyie, verb roots) as one stem each, and a homograph of an existing entry that differs in POS (eti, hatarishi, nyofu, nyenyekevu, no) as its own entry; a homograph that differs only in noun class (vuli, zoefu) is parked, not added, because A or B, I am choosing A: the existing entries carry a different POS or class and gloss (eti 'certificate', no 'tooth', nyofu 'straightness'); the project keeps homographs as separate entries (ovu has four, tabu two) and Black's lexicon step adds the missing stems and affixes to the Lexicon (parser workshop L02 lines 86, 113). Rung 5 separate entries.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-10"
+guid: 01a21829-77e7-a2b5-612c-fdb96af6c3ed
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 10
+---
+
+::: {field=title}
+SWH6-N3: a noun naming a grammatical category
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 3, Word classes and inflection classes (GDR-61).
+
+Retype kiunganishi as a function word because its English gloss is “conjunction”, or retain the dictionary's noun: I am choosing the noun, because kiunganishi names a conjunction and has the attested plural viunganishi. It does not stand for the coordinating word “and”. Kaikki/Wiktionary explicitly tags the entry noun; the exact G7/8 ki-V MSA parses and generates both source forms. The English-gloss heuristic adds one nonblocking stem-as-content-word warning (12→13); no POS change is warranted.
+
+Source: https://en.wiktionary.org/wiki/kiunganishi#Swahili ; kaikki-swahili.jsonl L5757, kaikki@24fc43b2 CC-BY-SA-4.0. Native Guide import remains unavailable through the documented supported tools.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-11"
+guid: 01a21829-8b15-22ee-228c-00a24f707cb9
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 11
+---
+
+::: {field=title}
+SWH6-A6: named source forms, canonical spelling and extraction fragments
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 9, Records (GDR-67).
+
+Require canonical spelling of every name or classify a source form by its explicit named referent: I am choosing the named-referent disposition, because this type ledger separates names from Swahili morphology gaps; it does not certify canonical name spelling. Thus repeated Ramsey Nuoah, the stadium called Emirate, and Sepetemba in two dates receive proper-name dispositions with that limitation recorded. A full personal-name witness for Johannes supports the type even though another occurrence is split Johannes-burg. A source title or stage name can also supply a proper-name witness.
+
+I am choosing fragment for Watanza in the explicit source split “Watanza- nia”, because the extracted part is not a standalone name. I am choosing acronym for TALIRI where the source explicitly introduces an institution and its parenthesised abbreviation, even though the strict significant-initials matcher misses this abbreviation. Those two proper-name fallback errors are retained in the final 50-record audit. Petronas is independently witnessed as a company/trading name in the sampled contexts; no expansion is asserted there. All other retained audit errors remain in their categories. This is a type-level source judgement, not a claim about every token or named entity's canonical spelling.
+
+Evidence: eval/swh6-audit/audit-swh6-final-{sample.contexts.json,judged.tsv,score.json}. Native Guide import remains unavailable through the documented supported tools.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-12"
+guid: 01a21829-a0ef-ce03-0229-b9b6268e081f
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 12
+---
+
+::: {field=title}
+SWH-7 source and evidence decisions
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 9, Records (GDR-67). Also touches heading 5 (SWH7-V1, the lexicalised causative levya).
+
+- SWH7-S1: A or B, I am choosing A, because the round boundary explicitly requires ee1122e / PanGloss 0.22.1: remeasure the complete gold, negatives and corpus (A), rather than reuse old-build work totals (B). All 9,109 accepted gold words and their prior readings survived the switch; no negative passed.
+- SWH7-S2: A or B, I am choosing A, because a Kaikki relation can carry an explicit lexical definition in [extra]{.v}: copy that supplied definition (A), rather than discard it with a bare unresolved cross-reference (B). [lango]{.v} supplies “gate, portal.” A grammatical formula alone, such as + wake, is still deferred; a formula followed by an explicit definition uses only the definition. Tests cover both boundaries.
+- SWH7-S3: A or B, I am choosing A, because a finite subjunctive stem is not an independent loan-verb root: defer inflection-only source records such as [some]{.v} from [-soma]{.v} (A), rather than assign them VC-A because they end in e (B). Explicitly defined lexical derivations remain eligible for source checks.
+- SWH7-S4: A or B, I am choosing A, because prefix-root matches and capitals alone do not establish a word's identity: publish them as review queues (A), rather than turn the entire unresolved tail into final dispositions (B). Dictionary-attested non-name forms, name-source witnesses, and unresolved cases are reported separately. No label changes follow from queue membership.
+
+The new CLI still exposes Guide reading without a Guide writer. Composer discovery for a Grammar Guide decision returns a word/analysis evidence composer instead. These decisions stay in the established authoring record; no unrelated analysis or lexical field is used as a substitute Guide.
+
+- SWH7-V1: A or B, I am choosing A, because [levya]{.v} has a specifically attested causative meaning and consonant alternation: store the sourced lexicalized stem [levy]{.v} “to intoxicate” (A), rather than add a general [-y]{.v} causative and w-to-v rule to every verb (B). Kaikki L6409 links [levya]{.v} to [-lewa]{.v}; L194 defines [lewa]{.v} as being drunk. Lodhi (2002), [Verbal extensions in Bantu]{.v}, section 3.4.1 p.13 independently gives the exact pair. Source: https://gupea.ub.gu.se/server/api/core/bitstreams/bede6809-8826-401d-8027-ba4ad8bb4830/content . The broader [-y]{.v} family has lexical and semantic alternations; this choice makes no claim to have implemented that family productively.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-13"
+guid: 01a21829-b5ea-0ea2-f731-acaa84e56dbb
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 13
+---
+
+::: {field=title}
+SWH7-P1: preserve the underlying nasal in fortition
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 2, Phonological rules (GDR-60).
+
+A lexical class exclusion or B restrict fortition to underlying n+w and move it before labial assimilation, I am choosing B, because the source analysis assigns fortition to the nasal prefix, while class-1 m+wakilishi must remain mwakilishi. The actual native trace builds mwakilishi and then rejects it after [R4](/objects/01a137f6-eaa6-cc60-97db-a0de419276f9) produces mbakilishi. Existing n-prefix entries have only underlying n, so n+wili -> n+bili -> mbili preserves the nasal branch without adding features or class exceptions. Preserve every existing gold reading and reject all 758 non-words before Apply.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-14"
+guid: 01a21829-cd19-536c-c182-d5bbdb8248a8
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 14
+---
+
+::: {field=title}
+SWH7-S5: imported verb usefulness
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 9, Records (GDR-67).
+
+A canonical citation form only or B citation form plus infinitive through the same imported MSA, I am choosing B, because a source spelling alone does not demonstrate that the imported class supports a productive verb prefix. Both targets must also be generated from exact native analysis requests before Apply.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-15"
+guid: 01a21829-e3d0-6f1e-9347-7268ea917f76
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 15
+---
+
+::: {field=title}
+SWH7-V2: passive heads are derivation evidence
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 5, Derivation and extensions (GDR-63).
+
+A import a dictionary passive head as a fresh VC-B root or B leave it to productive derivation or a separately restricted lexical exception, I am choosing B, because importing zikwa as root zikw would let a generic passive suffix attach again. The source explicitly labels these heads passive; an independent finite-form selector must not treat that spelling as an unrestricted new stem. A regression first demonstrated zikwa being selected, then rejects it alongside finite/subjunctive heads. Lexicalized non-passive causatives such as levya remain independently reviewed.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-16"
+guid: 01a21829-fa9c-1eb6-0fd3-ecccc8f4f679
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 16
+---
+
+::: {field=title}
+SWH7-S6: spelling-alternative definitions
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 9, Records (GDR-67).
+
+A leave every bare source alternative unresolved or B follow explicit alt_of links to an unambiguous same-POS definition in the same pinned dictionary, I am choosing B, because the source asserts spelling equivalence. Ambiguous homographs, cycles and inflection/derivation links without an explicit definition remain deferred. The selected definition chain is retained with every source record.
+
+### Decisions
+
+- leave non-standard ku-retention and typo forms unparsed (B): nitakuitika (standard nitakuitikia, 4 tokens), akakuwa, ukakuwa, nikikuwa and wakikuja (ku kept after ka and ki; standard akawa, ukawa, nikiwa, wakija), tutakayopa (standard tutakayokupa), walipokuamka, and the typo yatakusanika (for yatakusanyika) or parsing them (A parse non-standard ku-retention and typo forms), which needs an OM ku reading on intransitive stems, I am choosing leave non-standard ku-retention and typo forms unparsed (B): nitakuitika (standard nitakuitikia, 4 tokens), akakuwa, ukakuwa, nikikuwa and wakikuja (ku kept after ka and ki; standard akawa, ukawa, nikiwa, wakija), tutakayopa (standard tutakayokupa), walipokuamka, and the typo yatakusanika (for yatakusanyika), because the only reading of each was an object-marker ku on an intransitive stem, which R3 removes on purpose; each is 1 token except nitakuitika (4, bible), and the standard forms still parse. The ki-before-a-relative piece is kept, so no akiyekuwa or ikivyokuwa loss. Known junk readings, fix queued as R3c (the new plain j allomorph before i, and the second ki MSA that repeats the old ki reading): alijiua alijiuza alikojiua amejianika amejikuza analojia atajizika inayojiuza mtajiuza tunapojishika walijiua wamejiuza wanajiuza wanaojiua (j allomorph); akiolewa akipotosha ikilojia ikionyesha ikipotoshwa ikiyotokea mkionyesha nikiposikia ukikolea ukionyesha ukionyeshwa wakionyesha zikionyeshana (second ki MSA). Rung 3 (transitive requirement on OM ku); a rung 6 exception per word was not added.
+- allow the loss of ikiyopo and zikizopo (1 token each: ki + relative yo/zo + po 'be there'), because po is a monosyllabic stem without a ku form and the ku-region on ki before a relative rejects it (A or B, I am choosing A) or a po allomorph with the ku stem name or a third ki MSA for po (B), I am choosing allow the loss of ikiyopo and zikizopo (1 token each: ki + relative yo/zo + po 'be there'), because po is a monosyllabic stem without a ku form and the ku-region on ki before a relative rejects it (A or B, I am choosing A), because A or B, I am choosing A: 2 tokens, no gold word, and B adds a stem form or an MSA for two attested tokens; the same reasoning as the R3 allowed losses akakuwa and ukakuwa (ki before a relative needs the ku stem). Rung 3 would be the fix if po words grow.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-17"
+guid: 01a2182a-0f33-b409-3e79-4ba591a2e1b7
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 17
+---
+
+::: {field=title}
+SWH7-MU1: retain mu/mw variants
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 3, Word classes and inflection classes (GDR-61). Spelling distributions of the class prefixes; see also heading 2 (GDR-18 on the nasal rule).
+
+A globally replace mw before u or B preserve existing mw analyses and add separate mu spelling distributions for attested mu/wa and mu/mi pairs, I am choosing B, because Kaikki explicitly licenses both muuguzi/mwuguzi and muumini/mwumini. New analyses reuse a same-root, same-gloss noun entry when unique. Newly source-verified existing entries receive the Kaikki Bibliography tag while retaining any previous Bibliography text; arbitrary old attribution is not discarded. The two classes describe stored spellings, not new agreement genders; capacity would be 32/64 MPR. No Apply is authorized without all native and gold/negative checks.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-18"
+guid: 01a2182a-239f-fdde-05c9-0295b6c2559f
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 18
+---
+
+::: {field=title}
+SWH7-P2 — preserve verbal fortition, superseding P1
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 2, Phonological rules (GDR-60).
+
+A noun-class exclusion or B move fortition to underlying n before assimilation, I am choosing A, because the actual full gold Trial of B loses [mbako]{.v} (existing verbal analyses of [w]{.v} and [wako]{.v}). The noun-only repair excludes G1/2 and G3/4 from [R4](/objects/01a137f6-eaa6-cc60-97db-a0de419276f9) without changing its context or order. Preserve all existing gold readings; this does not assert independent correctness of the unusual verbal control. The failed candidate and its retained native analyses remain evidence, not an applied change. Add [mbako]{.v} to bidirectional native controls.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-19"
+guid: 01a2182a-39f2-b00c-3a74-34e73c047528
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 19
+---
+
+::: {field=title}
+SWH7-N1 — contextual homographs in noun ranking
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 9, Records (GDR-67).
+
+A prioritize the apparent dictionary homographs Kigoma and Toto or B defer them and import the next supported noun pairs, I am choosing B, because nearly all source capitalisation identifies a city or football/brand name. The drum and child senses are attested but the ranked token weight does not establish those contextual meanings. Record deferrals without assigning a new ledger disposition.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-20"
+guid: 01a2182a-50f8-7b7b-2ab2-204c28f3580c
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 20
+---
+
+::: {field=title}
+SWH7-I1 — fixed lexemes keep their source POS
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 3, Word classes and inflection classes (GDR-61).
+
+A import only explicitly defined invariant adverbs, conjunctions and prepositions or B use interjection homographs to recognize missing adjective/noun forms such as njema and salamu, I am choosing A, because an interjection reading would not establish the common adjectival or nominal uses. Alternative spellings may follow an explicit unambiguous same-POS definition chain. Productive derivation design remains a separate question; no unrestricted affix or spelling rule is inferred from these fixed entries.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-21"
+guid: 01a2182a-6649-bf9d-7d6e-cbd433316ce2
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 21
+---
+
+::: {field=title}
+SWH7-L1 — translated institutional codes
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 9, Records (GDR-67).
+
+A accept only matching English initials or B permit directly declared codes beside an institutional phrase with repeated capital spelling and no competing Swahili word or name, I am choosing B, because translated Swahili names often retain English or other-language codes. The phrase is a source association, not an invented English/canonical expansion; ranks and country abbreviations can appear in the same construction. A fixed 50-new-type audit is 49/50 (98%); LATRAC remains an uncertain error, with no blacklist or redraw. CRB and DGP have mixed contexts: the judgement establishes type-level abbreviation evidence, not the correctness of every token. The final four-category audit must be sampled separately from the final population.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-22"
+guid: 01a2182a-7d79-12fc-11e4-4fcd953aadd0
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 22
+---
+
+::: {field=title}
+SWH7-L2 — defer code-spelling conflicts before activation
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 9, Records (GDR-67).
+
+A retain the first code rule at its prospective final-category precision of 47/50 (94%) or B add a general transposition-uncertainty guard, I am choosing B, because TPBL and TPLB share the same normalized institutional phrase and the stronger spelling has over three times the source capital evidence. Defer the weaker adjacent transposition; do not automatically assert a correction or add a word blacklist. MEM and IST remain explicit mixed-category audit errors. Preserve the failed v1 preview and draw a new fixed 50-new-type audit for the changed rule. Do not enforce English initials: official IEBC results confirm ARK for Alliance for Real Change (page 216 row 1314), illustrating why plausible ARC normalization would be wrong.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-23"
+guid: 01a2182a-93e2-05e3-1926-a46622aec944
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 23
+---
+
+::: {field=title}
+SWH-7 I2: source-tagged invariable adjectives and homographs
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 3, Word classes and inflection classes (GDR-61).
+
+Import source-tagged invariant adjective components or infer agreement from their surface form, I am choosing the source-tagged invariant components, because the dictionary explicitly marks them invariable and the existing Invariable adjective POS preserves this distinction. Inflected kote and vema are excluded. Import dictionary homographs without corpus sense checks or defer mismatched senses, I am choosing deferral for the ten explicit lemma/POS decisions in swh7-invariants-0219.deferrals.json, because source contexts show names, split rafiki, or the noun decades. I retain muafaka because source examples include wakati muafaka (appropriate time), and Kiserbia because the contexts explicitly list languages; capitalization alone does not invalidate these lexical uses.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-24"
+guid: 01a2182a-a7f4-fa83-e381-cc878d504565
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 24
+---
+
+::: {field=title}
+SWH-7 P3: reject ineffective exclusion candidate
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 2, Phonological rules (GDR-60).
+
+Apply a candidate with a green regression gate or require the intended correction as well, I am choosing to defer the rule, because class exclusions retained all gold readings but native mwakilishi/mwekezaji still fail and mbakilishi/mbekezaji still parse. The earlier reordering lost mbako. Both candidates are rejected; dictionary stem batches proceed independently.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-25"
+guid: 01a2182a-bc02-f590-9327-7fc923bacb74
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 25
+---
+
+::: {field=title}
+SWH-7 P4: ordered underlying-n case and preserved non-noun m case
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 2, Phonological rules (GDR-60).
+
+Rely on ineffective class exclusions or distinguish underlying context and POS, I am choosing a separately gated two-outcome candidate: apply n+w fortition before n-to-m assimilation, and preserve the old m+w case for non-nouns. Noun class m must not be hardened merely because it shares a surface nasal with class N. The n-only trial established the noun correction but exposed verbal mbako; the second outcome explicitly preserves that non-noun context. Both full gold reading retention and native positive/negative generation controls must pass before this candidate can Apply.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-26"
+guid: 01a2182a-cf06-5560-ca40-386984db79f1
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 26
+---
+
+::: {field=title}
+SWH7-V3: preserve the negative oracle after lexical import
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 9, Records (GDR-67).
+
+Retire newly collided negatives or defer the imported stems, I am choosing deferral of cheki and teka for this round, because the independent gate accepts kuchekika/kuchekisha via cheki plus derivation and kupateka via locative pa- object marker plus teka. The source dictionary does not authorize silently changing the existing negative oracle. These surface collisions require separate source/semantic adjudication or a justified grammar restriction. The candidate gained 127 gold words without reading loss but remains rejected and unapplied.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-27"
+guid: 01a2182a-e28f-3ecd-931e-e597280f3fdd
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 27
+---
+
+::: {field=title}
+SWH7-N2: capital-dense dictionary homographs require contextual sense evidence
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 9, Records (GDR-67).
+
+Import every dictionary noun homograph or retain only context-supported senses in this attested batch, I am choosing contextual deferral for the 45 label-keyed records in swh7-nouns-0217.context-deferrals.json, because reviewed occurrences name people, places and organizations or use a different sense. These are import-scope decisions, not classifier exceptions or claims that the dictionary meanings are invalid. I retain mwenda in mwenda wazimu, ordinary makapu in the Bible, the rumba music genre, Isimu/istilahi/jografia as subjects or terminology, and zeruzeru as an explicitly quoted appellative for albino people. Capitalization alone is not a rejection criterion. Mixed ordinary/name uses remain a type-level limitation.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-28"
+guid: 01a2182a-f638-7e37-8780-8bc1137a8fcc
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 28
+---
+
+::: {field=title}
+SWH7-MU2: existing-entry attribution uses the append contract
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 9, Records (GDR-67).
+
+Pass the combined old/new Bibliography or only the new tag, I am choosing only the pinned Kaikki tag, because compose-set-entry-attribution explicitly preserves existing text and appends its tag idempotently. Repeating the old text in the supplied tag would duplicate it. Existing source text stays under Motif ownership and is verified after any applied mu-variant batch.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-29"
+guid: 01a2182b-0324-e5a3-2f7a-042a678e2cc8
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 29
+---
+
+::: {field=title}
+SWH7-MU3: prefix environments and allomorph precedence
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 3, Word classes and inflection classes (GDR-61).
+
+Make environment-free mu/wa alternates or state their word-initial distribution, I am choosing the existing / # _ environment together with each new lexical spelling class, because the attested class prefixes are word-initial and Motif correctly refuses an environment-free alternate before a restricted lexeme form. The probe is discarded, never finalized or applied. This does not authorize a shadowing change: the full gold/negative gate and all 461 previously applied nouns must retain exact-MSA parse/generation before any mu candidate Apply.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-30"
+guid: 01a2182b-10a2-37da-2d76-9566cd5e8526
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 30
+---
+
+::: {field=title}
+SWH7-N3: every source target must pass its own imported MSA
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 9, Records (GDR-67).
+
+Accept the word-level gate alone or defer all failing source pairs, I am choosing explicit deferral of five records (waenda, mwindaji, waelimishaji, kwaju, waelimisha), because native checks found only 357/362 source targets. The existing full-wa subclass/allomorph is restricted to /\_a and cannot simply be reassigned to e stems; mwindaji exposes the remaining m+w hardening interaction, and kwaju lacks its expected source analysis. No guessed class reassignment or skipped target is counted as a success. Keep the 250 fully witnessed frozen records and run a fresh complete gate.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-31"
+guid: 01a2182b-1d59-27d6-a8e7-d7d21e458203
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 31
+---
+
+::: {field=title}
+SWH-7 MU4 — rare source homographs
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 9, Records (GDR-67).
+
+Import the dictionary ritual-sacrifice sense of muchanga or defer its sole corpus occurrence as a name: I am choosing deferral, because zenodo/test_v0.2.csv row5756 names Albert Muchanga, while michanga witnesses describe young livestock/projects. A valid dictionary entry does not establish that sense in these contexts. Retain muangaza light (Acts text), muhindi maize (crop/pesticide text), and both muongo decade/liar distributions because independent ordinary contexts support their respective source meanings. Full contexts and explicit import deferral remain in eval/swh7-mu-context-review.json and swh7-mu-0218.context-deferrals.json.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-32"
+guid: 01a2182b-2ce7-7df7-3e6e-a1dae5fd43f9
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 32
+---
+
+::: {field=title}
+SWH-8 A1 — evidence for parser refusals
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 1, Orthography and segments (GDR-59).
+
+Treat every skipped result as a complete rejection or require an explicit phoneme-inventory refusal, I am choosing the second, because the pinned build distinguishes a search refusal by morphology.invalidShape and leaves the corpus interpretation open. The collector rejects unexplained skips, unavailable evidence and duplicate identities.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-33"
+guid: 01a2182b-3baa-41a5-a4f4-66ec6782d43d
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 33
+---
+
+::: {field=title}
+SWH-8 P1 — locative uses and existing mbako readings
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 9, Records (GDR-67).
+
+Retire the two verbal readings of mbako or preserve them pending a source-led diagnosis, I am choosing preservation, because sources place mbako in locative relative contexts and the current analyses use “be” entries. The existing readings remain in the no-loss gate. Keep the source witness and investigate the relationship to ambako before requesting a named retirement.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-34"
+guid: 01a2182b-48ea-e6e9-a6a0-a9caa5de3a18
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 34
+---
+
+::: {field=title}
+SWH-8 V1 — test the whole stative relative path
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 5, Derivation and extensions (GDR-63). Also touches heading 4 (the stative relative path).
+
+Accept the bare statives as a relative-template proof or verify the extension in the associated relative, I am choosing the associated relative, because the current bare forms have extension readings and their exact relative probes still require lexicalized stems. Retain fanyik and tumik pending full exact parse and generation controls.
+
+### Decisions
+
+- keep the STAT intransitive feature and give the variants a disposition or clear the STAT intransitive feature, I am choosing keep the STAT intransitive feature and give the variants a disposition, because clearing it gives an object-relative reading on an intransitive verb and doubles 121 types.
+- retire the lexicalised root fanyik and keep the derived fany+STAT (ik/ek) only or keep fanyik as a lexical root beside fany+STAT, I am choosing retire the lexicalised root fanyik and keep the derived fany+STAT (ik/ek) only, because fanyik carries no transitivity feature and is the only way the non-agreeing relative entries (yo, lo, cho, zo, o) fuse with an intransitive STAT stem, while fany+STAT already parses every standard form (iliyofanyika, uliofanyika, kilifanyika, fanyikia, kufanyikisha); the 14 types that parsed only through it are non-standard relative agreement and get spelling dispositions. tumik stays because zinatumikika needs STAT twice.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-35"
+guid: 01a2182b-5607-6ce1-4e29-475cd3fe2a49
+parent: "AaIYKOyZqWRpGdcMmekeew"
+position: 35
+---
+
+::: {field=title}
+SWH-8 L1 — institutional codes and mixed uses
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Filed under outline heading 9, Records (GDR-67).
+
+Treat uppercase as dispositive or require cited tokens and a documented institutional referent, I am choosing cited tokens and a referent, because TFF, TRA and CUF have institutional uses while other short spellings can mix English, names, fragments and Swahili morphology after folding case.
+:::
