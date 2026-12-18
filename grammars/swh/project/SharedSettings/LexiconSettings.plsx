@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<ProjectLexiconSettings>
+  <WritingSystems>
+    <WritingSystem id="en">
+      <Abbreviation>Eng</Abbreviation>
+      <LanguageName>English</LanguageName>
+      <SystemCollation />
+    </WritingSystem>
+    <WritingSystem id="es">
+      <Abbreviation>Spa</Abbreviation>
+      <LanguageName>Spanish</LanguageName>
+      <SystemCollation />
+    </WritingSystem>
+    <WritingSystem id="de">
+      <Abbreviation>Ger</Abbreviation>
+      <LanguageName>German</LanguageName>
+    </WritingSystem>
+    <WritingSystem id="fr">
+      <Abbreviation>Fre</Abbreviation>
+      <LanguageName>French</LanguageName>
+      <SystemCollation />
+    </WritingSystem>
+    <WritingSystem id="swh">
+      <Abbreviation>Swa</Abbreviation>
+      <LanguageName>Swahili</LanguageName>
+      <SpellCheckingId>&lt;None&gt;</SpellCheckingId>
+    </WritingSystem>
+  </WritingSystems>
+</ProjectLexiconSettings>

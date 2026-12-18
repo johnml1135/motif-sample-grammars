@@ -1,0 +1,54 @@
+language:
+  code: swh
+  name: Swahili
+outgoing_licence: CC-BY-SA-4.0
+sources:
+  - name: Biblica Open Kiswahili Contemporary Version (Neno, eBible swhonen), Biblica, Inc. 1984–2015 (original work by Biblica, Inc., www.biblica.com and open.bible; the Biblica trademark is not used in this derivative)
+    url: https://ebible.org/swhonen/copyright.htm
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: build-split corpus frequency used to choose lemma forms and rank grammar gaps (no sentences copied; held-out bible_h word list excluded)
+  - name: Door43 Unlocked Literal Bible Swahili (eBible swhulb), Door43 2019 (source 2021-03-16 / 2025-12-12)
+    url: https://ebible.org/swhulb/copyright.htm
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: 4 single-word spelling-evidence Text entries (no sentences) and build-split corpus frequency used to choose lemma forms
+  - name: Swahili News Classification Dataset v0.2 (Zenodo 10.5281/zenodo.5514203)
+    url: https://zenodo.org/records/5514203
+    licence: CC-BY-4.0
+    use: copied
+    copied: 21 single-word spelling-evidence Text entries (15 titled zenodo/... and 6 titled by intended proper-name spelling, all traced to Zenodo v0.2 train/test CSVs in spelling25.sources.json; no sentences; held-out news_h word list excluded, though 4 of the 21 single-word typo entries occur only in Zenodo's news_h article subset) and corpus frequency used to choose lemma forms
+  - name: Wiktionary via kaikki.org Wiktextract (Swahili extract 2026-10-03 from 2026-09-02 dump, sha256 24fc43b2; dual-licensed under CC BY-SA 4.0 and GFDL 1.1+, the CC BY-SA 4.0 option is elected; attribute Wiktionary contributors and cite Tatu Ylonen, LREC 2022)
+    url: https://en.wiktionary.org/wiki/Wiktionary:Copyrights
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: 5,124 lexical entries (lemma, part of speech, English gloss), each tagged kaikki@24fc43b2 CC-BY-SA-4.0 in its Bibliography
+  - name: Lane-authored entries and glosses (Motif swh lane)
+    url: https://github.com/johnml1135/motif-sample-grammars
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: 556 entries (204 affixes and 352 closed-class, proper-name, and corpus-evidenced stems) tagged swh-lane@2026-12-18 CC-BY-SA-4.0 in Bibliography, plus morphological templates, rules, and Grammar Guide prose
+  - name: Steere 1894, Handbook of the Swahili Language as Spoken at Zanzibar (4th ed. rev. A. C. Madan, SPCK)
+    url: https://archive.org/details/handbookofswahil00steeuoft
+    licence: LicenseRef-PublicDomain
+    use: consulted
+  - name: World English Bible (eBible engwebp), used only as an English alignment pivot outside the project
+    url: https://ebible.org/engwebp/copyright.htm
+    licence: LicenseRef-PublicDomain
+    use: consulted
+  - name: Open Scriptures Hebrew Bible (morphhb) and STEPBible lexical/morphological data (TAHOT, TAGNT, TBESH, TBESG, TIPNR), used only as alignment/transliteration pivots outside the project
+    url: https://github.com/openscriptures/morphhb
+    licence: CC-BY-4.0
+    use: consulted
+  - name: Biblica Toleo Wazi Neno / Open Neno 2024 (eBible swhonmm), used only as a held-out evaluation corpus outside the project
+    url: https://ebible.org/swhonmm/copyright.htm
+    licence: CC-BY-SA-4.0
+    use: consulted
+  - name: UniMorph Swahili (swc), used only for evaluation outside the project
+    url: https://github.com/unimorph/swc
+    licence: CC-BY-SA-3.0
+    use: consulted
+  - name: Thompson & Schleicher 2001 (NALRC); Polome 1967 (CAL); Ashton 1944; Mohamed 2001; TUKI / Kamusi ya Kiswahili Sanifu; Kamusi Project (brief citations of facts and section numbers only; zero copied text, tables, or word lists)
+    url: https://files.eric.ed.gov/fulltext/ED455681.pdf
+    licence: LicenseRef-Restricted
+    use: consulted

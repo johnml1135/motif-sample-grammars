@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ldml>
+  <identity>
+    <version number="" />
+    <generation date="2026-10-13T19:09:06Z" />
+    <language type="es" />
+  </identity>
+  <layout>
+    <orientation>
+      <characterOrder>left-to-right</characterOrder>
+    </orientation>
+  </layout>
+  <special xmlns:sil="urn://www.sil.org/ldml/0.1">
+    <sil:external-resources>
+      <sil:font name="Charis SIL" />
+    </sil:external-resources>
+  </special>
+</ldml>
