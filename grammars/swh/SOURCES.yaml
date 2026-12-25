@@ -22,12 +22,28 @@ sources:
     url: https://en.wiktionary.org/wiki/Wiktionary:Copyrights
     licence: CC-BY-SA-4.0
     use: copied
-    copied: 5,124 lexical entries (lemma, part of speech, English gloss), each tagged kaikki@24fc43b2 CC-BY-SA-4.0 in its Bibliography
+    copied: 4,999 lexical entries (lemma, part of speech, English gloss), each tagged kaikki@24fc43b2 CC-BY-SA-4.0 in its Bibliography
   - name: Lane-authored entries and glosses (Motif swh lane)
     url: https://github.com/johnml1135/motif-sample-grammars
     licence: CC-BY-SA-4.0
     use: copied
-    copied: 556 entries (204 affixes and 352 closed-class, proper-name, and corpus-evidenced stems) tagged swh-lane@2026-12-18 CC-BY-SA-4.0 in Bibliography, plus morphological templates, rules, and Grammar Guide prose
+    copied: "1,634 lane-authored entries (1,632 tagged swh-lane@2026-12-18..2026-12-25 CC-BY-SA-4.0 in Bibliography: 2026-12-18 (660), 12-19 (9), 12-22 (192), 12-23 (447), 12-24 (128), 12-25 (196), plus 2 lane-authored affix entries without a Bibliography tag), morphological templates, phonological/ad hoc rules, and 69 Grammar Guide sections"
+  - name: FLORES-200 (Meta / OLDI, dev + devtest eng_Latn–swh_Latn, 2,009 aligned pairs), used only for gloss verification and modern vocabulary checks outside the project
+    url: https://github.com/facebookresearch/flores/blob/main/flores200/README.md
+    licence: CC-BY-SA-4.0
+    use: consulted
+  - name: NTREX-128 (Microsoft Translator, newstest2019 eng–swa, 1,997 aligned pairs), used only for gloss verification and modern news vocabulary checks outside the project
+    url: https://github.com/MicrosoftTranslator/NTREX
+    licence: CC-BY-SA-4.0
+    use: consulted
+  - name: TICO-19 (OPUS v2020-10-28, en–sw, 3,071 aligned pairs), used only for gloss verification and modern medical/institutional vocabulary checks outside the project
+    url: https://tico-19.github.io/LICENSE.md
+    licence: CC0-1.0
+    use: consulted
+  - name: GlobalVoices (OPUS v2018q4, en–sw, ~30,782 non-empty aligned pairs; cite Global Voices + author/link + Tiedemann 2012 OPUS), used only for gloss verification and modern vocabulary checks outside the project
+    url: https://globalvoices.org/about/global-voices-attribution-policy/
+    licence: CC-BY-3.0
+    use: consulted
   - name: Steere 1894, Handbook of the Swahili Language as Spoken at Zanzibar (4th ed. rev. A. C. Madan, SPCK)
     url: https://archive.org/details/handbookofswahil00steeuoft
     licence: LicenseRef-PublicDomain
