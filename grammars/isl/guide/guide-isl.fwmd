@@ -1,0 +1,1088 @@
+---
+fwmd: 1
+record: "/lists/GDR/GDR-1"
+guid: 01a2a2fb-ba46-dc39-e04a-3f2ad789ddfc
+parent: ""
+position: 1
+---
+
+::: {field=title}
+Sounds and spelling
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+This part describes the letters of Icelandic and 21 changes of sound. A word is put together from a stem and its endings. The changes then apply, in the order of the sections below, and give the written word. The first change looks through the word from right to left. All the others go from left to right.
+
+### Sources and tests
+
+Each section says for every change where it comes from and how it was tested. "Our own analysis" means that none of the works we opened states the change. Three saved tests are named.
+
+- **Scratch-grammar test**, 22 and 23 December 2026, an earlier Motif build than the live check, on a scratch grammar with more words than the live one. A pair passes when the real form has a reading with the right word and the form with that change left out has none. The forms with a change left out were made with our own copy of the changes, not by the parser. A passing pair does not show that every other reading of the real form is right.
+- **Live check**, 23 December 2026, parser PanGloss 0.49.0, when these changes went live. All 26 test words had a reading. None of 175 forms that must not be read was read.
+- **Noun check**, 23 December 2026, the same build, when the dative plural of nouns went in. All 12 dative plurals had a reading. None of 15 forms that must not be read was read.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-2"
+guid: 01a2a2fb-c5f2-3e7e-9476-5e1c3be5a25a
+parent: "AaKi-7pG3DngSj8q14nd_A"
+position: 2
+---
+
+::: {field=title}
+Letters and sounds
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+The letters are a á b d ð e é f g h i í j k l m n o ó p r s t u ú v x y ý þ æ ö, with c q w z for names. Each has its capital. au, ei and ey are each one sound.
+
+Seven more letters stand for a letter that behaves in a special way. No text has them. Stems and endings are written with them, and the last changes turn them into ordinary letters.
+
+- ᴜ is a u that changes an earlier a to ö. It is in endings such as -ᴜm. The u of the masculine -ur, and of every stem, is an ordinary u.
+- ʊ is a silent ending that changes an earlier a to ö.
+- ʀ is the r that begins an ending.
+- ᴅ is the d of the past tense and of an attached þú (you).
+- ᴛ is the t of the neuter and of the supine.
+- ᴀ is an a that weakens to u. It is in endings and in some stems, listed word by word.
+- ꜱ is the s of the middle and of the superlative -st.
+
+The changes use groups of sounds: consonants, vowels, all consonants but r, and a few smaller groups.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-3"
+guid: 01a2a2fb-d0f9-1b1a-ba04-10c64d3cab5f
+parent: "AaKi-7pG3DngSj8q14nd_A"
+position: 3
+---
+
+::: {field=title}
+a becomes ö, and ᴀ becomes u
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+[Change 1](/objects/4620d4c3-85e3-8a9e-89bc-ce1d5718c9b8){tool=PhonologicalRuleEdit}: a becomes ö when ʊ or ᴜ follows. Any number of consonants may stand between. One or two ᴀ may stand between too. The same happens before consonants, then u r, then ʊ or ᴜ, so the stem's own -ur is passed over.
+
+[Change 2](/objects/cb58854d-39c4-8882-9714-e074e5e0fd5e){tool=PhonologicalRuleEdit}: ᴀ becomes u when ʊ or ᴜ follows. Consonants may stand between, and one more ᴀ.
+
+Without these changes the words would be *gamul*, *gömal*, *saddust* and *söddast*.
+
+### Examples
+
+- gömul, from gamall (old): strong feminine nominative singular. Changes 1 and 2.
+- söddust, from saddur (full, after eating): superlative, strong feminine nominative singular. Changes 1 and 2.
+- söddustum, from saddur: superlative, strong masculine dative singular. Changes 1 and 2.
+- börnum, mönnum, hömrum and sögum, the dative plural of barn (child), maður (man), hamar (hammer) and saga (story): change 1.
+- verslunum, the dative plural of verslun (shop): change 2.
+- börn (children), not yet live: change 1.
+
+### How it was tested
+
+- Change 1. Scratch-grammar test: 20 of 20 pairs passed, among them *förum*, *börnunum*, *kölluð*, *hörðum*. Live check: *gömul*, *söddust*, *söddustum* read; *gamul*, *saddust*, *saddustum* not read. Noun check: *börnum*, *mönnum*, *hömrum*, *sögum* read; *hamrum* not read. No saved result for passing over a stem's own [-ur]{italic=on}: no test word has one.
+- Change 2. Scratch-grammar test: 20 of 20 pairs passed, among them *öldruð*, *kölluðu*, *nýjustu*, *gömul*. Live check: *gömul*, *söddust*, *söddustum* read; *gömal*, *söddast*, *söddastum* not read. Noun check: *verslunum* read.
+
+### Where it comes from
+
+- Change 1: Thráinsson 2017, p. 100 (the rule), p. 105 (only the syllable just before; two *a* in a row) and p. 103 (the *u* of the masculine [-ur]{italic=on} does not cause it). Passing over a stem's own [-ur]{italic=on} (*mastur*, *möstur*) is from the English Wiktionary description of its noun tables. Two differences. First, the article says that no syllable may stand between (pp. 105-106), but our rule passes over a stem's own [-ur]{italic=on}. Second, the article writes the trigger as a *u*-like vowel. Our silent ʊ, which changes *a* to ö where no *u* is written, is our own device: the article treats that kind of ö as tied to particular endings and not to a sound (p. 101, note 4).
+- Change 2: Thráinsson 2017, pp. 105-106. Difference: the article says that the weakening is not always required (*banönum* beside *bönunum*, though it is required in *kölluðum*). Our rule weakens every ᴀ. A word that allows both would need two stem shapes, and none is live.
+
+Source: [U-umlaut in Icelandic and Faroese: Survival and death](/objects/01a2a575-d711-aed2-f9cf-167f452ab798){.nostyle url="silfw://localhost/link?database%3disl%26tool%3dGuideSourcesEdit%26guid%3d01a2a575-d711-aed2-f9cf-167f452ab798%26tag%3d"}, at: pp. 100, 101, 103, 105-106
+
+Source: [Template is-ndecl documentation (English Wiktionary)](/objects/01a2a575-f330-fb14-78bd-54fd1ca45c70){.nostyle url="silfw://localhost/link?database%3disl%26tool%3dGuideSourcesEdit%26guid%3d01a2a575-f330-fb14-78bd-54fd1ca45c70%26tag%3d"}, at: u-mutation: a final -ur is skipped
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-4"
+guid: 01a2a2fb-dc6c-c813-7601-37feacd545c8
+parent: "AaKi-7pG3DngSj8q14nd_A"
+position: 4
+---
+
+::: {field=title}
+r becomes l or n
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+[Change 3](/objects/bd501117-e92f-8d1a-83c1-b03b1441fb85){tool=PhonologicalRuleEdit}: the r that begins an ending (ʀ) becomes l after l, and n after n. Which words have this ʀ is a matter of their class. A change of sound does not decide it.
+
+Without this change the words would be *gamalra*, *gamalri* and *þögulra*.
+
+### Examples
+
+- gamalla, from gamall (old): strong genitive plural.
+- gamalli, from gamall: strong feminine dative singular.
+- þögulla, from þögull (silent): strong genitive plural.
+- steinn (stone), not yet live: ʀ becomes n.
+
+### How it was tested
+
+- Change 3. Scratch-grammar test: 20 of 20 pairs passed, among them *steinn*, *fínni*, *gamalli*, *heiðinni*. Live check: *gamalla*, *gamalli*, *þögulla* read; *gamalra*, *gamalri*, *þögulra* not read.
+
+### Where it comes from
+
+- Change 3: Thráinsson 2017, pp. 102 and 104. Difference: the article describes only the *r* of the masculine nominative singular, after a vowel plus *l* or *n* (*stóll*, *fínn*; *dalur* keeps [-ur]{italic=on}). Its table says a high vowel (p. 104), and its note on Old Icelandic says a long vowel (p. 102, note 5). Our rule changes the *r* of other endings too (*gamalli*, *gamalla*, *þögulla*), after a short vowel, in the words whose class takes ʀ. That part is our own analysis: these words need the forms with *ll*.
+
+Source: [U-umlaut in Icelandic and Faroese: Survival and death](/objects/01a2a575-d711-aed2-f9cf-167f452ab798){.nostyle url="silfw://localhost/link?database%3disl%26tool%3dGuideSourcesEdit%26guid%3d01a2a575-d711-aed2-f9cf-167f452ab798%26tag%3d"}, at: pp. 102, 104
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-5"
+guid: 01a2a2fb-e70f-2c87-52d8-cfc6f5a477a5
+parent: "AaKi-7pG3DngSj8q14nd_A"
+position: 5
+---
+
+::: {field=title}
+An ending's d or t is lost
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+[Change a](/objects/71e0896f-a167-81af-8229-0ccc158ca53b){tool=PhonologicalRuleEdit}: the d or t that an ending has (ᴅ or ᴛ) is lost before ᴛ.
+
+[Change b](/objects/2d615e48-a374-8fb3-9133-6f3c4bde86b9){tool=PhonologicalRuleEdit}: the same two letters are lost before ꜱ followed by t.
+
+Without change a the words would be *hættt*, *leystt* and *lýstt*. Without change b they would be *hittst*, *hættst*, *leystst*, *lýstst* and *sættst*.
+
+### Examples
+
+- hætt, from hætta (stop): change a.
+- leyst, from leysa (loosen): changes a and b.
+- lýst, from lýsa (light up, describe): changes a and b.
+- hist, from hitta (hit, meet): middle. Change b.
+- hæst, from hætta: middle. Change b.
+- sæst, from sætta (reconcile): middle. Change b.
+
+### How it was tested
+
+- Change a. Scratch-grammar test: 20 of 20 pairs passed, among them *rétt*, *flutt*, *leyst*, *hætt*. Live check: *hætt*, *leyst*, *lýst* read; *hættt*, *leystt*, *lýstt* not read.
+- Change b. Scratch-grammar test: 20 of 20 pairs passed, among them *dæmst*, *gerst*, *villst*, *glaðst*. Live check: *hist*, *hæst*, *leyst*, *lýst*, *sæst* read; *hittst*, *hættst*, *leystst*, *lýstst*, *sættst* not read.
+
+### Where it comes from
+
+- Change a: our own analysis. None of the works we opened states it. The words that need it are *hætt*, *leyst* and *lýst*, which would otherwise be *hættt*, *leystt* and *lýstt*.
+- Change b: the English Wikipedia article on Icelandic grammar, section Voice: d, ð and t are removed before the middle [-st]{italic=on}. Differences: the article speaks only of the middle, and says that every such letter goes. Our changes keep a ð that follows a vowel.
+
+Source: [Icelandic grammar (English Wikipedia)](/objects/01a2a575-e3e0-f1f0-fd11-69892a9e14de){.nostyle url="silfw://localhost/link?database%3disl%26tool%3dGuideSourcesEdit%26guid%3d01a2a575-e3e0-f1f0-fd11-69892a9e14de%26tag%3d"}, at: section Voice (change b)
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-6"
+guid: 01a2a2fb-f1d0-0878-d21a-8206534efaa7
+parent: "AaKi-7pG3DngSj8q14nd_A"
+position: 6
+---
+
+::: {field=title}
+The past ending's ᴅ becomes t, d or ð
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+[Change c](/objects/2c04836e-3e96-8327-9469-e84f1a712da3){tool=PhonologicalRuleEdit}: ᴅ becomes ᴛ (later written t) after k, p, s, t or x, and after rr, rð, ld and nd.
+
+[Change d](/objects/b579bd14-4a13-8f1b-9175-2b0a55e4d23e){tool=PhonologicalRuleEdit}: a stem's ð becomes d before ᴅ.
+
+[Change e](/objects/87f98a76-d784-8c8e-b795-7e4d007eb1d6){tool=PhonologicalRuleEdit}: ᴅ becomes d after b, d, l, m or n, and after lf, lg and ng.
+
+[Change f](/objects/12b1da17-d618-8277-b20a-cc92744e9192){tool=PhonologicalRuleEdit}: every other ᴅ becomes ð.
+
+Without change c the words would be *hættð*, *leysð*, *lýsð* and *lýstðu*. Without change d they would be *gleððu*, *glöððum* and *veiððum*. Without change e they would be *gledðu*, *glödðum* and *veidðum*.
+
+The `r ð _` context of change c serves weak `-rð` verbs (*myrti*, *virti*, *herti*, *hirti*, *virtu*, *myrtu*, *hirtu*). The lone strong `-rð` verb *verða* takes no `-ᴅu` clitic imperative (it sits in `V strong no middle or imperative clitic`), so *vertu* belongs solely to *vera*.
+
+### Examples
+
+- hætt, from hætta (stop): change c.
+- lýstu, from lýsa (light up, describe): imperative with attached þú. Change c.
+- gleddu, from gleðja (gladden): imperative with attached þú. Changes d and e.
+- glöddum, from gleðja: past participle, strong masculine dative singular. Changes d and e.
+- veiddum, from veiða (hunt, fish): past participle, strong masculine dative singular. Changes d and e.
+- gerð, from gera (do): past participle, strong feminine nominative singular. Change f.
+- gerðan, from gera: past participle, strong masculine accusative singular. Change f.
+- gerðu, from gera: imperative with attached þú. Change f.
+
+### How it was tested
+
+- Change c. Scratch-grammar test: 20 of 20 pairs passed, among them *vertu*, *leyst*, *haltu*, *keypti*. Live check: *hætt*, *leyst*, *lýst*, *lýstu* read; *hættð*, *leysð*, *lýsð*, *lýstðu* not read.
+- Change d. Scratch-grammar test: 20 of 20 pairs passed, among them *gladdist*, *biddu*, *bjóddu*, *gladdi*. Live check: *gleddu*, *glöddum*, *veiddum* read; *gleððu*, *glöððum*, *veiððum* not read.
+- Change e. Scratch-grammar test: 20 of 20 pairs passed, among them *kenndi*, *gladdist*, *þoldi*, *biddu*. Live check: *gleddu*, *glöddum*, *veiddum* read; *gledðu*, *glödðum*, *veidðum* not read.
+- Change f. Scratch-grammar test: 20 of 20 pairs passed, among them *gerðu*, *farðu*, *gefðu*, *byggði*. Live check: *gerð*, *gerðan*, *gerðu* read. The forms with this change left out contain ᴅ, so the live check could not include them.
+
+### Where it comes from
+
+- Change c: our own analysis. None of the works we opened states it. The words *hætt*, *leyst*, *lýst* and *lýstu* need it.
+- Change d: our own analysis. None of the works we opened states it. The words *gleddu*, *glöddum* and *veiddum* need it.
+- Change e: our own analysis. None of the works we opened states it. The words *gleddu*, *glöddum* and *veiddum* need it.
+- Change f: our own analysis. None of the works we opened states it for the past ending. The English Wikipedia article on Icelandic grammar, section Elision, does write ð for an attached þú (*talarðu*), as in our *gerðu*. It gives the ð of *gerð*, *gerðan* and *gerðu*, where no other change applies.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-7"
+guid: 01a2a2fb-fe0b-2776-269f-a0558fa955d5
+parent: "AaKi-7pG3DngSj8q14nd_A"
+position: 7
+---
+
+::: {field=title}
+Before the neuter and supine t
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+[Change 4](/objects/e6ba07a9-c6f8-8f08-9287-00b5e77bba53){tool=PhonologicalRuleEdit}: d, ð or t is lost between a consonant and ᴛ.
+
+[Change 5](/objects/b0236ef1-b060-8d2f-a330-3237023acdc3){tool=PhonologicalRuleEdit}: d or ð becomes t between a vowel and ᴛ.
+
+Without change 4 the words would be *hættt*, *lýsttu* and *saddt*. Without change 5 they would be *glaðt*, *sadt* and *veiðt*.
+
+### Examples
+
+- satt, from saddur (full, after eating): strong neuter singular. Changes 4 and 5.
+- hætt, from hætta (stop): change 4.
+- lýstu, from lýsa (light up, describe): imperative with attached þú. Change 4.
+- glatt, from gleðja (gladden): past participle neuter, and supine. Change 5.
+- veitt, from veiða (hunt, fish): past participle neuter, and supine. Change 5.
+
+### How it was tested
+
+- Change 4. Scratch-grammar test: 20 of 20 pairs passed, among them *satt*, *vertu*, *fast*, *hart*. Live check: *hætt*, *lýstu*, *satt* read; *hættt*, *lýsttu*, *saddt* not read.
+- Change 5. Scratch-grammar test: 20 of 20 pairs passed, among them *breitt*, *glatt*, *satt*, *veitt*. Live check: *glatt*, *satt*, *veitt* read; *glaðt*, *sadt*, *veiðt* not read.
+
+### Where it comes from
+
+- Change 4: our own analysis. None of the works we opened states it. The words *hætt*, *lýstu* and *satt* need it. The open descriptions of the adjective tables that we read list such neuter forms but state no change of sound.
+- Change 5: our own analysis. None of the works we opened states it. The words *glatt*, *satt* and *veitt* need it.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-8"
+guid: 01a2a2fc-0b47-5af9-0567-48f0594b2613
+parent: "AaKi-7pG3DngSj8q14nd_A"
+position: 8
+---
+
+::: {field=title}
+Before st and s
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+[Change f2](/objects/d6ea01d2-29d2-8a5e-91e1-ff8b7f5100e6){tool=PhonologicalRuleEdit}: t is lost after a vowel and t, before ꜱ followed by t.
+
+[Change g](/objects/da2a19cc-9555-86f8-97f5-a55ba7e17178){tool=PhonologicalRuleEdit}: t or d is lost before ꜱ.
+
+[Change h](/objects/889e19b3-9621-8fd1-92bb-54d5061ac8a1){tool=PhonologicalRuleEdit}: ð is lost between a consonant and ꜱ followed by t.
+
+[Change i](/objects/b1755fc3-63f5-8722-968c-a23baed045fc){tool=PhonologicalRuleEdit}: ꜱ is lost after s or after another ꜱ.
+
+Without change f2 the words would be *hitst*, *hætst* and *sætst*. Without change g they would be *eldstra* and *eldstri*. Without change h the word would be *bregðst*. Without change i they would be *leysst*, *lýsst* and *lýsstu*.
+
+### Examples
+
+- hist, from hitta (hit, meet): middle. Changes f2 and g.
+- hæst, from hætta (stop): middle. Changes f2 and g.
+- sæst, from sætta (reconcile): middle. Changes f2 and g.
+- elstra, from gamall (old): superlative, strong genitive plural. Change g.
+- elstri, from gamall: superlative, strong feminine dative singular. Change g.
+- bregst, from bregða (react, fail): change h. For now it can be read only as first person singular middle, or imperative singular middle.
+- leyst, from leysa (loosen), read as middle: change i.
+- lýst, from lýsa (light up, describe), read as middle: change i.
+- lýstu, from lýsa: middle imperative with attached þú. Change i.
+
+### How it was tested
+
+- Change f2. Scratch-grammar test: 6 of 6 pairs passed (all that the texts and tables held), among them *hæst*, *hist*, *styst*, *stysta*. Live check: *hist*, *hæst*, *sæst* read; *hitst*, *hætst*, *sætst* not read.
+- Change g. Scratch-grammar test: 20 of 20 pairs passed, among them *hæst*, *senst*, *fannst*, *besta*. Live check: *elstra*, *elstri*, *hist*, *hæst*, *sæst* read; *eldstra*, *eldstri*, *hitst*, *hætst*, *sætst* not read.
+- Change h. Scratch-grammar test: 1 of 1 pair passed (the only pair found): *bregst*. Live check: *bregst* read; *bregðst* not read.
+- Change i. Scratch-grammar test: 21 of 21 pairs passed, among them *kysst*, *fannst*, *leyst*, *gafst*. Live check: *leyst*, *lýst*, *lýstu* read; *leysst*, *lýsst*, *lýsstu* not read.
+
+### Where it comes from
+
+- Changes f2, g and h: the English Wikipedia article on Icelandic grammar, section Voice: d, ð and t are removed before the middle [-st]{italic=on}. Differences: the article speaks only of the middle, while change g also applies before the superlative [-st]{italic=on} (*elstra*, *elstri*). It says that every such letter goes, while we drop ð only between a consonant and *st* (change h) and keep it after a vowel.
+- Change i: our own analysis. None of the works we opened states it. The words *leyst*, *lýst* and *lýstu* need it.
+
+Source: [Icelandic grammar (English Wikipedia)](/objects/01a2a575-e3e0-f1f0-fd11-69892a9e14de){.nostyle url="silfw://localhost/link?database%3disl%26tool%3dGuideSourcesEdit%26guid%3d01a2a575-e3e0-f1f0-fd11-69892a9e14de%26tag%3d"}, at: section Voice (changes f2, g, h)
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-9"
+guid: 01a2a2fc-1682-f8ba-25fa-b39245ebe261
+parent: "AaKi-7pG3DngSj8q14nd_A"
+position: 9
+---
+
+::: {field=title}
+The last changes of spelling
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+[Change 6](/objects/5b3c52d8-a52f-89bc-8f6d-314be7dcae35){tool=PhonologicalRuleEdit}: the silent ʊ is lost at the end of the word, and before the letters in.
+
+Changes 7a to 7e turn the special letters into ordinary ones: ᴜ into u ([7a](/objects/5f126e9f-1fea-803d-8990-0f9bda83ccd7){tool=PhonologicalRuleEdit}), ʀ into r ([7b](/objects/8ca072d2-4e72-82d8-b464-76593838e37a){tool=PhonologicalRuleEdit}), ᴛ into t ([7c](/objects/302743a9-b22e-8cf2-97e1-3ee21908fa36){tool=PhonologicalRuleEdit}), ᴀ into a ([7d](/objects/81e72339-77c5-831c-8782-926b27bb865e){tool=PhonologicalRuleEdit}) and ꜱ into s ([7e](/objects/0440d827-b208-8bf2-9d6d-ede52085f4f1){tool=PhonologicalRuleEdit}).
+
+### Examples
+
+- gerð, from gera (do): change 6.
+- gömul, from gamall (old): change 6.
+- söddust, from saddur (full, after eating): changes 6 and 7e.
+- söddustum, from saddur: change 7a.
+- glöddum, from gleðja (gladden): change 7a.
+- elstri, from gamall: changes 7b and 7e.
+- þögulastra, from þögull (silent): superlative, strong genitive plural. Changes 7b, 7d and 7e.
+- veitt, from veiða (hunt, fish): change 7c.
+- gamalla, from gamall: change 7d.
+- börnin (the children), not yet live: change 6 before in.
+
+### How it was tested
+
+- Change 6. Scratch-grammar test: 20 of 20 pairs passed, among them *börnin*, *leiðinni*, *höndina*, *bókinni*. Live check: *gerð*, *gömul*, *hætt*, *leyst*, *lýst*, *söddust* read. The forms with this change left out contain special letters, so the live check could not include them.
+- Change 7a. Scratch-grammar test: 20 of 20 pairs passed, among them *öllum*, *himnum*, *fóru*, *föður*. Live check: *glöddum*, *söddustum*, *veiddum* read. The forms with this change left out contain special letters, so the live check could not include them. Noun check: the nine dative plurals in [-um]{italic=on} read (*bókum*, *börnum*, *mönnum*, *hömrum*, *bekkjum*, *verslunum*, *sögum*, *búum*, *feðrum*).
+- Change 7b. Scratch-grammar test: 20 of 20 pairs passed, among them *meira*, *betra*, *fleiri*, *lengra*. Live check: *elstra*, *elstri*, *þögulastra* read. The forms with this change left out contain special letters, so the live check could not include them.
+- Change 7c. Scratch-grammar test: 20 of 20 pairs passed, among them *allt*, *rétt*, *gert*, *eitt*. Live check: *glatt*, *hætt*, *leyst*, *lýst*, *lýstu*, *satt*, *veitt* read. The forms with this change left out contain special letters, so the live check could not include them.
+- Change 7d. Scratch-grammar test: 20 of 20 pairs passed, among them *kallaði*, *bannað*, *gamall*, *þolað*. Live check: *gamalla*, *gamalli*, *þögulastra* read. The forms with this change left out contain special letters, so the live check could not include them.
+- Change 7e. Scratch-grammar test: 20 of 20 pairs passed, among them *finnst*, *gerðist*, *gleðjast*, *kallast*. Live check: *bregst*, *elstra*, *elstri*, *hist*, *hæst*, *sæst*, *söddust*, *söddustum*, *þögulastra* read. The forms with this change left out contain special letters, so the live check could not include them.
+
+### Where it comes from
+
+- Change 6: our own analysis. None of the works we opened states it. The silent ʊ is our own device for an ö that no written *u* explains (*gömul*, *börn*). Thráinsson 2017, p. 101, note 4, treats this kind of ö as tied to particular endings and not to a change of sound.
+- Changes 7a, 7b, 7c, 7d and 7e: our own analysis. None of the works we opened states it. They only turn our special letters back into the letters of ordinary spelling.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-10"
+guid: 01a2a2fc-21e5-736e-c591-5ea16a04d51b
+parent: "AaKi-7pG3DngSj8q14nd_A"
+position: 10
+---
+
+::: {field=title}
+The test words
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+This section is about the first twelve words of the grammar: verbs and adjectives, chosen so that each change of sound can be seen at work. They are bregða, gamall, gera, gleðja, hætta, hitta, leysa, lýsa, saddur, sætta, veiða and þögull. Each is a real word with its real class, and each has all its stem shapes, so that nothing has to be taken out later. Each ending has all its forms. The nouns are described under Nouns, and the adjectives that come from a dictionary under Adjectives. Of the noun endings only the dative plural is live.
+
+The parser's habit of joining any two stems into a compound is turned off.
+
+These words cannot yet show everything:
+
+- There is no dative plural ending for adjectives. So *gömlum* can be read only as masculine dative singular.
+- There is no comparative ending.
+- Nouns have no form but the dative plural.
+- There is no third person ending. So *bregst* cannot yet be read as third person.
+
+These are gaps to be filled. They are not mistakes.
+
+A template lays out the slots that the endings of a word fill, in order. Verbs and adjectives have three; nouns have a fourth, described under Nouns.
+
+- [verb](/objects/4a1e5e83-3ec3-8e01-9010-c3505569839d){tool=posEdit}: for verb forms other than the past participle. After the stem come the past, then person, number and mood, then the middle, then an attached þú.
+- [participle](/objects/e6361ccf-e6b8-80c5-8779-46451ff308fc){tool=posEdit}: for the past participle. After the stem come the participle ending of the verb, then an ending like the one an adjective takes.
+- [adjective](/objects/b18d8891-41bf-871d-a7b5-eb054d11def5){tool=posEdit}: for adjectives. After the stem come the degree (superlative), then the ending for case, gender and number.
+
+Some words change the shape of their stem. A stem name says which forms use which shape. The test words use seven. The comparative stem, which some dictionary adjectives use, is described under Adjectives.
+
+- [present singular](/objects/459ff713-14f6-8791-bf42-423cfb3eba54){tool=posEdit}: gleð, from gleðja.
+- [imperative singular](/objects/6318cb10-f536-882c-b20c-26fea88e1c3a){tool=posEdit}: gleð, from gleðja.
+- [past singular](/objects/d8094433-65b0-85e1-a58f-5379b1df5dae){tool=posEdit}: brá, from bregða, and glað, from gleðja.
+- [past plural](/objects/f09dc79e-1f0f-85fd-97fd-7509706e482d){tool=posEdit}: brugð, from bregða, and glað, from gleðja.
+- [past subjunctive](/objects/27f815d1-a8ea-8e19-bcde-5051d9fcf293){tool=posEdit}: brygð, from bregða, and gleð, from gleðja.
+- [supine](/objects/50e96463-e8e5-8ed8-81ee-7f7900afee17){tool=posEdit}: brugð, from bregða, and glað, from gleðja. The past participle uses this shape too.
+- [degree stem](/objects/83aa2c1d-64ec-86c1-b51d-d4a88d738993){tool=posEdit}: eld, from gamall, used before the superlative ending.
+
+An inflection class says which shape of each ending a word takes. Five verb and adjective classes have test words.
+
+- [A -ur](/objects/6026f435-163c-8322-9235-e08aafdf65fd){tool=posEdit}: saddur.
+- [A assimilating r](/objects/4d8d3f57-b169-8b0a-81aa-a14b281ff1a5){tool=posEdit}: gamall and þögull. After their l, the r of an ending becomes l.
+- [V strong](/objects/e08fb9a6-9b1b-8b93-840d-9dd2213553d4){tool=posEdit}: bregða. Strong verbs have no past ending.
+- [V weak i](/objects/1f37bd0f-5eae-8a77-917d-2ee2177e75b5){tool=posEdit}: gera, hætta, hitta, leysa, lýsa, sætta and veiða. These are weak verbs with a past ending.
+- [V weak ur supine t](/objects/0e452ddf-5750-867a-b7b1-da7783e784b3){tool=posEdit}: gleðja.
+
+Three more classes have no test word but have adjectives from the dictionary.
+
+- [A -aður](/objects/0e2e6784-f7ac-8862-a831-98f0806d3d91){tool=posEdit}
+- [A -inn -ill](/objects/948bffd5-38ca-84e7-8709-766acd6e9e7a){tool=posEdit}
+- [A bare nom](/objects/21917bad-7c05-8607-9996-a4c8b2700522){tool=posEdit}
+
+Six verb and adjective classes have no word yet. They are there because some endings already name them.
+
+- [A smart](/objects/9401642b-8d60-8bf6-8bbe-604c20444907){tool=posEdit}
+- [V strong r](/objects/e35a9b31-cdb5-8d32-9f41-c01bc4ac1b10){tool=posEdit}
+- [V weak a](/objects/9607c48c-a1bd-8268-82d0-e4503c0d7c81){tool=posEdit}
+- [V weak i past ᴛ](/objects/82f22618-b044-8de6-9b3c-a1aebe64289f){tool=posEdit}: a smaller group inside V weak i.
+- [V weak i supine ath](/objects/09f4a897-4d9f-877e-bc39-eddd8cf23560){tool=posEdit}
+- [V weak ur](/objects/a523f322-9cc7-86f8-8377-6db6bdc6b7d6){tool=posEdit}
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-11"
+guid: 01a2a30a-db24-563c-7627-524bb68c774e
+parent: ""
+position: 11
+---
+
+::: {field=title}
+Frame
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+This part lists the names of the word classes, slots, inflection classes and sounds that the grammar has.
+
+- adjective (word class)
+- verb (word class)
+- pronoun (word class)
+- verb (listed) (word class)
+- adverb (word class)
+- conjunction (word class)
+- interjection (word class)
+- numeral (word class)
+- particle (word class)
+- preposition (word class)
+- quantifier (word class)
+- compound link (word class)
+- degree (slot)
+- adjective ending (slot)
+- comparative (slot)
+- comparative ending (slot)
+- participle (slot)
+- participle ending (slot)
+- past (slot)
+- person number mood (slot)
+- middle (slot)
+- attached pronoun (slot)
+- quantifier ending (slot)
+- case (gen, non-final) (slot)
+- link blocked (slot)
+- A -aður (class)
+- A -inn -ill (class)
+- A -ur (class)
+- A assimilating r (class)
+- A bare nom (class)
+- A smart (class)
+- Q -ur (class)
+- Q -inn (class)
+- Q bare-n (class)
+- Q annar (class)
+- Q enginn (class)
+- Q báðir (class)
+- Q ýmis (class)
+- V strong (class)
+- V strong r (class)
+- V strong supine ð (class)
+- V strong ri (class)
+- V strong weak-past (class)
+- V strong weak-past ð (class)
+- V weak i supine ð (class)
+- V preterite-present (class)
+- V preterite-present with middle (class)
+- V preterite-present with middle and imperative (class)
+- V strong no middle (class)
+- V strong ri no imperative (class)
+- V strong no middle or imperative clitic (class)
+- V weak i no middle (class)
+- V weak i past ᴛ no participle (class)
+- V weak ur no participle (class)
+- V weak a no participle (class)
+- V weak i no participle (class)
+- V strong no participle (class)
+- V weak ur supine t no participle (class)
+- V weak i no middle or participle (class)
+- V weak i supine ath no imperative middle or participle (class)
+- V weak a (class)
+- V weak i (class)
+- V weak i past ᴛ (class)
+- V weak i supine ath (class)
+- V weak ur (class)
+- V weak ur supine t (class)
+- a (phoneme)
+- au (phoneme)
+- á (phoneme)
+- b (phoneme)
+- c (phoneme)
+- d (phoneme)
+- e (phoneme)
+- ei (phoneme)
+- ey (phoneme)
+- é (phoneme)
+- f (phoneme)
+- g (phoneme)
+- h (phoneme)
+- i (phoneme)
+- í (phoneme)
+- j (phoneme)
+- k (phoneme)
+- l (phoneme)
+- m (phoneme)
+- n (phoneme)
+- o (phoneme)
+- ó (phoneme)
+- ö (phoneme)
+- p (phoneme)
+- q (phoneme)
+- r (phoneme)
+- s (phoneme)
+- t (phoneme)
+- u (phoneme)
+- ú (phoneme)
+- v (phoneme)
+- w (phoneme)
+- x (phoneme)
+- y (phoneme)
+- ý (phoneme)
+- z (phoneme)
+- æ (phoneme)
+- ð (phoneme)
+- þ (phoneme)
+- ʀ (phoneme)
+- ʊ (phoneme)
+- ᴀ (phoneme)
+- ᴅ (phoneme)
+- ᴛ (phoneme)
+- ᴜ (phoneme)
+- ꜱ (phoneme)
+- noun (word class)
+- case (slot)
+- article (slot)
+- M-is-ar (class)
+- F-ar-ur (class)
+- M-ar-ir u-stem (class)
+- F-ar-ir (class)
+- M-s-ar (class)
+- M-s-ar nom ur (class)
+- M-s-ar nom assimilating r (class)
+- M-s-ar nom bare (class)
+- M-s-ar nom bare -inum (class)
+- N-s-bare (class)
+- N-s-bare short plural before article (class)
+- M-s-bare maður (class)
+- N-s-bare tré drop (class)
+- ur-ur kin (class)
+- ur-ur kin systir (class)
+- M-a-ar weak (class)
+- M-jar-ir (class)
+- M-jar-ir gen s or ar (class)
+- M-jar-ir gen ar (class)
+- M-jar-ir gen s (class)
+- M-jar-ir gen s -inum (class)
+- F-ar-ar (class)
+- F-ar-ar bare acc (class)
+- F-ar-ar acc u (class)
+- M-ar-bare (class)
+- M-s-r drop (class)
+- F lost vowel (class)
+- N-a-u weak (class)
+- N-is-i (class)
+- F-u-ur weak (class)
+- F-u-ur gen -na (class)
+- F-u-ur gen -a or -na (class)
+- F-u-ur gen -a (class)
+- F-ar-ar bare (class)
+- F-i sg (class)
+- F-i-ir (class)
+- F-i-ar (class)
+- M-a-andi (class)
+- M-jar-ir nom bare (class)
+- M-jar-ir nom r (class)
+- F-ur-ur (class)
+- M-ar-ar (class)
+- M-a-ar nom -a (class)
+- F-ur-i-ir (class)
+- N fé (class)
+- F plural bare (class)
+- F-ar-ir -u (class)
+- N indeclinable (class)
+- F-ar-sg bare (class)
+- 2 (gloss)
+- 3 (gloss)
+- inf (gloss)
+- ptcp (gloss)
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-12"
+guid: 01a2a35a-0031-42d1-dd7c-0ff3227aec0b
+parent: ""
+position: 12
+---
+
+::: {field=title}
+Nouns
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+A noun has up to two endings: a case ending, which says case and number, and after it the suffixed article, which means "the". So orð (word) gives orði (to a word) and orðinu (to the word).
+
+The order of the slots is set by the [noun](/objects/de37652f-ffed-8ab4-9deb-f4bee73e1f01){tool=posEdit} template. The case slot must be filled, so a form that looks like the bare stem (bók, barn) is read as the stem with an empty ending. The article slot comes after it and may be left empty.
+
+The class of a noun picks its endings. The table of classes below says what each class holds, and the table of forms shows one word of a class in all its cases.
+
+The dative plural is -um, as in bókum, börnum, sögum and búum. The words of four classes drop its u: skóm, trjám, ám and fjám. Before -um, an a in the last syllable of the stem becomes ö (börnum, mönnum, hömrum); an a that weakens becomes u (ᴀ, as in verslᴀn: verslunum). See Sounds and spelling.
+
+Some nouns change the shape of their stem. A stem name says which forms use which shape.
+
+- [short](/objects/8449065b-3a94-824e-98ef-168e5e206def){tool=posEdit}: hamr (from hamar), bekkj (from bekkur), trjá (from tré) and feðr (from faðir). The dative plural and some other forms take this shape: hömrum, bekkjum, trjám, feðrum, and hamri. The name is a label: bekkj and trjá are not shorter than bekk and tré.
+- [plural](/objects/eddbb4c9-37cb-8e37-a8b1-dcea1d978b0f){tool=posEdit}: verslᴀn, from verslun. All plural forms use it: verslanir, verslunum.
+- [genpl](/objects/2094e047-1d4a-8894-85c5-de426eed6f9f){tool=posEdit}: the shape of the genitive plural in a few nouns, such as kven from kona. The genitive plural of these nouns takes it.
+- [second](/objects/92653c9f-eeb8-8c69-97d3-97f47d0b2bd1){tool=posEdit}: bæk (from bók), menn (from maður) and feð (from faðir). Some plural and singular forms use it (bækur, menn); the dative plural does not: bókum.
+- [nomsg](/objects/6b6a3a31-98b8-8745-ae99-f001632a8ccc){tool=posEdit}: mað, from maður. Only the nominative singular uses it: maður.
+
+Some neuters in -ur drop the u before an ending that begins with a vowel: veðrum, from veður. The stem lists the shorter shape with the places where it is used.
+
+A noun's inflection class says which shape of each ending it takes.
+
+| Class | What it holds | Example |
+|---|---|---|
+| [M-is-ar](/objects/e2379cef-f2a6-8ddf-959d-7d4f854aa271){tool=posEdit} | Masculines in -ir. Genitive -is, plural -ar. | endir |
+| [F-ar-ur](/objects/41e60190-4761-80aa-8f8c-54e37241bafa){tool=posEdit} | Feminines with genitive -ar and plural -ur. | bók |
+| [M-ar-ir u-stem](/objects/92c10d44-fc17-8400-86c3-cf4247822501){tool=posEdit} | Masculines with genitive -ar and plural -ir, whose vowel changes from form to form. | vörður |
+| [F-ar-ir](/objects/4d719439-7fb1-8ae3-ac4e-66b4af23efa4){tool=posEdit} | Feminines with genitive -ar and plural -ir. | verslun |
+| [M-s-ar](/objects/b5fc0d88-20d3-8337-8d02-0adc68a4e79d){tool=posEdit} | Masculines with genitive -s and plural -ar. Its words are in the four groups below. | drottinn |
+| [M-s-ar nom ur](/objects/1a1f4570-4379-8e82-b671-9a78ee31f706){tool=posEdit} | The nominative ends in -ur. | dagur |
+| [M-s-ar nom assimilating r](/objects/88c2d58a-f575-8504-a0ed-dbc6db40088f){tool=posEdit} | The r of the nominative stays, changes with the sound before it, or is lost. | drottinn |
+| [M-s-ar nom bare](/objects/9603c70b-93ce-8a3a-8b02-5da89c49fd62){tool=posEdit} | The nominative has no ending. | hamar |
+| [M-s-ar nom bare -inum](/objects/6870150b-1e94-8b86-aec7-2fef16eedf08){tool=posEdit} | As M-s-ar nom bare, and the dative singular with the article ends in -inum. | kerúb |
+| [N-s-bare](/objects/00cbbd98-7c09-889c-95e8-6d406ee01cfa){tool=posEdit} | Neuters with genitive -s and no ending in the nominative and accusative plural. | barn |
+| [N-s-bare short plural before article](/objects/e1e02c79-4d27-832f-a731-1ff375599e26){tool=posEdit} | As N-s-bare, but the nominative and accusative plural with the article use the shorter stem (sumrin, beside sumur). | gaman |
+| [M-s-bare maður](/objects/82874405-371c-8271-973c-a2e44ad0b383){tool=posEdit} | The word maður and the words that end in it. | maður |
+| [N-s-bare tré drop](/objects/56522bcc-4d46-8276-81fa-a005db2e14cf){tool=posEdit} | Neuters that drop the u of -um after their vowel. | tré |
+| [ur-ur kin](/objects/9b60dc1b-7d1d-8c75-bf40-57de72e7afe4){tool=posEdit} | Words for relatives with -ur in the oblique singular. | faðir |
+| [ur-ur kin systir](/objects/4aa73912-1d1e-8ae3-af3e-a7a28f08633e){tool=posEdit} | The same for the feminine relatives. | systir |
+| [M-a-ar weak](/objects/580961ec-a715-879f-a08e-f3cdda7b099b){tool=posEdit} | Masculines in -i with plural -ar (including *vilji*). | líkami |
+| [M-jar-ir](/objects/abdbe15d-0020-8396-99a5-e9ba03b215f7){tool=posEdit} | Masculines with plural -ir. Its words are in the groups below. | réttur |
+| [M-jar-ir gen s or ar](/objects/c4d5e764-dbaa-8fde-968e-4eb4d316daa4){tool=posEdit} | Genitive -s or -ar. | bekkur |
+| [M-jar-ir gen ar](/objects/b2b32bd3-a1d8-8db1-aee6-26c28e56af0b){tool=posEdit} | Genitive -ar. | réttur |
+| [M-jar-ir gen s](/objects/f49442d8-cfa6-8b89-9422-d77e6304d925){tool=posEdit} | Genitive -s. | vegur |
+| [M-jar-ir gen s -inum](/objects/f4684f35-51a6-8b01-affa-690798d856d1){tool=posEdit} | Genitive -s, and the dative singular with the article ends in -inum. | no noun yet |
+| [F-ar-ar](/objects/ab5573f7-da64-8dd2-9c56-1e37068ca111){tool=posEdit} | Feminines with genitive -ar and plural -ar. Its words are in the groups below. | spurning |
+| [F-ar-ar bare acc](/objects/40aedb51-ad4b-8766-afe0-cf33a126bc42){tool=posEdit} | The accusative singular has no ending. | mey |
+| [F-ar-ar acc u](/objects/6cc70a92-f33c-857d-95e2-1c8ec23ce9ab){tool=posEdit} | The accusative singular ends in -u. | spurning |
+| [M-ar-bare](/objects/1aa10c1d-240d-8372-a3f9-678307d4722e){tool=posEdit} | Masculines with genitive -ar and no ending in the nominative plural. | Jóhannes |
+| [M-s-r drop](/objects/6a9bb38b-b7e6-8f36-a885-b2b3b2a1d25c){tool=posEdit} | Masculines in -r that drop the u of -um after their vowel. | skór |
+| [F lost vowel](/objects/f77eb60a-042d-849e-a569-930b5c4c4580){tool=posEdit} | Feminines ending in a vowel that drop the u of -um. | á |
+| [N-a-u weak](/objects/61f8bcbc-5907-84cd-9f29-bea77ec2734b){tool=posEdit} | Neuters in -a with plural -u. | eyra |
+| [N-is-i](/objects/9138328a-e39b-8a37-8935-a2d014908a0f){tool=posEdit} | Neuters in -i with genitive -is. | musteri |
+| [F-u-ur weak](/objects/0050fd0e-6321-8c35-8630-4be562ebadb2){tool=posEdit} | Feminines in -a with plural -ur. Its words are in the groups below. | saga |
+| [F-u-ur gen -na](/objects/e61e1ef4-80f9-8763-bed2-919018247657){tool=posEdit} | Genitive plural -na. | saga |
+| [F-u-ur gen -a or -na](/objects/836a6354-c551-83d9-b228-c4682b2e36be){tool=posEdit} | Genitive plural -a or -na. | líkur |
+| [F-u-ur gen -a](/objects/d54e36e3-450d-892c-a1b5-1d02fcb0448d){tool=posEdit} | Genitive plural -a. | líkur |
+| [F-ar-ar bare](/objects/c31e3f64-a428-8b49-8ff7-d3e352402637){tool=posEdit} | Feminines with genitive and plural -ar, and no ending in the accusative and dative singular. | hlið |
+| [F-i sg](/objects/52231eb7-d006-889a-9bb6-97e89faf3a8a){tool=posEdit} | Feminines in -i that keep -i through the singular and have no plural ending. | reiði |
+| [F-i-ir](/objects/ca9944e8-10c2-875d-8aed-b85be45d9500){tool=posEdit} | Feminines in -i with plural -ir. | gleði |
+| [F-i-ar](/objects/2a7a9263-2f83-8cd1-baa6-c462811c40fa){tool=posEdit} | Feminines in -i with genitive and plural -ar. | byrði |
+| [M-a-andi](/objects/fc9d493c-1a2d-88c3-9a84-3d4d18ef6105){tool=posEdit} | Masculines in -andi, with plural -ur. | bóndi |
+| [M-jar-ir nom bare](/objects/bd8a6451-572b-8bcf-b7de-692fca7ae152){tool=posEdit} | Masculines with no ending in the nominative, genitive -s and plural -ir. | guð |
+| [M-jar-ir nom r](/objects/3f08ab27-82f6-87e0-bccc-ae8343e5267a){tool=posEdit} | Masculines with nominative -r after a vowel, genitive -ar and plural -ir. | bær |
+| [F-ur-ur](/objects/e38d667b-9112-8697-adc5-68cf9789bbc0){tool=posEdit} | Feminines with genitive and plural -ur. | nótt |
+| [M-ar-ar](/objects/e3f246e8-d963-8088-9bf7-34083186e5fa){tool=posEdit} | Masculines with genitive and plural -ar. | matur |
+| [M-a-ar nom -a](/objects/00624736-519f-861d-8e2a-859f46517ec4){tool=posEdit} | Masculines that end in -a, with plural -ar. | herra |
+| [F-ur-i-ir](/objects/c0a5a310-e044-858c-9be1-7a2004316efe){tool=posEdit} | Feminines with nominative -ur, accusative and dative -i and plural -ir. | brúður |
+| [N fé](/objects/1730bc9f-1011-8b5d-8355-bdd5708f5747){tool=posEdit} | The word fé and its compounds, with genitive -ar on a shorter stem. | fé |
+| [F plural bare](/objects/ad55856b-4c7f-86da-8579-9cba3e0d0f26){tool=posEdit} | Feminines that have only a plural, with no ending in the nominative. | dyr |
+| [F-ar-ir -u](/objects/d439e5ff-c551-879a-abee-ea99301a265b){tool=posEdit} | Feminines with genitive -ar and plural -ir that may take -u in the accusative and dative singular. | jörð |
+| [N indeclinable](/objects/45cda511-6ed5-85a3-9b09-bd762b6153fb){tool=posEdit} | Singular proper names that take no case ending (zero ending in all four singular cases; paired with definite:none and number:sg). | Jerúsalem |
+| [F-ar-sg bare](/objects/f30b9c54-f708-81a8-b7ce-02c6892716cf){tool=posEdit} | Singular foreign feminine names with zero endings in nominative, accusative and dative (avoiding u-umlaut) and genitive -ar. | Jórdan |
+
+Some endings go only with nouns that carry a mark. The mark is an exception feature on the noun. Each mark picks one of the less common endings.
+
+| Mark | What it does | Nouns that carry it |
+|---|---|---|
+| [dat-bare](/objects/cd14a2d7-a34f-8e0d-8c4d-00d841667aa5){tool=ProdRestrictEdit} | The dative singular has no ending. | bekkur, dalur, Satan |
+| [dat-bare-before-article](/objects/3dd2936b-62c8-800f-999c-314432b67ec4){tool=ProdRestrictEdit} | The dative singular has no ending, but only before the article. | konungur, gyðingur |
+| [dat-i](/objects/233ca385-b16e-8fdc-92e8-6ec1ca70b48e){tool=ProdRestrictEdit} | The dative singular ends in -i on the short stem. | hamar, akur |
+| [dat-i-bare](/objects/90dcf4ba-cf94-82fd-aa23-bc23bf0adf94){tool=ProdRestrictEdit} | The dative singular ends in -i only when no article follows. | gyðingur, haugur |
+| [dat-i-second](/objects/146a95f6-a0c9-8834-9a1e-79dd60a450a0){tool=ProdRestrictEdit} | The dative singular ends in -i on the second stem. | spölur, dagur, hönd |
+| [gen-r](/objects/f50c9e88-6bd4-8925-9721-cbee2aff2312){tool=ProdRestrictEdit} | The genitive singular ends in -r. | á, þrá |
+| [gen-ar](/objects/8cc2eff7-624a-88ca-b1a7-99d2c7f8d8f1){tool=ProdRestrictEdit} | The genitive singular ends in -ar. | trú, kló |
+| [article-nar](/objects/8cc62584-adbb-8988-80b9-8ef14d4705fe){tool=ProdRestrictEdit} | The plural article begins with nar after the noun. | faðir, bróðir |
+| [dative in the second stem](/objects/2d024053-fb46-82e6-82c9-628001c472ab){tool=ProdRestrictEdit} | The dative singular uses the second stem. | faðir, the only noun that has it |
+
+A noun that has only a plural, such as átök (conflict), lög (law) or óskap (ósköp), is marked plural on the stem, so that it takes no singular ending. Lok meaning "end" and svið meaning the dish are marked the same way; lok "lid" and svið "field" have both numbers.
+
+A noun that has no plural, such as fólk (people) or kurteisi (politeness), is marked singular on the stem. No plural ending then goes on it, so fólkum is not read.
+
+In BI-72, grein and skál moved from F-ar-ir to F-ar-ar bare, ref from M-s-ar nom ur to M-jar-ir gen s, her from M-s-ar nom bare to M-jar-ir nom bare (keeping short stem herj), and lygi from F-i sg to F-i-ar (rewriting stem lygi to lyg and dropping number:sg). sunnudagur uses dat-i-second with second stem sunnudeg (matching dagur and helgidagur), and hreinskilni (F-i sg), þúsund (F-ar-ir), and andstaða (F-u-ur gen -a or -na) were added as nouns. Six noun variant forms (nóttu, nóttunni, ölturu, vegu, skjöldu, vindarins) remain held pending PanGloss#1756.
+
+### Forms by class
+
+Each row gives the nominative, accusative, dative and genitive. A dash means the word has no such form, or that it has not been checked.
+
+| Class | Singular | Plural | Singular with "the" | Plural with "the" |
+|---|---|---|---|---|
+| F lost vowel | á, á, á, ár | ár, ár, ám, áa | áin, ána, ánni, árinnar | árnar, árnar, ánum, ánna |
+| F plural bare | -, -, -, - | dyr, dyr, dyrum, dyra | -, -, -, - | dyrnar, dyrnar, dyrunum, dyranna |
+| F-ar-ar acc u | spurning, spurningu, spurningu, spurningar | spurningar, spurningar, spurningum, spurninga | spurningin, spurninguna, spurningunni, spurningarinnar | spurningarnar, spurningarnar, spurningunum, spurninganna |
+| F-ar-ar bare | hlið, hlið, hlið, hliðar | hliðar, hliðar, hliðum, hliða | hliðin, hliðina, hliðinni, hliðarinnar | hliðarnar, hliðarnar, hliðunum, hliðanna |
+| F-ar-ar bare acc | mey, mey, mey or meyju, meyjar | meyjar, meyjar, meyjum, meyja | meyin, meyna, meyjunni or meynni, meyjarinnar | meyjarnar, meyjarnar, meyjunum, meyjanna |
+| F-ar-ir | synd, synd, synd, syndar | syndir, syndir, syndum, synda | syndin, syndina, syndinni, syndarinnar | syndirnar, syndirnar, syndunum, syndanna |
+| F-ar-ir -u | jörð, jörð or jörðu, jörð or jörðu, jarðar | jarðir, jarðir, jörðum, jarða | jörðin, jörðina, jörðinni, jarðarinnar | jarðirnar, jarðirnar, jörðunum, jarðanna |
+| F-ar-sg bare | Jórdan, Jórdan, Jórdan, Jórdanar | -, -, -, - | -, -, -, - | -, -, -, - |
+| N indeclinable | Jerúsalem, Jerúsalem, Jerúsalem, Jerúsalem | -, -, -, - | -, -, -, - | -, -, -, - |
+| F-ar-ur | bók, bók, bók, bókar | bækur, bækur, bókum, bóka | bókin, bókina, bókinni, bókarinnar | bækurnar, bækurnar, bókunum, bókanna |
+| F-i sg | reiði, reiði, reiði, reiði | -, -, -, - | reiðin, reiðina, reiðinni, reiðinnar | -, -, -, - |
+| F-i-ar | festi, festi, festi, festar | festar, festar, festum, festa | festin, festina, festinni, festarinnar | festarnar, festarnar, festunum, festanna |
+| F-i-ir | gleði, gleði, gleði, gleði | gleðir, gleðir, gleðum, gleða | gleðin, gleðina, gleðinni, gleðinnar | gleðirnar, gleðirnar, gleðunum, gleðanna |
+| F-u-ur gen -a | vinna, vinnu, vinnu, vinnu | -, -, -, - | vinnan, vinnuna, vinnunni, vinnunnar | -, -, -, - |
+| F-u-ur gen -a or -na | regla, reglu, reglu, reglu | reglur, reglur, reglum, regla or reglna | reglan, regluna, reglunni, reglunnar | reglurnar, reglurnar, reglunum, reglanna or reglnanna |
+| F-u-ur gen -na | síða, síðu, síðu, síðu | síður, síður, síðum, síðna | síðan, síðuna, síðunni, síðunnar | síðurnar, síðurnar, síðunum, síðnanna |
+| F-ur-i-ir | brúður, brúði, brúði, brúðar | brúðir, brúðir, brúðum, brúða | brúðurin, brúðina, brúðinni, brúðarinnar | brúðirnar, brúðirnar, brúðunum, brúðanna |
+| F-ur-ur | vík, vík, vík, víkur | víkur, víkur, víkum, víka | víkin, víkina, víkinni, víkurinnar | víkurnar, víkurnar, víkunum, víkanna |
+| M-a-andi | frændi, frænda, frænda, frænda | frændur, frændur, frændum, frænda | frændinn, frændann, frændanum, frændans | frændurnir, frændurna, frændunum, frændanna |
+| M-a-ar nom -a | herra, herra, herra, herra | herrar, herra, herrum, herra | herrann, herrann, herranum, herrans | herrarnir, herrana, herrunum, herranna |
+| M-a-ar weak | líkami, líkama, líkama, líkama | líkamar, líkama, líkömum, líkama | líkaminn, líkamann, líkamanum, líkamans | líkamarnir, líkamana, líkömunum, líkamanna |
+| M-ar-ar | matur, mat, mat, matar | matar, mata, mötum, mata | maturinn, matinn, matnum, matarins | matarnir, matana, mötunum, matanna |
+| M-ar-bare | Jóhannes, Jóhannes, Jóhannesi, Jóhannesar | -, -, -, - | -, -, -, - | -, -, -, - |
+| M-ar-ir u-stem | vörður, vörð, verði, varðar | verðir, verði, vörðum, varða | vörðurinn, vörðinn, verðinum, varðarins | verðirnir, verðina, vörðunum, varðanna |
+| M-jar-ir gen ar | réttur, rétt, rétti, réttar | réttir, rétti, réttum, rétta | rétturinn, réttinn, réttinum, réttarins | réttirnir, réttina, réttunum, réttanna |
+| M-jar-ir gen s | styrkur, styrk, styrk, styrks | styrkir, styrki, styrkjum, styrkja | styrkurinn, styrkinn, styrknum, styrksins | styrkirnir, styrkina, styrkjunum, styrkjanna |
+| M-jar-ir gen s or ar | liður, lið, lið or liði, liðar or liðs | liðir, liði, liðum, liða | liðurinn, liðinn, liðnum, liðarins or liðsins | liðirnir, liðina, liðunum, liðanna |
+| M-jar-ir nom bare | guð, guð, guði, guðs | guðir, guði, guðum, guða | guðinn, guðinn, guðinum, guðsins | guðirnir, guðina, guðunum, guðanna |
+| M-jar-ir nom r | bær, bæ, bæ, bæjar | bæir, bæi, bæjum, bæja | bærinn, bæinn, bænum, bæjarins | bæirnir, bæina, bæjunum, bæjanna |
+| M-s-ar nom assimilating r | drottinn, drottin, drottni, drottins | drottnar, drottna, drottnum, drottna | drottinninn, drottininn, drottninum, drottinsins | drottnarnir, drottnana, drottnunum, drottnanna |
+| M-s-ar nom bare | akur, akur, akri, akurs | akrar, akra, ökrum, akra | akurinn, akurinn, akrinum, akursins | akrarnir, akrana, ökrunum, akranna |
+| M-s-ar nom ur | dagur, dag, degi, dags | dagar, daga, dögum, daga | dagurinn, daginn, deginum, dagsins | dagarnir, dagana, dögunum, daganna |
+| M-s-bare maður | maður, mann, manni, manns | menn, menn, mönnum, manna | maðurinn, manninn, manninum, mannsins | mennirnir, mennina, mönnunum, mannanna |
+| M-s-r drop | skór, skó, skó, skós | skór, skó, skóm, skóa | skórinn, skóinn, skónum, skósins | skórnir, skóna, skónum, skónna |
+| N fé | fé, fé, fé, fjár | fé, fé, fjám, fjá | féð, féð, fénu, fjárins | fén, fén, fjánum, fjánna |
+| N-a-u weak | eyra, eyra, eyra, eyra | eyru, eyru, eyrum, eyrna | eyrað, eyrað, eyranu, eyrans | eyrun, eyrun, eyrunum, eyrnanna |
+| N-is-i | musteri, musteri, musteri, musteris | musteri, musteri, musterum, mustera | musterið, musterið, musterinu, musterisins | musterin, musterin, musterunum, musteranna |
+| N-s-bare | orð, orð, orði, orðs | orð, orð, orðum, orða | orðið, orðið, orðinu, orðsins | orðin, orðin, orðunum, orðanna |
+| N-s-bare short plural before article | gaman, gaman, gamni, gamans | -, -, -, - | gamanið, gamanið, gamninu, gamansins | -, -, -, - |
+| N-s-bare tré drop | tré, tré, tré, trés | tré, tré, trjám, trjáa | tréð, tréð, trénu, trésins | trén, trén, trjánum, trjánna |
+| ur-ur kin | faðir, föður, feður or föður, föður | feður, feður, feðrum, feðra | faðirinn, föðurinn, feðurnum or föðurnum, föðurins | feðurnir, feðurna, feðrunum, feðranna |
+| M-is-ar | endir, endi, endi, endis | endar, enda, endum, enda | endirinn, endinn, endinum, endisins | endarnir, endana, endunum, endanna |
+
+### The article
+
+The article has its own form for each gender, case and number. It is added after the case ending: hestur + inn gives hesturinn, borð + ið gives borðið.
+
+It loses its first vowel after an ending or stem that ends in a, i or u: saga and the article give sagan, and tími gives tíminn. In the accusative and dative feminine singular it also does so after other stressed vowels (brúna, brúnni). The masculine dative singular is -num or -inum: hestinum, but stólnum.
+
+The dative plural and the genitive plural have one article each, the same in all genders. The dative plural ending loses its m before it: hestum and the article give hestunum. The genitive plural gives hestanna.
+
+### Names
+
+Names are nouns in the same classes, written with their capital, such as Páll (Paul) and Aþena (Athens). A capital letter is read as the same letter as the small one.
+
+Most names are marked with both definite:none and number:sg, so neither articles nor plural endings (including class-unrestricted dative plural -um) attach. *Satan* carries `dat-bare` alongside `dat-i-bare` and `proper-gen-compound` (matching *Jakob*, *Natan* and *Ísak*), so both *Satani* and bare dative *Satan* are read. Indeclinable names use N indeclinable (with Jesús adding nomsg stem Jesús beside main stem Jesú), and non-umlauting foreign feminines with genitive -ar use F-ar-sg bare. A few names of peoples (such as Rómverji and Samverji) and places keep the plural and article.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-14"
+guid: 01a2a57b-0097-823c-1190-b2c266937592
+parent: ""
+position: 13
+---
+
+::: {field=title}
+Adjectives
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Adjectives take the full set of strong and weak endings in the `adjective ending` slot (sharing all nineteen entries with verb participles, with live sibling verb classes unioned on `P01` and `P07`) and optional degree endings in the `degree` slot (`-ᴀꜱt` and `-ꜱt` for the superlative).
+
+Comparatives use the [adjective comparative](/objects/698aebfd-feef-8823-9d66-fe3649baadff){tool=posEdit} template (`comparative` followed by `comparative ending`, weak only). The `comparative` slot holds `-ar` (`comparative form: ar`) and `-ʀ` (`comparative form: r`), with conditioned allomorphs `r` after `n n` (`þynnri`), `ʀ` after `ei` (`meiri`, `fleiri`), and `rr` after long vowels and diphthongs `[LV]` (`nýrri`, `hærri`, `færri`, `skárri`). The `comparative ending` slot holds `-a` (neuter singular) and `-i` (masculine singular, feminine singular, and plural).
+
+Three stem-shape marks and two feature marks restrict adjectives to the forms they actually have:
+
+- No degrees: the stem has the value `none` of `comparative form` and of `superlative form`, so no comparative or superlative ending joins it (for example `fullur` and `kristinn`).
+- Weak only: the stem has the value `weak` of `strength`, so no strong ending joins it (for example `þriðji`, `hægri`, and `vinstri`).
+- [comparative stem](/objects/3b426057-1fc3-8f3f-9bd2-e990f0d36fab){tool=posEdit}: the shape that the comparative uses. Rewriting `hægri` to `hæg` and `vinstri` to `vinst` with this stem name on the lexeme form (and `superlative form: none`) allows only `hægri`/`hægra` and `vinstri`/`vinstra`, blocking positive endings and `*hægriri`/`*vinstriri`.
+- [superlative stem](/objects/1e0ec549-2ed7-8cbf-88df-81e662fd71f5){tool=posEdit}: the shape that the superlative uses (`minn` for `lítill`, `y` for `ytri`). Rewriting `næst` to `næ` with this stem name on the lexeme form (and `comparative form: none`) allows only `næstur`/`næst`/`næsti`/`næsta`/`næstu`, blocking positive endings and `*næstst`.
+- [graded only](/objects/8b2df41e-f19b-89ba-bfe7-4149262b85d8){tool=posEdit}: a two-region stem name (`degree:comparative` or `degree:superlative`) placed on the lexeme form of comparative/superlative-only stems (`æðri`, `síðari`, `fremri`, `ytri`, `efri`, `neðri`, `skárri`). It blocks positive endings while allowing comparative and superlative forms (on `ytri`, the `superlative stem` alternate `y` excludes `yt` from the superlative, blocking `*ytstur`).
+
+Two phonological-environment alternations handle stem-final doubles for `A bare nom` adjectives:
+
+- Triple-r simplification: on `STR.F.DAT.SG` (`P06`), `STR.F.GEN.SG` (`P07`), and `STR.GEN.PL` (`P16`), alternates `i`, `ar`, and `a` apply in `/ r r _` for `A bare nom` stems (`kyrri`, `kyrrar`, `kyrra`; `þurri`, `þurrar`, `þurra`), avoiding `*kyrrri` and `*þurrri` without adding a deletion rule.
+- Genitive `-s` loss: on `STR.GEN.SG` (`P10`), a zero alternate `∅` applies in `/ s s _` and `/ l s _` (`viss`, `hvass`, `frjáls`), while single-`s` stems (`laus`, `vís`, `fús`, `ljós`) keep `-s`.
+
+### Derivation
+
+The derivational suffix `-leg` (`adjective -> adjective`, output class `A -ur`) derives `-legur` adjectives from adjective stems (covering both inflected forms such as `dýrlegt`, `dýrlegu`, `dýrlegan`, `dýrlegri`, `friðsamleg` and the homographic `-a` manner forms such as `fúslega`, `dýrlega`, `stórlega`, `bráðlega`, `nákvæmlega`, `harðlega`, `ljóslega`, `örugglega`, and compound bases such as `réttvíslega`). PanGloss does not recursively re-apply `-leg` (`*dýrlegleg` and `*dýrleglega` stay unparsed). A bare `-lega` (`adjective -> adverb`) alternative was benchmarked and dominated by `-leg`; the negative prefix `ó-` was deferred because 70 `ó-` entries are already live (causing heavy doubling for minor gain, and `ó-` on verbs would parse never-form `ómegum`).
+
+Known limits and held items: `margur` positive weak M/F singular (`*margi`, 0 tokens) is left as debt in `status/isl.black-debt.md` rather than splitting `WK.SG a` and `WK u`. `skammur` (paired with adverb `skammt`) and `lítill`'s comparative stem `min-` are now live; `langur` is now live (`comparative form: r`, `superlative form: st`, `degree stem` `leng`, keeping `*langum`, `*langari`, and `*langastur` blocked). `umskorinn` and `hreinskilinn` use the two-alternate `A -inn -ill` pattern (matching `ákveðin`); `raunverulegur` and `einkennilegur` use `comparative form: r`, `superlative form: ast`; `liðlangur` is added with no degrees.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-15"
+guid: 01a2a5af-a6b4-bc3c-e439-ad497bda9cba
+parent: ""
+position: 14
+---
+
+::: {field=title}
+Verbs
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+A verb in the dictionary has a class and, where its vowel or consonants change, listed stem shapes. The changes that follow a rule are in Sounds and spelling.
+
+A finite verb has a past marker (empty in the present), then an ending for person, number and mood. After that it may take the middle -st, and an imperative may have the attached pronoun. Second-person singular present indicative forms also take the attached pronoun (-ðu after r, -u after ð or t, as in sérðu, ætlarðu, býstu), and high-frequency modal/copula clitics (skaltu, muntu, ertu, viltu, sértu, manstu, þarftu, kanntu, veistu) are listed as variants on verb (listed). Strong second-person singular past indicative endings (-ꜱt after [TD], -t after s, and -st elsewhere) are anchored to word end (`_ #`), preventing impossible double-`-st` combinations with middle `-ꜱt` (such as `*át+ꜱt+ꜱt` on `ást`, or double-`-st` readings on `fannst`, `komst`, `lést`, `gafst`, `tókst`, `sást`, `fékkst`, `fórst`) while keeping weak past 2sg middles (`gerðist`, `sagðist`) intact. So kalla (call) gives kallar (calls), kallaði (called) and kölluðum (we called).
+
+The supine (kallað) has its own ending. The past participle takes a second ending for gender, case and number, as an adjective does: kallaður, kölluð, kallaðir. The present participle uses `-andi` directly (so `sjáandi` and `fáandi` keep their `a`, while `*sjándi`, `*fándi`, `*slándi` stay blocked).
+
+### The classes
+
+- V strong and V strong r change the vowel of the stem in the past, as in rísa, reis, risum. In V strong r the r of the stem takes the place of the present endings -ur.
+- [V strong supine ð](/objects/8133305e-c592-88b1-b70b-6140e6d90b90){tool=posEdit} is the small group with the supine in -ð or -nn, such as sjá, sá, séð.
+- [V strong ri](/objects/7312570c-2194-8761-8a81-53c89983a0be){tool=posEdit} holds ri-verbs with -i/-ir in the past singular and strong plural/supine (snúa; *valda* moved to `V strong ri no imperative` below).
+- [V strong weak-past](/objects/047f8839-339d-8a9e-a52d-29012330312b){tool=posEdit} holds strong verbs with a weak dental past and strong supine (þvo, flýja).
+- [V strong weak-past ð](/objects/dc092b0a-83f8-8f9c-b700-937fd7557553){tool=posEdit} holds strong verbs with a weak dental past and -ð supine/participle (ná).
+- [V weak i supine ð](/objects/720479b8-bc7e-88aa-9fa6-6eeb138a4958){tool=posEdit} holds vowel-final weak verbs with -ð supine and neuter participle (spá, þjá, þrá, smá, sá, skrá, glóa).
+- V weak a has -aði in the past: kalla, tala, skila.
+- V weak ur, V weak ur supine t, V weak i, V weak i past ᴛ and V weak i supine ath are the other weak classes. They differ in the present singular, the supine and the dental of the past.
+
+After r and s the second and third person singular of some verbs are written differently: -ð and no ending after r, -t and no ending after s.
+
+### eiga, vita and the verbs like them
+
+Eight verbs (eiga, vita, kunna, mega, muna, unna, vilja, þurfa) have a present singular that looks like an old past, such as á, veit and kann. Each has two entries. One is listed as written and holds the present singular and the few other forms that no ending builds. The other takes the ordinary endings for the infinitive, the plural, the past and the subjunctive. The two entries exist because a listed variant cannot carry person and number. Three classes control which extra endings they take:
+
+- [V preterite-present](/objects/0ac78942-36cd-8636-984d-e4345fb4987e){tool=posEdit}: mega, þurfa, vilja, kunna (no imperative, no middle -st).
+- [V preterite-present with middle](/objects/b7f54d6d-cccc-8898-b791-39854109a90c){tool=posEdit}: unna (middle -st, no imperative).
+- [V preterite-present with middle and imperative](/objects/498b327b-157d-87ad-85ce-67dc0313a93b){tool=posEdit}: eiga, vita, muna (middle -st and imperative). The listed modal *munu* includes *munið*, *mundu* and *mundir* among its variants.
+
+### No middle or no participle
+
+Some verbs lack a whole set of forms. A sibling class of its own says so: it takes the endings of the class it is named after, except those the name rules out. A verb in doubt keeps the participle.
+
+- No middle -st: [V strong no middle](/objects/7d9dcd9b-8604-8e91-b277-903b90ea7a97){tool=posEdit} (ljósta, lúta, rísa, bresta, deyja, meta, geta, þrjóta), [V weak i no middle](/objects/6508da90-2e06-84d0-982f-d18328aabc3d){tool=posEdit} (sæta, hætta — removing bogus middle readings on `hæst` and `hæstu`).
+- No declined past participle (supine only, for verbs without an accusative object or adjectival participle, such as hlýða, heilsa, hjálpa, svara, fasta, þjóna, þykja, stynja): [V strong no participle](/objects/d947c2e1-d49a-833c-b9da-6790b881d2db){tool=posEdit}, [V weak a no participle](/objects/9ad3c10b-d2ed-8b90-a485-152b19752b3f){tool=posEdit}, [V weak i no participle](/objects/b56b6756-a6bb-8076-a506-8e3c8918b64c){tool=posEdit}, [V weak i past ᴛ no participle](/objects/1ed9f099-96ac-8efa-8fe4-98807277dd6f){tool=posEdit} (restricted to `PST ᴛ` only, blocking `*villdist`), [V weak ur no participle](/objects/4e07d1c0-75b4-843b-9548-044fcc73567f){tool=posEdit} (including `stynja` with restored past/supine `stun` and past subjunctive `styn` now that `stundu` parses via `stund`), [V weak ur supine t no participle](/objects/aa119ef9-fcab-87d6-a56d-3810f86b26bf){tool=posEdit}.
+- No middle and no participle: [V weak i no middle or participle](/objects/58677e8a-0316-803f-9cf5-f34d2dfb363f){tool=posEdit}.
+- No imperative: [V strong ri no imperative](/objects/cd446d27-6c17-887b-aabf-cefc70db67be){tool=posEdit} (valda — keeps past-singular `-i`/`-ir` and supine *valdið*, drops all imperative endings).
+- No middle or imperative clitic: [V strong no middle or imperative clitic](/objects/31c88a47-2c7e-8a54-a767-c8eaf0eaad65){tool=posEdit} (verða — drops `-ᴅu` and `-ðu` imperative clitics so *vertu* belongs solely to *vera*).
+- No imperative, middle or participle: [V weak i supine ath no imperative middle or participle](/objects/ca645c83-009b-87da-a7cb-dfb53b91ee5e){tool=posEdit} (vara, "to last").
+
+### Middle-only (deponent) verbs
+
+Verbs that exist only in the middle voice -st (such as óttast, eignast, nálgast, öðlast, iðrast, þóknast, annast, þarfnast, rætast, dirfast, endast and villast) carry the [middle](/objects/42f1bfac-616f-8eae-8a86-fc05ee2df907){tool=posEdit} stem name (requiring voice:mid, supplied by the -st suffix) on their single stem allomorph. This blocks active endings while leaving all active verbs untouched. Multi-allomorph own-meaning middles (such as komast) await BI-54.
+
+### Not covered yet
+
+Some verbs are still not in the dictionary, because one of their forms is usually a commoner word, or because no class or source fits them yet.
+
+BI-72 adds twelve strong/irregular verbs (höggva, stinga, eta, hlæja with `hlægj` restricted to `before u`, stela, síga, stökkva, gala, þiggja without `þæg`, slíta, skríða, and strong snert for snart alongside weak snerta), weak gala (V weak a) alongside strong gala, líka (V weak a), transitive weak brenna (V weak i) alongside strong brenna, þegja (V weak i supine ath), þora (V weak i supine ath no imperative middle or participle, blocking \*þoraði), selja (V weak ur supine t with stem sel), spilla, áminna, and yrkja (V weak i past ᴛ), and æða (V weak i no middle, blocking bogus middle æðstu). ala is held because 2-letter al collides with meðal; leika is held because undir+leik parses \*undirleikum.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-16"
+guid: 01a2a629-9f06-e445-c256-d6da7ad86747
+parent: ""
+position: 15
+---
+
+::: {field=title}
+Small words
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Many of the commonest words never change their form: "and", "which", "to", "not" and others like them. Each is in the dictionary as it is written, in a category of its own. No ending goes on it, and it does not join another word to make a compound.
+
+The categories are:
+
+- [conjunctions](/objects/65b47336-9219-8edc-9455-64240efb96fd){tool=posEdit}, such as og (and), sem (as, who, which) and að (that)
+- [prepositions](/objects/e994c387-17ca-85dd-90bc-88e222869a65){tool=posEdit}, such as í (in), á (on), til (to) and móti (against, as in á móti)
+- [adverbs](/objects/a4d172c5-2970-8600-b36e-98aa711e8bd1){tool=posEdit}, such as ekki (not), svo (so), þar (there), loksins (finally), fyrr (earlier), lengur (longer), frekar (rather), sérstaklega (especially) and hérna (here)
+- [the particle](/objects/42302c00-2adf-8fbc-bd1c-c250ca96ee69){tool=posEdit} að, "to" before an infinitive
+- [interjections](/objects/ce60df8b-2891-8b81-a68d-5cd93d6618b7){tool=posEdit}, such as já (yes) and ó (oh)
+- [numerals](/objects/7e488473-6efe-8eca-84dc-90bb92bf13f5){tool=posEdit} two to four and from five up, such as fimm (five) and þúsund (thousand)
+- [pronouns](/objects/502b2e4a-fe4c-8963-91e8-6a4b110842b4){tool=posEdit}, such as ég (I), við (we), það (it), þessi (this) and hvaða (which, what)
+- [verbs listed form by form](/objects/33e08def-1821-8fb3-95d4-89b6493de0b7){tool=posEdit}: vera (to be), munu (will), skulu (shall) and the present of verbs such as eiga (to have), mega (may) and vita (to know)
+
+A word that has two uses in one category is one entry: um is both "about" and "around". A word that has uses in different categories has an entry for each, so að has three: "that", "at, to" and the "to" before an infinitive, and fyrst has two: "since" and "first". The word sem is one entry, for "as" and for "who" or "which".
+
+Some adverbs have degrees, such as vel (well) and betur (better), illa (badly, poorly) and verr (worse), snemma (early) and fyrr (earlier), lengi (long) and lengur (longer). Only a degree that is in the dictionary as its own word is read. BI-72 adds irregular adverb variants fjær (fjarri), ofar (uppi), oftar (oft), and aftast (aftur), and lists the indeclinable adjectives ósammála, hissa, öðruvísi, and viðskila on template-less adverb because adjective carries an obligatory ending slot.
+
+### Listed forms
+
+Pronouns, the numerals two to four, vera and the modal verbs change their form in ways no rule here gives. Each form is in the dictionary as it is written: one entry for the word, and each other form a variant of it. So ég has the variants mig, mér and mín, þú has þig, þér and þín, sig has sér and sín, and vera has er, var, sé and the rest. No ending goes on a listed form.
+
+A listed form does not yet show its case, number, person or tense. The reading says only which word it is and what it means.
+
+Where number changes the meaning, the plural is its own entry: ég (I) and við (we), þú (you) and þið (you, plural). hann (he), hún (she) and það (it) stand beside þeir, þær and þau (they). Forms that the pronoun sá (that) shares with these, such as þeim and því, are entered once, under the personal pronoun.
+
+Some words are two words written alike, and both readings are right: er is "is" and also "when; who, which", þér is "you" in the dative and also the formal "you", and því is "it; that" and also "because; therefore". á, við and þá are also small words of the list above.
+
+eigi still waits: it is mostly a form of eiga that comes with the verb endings.
+
+### Quantifiers and possessives
+
+Possessives and quantifiers (such as allur, minn, hinn, einn, annar, enginn, báðir and ýmis) form their own top-level word class, quantifier, beside adjective so they never take weak adjective endings or degrees of comparison. One obligatory slot uses the [quantifier](/objects/d0882dfa-d0d1-86a7-9374-fb6cd1456b58){tool=posEdit} template, which shares the strong adjective endings.
+
+There are seven inflection classes:
+
+- [Q -ur](/objects/5fb03468-fe92-84bc-ab22-182cf4e87379){tool=posEdit}: allur, sjálfur, sumur, slíkur, þvílíkur, hvílíkur, hvorugur
+- [Q -inn](/objects/bd095547-605a-8c37-a3e5-ea8211141853){tool=posEdit}: minn, þinn, sinn, hinn, einn, neinn
+- [Q bare-n](/objects/8479d648-604e-85e8-afa8-ce91cdd07881){tool=posEdit}: hvor, nokkur, hver, einhver, sérhver
+- [Q annar](/objects/b83043ca-38cc-8104-9bca-00a26f898a02){tool=posEdit}: annar
+- [Q enginn](/objects/00021a4f-1c9d-8639-a457-79cafa65adf5){tool=posEdit}: enginn
+- [Q báðir](/objects/92efa54a-472c-8736-bfac-a0e9193dcac2){tool=posEdit}: báðir (limited to plural with the number feature)
+- [Q ýmis](/objects/2fc70dbe-65d9-86d9-a91b-2701b140a7df){tool=posEdit}: ýmis
+
+Because sense-less variants on a templated word class inherit its obligatory ending slot, the seven suppletive bare forms (hið, nokkuð, eitthvað, ekkert, einskis, bæði, beggja) are listed as template-less pronouns, along with eigin (own, with sense-less variant eigið for neuter singular rather than Q -inn, which would generate \*eigitt), fáeinir (a few) and hvaða (which, what), and the strong-form leftovers einan, sams, and samri (keeping weak-only ein and sam untouched). Companion small words clear frequent readings alongside the quantifiers: eins (adverb, as; like; equally), hvort (conjunction, whether), annars (adverb, otherwise) and bæði (conjunction, both ... and).
+
+### Open questions
+
+Some listed forms wait, because most of their places mean a word that is not in the dictionary yet: vilja (mostly "will", the noun, now entered under M-a-ar weak; the verb is read as vill), mátt (mostly "might"), ver and vert. The modal forms munið, mundu and mundir are now listed on munu. The forms vil, vilt, þarft, annt and manst have no source yet. The endings of the listed verbs' other forms wait for their endings. vor and samur are held; weak-only sami is live on adjective (`strength: weak`, no degrees).
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-17"
+guid: 01a2aa6f-a9a6-752c-abe6-d59a6d57ba44
+parent: ""
+position: 16
+---
+
+::: {field=title}
+Compounds
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Icelandic builds compounds by joining two stems, with the right member as the head. The head gives the compound its word class, gender, inflection class and endings (such as boðorðin, mannfjöldinn, hásætinu, spámennirnir, leiðtogarnir, fjölskyldu, eyðimörkina, gleðiboðskapinn, samkomuhúsunum, ísraelsmenn, ofsækja and afneita). Default compounding is off, so only the ten right-headed rules below apply.
+
+### The ten rules
+
+Each rule joins a left member and a right head. Eight exception features keep weak noun stems, proper names, non-particle adverbs, noisy prepositions and suffix-colliding stems out of the slots where they build non-words. The two noun-first rules allow a class-appropriate genitive ending on the left noun before compounding (`inflectBeforeCompounding: true`), and the two nominal `compound link` rules allow derived weak-noun and proper-name genitive linkers before compounding (`deriveBeforeCompounding: true`).
+
+| Rule | Left member | Right member (head) | Examples |
+|---|---|---|---|
+| [noun[compound-bare] + noun[compound-head]](/objects/84186132-b610-8890-8b4d-b9e2e1cc053b){tool=compoundRuleEdit} | Strong nouns, invariant F-i sg and vetur (bare or genitive via inflectBeforeCompounding) | Common nouns | boðorð, mannfjöldinn, guðsríki, kraftaverk, máttarverk, þakkargjörð, réttlætisverk, fjársjóður |
+| [adjective + noun[compound-head]](/objects/372e953a-0aaa-8bfa-a20e-f609b16ca8e0){tool=compoundRuleEdit} | Adjectives | Common nouns | hásæti, hátíð, kærleikur, góðverk, sannleikur, sammála, illmenni |
+| [adverb + noun[compound-head]](/objects/c872e4bb-7bd3-8aa5-b82f-65db739e9d37){tool=compoundRuleEdit} | Adverbs (including of) | Common nouns | upphaf, framtíð, heimsókn, velþóknun, ofsóknir, ofríki |
+| [preposition[prep-compound-first] + noun[compound-head]](/objects/e32817bd-add6-86a4-91f0-af54feb549e6){tool=compoundRuleEdit} | Multi-letter prepositions (not á, af, í, úr, undir) | Common nouns | fyrirmæli, fyrirætlun, meðbróður, aðstoð, frásaga, yfirvöldunum |
+| [noun[compound-bare] + adjective[adj-compound-head]](/objects/1ec65c12-3901-8e65-b79e-7ad5f97296d6){tool=compoundRuleEdit} | Strong nouns, invariant F-i sg and vetur (bare or genitive via inflectBeforeCompounding) | Adjectives (not sami, æfur) | barnlaus, mállaus, gagnslaus, holdsveikur, heimilislausir, matarlaus, trúarsterkur |
+| [compound link + noun[compound-head]](/objects/17fd2150-7dd3-88f6-9c5a-d17fbefc24ed){tool=compoundRuleEdit} | Bound link stems and derived weak/proper genitive linkers (via deriveBeforeCompounding) | Common nouns | fjölskyldu, eyðimörkina, forfeður, fordæmi, gleðiboðskapinn, samkomuhúsunum, fíkjutré, tungumál, vandamál, dauðadóm, ísraelsmenn, davíðssálmi, benjamínsætt |
+| [compound link + adjective[adj-compound-head]](/objects/7ae193f2-9a9e-872d-9a72-5d2b90963cb7){tool=compoundRuleEdit} | Bound link stems and derived weak/proper genitive linkers (via deriveBeforeCompounding) | Adjectives (not sami, æfur) | fjölmargir, fjölmargra, endalaust, hrokafullu |
+| [compound link[link-verb-first] + verb](/objects/dc8d5820-6121-8c9d-9d38-5c6e40d92655){tool=compoundRuleEdit} | Bound verbal link prefixes (for, endur, tor; deriveBeforeCompounding off) | Verbs | formæla, formælti, fordæma, forsmá, tortíma, tortímdi, endurgreiða, endurfæðist, endurreisa |
+| [adverb[adv-verb-first] + verb](/objects/e015e19c-bf4f-847c-9ddf-ba0dd5938b62){tool=compoundRuleEdit} | Directional/spatial/manner verbal-prefix adverbs (15 adverbs) | Verbs | ofsækja, ofsótti, útskýra, úthellt, upprisinn, uppfylla, heimsækja, útilokað, samankomnir, svohljóðandi |
+| [preposition[prep-verb-first] + verb](/objects/d888bd41-ba1d-8fae-9aba-344937406d14){tool=compoundRuleEdit} | Verbal-prefix prepositions (11 preps: af, að, eftir, frá, fyrir, með, um, undan, undir, við, í) | Verbs | afneita, afsaka, fyrirlíta, fyrirskipaði, undirbúa, viðbúnir, umbera, aðhafst, eftirfarandi, íklæddir |
+
+### Genitive first parts and bound link stems
+
+The non-final template [noun non-final genitive](/objects/b4445449-7c6b-88f3-bddc-23dbd2cad10b){tool=posEdit} has one obligatory slot, [case (gen, non-final)](/objects/4aaec0a8-ebb6-8a70-9ff1-080df76e4776){tool=posEdit}, holding the 15 overt class-restricted genitive singular and plural endings (-s, -a, -ar, -is, -r, -ur, -urs, -ir, -na, -i, -u; the two zero endings are omitted so invariant F-i sg nouns such as reiði and elli do not double). Both noun-first compound rules set `inflectBeforeCompounding: true` while keeping `compound-bare`, `compound-head` and `adj-compound-head` intact.
+
+Bound link stems and derived weak/proper genitive first parts live in the dedicated category [compound link](/objects/07c7a1c0-959e-87bf-b2eb-3c42217a1516){tool=posEdit} (`lnk`). Its final template [compound link (blocked)](/objects/6c0bae27-bfa9-89b6-b2b5-25fbe4e8081b){tool=posEdit} requires the obligatory slot [link blocked](/objects/756e171b-d430-84d8-a9c9-e4a8e7ba64da){tool=posEdit}, which holds only the unmatchable blocking suffix `-ccc` (`LINK.BLOCKED`, absent from Icelandic), so neither bare bound link stems nor derived weak/proper genitive linkers ever parse as standalone words (`samkomu`, `gleði`, `auga`, `dauða`, `ísraels` keep their exact baseline readings). Fourteen bound link stems are live (`fjöl`, `eyði`, `for`, `fiski`, `suð`, `norð`, `trjá`, `úln`, `kvenna`, `endur`, `aðal`, `frum`, `tor`, `læri`), while `kven` (`kvenbók` never-form), `af` (`afríkum`), `al` (`allasti`), `ör` (`örbók`), `sam`, `and`, and `mis` are excluded. Four derivational linkers (`-u` on weak `F-u-ur`, `-a` on weak `M-a-ar`/`N-a-u`, `-i` on `F-i-ir`/`F-i-ar`/`F-i sg`, and `-s` restricted by `proper-gen-compound` on 31 proper `M-s-ar nom bare` MSAs) target `compound link` and feed the two nominal `compound link` rules (`deriveBeforeCompounding: true`, while `compound link[link-verb-first] + verb` keeps `deriveBeforeCompounding: false`).
+
+### Member marks
+
+| Mark | What it admits | What it leaves out |
+|---|---|---|
+| [compound-bare](/objects/7833a1f5-448f-855c-930a-7d336defd535){tool=ProdRestrictEdit} | Strong nouns, invariant F-i sg nouns and vetur (including spá, lof, deild, þóknun and BI-66 strong nouns) | Weak nouns (blocking tungmál, kirkjgarður, samkomhús, uglbók), proper names, á, ör and mörk (avoiding markvisst) |
+| [compound-head](/objects/b5bbe3f4-af6e-8263-886d-0e61fb4a943b){tool=ProdRestrictEdit} | Common nouns (including spá, lof, skjálfti, togi, skylda, mörk, deild, þóknun, menni, innsigli and BI-66 nouns) | Proper names, ann (toil), arn (eagle), and (breath and duck), fest (chain), bú, ör and afurð (blocking nýjafurð) |
+| [prep-compound-first](/objects/b4753227-28a3-89a9-8cf0-e70c1d65cba4){tool=ProdRestrictEdit} | Prepositions that compound productively with nouns | á, af, í, úr and undir |
+| [adj-compound-head](/objects/d5c3e429-51be-8996-a23f-ca431cd8d8bc){tool=ProdRestrictEdit} | Adjectives that stand as compound heads | sami (same) and æfur (fierce) |
+| [proper-gen-compound](/objects/7980fd57-656a-82fc-9565-98bdfd84fbbd){tool=ProdRestrictEdit} | 31 capitalized M-s-ar nom bare proper-name MSAs for derived `-s` compounding | Common nouns and non-genitive proper names |
+| [link-verb-first](/objects/d56f9554-b8b0-84ee-a206-4e61db9819e8){tool=ProdRestrictEdit} | Bound verbal-prefix links (`for`, `endur`, `tor`) | Nominal bound links and derived weak/proper linkers |
+| [adv-verb-first](/objects/2fae19f6-401e-81f1-98fb-1657f1c734af){tool=ProdRestrictEdit} | 15 directional/spatial/manner adverbs (`út, upp, of, vel, heim, úti, niður, saman, svo, alls, fyrr, burt, ofan, utan, áfram`) | Interrogative/discourse adverbs (`hve` blocking `hvenærum`/`hvenær`, `líka` blocking `líkaminn`), `inn`, `aftur`, `fram` and `nær` |
+| [prep-verb-first](/objects/059955ce-00d9-8458-907d-b835be97d27a){tool=ProdRestrictEdit} | 11 verbal-prefix prepositions (`af, að, eftir, frá, fyrir, með, um, undan, undir, við, í`) | `til` (blocking `tilheyrður`), `á`, `yfir` and `gegn` |
+
+### Known limits and next steps
+
+Already-live lexicalized compounds (such as erfiðleikar, sjúkdómur, fyrirmynd, samviska, meðlimur, umhyggja, sambandi, fyrirgefa, endurtaka and fangavörðurinn) gain a second compositional reading beside their listed entry until redundant listed compounds are retired. `BI-66` clears the `BI-68` noun-as-verb homograph debt for `uppspretta`, `viðhorf`, `útlit`, `fyrirboði`, `afskipti`, `afurð`, `niðurlútur` and proper name `Menna`, and restores the real `end + -a + laus` reading on `endalaust` beside the `sillsdev/machine#663` duck-stem reading. Under PanGloss 0.51.0, stem-named alternate shapes of a non-head (such as bæk, hend, menn, mað, ver and eld) are not yet filtered by the non-head's own features (sillsdev/machine#663), and identical-stem compounds (bækbækur, barnabörn, barnabarnanna) drop the second identical stem morph.
+:::

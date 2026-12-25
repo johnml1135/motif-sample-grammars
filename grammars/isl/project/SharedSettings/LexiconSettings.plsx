@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ProjectLexiconSettings>
+  <WritingSystems>
+    <WritingSystem id="en">
+      <Abbreviation>Eng</Abbreviation>
+      <LanguageName>English</LanguageName>
+      <SystemCollation>en</SystemCollation>
+    </WritingSystem>
+    <WritingSystem id="es">
+      <Abbreviation>Spa</Abbreviation>
+      <LanguageName>Spanish</LanguageName>
+      <SystemCollation>es</SystemCollation>
+    </WritingSystem>
+    <WritingSystem id="de">
+      <Abbreviation>Ger</Abbreviation>
+      <LanguageName>German</LanguageName>
+      <SystemCollation>de</SystemCollation>
+    </WritingSystem>
+    <WritingSystem id="fr">
+      <Abbreviation>Fre</Abbreviation>
+      <LanguageName>French</LanguageName>
+      <SystemCollation>fr</SystemCollation>
+    </WritingSystem>
+    <WritingSystem id="is">
+      <Abbreviation>Ice</Abbreviation>
+      <LanguageName>Icelandic</LanguageName>
+      <SystemCollation>is</SystemCollation>
+    </WritingSystem>
+  </WritingSystems>
+</ProjectLexiconSettings>

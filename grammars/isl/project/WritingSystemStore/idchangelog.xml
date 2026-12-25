@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WritingSystemChangeLog
+	Version="1">
+	<Changes>
+		<Add
+			Producer="motif"
+			ProducerVersion="Version 0.2.0 (apparent build date: 21-Dec-2026)"
+			TimeStamp="2026-12-22T01:11:59Z">
+			<Id>en</Id>
+		</Add>
+		<Add
+			Producer="motif"
+			ProducerVersion="Version 0.2.0 (apparent build date: 21-Dec-2026)"
+			TimeStamp="2026-12-22T01:11:59Z">
+			<Id>es</Id>
+		</Add>
+		<Add
+			Producer="motif"
+			ProducerVersion="Version 0.2.0 (apparent build date: 21-Dec-2026)"
+			TimeStamp="2026-12-22T01:12:00Z">
+			<Id>de</Id>
+		</Add>
+		<Add
+			Producer="motif"
+			ProducerVersion="Version 0.2.0 (apparent build date: 21-Dec-2026)"
+			TimeStamp="2026-12-22T01:12:00Z">
+			<Id>fr</Id>
+		</Add>
+		<Add
+			Producer="motif"
+			ProducerVersion="Version 0.2.0 (apparent build date: 21-Dec-2026)"
+			TimeStamp="2026-12-22T01:12:01Z">
+			<Id>is</Id>
+		</Add>
+	</Changes>
+</WritingSystemChangeLog>
