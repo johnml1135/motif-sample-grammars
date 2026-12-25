@@ -1,0 +1,57 @@
+language:
+  code: tur
+  name: Turkish
+outgoing_licence: CC-BY-SA-4.0
+sources:
+  - name: Open Basic Turkish New Testament (eBible turobt), Biblica, Inc. and partners 2023 (original work by Biblica, Inc., www.biblica.com and open.bible; the Biblica trademark is not used; no verse text is included in the project, only lexical inventory and corpus-driven morphological analysis)
+    url: https://ebible.org/turobt/copyright.htm
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: proper-name lemmas and word-frequency-driven lexical inventory extracted from the 260-chapter New Testament word list (no sentences or Bible text in the project)
+  - name: Wiktionary (English edition) via kaikki.org Wiktextract Turkish extract (text also under GFDL; the CC BY-SA 4.0 option is elected; cite Ylonen, LREC 2022)
+    url: https://kaikki.org/dictionary/Turkish/
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: lexical entries (lemmas, parts of speech, English glosses) harvested for standard Turkish stems appearing in the corpus
+  - name: Wiktionary (Turkish edition, trwiktionary dump of 2026-10-30) via kaikki.org Wiktextract (text also under GFDL; the CC BY-SA 4.0 option is elected; cite Ylonen, LREC 2022)
+    url: https://kaikki.org/trwiktionary/
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: Turkish stems and part-of-speech classifications (meanings translated into English by the lane)
+  - name: Lane-authored entries, glosses, rules and Grammar Guide (Motif tur lane)
+    url: https://github.com/johnml1135/motif-sample-grammars
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: phonological rules, affix templates, inflectional/derivational affixes, stem names, ad hoc prohibitions, lane-written English glosses and proper-name entries, and the Grammar Guide prose; released by the lane under the outgoing licence
+  - name: World English Bible (eBible engwebp, via BibleNLP/ebible), used as aligned English parallel reference for verse-grounded glossing and blind accuracy audits (nothing copied into the project)
+    url: https://ebible.org/engwebp/copyright.htm
+    licence: LicenseRef-PublicDomain
+    use: consulted
+  - name: Tatoeba Turkish-English parallel sentences (OPUS Tatoeba v2026-07-08), used only for gloss and collocation verification outside the project
+    url: https://tatoeba.org/
+    licence: CC-BY-2.0-FR
+    use: consulted
+  - name: NTREX-128 Turkish-English human-translated news benchmark (MicrosoftTranslator/NTREX), used only as modern parallel reference outside the project
+    url: https://github.com/MicrosoftTranslator/NTREX
+    licence: CC-BY-SA-4.0
+    use: consulted
+  - name: Universal Dependencies Turkish treebanks (UD_Turkish-BOUN, UD_Turkish-Kenet, UD_Turkish-Penn), held-out evaluation reference only
+    url: https://github.com/UniversalDependencies/UD_Turkish-BOUN
+    licence: CC-BY-SA-4.0
+    use: consulted
+  - name: TRmorph (Coltekin), morphological analyser reference
+    url: https://github.com/coltekin/TRmorph
+    licence: MIT
+    use: consulted
+  - name: Goksel and Kerslake 2005, Turkish - A Comprehensive Grammar (Routledge), public preview consulted for chapter outline and phonology facts; nothing copied
+    url: https://openlibrary.org/search?q=goksel+kerslake+turkish+comprehensive+grammar
+    licence: LicenseRef-Restricted
+    use: consulted
+  - name: Turkish Language Association (TDK), Yazim Kurallari (Turkish orthography rules), consulted for apostrophe and spelling conventions; nothing copied
+    url: https://tdk.gov.tr/icerik/yazim-kurallari/
+    licence: LicenseRef-Unknown
+    use: consulted
+  - name: Wikipedia, Turkish grammar (rev. 1389966452) and Turkish language (rev. 1391351843), consulted for outline only; nothing copied
+    url: https://en.wikipedia.org/wiki/Turkish_grammar
+    licence: CC-BY-SA-4.0
+    use: consulted

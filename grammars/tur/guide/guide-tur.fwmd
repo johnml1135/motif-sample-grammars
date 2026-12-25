@@ -1,0 +1,761 @@
+---
+fwmd: 1
+record: "/lists/GDR/GDR-1"
+guid: 01a29f05-b6a1-a136-30ef-52d0b4efa6eb
+parent: ""
+position: 1
+---
+
+::: {field=title}
+Sounds and sound changes
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Some letters in stems and suffixes are spelled by sound. Everything else is spelled as it is written.
+
+The noun endings, the finite verb endings, the copula and the endings for participles, verbal nouns and converbs are in the grammar. So are the passive and the causative. So are the endings -lɪk, -lɪ, -sɪz and -ᶜɪ, which make words from nouns.
+
+The ten rules apply in this order. Under each are its source and its test result. A pair is a stem and a word built on it. The dates and Motif builds say which grammar was tested: apart from the tests of the first and last rules on 2026-12-23, these results come from earlier states of the grammar and have not been run again. The build named for the noun results (`motif-fdb538238`) is worked out from the dates of the runs; the runs themselves do not record it. The Turkish Wiktionary extract is the Turkish part of the English Wiktionary.
+
+[no apostrophe at word end or before plural](/objects/ab4171b0-48f9-8f8b-b5bc-1a3942d649fa): ’ is not written at the end of a word, before -lᴀr or -lᴀrɪ (l, a low vowel, r), before -lɪ and -lɪk (l, a high vowel), before -ᶜɪ (ᶜ, a high vowel), or before -sɪz (s, a high vowel, z). Most names are stored with ’ (isa’), so such a name is written isa alone and isa’nın before other endings; some, such as allah and mesih, are stored without one. The rule comes first, so the later rules see the spelling without ’.
+
+Source: Türk Dil Kurumu, Yazım Kuralları, Kesme İşareti, the warning on derivational endings and the plural. TDK is wider: it writes no ’ before any derivational ending, and our rule only before the strings above, which cover the four endings in the grammar that make words from nouns. Storing the name with ’ and deleting it by rule is our own analysis, because it replaces a second listed shape for every name.
+
+Result: With the rule off, all 33 name words tried lose their reading (`motif-7a0d4af8f3`, 2026-12-23): 20 names with no ending, 10 with -lɪ and 3 with -ᶜɪ. No word from the text shows a name directly before a plural. The run tried no word with -sɪz or -lɪk. With the rule on, tevratsız is read (`motif-7a0d4af8f3`, 2026-12-23). The bare name written with ’ is refused for 20 of 20 names (`motif-7a0d4af8f3`, 2026-12-23).
+
+[A harmony](/objects/e5dedd40-2563-8d99-bca6-b098cd5096ed): the abstract vowel ᴀ becomes a or e. It follows the nearest earlier vowel that is not abstract, back or front.
+
+Source: Türk Dil Kurumu, Yazım Kuralları, Büyük Ünlü Uyumu; second source English Wikipedia, Turkish grammar, Morphology, on vowel harmony. The abstract letter ᴀ is our own notation.
+
+Result: Nouns: 60 of 60 pairs lose their reading without the rule, and 0 of 60 wrong spellings (a and e swapped) are read (`motif-fdb538238`, 2026-12-22). Verbs: 25 of 25 and 0 of 25 in one run, 30 of 30 and 0 of 30 in a second (`motif-24d42f3e7`, 2026-12-22). Verb and other non-finite endings: 30 of 30 lose it, and 1 of 30 wrong spellings is read, inan, which is a real word (`motif-24d42f3e7`, 2026-12-22).
+
+[a/e rise before yor](/objects/5a587f85-4b25-8b86-929d-66f3e49c7665): a, e and ᴀ become the high abstract vowel ɪ before the letters yor. The rule looks only at these letters: nothing limits it to verbs or to the ending -yor.
+
+Source: Türk Dil Kurumu, Yazım Kuralları, Ünlü Daralması. TDK states it for verbs ending in a or e before -yor, so our rule is wider. Raising to ɪ and leaving the rounding to I harmony is our own analysis.
+
+Result: Verbs: 150 pairs from 61 stems all lose their reading without the rule, and 0 of 300 wrong spellings (a or e put back) are read (`motif-24d42f3e7`, 2026-12-22).
+
+[I harmony](/objects/db183117-df03-8791-b291-39ea486d22c4): the abstract vowel ɪ becomes ı, i, u or ü. It follows the vowel before it, back or front and round or not.
+
+Source: Türk Dil Kurumu, Yazım Kuralları, Küçük Ünlü Uyumu; second source English Wikipedia, Turkish grammar, Morphology, on vowel harmony. The abstract letter ɪ and the place of this rule after the raising rule are our own analysis, so that a raised vowel is harmonised too.
+
+Result: Nouns: 60 of 60 pairs (59 different words) lose their reading without the rule, and 0 of 60 wrong spellings are read (`motif-fdb538238`, 2026-12-22). Verbs: 25 of 25 and 0 of 25 in one run, 29 of 29 and 0 of 29 in a second (`motif-24d42f3e7`, 2026-12-22). Non-finite endings: 30 of 30 and 0 of 30 (`motif-24d42f3e7`, 2026-12-22).
+
+[g softens between vowels at a boundary](/objects/d5004253-6c36-8c0f-b481-5dfaf2309767): g becomes ğ after a vowel, where a morpheme boundary and then a vowel follow.
+
+Source: Türk Dil Kurumu, Yazım Kuralları, Ünsüzlerin Nitelikleri, which describes it differently, as a final k turning into ğ in words of more than one syllable; second source English Wikipedia, Turkish phonology, Consonants, which like us starts from g. Storing the softening stems with g, and asking for a morpheme boundary, is our own analysis.
+
+Result: Nouns: 60 pairs from 25 stems all lose their reading without the rule, and 0 of 120 wrong spellings (with g or k) are read (`motif-fdb538238`, 2026-12-22). No saved run takes this rule out on a verb stem; 0 of 60 verb-ending spellings left unsoftened are read (`motif-24d42f3e7`, 2026-12-22).
+
+[final devoicing](/objects/180e17ee-646f-8e15-a3fd-ab42234c384e): b, d, c and g become p, t, ç and k at the end of a word, and before a consonant that starts the next morpheme, also across ’.
+
+Source: Türk Dil Kurumu, Yazım Kuralları, Ünsüzlerin Nitelikleri; second source English Wikipedia, Turkish phonology, Consonants. TDK speaks of the end of a word only. Applying it across ’ is our own analysis.
+
+Result: Nouns: 50 pairs from 23 stems all lose their reading without the rule, and 0 of 50 wrong spellings are read (`motif-fdb538238`, 2026-12-22). Verbs: 25 pairs from 6 stems and 0 of 25 in one run, 28 pairs from 6 stems and 0 of 28 in a second (`motif-24d42f3e7`, 2026-12-22). Non-finite endings: 30 pairs from 5 stems and 0 of 30 (`motif-24d42f3e7`, 2026-12-22).
+
+[suffix ᴅ](/objects/74c4ea87-acc5-8097-a602-a43ca59deb7a): the abstract letter ᴅ becomes t after p, f, t, s, ş, ç, k or h, also across ’. Elsewhere it becomes d.
+
+Source: Türk Dil Kurumu, Yazım Kuralları, Ünsüz Uyumu. The abstract letter ᴅ, the step across ’ and the place of this rule after final devoicing are our own analysis.
+
+Result: Nouns: 60 of 60 pairs (58 different words) lose their reading without the rule, and 0 of 60 wrong spellings are read (`motif-fdb538238`, 2026-12-22). Verbs: 25 of 25 lose it; 1 of 25 wrong spellings is read, altı, which is the word for six (`motif-24d42f3e7`, 2026-12-22). Non-finite endings: 30 of 30 and 0 of 30 (`motif-24d42f3e7`, 2026-12-22).
+
+[suffix ᶜ](/objects/46d57da4-aae4-8f38-ad19-a36ce6cd56f0): the abstract letter ᶜ becomes ç after the same consonants, also across ’. Elsewhere it becomes c.
+
+Source: Türk Dil Kurumu, Yazım Kuralları, Ünsüz Uyumu. The abstract letter ᶜ is our own notation.
+
+Result: Nouns: 23 pairs from 21 stems all lose a reading without the rule, 22 of them every reading, and 0 of 23 wrong spellings are read (`motif-fdb538238`, 2026-12-22). Non-finite endings: 10 more pairs from 9 stems all lose it, and 0 of 10 wrong spellings are read (`motif-24d42f3e7`, 2026-12-22).
+
+[front loan vowel surfaces back](/objects/fdb74b17-fa3a-8868-9cb3-f416d69cfc91): the abstract vowels ᴂ, ᴼ and ᵁ are written a, o and u. The harmony rules have already treated them as front vowels.
+
+Source: Türk Dil Kurumu, Yazım Kuralları, Büyük Ünlü Uyumu, last paragraph; second source English Wikipedia, Turkish phonology, on vowel harmony in loanwords. Both tie the front suffix to the sound at the end of the word. Storing a special front vowel is our own analysis.
+
+Result: Nouns: 50 pairs from 8 stems all lose their reading without the rule, and 0 of 50 wrong spellings (with a back-vowel suffix) are read (`motif-fdb538238`, 2026-12-22). None of these pairs has ᵁ.
+
+[back ü surfaces front](/objects/8babd692-d3b8-8a22-84e0-bb229412acc6): the abstract vowel ᵾ is written ü. The harmony rules have already treated it as a back round vowel.
+
+Source: our own analysis, the mirror of the rule for front loan vowels. The forms (lütfu, beside the plural lütuflar) are in the Turkish Wiktionary extract, which does not state this rule. One stem uses it, lütuf.
+
+Result: With the rule off, 11 of 16 forms of lütuf lose their reading; the other 5 (lütuf, lütufla, lütufları, lütufta, lütuftan) are read without it (`motif-7a0d4af8f3`, 2026-12-23). This is fewer than 20 pairs, all from one stem. With the rule on, 0 of 17 wrong forms are read (`motif-7a0d4af8f3`, 2026-12-23).
+
+The harmony rules change only abstract vowels, including one made by the raising rule. Other stem vowels stay, so stems that break harmony are safe.
+
+A stem whose last p, ç or t can soften is stored with b, c or d. A stem whose last k can soften is stored with g.
+
+Vowel drop (burun, burn-), consonant doubling (hak, hakk-), the raised vowel of ye and de, and the extra y of su and ne are listed stem shapes with environments, not rules. They are described under Stems.
+
+- Vowel drop. Source: TDK, Yazım Kuralları, Ünlü Düşmesi; our list holds more words than its examples. Result: burnu, oğlu and şehri are read; burunu, oğulu and şehiri are not (`motif-fdb538238`, 2026-12-22).
+- Doubling. Source: TDK, Yazım Kuralları, Ünsüz Türemesi. Result: hakkı is read; hakı and haka are not (`motif-fdb538238`, 2026-12-22).
+- ye and de. Source: TDK, Yazım Kuralları, Ünlü Daralması. Result: yeyecek, deyen and ten other wrong spellings of ye and de are refused (`motif-7a0d4af8f3`, 2026-12-23).
+- su and ne. Source: our own analysis; the Turkish Wiktionary extract shows the forms (suyu, neyi) and states no rule. Result: no saved test of the wrong spellings is recorded.
+
+ye has the shape yi before y, and de has the shape di before ye and yo, so yiyor and diyor do not depend on the raising rule.
+
+### Examples
+
+Each line gives the stem and then the word.
+
+- no apostrophe: isa’ (stored) gives isa; nasıra’ gives nasıralı; pavlus’ gives pavlusçuyum.
+- A harmony: tepe, tepesine; süt, sütten.
+- I harmony: güç, gücüm; bölge, bölgelerinde.
+- g softens between vowels at a boundary: çocuk, çocuğa; eşek, eşeği.
+- final devoicing: sokak, sokaklarına; kitap, kitaplarda.
+- suffix ᴅ: tarla, tarlada; şekil, şekilde.
+- suffix ᶜ: çocuk, çocukça; serbest, serbestçe.
+- front loan vowel surfaces back: harf, harflerle; saat, saate.
+- back ü surfaces front: lütuf (second shape lᵾtf), lütfu, lütfuna.
+
+These are verb pairs.
+
+- A harmony: başla, başladılar; sor, sordular.
+- a/e rise before yor: başla, başlıyor; söyle, söylüyor.
+- I harmony: ver, verdi; ol, olsun.
+- suffix ᴅ: ver, verdi; de, dedi.
+- final devoicing: git (stored gid), gitti; et (stored ed), etti.
+
+On its own, ağaç is stored with a final c and renk with a final g. The shapes ağac, reng, burn and şehr do not stand alone as words.
+
+### Exceptions
+
+Two exception features mark stems that do not follow the rules.
+
+- [no-devoicing](/objects/546f65cf-bb1b-843b-ade3-7d519cb864b4): the stem keeps b, d, c or g where the final devoicing rule would change it.
+- [no-softening](/objects/010473b3-e957-8baf-a098-2915b8fc1057): the stem keeps g where the softening rule would change it.
+
+19 stems carry no-devoicing: ad, had, öd and Rab, and 15 names (Arpakşad, Aşdod, Avihud, Davud, Elihud, Eyüb, Gad, Gog, Magog, Med, Oved, Peleg, Serug, Yakub and Yered). The same 15 names also carry no-softening. It changes something only for Gog, Magog, Peleg and Serug, which end in g.
+
+Source: for no-devoicing, TDK, Yazım Kuralları, Ünsüzlerin Nitelikleri (ad, od, sac); second source English Wikipedia, Turkish phonology, on single-syllable words. The mark itself, and all of no-softening, are our own analysis.
+
+Result: no saved test removes either mark.
+
+### Decisions
+
+Rules over natural classes were chosen before listed shapes. In scratch work, six suffixes needed 79 environments when their shapes were listed.
+
+A name stored with ’ has one shape, and the first rule leaves the ’ unwritten. This writes the spelling rule once for every such name. TDK's rule is wider than ours, as said under the first rule. The second listed shape it replaces could be left out of one name, which then lost readings. An inserting rule cannot say "after the stem", and an ending ’ in the plural slot accepted isa’. The rule costs more parser work on every word, names or not: 8.4% on the fixed 500-word sample and 9 to 11% on name words, measured before -ᶜɪ and -sɪz were added to it. This was accepted. FieldWorks's own parser has not been tested with this rule.
+
+The contexts are sounds, not morphemes. An ending or derivation after a name that starts with one of these strings loses the ’: -lᴀr, -lᴀrɪ, -lɪ, -lɪk, -ᶜɪ and -sɪz do, as in pavlusçuyum; -lᴀ and -ylᴀ (with) keep ’, as in petrus’la, and so do -sɪn and -sɪnɪz, as in petrus’sun.
+
+A name that ends in b, d, c or g needs the mark for no devoicing (yakub, davud); without it the bare name is read only with p, t, ç or k.
+
+Citation forms are left out for now, because they give false homograph numbers (sillsdev/motif#2016).
+
+The listed shapes for vowel drop and doubling stay. Written as rules on the frozen grammar, drop cost 1.57 times the parser work, doubling 1.79 and both 3.81, with no change in any reading. The rules would also need six special letters and 15 citation forms.
+
+lütuf loses its u before a vowel and the ending still follows that u: lütfu, never lütfü. Its second shape is therefore stored as lᵾtf. ᵾ is a vowel, as ᴂ, ᴼ and ᵁ are, and is in the class of high vowels. A rule that drops the u was tried: it needed a mark on the stem and cost more parser work, for one word.
+
+### Sources
+
+::: {custom-style=""}
+Source: [Yazım Kuralları](/objects/01a2a57f-e1e9-2f50-7230-2fcca44b2cd1){.nostyle url="silfw://localhost/link?database%3dtur%26tool%3dGuideSourcesEdit%26guid%3d01a2a57f-e1e9-2f50-7230-2fcca44b2cd1%26tag%3d"}, at: Kesme İşareti, Büyük Ünlü Uyumu, Küçük Ünlü Uyumu, Ünlü Daralması, Ünlü Düşmesi, Ünsüz Türemesi, Ünsüz Uyumu, Ünsüzlerin Nitelikleri
+:::
+
+Source: [Turkish phonology (English Wikipedia)](/objects/01a2a57f-f765-0974-561d-afe03d259d2c){.nostyle url="silfw://localhost/link?database%3dtur%26tool%3dGuideSourcesEdit%26guid%3d01a2a57f-f765-0974-561d-afe03d259d2c%26tag%3d"}, at: Consonants; vowel harmony in loanwords; Phonotactics
+
+Source: [Turkish grammar (English Wikipedia)](/objects/01a2a580-0ca6-c81c-6a1f-4fb0f4b039ba){.nostyle url="silfw://localhost/link?database%3dtur%26tool%3dGuideSourcesEdit%26guid%3d01a2a580-0ca6-c81c-6a1f-4fb0f4b039ba%26tag%3d"}, at: Morphology, on vowel harmony
+
+Source: [Turkish Wiktionary extract (Kaikki)](/objects/01a2a580-20be-a50b-bb2f-a97bb28d2d74){.nostyle url="silfw://localhost/link?database%3dtur%26tool%3dGuideSourcesEdit%26guid%3d01a2a580-20be-a50b-bb2f-a97bb28d2d74%26tag%3d"}, at: entries lütuf, su, ne
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-2"
+guid: 01a29f45-9380-4f50-fd0b-23ad8d3db14b
+parent: ""
+position: 3
+---
+
+::: {field=title}
+Frame
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+- nominal (word class)
+- common nominal (word class)
+- noun (word class)
+- adjective (word class)
+- pronoun (word class)
+- numeral (word class)
+- adverb (word class)
+- verb (word class)
+- conjunction (word class)
+- invariable particle (word class)
+- interjection (word class)
+- postposition (word class)
+- foreign word (word class)
+- proper name (word class)
+- particle (word class)
+- aorist in I (class)
+- a (phoneme)
+- e (phoneme)
+- ı (phoneme)
+- i (phoneme)
+- o (phoneme)
+- ö (phoneme)
+- u (phoneme)
+- ü (phoneme)
+- â (phoneme)
+- î (phoneme)
+- û (phoneme)
+- p (phoneme)
+- b (phoneme)
+- f (phoneme)
+- v (phoneme)
+- t (phoneme)
+- d (phoneme)
+- s (phoneme)
+- z (phoneme)
+- ş (phoneme)
+- j (phoneme)
+- ç (phoneme)
+- c (phoneme)
+- k (phoneme)
+- g (phoneme)
+- ğ (phoneme)
+- h (phoneme)
+- m (phoneme)
+- n (phoneme)
+- l (phoneme)
+- r (phoneme)
+- y (phoneme)
+- ’ (phoneme)
+- ᴀ (phoneme)
+- ɪ (phoneme)
+- ᴅ (phoneme)
+- ᶜ (phoneme)
+- ᴂ (phoneme)
+- ᴼ (phoneme)
+- ᵁ (phoneme)
+- ᵾ (phoneme)
+- plural (slot)
+- possessive (slot)
+- title apostrophe (slot)
+- title apostrophe before a case (slot)
+- case after title (slot)
+- case (slot)
+- case before ki (slot)
+- ki (slot)
+- plural after ki (slot)
+- case after ki (slot)
+- negation (slot)
+- ability (slot)
+- past or conditional (slot)
+- k person (slot)
+- optative or imperative (slot)
+- z tense (slot)
+- 3pl (slot)
+- copular past, conditional or evidential (slot)
+- person, ken or DIr (slot)
+- copular past or conditional before k (slot)
+- k person after copula (slot)
+- case but accusative (slot)
+- predicate (slot)
+- past, conditional or evidential (slot)
+- person (slot)
+- yes (gloss)
+
+The finite verb ending -mɪş has the gloss PRF (perfect, or reported); both copular -(y)mɪş endings (after a tense, and on nouns) have the gloss EVID (reported).
+
+::: {custom-style=""}
+Source: [Yazım Kuralları](/objects/01a2a57f-e1e9-2f50-7230-2fcca44b2cd1){.nostyle url="silfw://localhost/link?database%3dtur%26tool%3dGuideSourcesEdit%26guid%3d01a2a57f-e1e9-2f50-7230-2fcca44b2cd1%26tag%3d"}, at: Kesme İşareti
+:::
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-3"
+guid: 01a29f45-a3f3-55aa-f86b-7397efd02ecf
+parent: ""
+position: 2
+---
+
+::: {field=title}
+Stems
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+The grammar has 3002 stems. The noun endings, the finite verb endings, the copula and the endings for participles, verbal nouns and converbs are in, and so are the passive and the causative, and so are the endings -lɪk, -lɪ, -sɪz and -ᶜɪ, which make words from nouns.
+
+The stems by word class:
+
+- noun: 1255
+- verb: 687
+- proper name: 444
+- adjective: 377
+- numeral: 24
+- adverb: 103
+- pronoun: 28
+- conjunction: 22
+- particle: 12
+- interjection: 16
+- invariable particle: 18
+- postposition: 14
+- foreign word: 1
+
+Most stems are stored as they are written. 268 stems are stored with a final b, c, d or g; most of them can soften. 13 imported names end in one of these too; they never soften. 20 front loans are stored with an abstract vowel, for example harf, saat and kalp.
+
+ada, ara, at, bin, hep, iç, kendi, var, yan, acı, ak, an, büyü, dal, dik, din, er, esas, kan, kapan, kara, kat, kaç, kuru, kır, savaş, soy, taş, yara, yaz, yağ, çıkar, bakış, barış, dönüş, düş, eski, gül, güven, kıl, kız, sol, sık, sığ, yüz, yıl, öğüt, ata, bağır, görüş, göç, oy and tad each have two entries, one for each use. yaş has three.
+
+40 stems that unblock the most words of the text come from the Turkish Wiktionary extract (CC BY-SA 4.0), and so do the 462 stems of the second import, the 664 of the third and the 222 of the fourth.
+
+The 462 stems of the second import have a short English meaning, taken from the extract; readers checked the words the second import reads. The 664 stems of the third import and the 222 of the fourth have such a meaning too. Nine stems came in with the participles and have such a meaning, because without them the text would be read only as a verb with an ending: göre, yılan, diken, alan, yemek, yaya, kapalı, and kapan both as the noun trap and as the verb. The remaining placeholder glosses have been replaced with blind-verified English glosses (BI-31; 626 rows across `kaikki.jsonl` and `NEXT.tsv`, leaving only 5 exact cognates: arena, kaftan, plan, problem, zurna).
+
+alçak gönüllü is written as two words and is stored as one, alçakgönüllü.
+
+No stem has a citation form (sillsdev/motif#2016). A dictionary view therefore shows the stored shape, such as ağac for ağaç.
+
+### Names
+
+Each of 439 proper names has one shape, which ends in ’, such as isa’. The sound rules leave ’ unwritten at the end of a word and before the plural. 379 of them are the names of people, places, peoples, languages, spirits and a few other things imported from the text, each glossed with its English name; those ending in b, d, c or g carry the marks for no devoicing and no softening. A name that is also a common word, such as er or kana, is its own entry beside it. A name from the Turkish Wiktionary extract cites its line there; the others cite the verse of the Open Basic Turkish New Testament (CC BY-SA 4.0). allah and mesih are stored without ’. They are title nouns, so they take the ending ’, as in allah’ın and mesih’e.
+
+### Stems with more than one shape
+
+73 stems have more than one listed shape. The next sound chooses the shape, except where noted.
+
+- These nouns lose a vowel before a vowel: burun, şehir, oğul, gönül, ağız, akıl, asıl, vakit, şekil, izin, hapis, zehir, İsrailoğlu, hüküm, emir, sabır, fikir, vahiy, uğur, şükür, karın, zihin, alın, göğüs, kısım, cisim, boyun, omuz, böğür, resim, hısım, rahim, ömür, özür, bağır, isim, kayıt and lütuf. The second shape of lütuf is written with the vowel ᵾ, which takes back endings. The second shape of vahiy and rahim has a front vowel. kayıt also softens, and its second shape is kayd.
+- hak, Rab, sır and had double their last consonant before a vowel.
+- The verbs ye and de have the shapes yi and di.
+- içeri and dışarı have the shapes içer and dışar, which stand only before d and a low vowel, beside the full forms: içerde and içeride, dışardan and dışarıdan. lakab, mesela and yaratılış also have the shapes lâkab, meselâ and yaradılış, and the new lütufkâr and başhizmetkâr are listed without the circumflex too.
+
+The conjunction da has the second shape de, with no condition, because the vowel before it is in the word before. So de is read both as the conjunction and as the verb. - su and ne have the shapes suy and ney. - o, bu and şu have a second shape with n, and ben and sen have ban and san. They are described under Pronouns. - dükkân, kâğıt, hâkim, günahkâr, hâlâ, rüzgâr, âmin, inkâr, bekâr, âdeta, imkân, sahtekâr, dinî and kâr are also listed without the circumflex, with no condition. The bare shape kar also reads as kar, snow. - The question particle is listed as mi, mı, mu and mü, with no condition, because its vowel follows the word before it.
+
+### Marks on stems
+
+- [aorist in I](/objects/789784f8-d37d-8102-b2fc-302f08685281) is an inflection class. It marks the 14 verbs whose aorist takes the vowel ɪ: al, gör, öl, dur, gel, ol, bil, ver, bul, var, kal, san, vur and den.
+- [possessed](/objects/cf36f46d-581b-8f5c-9cd3-421742016a4d) is a stem name on nouns that never stand without a possessive ending: birbir, gözyaş, İsrailoğul, kafatas, kaymaktaş, kemeralt, şileot, üzer, hintsümbül, kantaş and the compounds zeytinyağı, gökkuşağı, atasözü, baş ucu, darağacı, dereotu, fil dişi, işbirliği and keçiboynuzu, and on yüz karası, ustabaşı, sedefotu and ayak ucu, and on böyle listed again as a noun (one like this). Each is stored without that ending.
+- [possessed 3sg](/objects/b6b4e2ca-8f99-83b5-abe6-a1e66d611952) is a stem name on nominal (possessor = third) carried by obligatory-3sg compounds yeryüz (yeryüzü) and gökyüz (gökyüzü), and by the apostropheless izafet alternate form artemis of artemis’ (Efeslilerin Artemisi = artemis + -ɪ(P3SG)). It prevents spurious 2sg possessive readings on yeryüzünü/gökyüzünü and apostropheless accusative on Artemisi.
+- [possessed by us or you](/objects/03969ea9-4089-857b-9067-1cae0a6781f6) is a stem name on one entry of hep, which stands only with a possessive of the first or second person, as in hepimiz. hepim and hepin are read too, which is probably wrong.
+- [possessed or cased](/objects/ba155354-430d-8d15-a727-2e5b2cb6f1fb) is a stem name on 39 vowel-drop nouns (including lütuf, vakit, rahim, vahiy and hapis; bağır and İsrailoğul keep possessed, and geminating hak, Rab, sır and had keep regular copula -ɪm, as in Ben RAB’bim). Each shortened shape requires it before a vowel, a copy of the full shape carries it before a consonant or [apostrophe](/objects/f9a494de-e112-8bc4-97ba-0a5af777e945), and the default full shape stands at word end or before a consonant or apostrophe. This keeps the copula -ɪm/-ɪz off shortened vowel-drop shapes (oğlum, gönlüm, aklım, boynuz, vaktim, lütfum) while keeping consonant and apostrophe case/possessive forms and refusing burunum.
+- The feature title noun is on 48 stems. It marks nouns whose capitalised use takes an ending after ’, such as Mesih and Rab.
+
+The possessive endings are in, so the stem names now take effect. A stem with the title noun feature may take the ending ’, as the section on the noun endings says.
+
+### Exceptions
+
+16 stems that were prepared are not in the grammar, and two shapes or names of the second import are not either.
+
+- borçlu, tamamlan, duyul, akılsız and krallık are left out, because their endings build them cleanly. içecek, gelecek and aracı were later added as lexicalized entries.
+- bile as a verb (to sharpen, to grind the teeth) is in beside the particle bile.
+- psikolog and katalog are left out, because no word of the text needs them. katalog had a wrong mark on the scratch grammar: its accusative is kataloğu.
+- The entry o’ of the pronoun o, which stands only before the copula, is not in yet.
+
+Six stems that could be built from another stem are in, because their meaning is their own: esen, dinlen, topluluk, sevgili, evli and kaldır. The third import also lists stems built with a derivational ending, because those endings were not in then, and a few verbs with a voice ending whose meaning is their own, such as kandır and birleştir. It leaves out the regular passives and causatives, which the voice endings build, and case forms such as ileride, except yakında and anında. zihin and darağacı, which waited for a second shape, are in. The fourth import adds nouns, adjectives, verbs and others with the marks above. The fifth import adds 264 stems from the extract: derived and compound stems the endings do not build, the bases of derived forms the endings do build, and words that were read only as another word of the same spelling. mühür and felaket, already in, gained the shapes mühr and felâket. had and öd carry no-devoicing. sofra (meal table) and tulum (wineskin) have their word from the extract and their meaning from the verses (MAT 8:11, MAT 9:17). iblis is listed beside the name İblis, for "a devil" (iblistir). şükredir, emredir, sabredir and hükmedir read as the noun with a dative and -ᴅɪr, which is a regular form.
+
+11 verbs came in with the voice endings, from the extract: den, yarat, saldır, katıl, sarıl, yanıl, dilen, sokul, bulundur, aldır and kapıl. den (to be said) is the passive of de, which no rule builds; it is a bound stem, so it is not a word alone. The others have a meaning of their own, or would be read only as a plain passive or causative with another meaning (yanılmak is to err, not to be burned); bulundur is listed because a causative never follows a passive. Other verbs that the voice endings also build stay listed for their own meaning, such as kaldır.
+
+Eight stems came in with those endings, from the extract: bağlı, belli, kaplı, temelli, ansızın, çiftlik, çiftçi and karşılık. The endings would read them with another meaning (bağlı is tied, not having a vineyard), or cannot build the sense the text uses. Stems the endings also build stay listed, among them topluluk, sevgili and evli.
+
+ise, idi, imiş and iken, the copula written as a separate word, are listed from the extract as invariable particles. They take no ending, so idim and other forms with a person are not read.
+
+zamanki is listed as an adjective. zaman takes no case before -ki, so the ending -ki cannot build it. The Turkish Wiktionary extract has no line for it; the text has it in MRK 10:1. The sixth import adds 132 stems, the last ones the text was missing: from the English and the Turkish Wiktionary extracts (CC BY-SA 4.0; the line is on each entry), and, where neither has the word, from the verse that uses it (turobt, CC BY-SA 4.0). böyle with a possessive is one like this: böylesi, böylelerini.
+
+The halves of fixed pairs, gürül, tir, didik, hüngür, abuk, sabuk, püskü and saçık, are listed as invariable particles, which take no ending; each is read alone too, which is not Turkish.
+
+tanıdık, bildik and alışıldık (adjectives) and bilindik (noun) are listed, from the Turkish Wiktionary extract (CC BY-SA 4.0): -ᴅɪk without a possessive is refused after a positive verb, and these are everyday words.
+
+The last words of the text that are not foreign words or misprints are listed with their verse or dictionary line: ileride and ilerde, iblis, çürümezlik, çekememezlik, severlik, benlik, yanısıra, kavurucu, kırkıcı, and the three written with a possessive and no apostrophe or space, gökgürültüsü, artemisi and sezariyesi, which take no further possessive. israili is listed as a title name that already has its possessive (İsraili’ne). A few words have a full shape that the next sound allows only in one place: yoğ in varını yoğunu, varı yoğu, varım yoğum and varına yoğuna (so yoğum is also read "I am absent"), omuz and burun in omuz omuza and burun burunaysak (entries of their own, because a short shape blocks a second shape of the same entry), ibrani before -yɪm, kitap’ before a vowel, before t and in kitap’la, and kitab’ before a vowel, müjde’ before -sɪn-.
+
+Words whose meaning the stem and ending do not give are listed with their verse or dictionary line, among them gelecek "future", yiyecek "food", içecek "drink", güvenilir "trustworthy", yana and başına (before a person ending: yanayız, başınayım) and beraberim (before a further ending: beraberimde). A second çoğu, "most of them", stands before n and holds the third person possessor, so çoğunu and çoğundan are not only "your". bağır "bosom" now carries the stem name possessed on both shapes, so it is read only with a possessive. vur and oyna have a further sense each, and kırık is also the adjective "broken".
+
+BI-78 and verse-check additions add 12 stems: yay (noun), aracı, dolan, benzetme, öncü; sakın, zorla, neden and teker (invariable particles, bare word only); doğrudan (adverb); edepsiz and okumuş (adjectives). yıkıl ("get out, clear off, begone; to collapse, fall down") is now entered with its passive prohibition (GDR-6). Two existing entries have their stored forms corrected: Kemeralt is lowercased to kemeralt ("arcade, portico", keeping title noun) and kurt is stored as kurd ("wolf; worm, maggot") so final devoicing reads both kurt/kurtlar and kurdun. kırıg already has both noun "shard, sherd" and adjective "broken".
+
+tur-s34-rules adds six stems and adjusts three existing entries: hakkımda ("about me"), hakkımızda ("about us"), hakkınızda ("about you (pl)") and haklarında ("about them") are invariable postpositions alongside hakkında (clarified as "about him/her/it; about you (sg), concerning"); yüzbaş ("captain (compound stem)") is a separate noun with possessor=third and three tight environments (s29 HinLo, s29 HinHi and [s34 HinDLo](/objects/7ff38d8d-395d-8ae7-b88c-b8fee28c7d96)) so yüzbaşına gets two clean readings while all six frozen yüzbaşı forms stay unchanged; yıkıl is added with [yıkıl, passive] refused; ayrıl adds the passive sense "to be separated, set apart (passive of ayır-)" on its single sense (matching çağrıl and buyrul without doubling); doğru ("toward") moves from postposition to adjective with copula-only environments (POS debt recorded under GDR-4); birbir stays noun because the stem name possessed is owned by noun and cannot yet be moved to common nominal.
+
+### Open questions
+
+The word class of sayede and birçok needs review before publishing.
+
+::: {custom-style=""}
+Source: [Turkish Wiktionary extract (Kaikki)](/objects/01a2a580-20be-a50b-bb2f-a97bb28d2d74){.nostyle url="silfw://localhost/link?database%3dtur%26tool%3dGuideSourcesEdit%26guid%3d01a2a580-20be-a50b-bb2f-a97bb28d2d74%26tag%3d"}, at: kaikki.jsonl lines 527, 1789, 5879, 25566
+
+Source: [Turkish-language Wiktionary extract (Kaikki)](/objects/01a2a687-41a3-ac4e-b5b2-34fbe6bc69bb){.nostyle url="silfw://localhost/link?database%3dtur%26tool%3dGuideSourcesEdit%26guid%3d01a2a687-41a3-ac4e-b5b2-34fbe6bc69bb%26tag%3d"}, at: tr-extract.jsonl.gz, the line on each entry
+:::
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-4"
+guid: 01a29fbe-797b-fc78-b045-865df1efff84
+parent: ""
+position: 4
+---
+
+::: {field=title}
+Noun endings
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+A noun may take a plural ending, a possessive ending and a case ending, in that order. Each of the three is optional. A participle or a verbal noun is a noun and takes the same endings, as the section Participles, verbal nouns and converbs says. They fill the slots [plural](/objects/d1920296-b2df-8cf7-89d4-670df917f286), [possessive](/objects/afac2675-94be-8d00-9f21-079b3dd9b5f7) and [case](/objects/1a7f1969-a69c-89d6-866e-54b92b446fa6) of the template [N1](/objects/9bfd3942-6b52-8b2c-8ef5-5b90e37418b4). The other nominal word classes, such as proper names, adjectives and numerals, use the same template.
+
+As a predicate, a noun in the locative takes -lᴀr "they are": yanımdalar, yataktalar, yapmaktalar. The locative gives the feature locative and this -lᴀr requires it, so it follows no other case. The plural does not take [-ɪm "I am" directly](/objects/bf1d09a1-67e4-87a7-afc8-1a289ce93f0a): kardeşlerim is only "my brothers".
+
+A title noun, such as Rab or Mesih, may also take the ending ’ after the plural and possessive endings and before the case: müjde’yi, babam’ın, krallığı’na. On a plain noun a case always follows it, in the template [N1 title](/objects/765f6ac1-3bf4-8574-a8d3-40783a3687ad); in the predicate, copula and -ki templates it fills the optional slot [title apostrophe](/objects/ac9c2c9a-63e4-8ec0-bdad-51697350b391). It requires the stem feature title noun.
+
+A noun with the locative or the genitive may go on with -ki, "the one that is at" or "the one that belongs to": gökteki, evinki, benimki, yazılar’daki. After -ki it may take the plural and then a case again: evdekiler, evdekini, seninkiler, yahya’nınkinden. -ki stands before l or yl and at the end of a word; it is -kin before a vowel, d or n. It does not change with the vowels before it. The template [N1k before and after ki](/objects/ba673dcf-bd46-8fe3-b729-14c7eea40a0f) holds plural, possessive, the title slot, then [case before ki](/objects/7aeb19da-f347-810d-833d-6e6691bbfe95) with the locative and the genitive, [ki](/objects/2b940b44-abbd-8c33-8d54-1e3dc04ab1a7), [plural after ki](/objects/0fd5a00a-5eeb-8d8e-8688-062f532ba4d3) and [case after ki](/objects/355506a0-a8fa-822c-8e21-f366f9c29acf).
+
+A noun may also stand as the predicate of its clause. Then the case is any but the accusative and -ᶜᴀ. [N3 predicate](/objects/74529758-6bb6-8ca1-96ff-22abee2bbcfc) holds plural, possessive, the title slot, case and one predicate ending, which is obligatory. [N24 copula and person](/objects/89831bc9-5b7b-85ef-9d54-45ea38234b83) holds plural, possessive, the title slot, case, an obligatory copula and a person.
+
+- Predicate endings: -ɪm or -yɪm (I am), -sɪn, -ɪz or -yɪz, -sɪnɪz, -ken or -yken (while), -ᴅɪr (is), -ᴅɪrlᴀr (they are).
+- Copula: -ᴅɪ or -yᴅɪ (past), -sᴀ or -ysᴀ (conditional), -mɪş or -ymɪş (reported past).
+- After the past or conditional: -m, -n, -k, -nɪz, -lᴀr. After the reported past: the predicate endings.
+- Plural: -lᴀr.
+- After a locative or a genitive: -ki or -kin.
+- Possessive: -ɪm (my), -ɪn (your), -ɪ or -sɪ (his, her, its), -ɪmɪz (our), -ɪnɪz (your, more than one), -lᴀrɪ (their).
+- Case: -ɪ or -yɪ (accusative), -ᴀ or -yᴀ (dative), -ᴅᴀ (locative), -ᴅᴀn (ablative), -ɪn or -nɪn (genitive), -lᴀ or -ylᴀ (instrumental), -ᶜᴀ (the -ca ending).
+
+A vowel at the start of an ending drops after a vowel, or the ending takes s, y or n. After the possessive of the third person, five endings start with n: accusative -nɪ, dative -nᴀ, locative -nᴅᴀ, ablative -nᴅᴀn and -nᶜᴀ. These shapes require a third person possessor. The genitive has -nɪn after any vowel, and the instrumental takes no n: arabasıyla.
+
+The possessive -lᴀrɪ does not follow the plural ending, so a form like evleri is read as -lᴀrɪ, or as the plural and then -ɪ.
+
+### Words made from nouns
+
+Four endings make a new word from a noun or a name. The new word takes the endings of its class.
+
+- -lɪk (-lɪğ before a vowel) makes a noun: iyilik, iyiliği. It stands on any nominal.
+- -lɪ (with) makes an adjective: güçlü, nasıralı.
+- -sɪz (without) makes an adjective: güçsüz; on a pronoun too: bensiz, sensiz, onsuz, o’nsuz.
+- -ᶜɪ (one who does) makes a noun: yolcu, mesihçi.
+
+They stand on the stem, before plural, possessor and case, and never after them. They also stand on verbal nouns and participles. They combine: imansızlık, yolculuk. None of them applies twice.
+
+What is refused:
+
+- -lɪ never directly after [-mᴀ](/objects/1a9cce4c-7aa6-82c2-bbac-09e1eb37a3d3), [top](/objects/a098fa60-78cb-8ee3-a953-88a97e0098e4), [el](/objects/26ab4533-05f8-8d30-8bd0-7ea92d01600d), [bağ](/objects/160bf390-8622-8e44-b811-df97f242f79b), [bel](/objects/8826952e-eea9-8231-81c1-a4c0e312bb81), [kap](/objects/98fb39c6-b865-89be-bb9e-2e510ee14a1a), [temel](/objects/0c5d7ccc-fc88-8c01-9dbb-ffa4f8bee4a2), [yaş (tear)](/objects/ea2ab6d5-632f-826c-8da4-58cde3a6402b), [ev](/objects/3e3ab309-acb2-86a7-a3dd-1aba9f7836db), [sevgi](/objects/1145da55-8666-8a01-938b-fa8d2ef4d316) and [-ᴀn](/objects/59e32a94-5e05-8672-b819-a74506a63063).
+- -lɪ on names never directly after [sara’](/objects/7219be60-1ed1-83b4-bf23-b865434173d4).
+- -ᶜɪ never directly after [altın](/objects/8ec632ec-3ee5-8812-a89c-360a5677f354), [çift](/objects/768ffcf3-1d66-838d-a64c-56b5d1f135c0) and [-ᴀn](/objects/31538451-842e-8ef0-8564-d80fe00b0bf7).
+- -lɪk never directly after [çift](/objects/d7822e9e-bf97-8139-b4f8-95774044b59d), [karşı](/objects/98869a6e-383e-8ceb-b6f1-7c33802b99f0) and [-ᴀn](/objects/6d309bd0-1646-8f13-9464-fddc1001116f).
+
+These blocks keep a common word from being read as another word built with an ending; elli is fifty, not "with a hand".
+
+A name and a noun entry are two endings, so a form such as mesihçici parses, which is wrong. toplu and words such as gözyaşsız are not read.
+
+### Examples
+
+- ev, evler, evi, eve, evde, evden, evin, evim, evimiz, eviniz.
+- araba, arabalar, arabayı, arabaya, arabada, arabanın, arabasında.
+- kitap, kitabı, kitaplar, kitapta.
+- şehir, şehri; hak, hakkı; saat, saati, saate.
+- su, sular, suyu, suya.
+- Ankara’ya, Ankara’da, Ankara’nın.
+- allah’ın, ruh’la, oğlu’nun, rabbimiz’in, yazılar’da.
+- evdeki, gökteki, içindekiler, evdekilerle, benimki, meclis’tekiler.
+
+Wrong vowels and missing sound changes are refused: ağaçı and saatı do not parse.
+
+As predicates: iyidir, sensin, biziz, sizsiniz, yoktu, değildir, gibidir, varken, insanlardır.
+
+A person set keeps the persons apart, as on verbs: -m, -n, -k and -nɪz need a past or conditional before them, and -ᴅɪr does not follow one.
+
+### Exceptions
+
+The ending -ᶜᴀ does not follow -ᴅɪk, directly or after a plural or possessive ending. So yaptıkça reads once, as one converb, and yaptığınca does not parse. The feature [-cA allowed](/objects/a76444cb-7d3c-8470-8dc4-85e817177885) says this: -ᶜᴀ gives the value ok and -ᴅɪk the value no.
+
+The ending -ᶜᴀ is also never directly after [gelin](/objects/21075df0-1ef5-88ae-b12e-ccc23b90af39) "bride": gelince reads once, as gel (come) and its converb ending.
+
+Only title nouns take the ending ’, so ev’in does not parse. It stands once and needs a letter after it, so allah’’ın and allah’ are refused. The endings that make words from nouns come before it, so allah’lı does not parse. The sound changes at the end of a stem do not look past ’: ırmak’ın is refused and ırmag’ın is wrongly read. No word of the text has these forms. kitap is not a title noun: with the feature, kitapları’yım would be read, which a reader of Turkish calls impossible. kitap’ is a listed shape before a vowel, before t and in kitap’la (kitap’ın, kitap’ta), and kitab’ before a vowel (kitab’ın). müjde’sini, with ’ before the possessive, is a listed shape too.
+
+su takes suyu (his water), not susu: its plain shape does not stand before s. The ending -sɪz (without) has its own environment on su: susuz. The ending -sɪn (you are) has no environment of its own on su.
+
+The pronouns take the endings of this section, with changes of their own that the section Pronouns describes.
+
+A stem with the name [possessed](/objects/cf36f46d-581b-8f5c-9cd3-421742016a4d) needs a possessive: gözyaşı parses and gözyaş does not.
+
+Some particles are closed to number, possessor and case by their features. yakın, çok, az, böyle, şöyle, yalnız and ait are among them: they take the predicate and copula endings, as in yakındır, çoktu, böyleyken and aidiz, but no case, so yakından and yakınlarına do not parse. As adjectives they would take -ᶜᴀ, and böylece, a listed adverb, would read twice.
+
+biri "one of them" takes no possessive of the second person singular, [directly](/objects/9180bf4a-8574-87a6-92f5-d6d370258675) or [after the plural](/objects/45762471-91f8-8b40-a011-d635a0d70643); biriniz, with the second plural, reads. birine is also read from bir with "your" or with the possessive of the third.
+
+-ki follows only a locative or a genitive, so evki does not parse. After -ki no possessive, person, predicate or copula ending follows, and the plural and the case come at most once: evlerdekiler, evdekinde, evdekiyim, evdekiydi and benimkisi do not parse, though Turkish may allow them. No word of the text needs them.
+
+### Decisions
+
+The n shapes are chosen by the possessor feature. Slot order cannot choose them, because all six possessive endings share one slot. Their environments alone give readings that are wrong.
+
+The plain noun has two templates: one with its three slots, and one for the title ending, with the plural, the possessive, the ending ’ and a case, where the ending and the case are both obligatory. With one optional title slot it also tried the ending at the end of every word, where the rule for names puts a hidden ’ back, and the fixed 500-word sample cost 17% more parser work than with no title ending; with two templates it costs 4% more (measured 2026-12-24). A case added to the case slot must be added to the slot "case after title" too, or it stays unread after ’. The predicate and the copula have templates of their own, because the accusative takes neither and each ends differently. Three prohibitions keep -ɪz (we are) from standing directly after [my](/objects/ce9746db-5926-85c5-ac2f-4ebe6af4d820), [the genitive](/objects/9e680640-586b-8c2e-9043-755982e47344) or [your](/objects/21439b8d-956b-8ad3-a38e-774997358f24), or every word with our or your (more than one) would read twice. The ending ’ has a slot of its own after the possessive, because babam’ın puts it there, so the rule that leaves ’ unwritten in names cannot serve it. The ending -ki has slots and a template of its own, so that a second case can follow it and no possessive can. It was first tried as an ending that makes a noun from a noun; then every such ending could follow a case, six of 500 words gained a wrong reading and parser work rose 11.6%% (`motif-0b2c361aa3`, 2026-12-23; our own measurement). The template adds 3.9%% on the same 500 words (`motif-079b18bd5c`, 2026-12-24), and this was accepted. The predicate, copula and -ki templates still have the optional title slot, which is part of the 4%.
+
+Some pairs of endings spell no word anyone means: a person after the dative, a person after the plural (was, if, reportedly; before "you (sg) are" only for din and top, because nelersin is good), -ᴅɪr after the -(y)mɪş of a few named stems, and, for the stems named, -lᴀ or a genitive followed by "you are", or a possessive followed by -ᶜᴀ.&#x20;&#x20;Refused: [dative, then "I am"](/objects/bb35a326-38ff-8287-976d-9a192a89a7e6); [dative, then "you are"](/objects/c8ee10e3-2043-8e7b-8712-8ad7da463560); [dative, then "we are"](/objects/51ff926f-3bdb-832b-b6d4-f1d414392481); [dative, then "you are (pl)"](/objects/ae66c0c9-2c23-8c69-bb61-a3571d573823); [an (to mention, remember), -lA, "you are"](/objects/96fa78b0-a740-8781-b464-4c9e0aa00df3); [an (moment), -lA, "you are"](/objects/b4f31f3d-d002-8ba1-8bfe-32d00a96788f); [bağ (vineyard), -lA, "you are"](/objects/115ed664-3098-8aea-b03d-157a24d0a63c); [bağ (tie, strap, ligament), -lA, "you are"](/objects/85fde437-79d2-8d5b-8e5f-69d039917464); [bağış (donation), -lA, "you are"](/objects/b7744d8e-f77f-8a55-ae11-1ea1115622f8); [bereket (blessing, abundance), -lA, "you are"](/objects/2b980655-7d7c-842e-99d5-03e2cf32cd08); [din (religion), -lA, "you are"](/objects/eafdacca-d77f-8b2b-911b-3745aa3c9917); [din (to stop, cease, end, calm, abate), -lA, "you are"](/objects/ee2bd14e-607f-8614-ab17-302ddcf683ae); [hesab (calculation), -lA, "you are"](/objects/835953c3-39f6-8ee7-8470-2fa41f174fb3); [sağ (sağ), -lA, "you are"](/objects/a1110aaa-c214-8c1f-ad76-40c78c8bdeb3); [tamam (whole), -lA, "you are"](/objects/8d32a52e-4e3c-8ae4-9ae7-b175d57b4321); [yok (yok), -lA, "you are"](/objects/450b09c9-6327-8aec-9e67-fa8c54f5a285); [düş, genitive, "you are"](/objects/e3ef7fb7-c1b9-8665-b1ff-b2374d5dd433); [kor, genitive, "you are"](/objects/7907a9aa-170c-8365-ba97-059f221c9fc6); [başka, plural, accusative without a possessive](/objects/31846585-03e2-80e6-aece-b3a775d2d3e4); [beraber with "my"](/objects/e66d048e-a6a4-8116-a7b2-e4acd567a281); [aç, "your", -cA](/objects/0c8de7a1-981d-80d5-acfd-000daff63ea3); [aç, "his", -cA](/objects/bfc595a7-34f9-8688-814a-711be31f7eb1); [dolu, "your", -cA](/objects/9f583d08-68b7-864b-9700-cd7e8cbe0b37); [dolu, "his", -cA](/objects/ced2ecde-9bc6-889e-83f5-4539b3a0acc6); [geç, "your", -cA](/objects/1222af31-fb9c-8322-8def-06c3ebaa2012); [geç, "his", -cA](/objects/4cd324f8-ed3a-8bb0-8c04-2fee4bee8799); [var, "your", -cA](/objects/9e92a5be-60f4-8a7c-b7e7-f4104c3979f7); [var, "his", -cA](/objects/7f856ae1-f0ca-8e8d-a895-7c36bd88de11); [yeter, "your", -cA](/objects/f26b9704-11a7-8d73-81c5-f38b4310b853); [din, plural, "you (sg) are"](/objects/c7f5a93c-0752-84c9-ad6d-bdb61ff70dbb); [top, plural, "you (sg) are"](/objects/564fbc3c-5231-8ede-b030-eaf4a2b30186); [plural, was, "I"](/objects/309631bc-b768-8616-a4e9-14d03983f14d); [plural, was, "you (sg)"](/objects/06e2bda4-8b70-8520-886b-b1f434d5beff); [plural, if, "I"](/objects/ec4b1040-d328-8c0a-b7e3-4becd04f518c); [plural, if, "you (sg)"](/objects/22564714-7f12-8e2d-8c41-634e5f7b1b2b); [plural, reportedly, "I am"](/objects/1ef93701-41c2-85af-b3c6-f73de9f581c9); [plural, reportedly, "you are"](/objects/42b6b955-f73f-8099-9479-3316a80e7993); [et, -(y)mIş, then -DIr](/objects/8c547a97-5973-8e5e-82c6-eb1bc52caf5b); [yaz, -(y)mIş, then -DIr](/objects/5e6cfb3a-e487-85a1-93b4-af9c42f0262a); [aç, -(y)mIş, then -DIr](/objects/96793d6a-3e7e-8538-b0b8-46348a2017fd); [geç, -(y)mIş, then -DIr](/objects/067f5c6d-12bb-81ea-9110-b0761ddf6252); [ada, "your", -(y)mIş, then -DIr](/objects/458b50de-992e-8c2e-9b57-081cec27461a); [hatır, plural, "we are"](/objects/7a0e6c1a-cfe4-8d83-adcf-ea7662165cf3); [hatır, plural, "you are (pl)"](/objects/495015ad-16b9-8152-b0ca-adac718f5289); [hatır, plural, if, "we"](/objects/9bc9a55d-3988-869c-bae0-ad812fb9d28e); [hatır, plural, if, "you (pl)"](/objects/bdb1b11c-6115-8a34-9c8e-78f202d7b4a4).
+
+The eight listed -ki adjectives (bugünkü, dünkü, öbürkü, önceki, öteki, sonraki, şimdiki, zamanki) carry possessor=third with e23, e38, e34, en, e42, e43, s29 dHir, [s34 sHnEnd](/objects/7935e1e8-b731-883a-b52c-e41002852fef) and [s34 sHnHz](/objects/87484cee-55d6-809d-8166-7a0f2097ae16), so öncekinden reads only as ablative and -sɪn/-sɪnɪz cannot leak into \*öncekisine and related P3SG+n\* forms. Each refuses -lᴀrɪ (P3PL) directly because e38 admits lᴀrɪ with possessor=third; as a known limitation of rung-3 possessor=third, possessed plural forms such as öncekilerim, öncekilerin, öncekilerimiz and öncekileriniz are blocked. yana and başına replace s29 sHn with the same two tight environments (fixing \*yanasına and \*başınasına) and add copula environments (e44, e45, e46, e47, s29 dHir). doğru ("toward") is stored as an adjective (POS debt: it is a dative-governing postposition) with copula-only environments (e23, e44, e45, e46, e47, s29 dHir) so doğruydu, doğruysa and doğrudur gain the "toward" reading without leaking onto case or noun-deriving endings. sözde carries possessor=none, case=none and number=none so sözden loses sözde+P2SG while sözdeydi, sözdeyse and sözdedir stay open. The 39 shortened vowel-drop noun shapes carry the stem name [possessed or cased](/objects/ba155354-430d-8d15-a727-2e5b2cb6f1fb) (BI-51), keeping bağır and İsrailoğul on possessed and sparing geminating hak, Rab, sır and had. Refused: [bugünkü, -lᴀrɪ (P3PL)](/objects/8f21c849-5d20-8e4b-8d57-2ce60be924db); [dünkü, -lᴀrɪ (P3PL)](/objects/cb8a7f45-f189-83ba-a4cd-82586af55b43); [öbürkü, -lᴀrɪ (P3PL)](/objects/640ada9b-d2e2-84e3-9d3d-9c7e5f74655f); [önceki, -lᴀrɪ (P3PL)](/objects/2db05d32-b35e-86f9-a404-57dc7927a3da); [öteki, -lᴀrɪ (P3PL)](/objects/77b847b1-8fb0-8357-826e-7de802914023); [sonraki, -lᴀrɪ (P3PL)](/objects/cb99ddc9-48c7-809f-ae2a-4fe98088a8aa); [şimdiki, -lᴀrɪ (P3PL)](/objects/f03b8f40-91c6-81d9-b24c-5065b61fb51d); [zamanki, -lᴀrɪ (P3PL)](/objects/80510790-99b2-821f-b13f-8c0be4a1282d).
+
+In tur-s36-heldout and tur-s37-polish (opening the 39 hidden NT chapters), three narrow adjacent-to-right derivational prohibitions prevent newly added stems from doubling existing lexicalized entries (darlıg "hardship", gerasalı’ with title noun=yes for Gerasalılar’ın, adjectival uyarıcı): [dar, -lɪk (LIK)](/objects/41eba060-2e6c-8b12-b74e-38776e3f251a); [gerasa’, -lɪ (LI)](/objects/5e34b99d-6df3-87d9-95db-e7c8e5d3eb9f); [uyarı, -ᶜɪ (CI)](/objects/fd31cf9c-b18f-8537-8f6a-5532a7f37168). For Allah’ım ("my God", LUK 18:11), allah carries companion alternates allah’ and allah under environment s37 Him (/ _ [Hi] m #), keeping allahım unblocked. Obligatory-P3SG compounds hintsümbül and kantaş carry the stem name [possessed](/objects/cf36f46d-581b-8f5c-9cd3-421742016a4d). Settled pre-freeze decisions across the full 260-chapter NT: colloquial benle and bizle stay excluded in favor of written benimle and bizimle, while nenin stays accepted beside standard neyin (BI-16); derivation from compounds stored without -(s)I (BI-22, 0 NT tokens), -DIk + possessive + -cA (yaptığınca, BI-56, 0 NT tokens), and -cAsInA (içercesine is the sole valid NT token, listed as an adverb stem) stay deferred.
+
+### Open questions
+
+Many forms have two readings, for example evin (of the house, or your house) evi (accusative, or his house) and benim (my, or it is I). kimse reads as a word of its own and as kim with the conditional, and bizim also as biz with -ɪm, for which no sentence was found. Some verbs also read as a noun or number with a predicate ending (attı, bindi, altmış, korusun, atayım), and içiniz also as için with -ɪz. This is how the language is written, and no ending was removed to hide it.
+
+::: {custom-style=""}
+Source: [Yazım Kuralları](/objects/01a2a57f-e1e9-2f50-7230-2fcca44b2cd1){.nostyle url="silfw://localhost/link?database%3dtur%26tool%3dGuideSourcesEdit%26guid%3d01a2a57f-e1e9-2f50-7230-2fcca44b2cd1%26tag%3d"}, at: Kesme İşareti
+
+Source: [Turkish Wiktionary extract (Kaikki)](/objects/01a2a580-20be-a50b-bb2f-a97bb28d2d74){.nostyle url="silfw://localhost/link?database%3dtur%26tool%3dGuideSourcesEdit%26guid%3d01a2a580-20be-a50b-bb2f-a97bb28d2d74%26tag%3d"}, at: kaikki.jsonl line 21764
+:::
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-5"
+guid: 01a29fdf-2e3e-6983-2c22-2175f64fe421
+parent: ""
+position: 5
+---
+
+::: {field=title}
+Pronouns
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+The pronouns take the number, possessive and case endings of the section Noun endings. This section says where they differ.
+
+o, bu and şu have two shapes. The short shape stands at the end of a word and before the predicate and copula endings, as in odur, budur and şudur. The shape with n, written o’n or on for o, bun for bu and şun for şu, stands before a vowel, before -lᴀr, before the locative and the ablative and before -ᶜᴀ.
+
+ben and sen have the shapes ban and san before a low vowel.
+
+A feature, pronoun class, has the values im (ben, biz) and in (sen, siz, o, bu, şu, kim). It chooses the genitive -ɪm on ben and biz, and the instrumental that holds a genitive: -ɪmlᴀ for im and -ɪnlᴀ for in.
+
+o, bu, şu, ben, sen, biz and siz take no possessive. onlar is o with the plural ending; it is not listed.
+
+kendi has two entries. The first, yourself or oneself, stands before n, before m, before y with a consonant, before some consonants and at the end of a word. The second, himself or herself, has the third person possessor and stands only before n. So kendini has two readings.
+
+hepsi has the third person possessor.
+
+### Examples
+
+onu, ona, onun, onlar, bunu, bunda, şunun.
+
+bana, sana, benim, senin, bizim, benimle, seninle.
+
+kendim, kendine, hepsi, kimi, kimin.
+
+### Exceptions
+
+o has a third shape o’ (He, of God) before the copula and -ᴅɪr: o’dur, o’ydu, o’yum, o’sun. Before -sɪz the shape is o’n or on, and bun and şun: o’nsuz, bunsuz. After its genitive a pronoun may take -ki, as the section Noun endings says: benimki, seninkiler.
+
+The frozen reference grammar also reads hepsiler and hepsileri. This grammar refuses them.
+
+biz does not take [-ɪm "I am" directly](/objects/225088b9-48b7-8b6c-9790-1aa8d4bae32f), so bizim is only "our".
+
+herkes takes no possessive (it carries possessor none), so herkesi is only the accusative and herkesin only the genitive.
+
+benle does not parse. The form with the genitive, benimle, does.
+
+### Decisions
+
+onu has three readings: o with the accusative, on (ten) with the accusative, and on with the possessive of the third person. The language writes all three the same way.
+
+onlar was once an entry of its own beside o with the plural. The entry was deleted on 2026-12-24: it added no form, gave each of its words the same pronoun twice, and gave onları and onların possessive readings. onlar and its case forms still read also as on (ten) with the plural, which is written the same way.
+
+The second kendi is a separate entry because no environment can require a third person possessor.
+
+A quantifier pronoun takes no "your (sg)", and some take no bare accusative; each verdict is for the stem named, not for its class. kendi keeps kendin and kendini. biri already has its possessive. Feature agreement was not used: a new feature on the possessive ending would change the identity of every reading with "your". Refused: [birbir with "your (sg)"](/objects/ee9607b1-7d9d-8034-8849-28eea8f39add); [birbir, plural, "your (sg)"](/objects/d0a1d9a2-bee4-80d4-ae7d-7d7c03da2e30); [birkaç with "your (sg)"](/objects/814f314a-618e-8361-aa05-e8364aff8108); [kaç with "your (sg)"](/objects/dfd5870f-f951-8180-b58f-77671320bde0); [bazı with "your (sg)"](/objects/bf25aee0-24f7-8ae7-bb00-59e2db56ce45); [bazı, plural, "your (sg)"](/objects/48894619-fcfb-8c1e-9cfd-6df6647a8fd5); [bazı, plural, accusative without a possessive](/objects/2d43cd41-e18a-82c5-968a-18748b1ab082); [birçog with "your (sg)"](/objects/d68569e6-5384-8b99-a77f-75539aa11dcb); [birçog, plural, "your (sg)"](/objects/8ccaa60a-3e6f-8841-8cfd-7f01265ba07a); [birçog with the accusative alone](/objects/6a835645-94f5-823d-b061-2c607b293789); [birçog, plural, accusative without a possessive](/objects/e6967077-29d2-89bc-bdb3-132973479651); [hiçbir with "your (sg)"](/objects/82ced0f1-2932-87f5-87f1-c5f15baaef8c); [hiçbir, plural, "your (sg)"](/objects/a5b5350f-61b6-87c7-a15d-32d3ab7cc4d9); [hiçbir with the accusative alone](/objects/346d8442-bb31-8242-8e05-61b7214b5b91); [hiçbir, plural, accusative without a possessive](/objects/02240e62-15a8-89f6-a0f6-778437f7e3e4); [hangi with "your (sg)"](/objects/44342248-8b1c-83af-b2e5-a4faafb07fba); [hangi, plural, "your (sg)"](/objects/a501ba10-febc-8675-a144-0692e9ab6103); [çoğu with "your (sg)"](/objects/7cffc030-1f78-82fe-a5be-e5b1f24f8798); [öbür with "your (sg)"](/objects/30e26660-62eb-841c-a2a7-d6bc91b490b0); [öbür, plural, "your (sg)"](/objects/76192bc0-602d-81c5-bfb0-0bffd44f2a8a); [öbür with the accusative alone](/objects/4f61c2e8-7ca1-825e-9aa8-4a3d06023599); [öbür, plural, accusative without a possessive](/objects/33d80d30-77ba-8633-8df0-57d1fab83147); [kendi, plural, "your (sg)"](/objects/f3afaa71-3c9f-8e61-8393-4d4488249e34); [kendi, plural, accusative without a possessive](/objects/cdc93637-5d6d-8b25-910f-d044a7b9e9a8); [biri with "my"](/objects/5cbee134-717c-8d3e-8688-2d17f9199bf1); [biri with "our"](/objects/b708d956-1470-877d-bb4b-0727f4510cf1); [biri with "your (pl)"](/objects/fffae19d-69e7-8c62-99c7-7bd1f691bf49); [çoğu (most of them) with the genitive, which the first çoğu gives](/objects/b89d1f8b-fc46-8c27-bbd5-43fbaaef9b2d).
+
+birbir stays categorized as noun for now: its stem name possessed is owned by noun rather than common nominal, so moving it to pronoun breaks all birbir forms.
+
+### Open questions
+
+Every meaning is a placeholder. The second entry of kendi is marked kendi3.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-6"
+guid: 01a29ffc-9353-d9f2-531e-1c6ffbd5e8ed
+parent: ""
+position: 6
+---
+
+::: {field=title}
+Verb endings
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+A finite verb takes a negation ending, the ability ending and then a tense or mood. The past, the conditional or the reported past may follow a tense as the copula. Four templates give the orders.
+
+- [V1a](/objects/2f169a8c-8c67-84a7-b53f-1e9ee6c9188e) holds the slots negation, ability, past or conditional, and k person. The past or conditional ending is obligatory.
+- [V3](/objects/396da7ed-3a24-8936-8c33-9e4dcec12fc3) holds negation, ability, and optative or imperative. All three are optional, so a bare verb, and a verb with only -mᴀ, are imperatives.
+- [V12 z tense](/objects/f9120e9b-d211-8a94-ab19-1d8c4141d545) holds negation, ability, z tense, 3pl, the copula and a person, -ken or -ᴅɪr. The tense ending is obligatory.
+- [V1c](/objects/17ffe3d7-4dfb-8748-a867-9cfd51995967) holds negation, ability, past or conditional, k person, the copula and k person again. The first tense and the copula are obligatory.
+
+The endings:
+
+- Negation: -mᴀ (not), -ᴀmᴀ or -yᴀmᴀ (cannot), -mᴀyᴀbil (may not), -ᴀmᴀyᴀbil or -yᴀmᴀyᴀbil (may be unable to).
+- Ability: -ᴀbil or -yᴀbil.
+- Past and conditional: -ᴅɪ, -sᴀ.
+- k person, after past or conditional, also after the copula: -m, -n, -k, -nɪz, -lᴀr.
+- Copula, after a tense: -ᴅɪ or -yᴅɪ (past), -sᴀ or -ysᴀ (conditional), -mɪş or -ymɪş (reported past; only after a z tense). The shapes with y stand after a vowel.
+- In place of a person after a z tense: -ken or -yken (while), -ᴅɪr (surely), -ᴅɪrlᴀr (the same, they).
+- Optative: -ᴀyɪm or -yᴀyɪm (let me), -ᴀlɪm or -yᴀlɪm (let us), -ᴀsɪn and -ᴀsɪnɪz (may you).
+- Imperative: -sɪn (let him), -ɪn or -yɪn and -ɪnɪz or -yɪnɪz (you, more than one), -sɪnlᴀr (let them).
+- z tense: -ɪyor or -yor (present), the aorist, -ᴀcᴀk (future), -mɪş (PRF: perfect, or reported past), -mᴀlɪ (must).
+- Aorist: -r after a vowel, -ᴀr after a stem of one syllable and after a longer stem ending in the stored ed, geç or koy, -ɪr after other stems and after the verbs of the class aorist in I. These endings stand for the verb of a compound: et, geç and koy keep their own aorist in affet, vazgeç and alıkoy.
+- Negative aorist: -mᴀz, or -mᴀ before a first person ending. With cannot it is one ending, -ᴀmᴀz or -yᴀmᴀz, and -ᴀmᴀ or -yᴀmᴀ before a first person ending.
+- z person, after a z tense: -ɪm or -yɪm, -sɪn, -ɪz or -yɪz, -sɪnɪz. The third person plural -lᴀr stands in its own slot.
+
+The shapes with y stand after a vowel. The future ending has ğ before a vowel. The two may forms never end a word, so gelmeyebil and gelemeyebil are refused.
+
+A feature, person set, keeps the two sets of person endings apart. The past and the conditional give the set k, and -m, -n, -k and -nɪz require it. The z persons, -ᴅɪr and -ᴅɪrlᴀr give the set z, so -ᴅɪr never follows a past or a conditional. The past and the conditional also allow the -lᴀr of the third person, through a second feature. A further feature marks the first person z endings, and the short negative shapes require it.
+
+The fused negative endings are one ending each, because the word they make is not negative: what may happen is that something does not happen. Cannot with the aorist is one ending for the same reason.
+
+Before -mɪş and a first person the full negative shapes stand, as entries of their own that require a first person: gelemezmişim, gelmezmişim. After the conditional, the past copula takes a late -lᴀr: seçilseydiler, gelseydiler; the conditional gives the feature after conditional. It is never a second -lᴀr: gelselerdiler is not read.
+
+The negative aorist does not follow the ability ending: gelebilmez is refused, and dönebilmem is only "my being able to turn".
+
+### Voice
+
+A verb takes a causative, then a passive, then the negation and the other endings. Each of the two makes a new verb.
+
+- Passive, [-ɪl, -n or -ɪn](/objects/a4e894d4-06cb-8006-8cad-9389ea8fa097): -n after a vowel in a stem of two or more syllables, -ɪn after l, -ɪl after any other consonant. A stem of one syllable ending in a vowel (de, ye) takes none.
+- Causative, [-ᴅɪr or -t](/objects/453da8c6-315a-81b9-8956-79ba1ac2dc9e): -t after a vowel, l or r in a stem of two or more syllables, else -ᴅɪr. It applies at most twice: öldürmek, öldürttü. A third is refused.
+
+A derived verb takes -ɪr in the aorist: bulunur.
+
+verildi, açıldı, bilinen, toplandı, bildirdi, anlattı, utandırmak, öldürmek, bildirildi, uydurulmuş, öldürüldü, denir.
+
+The order is fixed, so yapıldırdı and yapmayıldı do not parse.
+
+What is refused:
+
+- A causative after [-mᴀ](/objects/0ff844e1-60e0-8d00-8341-5ec71dc367ef), [-ᴀmᴀ](/objects/6c754aa2-584a-8163-b456-fac478e6afc5), [-ᴀbil](/objects/6bd5e3f2-b105-8589-8cb3-0f29a8d17c25), [-mᴀyᴀbil](/objects/f4eaaf9b-0e02-8189-91d0-61d533abffdc), [-ᴀmᴀyᴀbil](/objects/ae504d75-6569-8bc1-b4d3-40a6e1ea57a0) and [the passive](/objects/1736cb50-628e-804a-8b7f-68717e9590ed).
+- A passive after [-mᴀ](/objects/2938d441-f924-8a66-bb16-5a832efd0ace), [-ᴀmᴀ](/objects/91178e35-faa8-8b63-b87f-719325a10a04), [-ᴀbil](/objects/d0ebc8f5-b76e-8316-9a85-338dd9d80e4e), [-mᴀyᴀbil](/objects/42f5b6d9-9e91-8050-b601-81325c384bbc) and [-ᴀmᴀyᴀbil](/objects/3ea64700-0821-8444-8426-4d7c2ad6e454).
+- A second passive on the listed passives [den](/objects/d7704220-409a-87df-8474-9bf0bc5c2960), [denil](/objects/839854e3-bab7-80c7-9064-0e8698e6dda0), [yenil](/objects/5f234cd8-01dc-8e34-8a30-b9b9a51804f6), [çağrıl](/objects/66bbc99b-7718-8ed0-a047-a57bed24bcff), [buyrul](/objects/b9d987c5-5f5c-86c9-88c4-9e88da1208b6) and [konul](/objects/e328d817-70ad-8d6b-9faf-4085be041450).
+- A passive directly on [değ](/objects/e53f892e-1dbc-821e-87b3-668dc947cbe3), [ak](/objects/f76de9d6-11f0-8044-84cc-f4ed9ee37838), [yala](/objects/c0e5dbd3-975d-8afa-aa31-342954746d4c), [gel](/objects/a490cf78-e9c0-83b6-846a-a2d8dab3704a), [ol](/objects/0c1c3034-b975-860b-8f5f-cc133aea4c60), [uyu](/objects/304fcddb-7dcf-8e09-b15f-58501712652e), [kal](/objects/73eb47f2-f11f-8dd7-b3f6-b25fe0a1746a) and [ayrıl](/objects/b1abb134-35e4-84f0-8d37-324ede6ada81). For değ, ak and yala the form would be another common word (değil, akıl, yalan); for gel, ol, uyu, kal and ayrıl it would be gelin, olun, uyun, kalın and ayrılın, which are read as other words. This is a declared gap: forms that may be right Turkish, such as olunur, uyunur, gelindi, kalındı, ayrılındı, değilen and akılan, do not parse. None is in the text; the prohibition is to be lifted if a text needs one.
+- A causative directly on [var](/objects/0d6ff446-46d3-8d1b-9c06-f7dde6811c61), [yara](/objects/bb04a49f-3477-83b5-b669-bb0a846aab03) and [kal](/objects/33f91f67-5f06-83a7-a4da-0fd71a523477). For var and yara it would be another word; for kal it would be kaldır, which the text uses only as the listed verb to lift or remove. Here too forms that may be right Turkish, such as vardıran, do not parse; none is in the text.
+
+A verb with an irregular causative is listed and also takes the regular one, so forms such as battır, kaçtır and kalktır are read, which is probably wrong. No verse has them.
+
+### Examples
+
+geldi, geldim, gelsin, gelme, gelmedi, geleyim, gelelim, geliniz.
+
+gelebildi, gelemedi, gelmeyebildi, gelemeyebildi.
+
+geliyor, gelir, gelecek, gelmiş, gelmeli, gelirler.
+
+gelmez, gelmem, gelmiyor, gelemez.
+
+alır, bakar, gider, eder, gidecek, gitmiş.
+
+gitti, gidelim; etti, edeyim; dedi, diyelim; yiyin, yemedi; yiyor, diyor.
+
+The order is fixed, and only one person set follows each tense: geldime, gelsinim, geldiyim and geliyork do not parse.
+
+geliyordu, gelirse, geldiyse, gelmişti, gelirken, geliyorlardı, olsaydı, yapardı.
+
+### Exceptions
+
+A person followed by -ᴅɪr does not parse (gelmişsinizdir, geliyorsunuzdur); the frozen reference grammar refuses it too, and the text has none. Participles, verbal nouns and converbs are in, in the section Participles, verbal nouns and converbs.
+
+The environment after ed is a real pattern, because a stored d marks a t that softens, which among longer verbs only the compounds with et have. The environments after geç and koy each name one root. A later verb of two or more syllables ending in ed, geç or koy that takes -ɪr would be read wrongly; the extract has none. şükredir, emredir, sabredir and hükmedir are read, but only as the noun with a dative and -ᴅɪr.
+
+Some verb forms also read as words of another class: için is also iç with -ɪn, yedi is both a number and ye with -ᴅɪ, yer is both a noun and the aorist of ye, and eğer is both a conjunction and the aorist of eğ.
+
+### Decisions
+
+The four templates are those of the frozen reference grammar. The person sets are a feature, because one slot would let a k person follow a later tense. The verbs that take -ɪr after one syllable are a listed class, because their sounds do not set them apart.
+
+değ "touch" and güvenil- do not take -ᴅɪr after the aorist, "cannot" does not form an order to "you (pl)", taş "to overflow" has no causative in -ᴅɪr (it is taşır-) and kat "to add" no passive order. Refused: [değ "touch", aorist, then -DIr](/objects/a2a94d0b-d7fa-876b-aabd-681567393c38); [güven, passive, aorist, then -DIr](/objects/b238e615-dff1-8d8c-bbb3-58ee2cdcf3d1); [cannot, then an order to "you (pl)"](/objects/c7f50098-7cc2-8f1d-a7df-af63ba8b7222); [cannot, then an order to "you (pl)"](/objects/bfbccbff-b6ea-8c50-bc68-db562f73aabc); [taş "overflow", then -DIr](/objects/6bbf316e-11bc-8c78-86f5-cc171b10af05); [kat, passive, an order to "you (pl)"](/objects/23d06532-e618-8531-863d-d2bca54873a2).
+
+Intransitive and already-passive verbs checked in tur-s34-rules, tur-s36-heldout and tur-s37-polish: yıkıl, dal, dol and yüksel refuse the passive directly (adjacent-to-right, sparing doldurul\* and yükseltil\* causatives); yan ("to burn") refuses passive followed by any 1SG/2SG/1PL/2PL or IMP2PL ending (somewhere-to-left, sparing impersonal yanılır and fixing yanılıyorsunuz). kız is not prohibited, sparing grammatical impersonal kızılır and kızılmaz (open BI-86 debt alongside the 227 -mIş predicate words). Refused: [yıkıl, passive](/objects/7e2fd3ca-7f97-88e7-9aed-829cecc9f1ea); [dal, passive](/objects/914a177c-c6f7-8797-8473-c8f1c88ff788); [dol, passive](/objects/2a229d88-d60f-828f-a7d3-7a07ac729bdd); [yüksel, passive](/objects/5acdafa3-cf04-806a-b602-ff07ce009ba1); [katla, passive](/objects/30b35265-79c5-880d-8a47-98bf2970f8a9); [defol, passive](/objects/bc9fdc86-359f-8d85-b9a0-ab99bbf5f91e); [kaybol, passive](/objects/b4f0db36-558b-8948-8ac3-12f8988bbcfd); [kuru, passive](/objects/8d96ed53-766c-86a3-8f54-47e5941234e8); [yıl, passive](/objects/708f5b7a-e2ec-852b-91c8-d03d30cef09e); [yan, passive, 1SG (z)](/objects/24084565-6082-8c4a-8163-000c0e91d50d); [yan, passive, 2SG (z)](/objects/aa828968-d27a-8ffb-9de7-cf52997aa9b5); [yan, passive, 1PL (z)](/objects/6e1934e9-eb6f-8dac-bfb5-c4faf94a7cf2); [yan, passive, 2PL (z)](/objects/3baaae39-d86d-8d68-8914-77c7abd4ad86); [yan, passive, 1SG (k)](/objects/91d9e101-6bc5-8522-ac45-050fc0dfdd02); [yan, passive, 2SG (k)](/objects/6bcadfb4-c324-8055-9604-783d2c55b706); [yan, passive, 1PL (k)](/objects/5df7df93-6f8f-8651-9090-eb96c1cadf86); [yan, passive, 2PL (k)](/objects/b99a9e03-3aa9-84ac-82af-ea1730f6b2ca); [yan, passive, IMP2PL (-ɪn)](/objects/533901ef-ead4-8fe7-a87d-ca6575894a47); [yan, passive, IMP2PL (-ɪnɪz)](/objects/6fbbc1ff-00e6-8798-83a9-6cad2a553f76).
+
+### Open questions
+
+The shapes with -ɪnɪz are read (geliniz). In the text only içiniz and görüşünüz are read with one.
+
+A word such as gelecek or gelmiş reads twice, as a tense and as a participle. tapınma reads as "do not" with tapın and as a verbal noun, and yiyecek as the future of ye and as a participle, which the text uses for food. vardı and varsa read twice, as the verb var and as the word var (there is).
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-8"
+guid: 01a2a40d-b746-af37-9847-04fe4e8a5dc1
+parent: ""
+position: 7
+---
+
+::: {field=title}
+Participles, verbal nouns and converbs
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+A verb stem, after an optional negation and ability ending, can take one ending that makes it a noun or an adverb. [V4 before derivation](/objects/2e29f872-eea8-8853-b44e-aec06b76d355) holds the slots negation and ability; a word cannot end there, so an ending of this section must follow.
+
+Participles and verbal nouns make a noun. It then takes the endings of the section Noun endings: plural, possessive, case, the predicate and the copula.
+
+- Participles: [-ᴀn or -yᴀn](/objects/34f194c7-6c63-8a69-8385-a01b3f9e95d8) (who does), [-ᴅɪk or -ᴅɪğ](/objects/3f9047e7-d2ec-8d3e-ad14-e251ebb8cc63) (that does or did), [-ᴀcᴀk](/objects/9be826a2-39f1-8180-bd78-2e4b4302c41e) (that will; also -yᴀcᴀk, and ğ before a vowel), [-mɪş](/objects/70ce1cab-be9c-8f7f-8106-649cb6b88fe3) (that has).
+- Verbal nouns: [-mᴀ](/objects/1161d2a6-6aa5-866f-8ec4-db8718a5630f) and [-mᴀk](/objects/f1b37df9-d5c6-80b2-9200-6c69b6bbffbc) (to do). -mᴀk stands only at the end of a word or [before a consonant](/objects/2e02aaa9-9950-8924-a673-f9a4c818ab93).
+
+After a positive verb, -ᴅɪk stands with a possessive ending: olduğu, gördüğüm, verdiğin, yaptıklarım. Without one it is refused, alone or with a plural or a case: gördük is only "we saw", and yaptıklar, olduğa and olduğuz do not parse. After the negation it may stand without one, as a noun or an adjective: beklenmedik, görülmedik, görülmedikler. Even there the accusative, genitive, dative, "I am" and "we are" do not stand directly after it (olmadığa is refused); after the plural the dative reads (görülmediklere).
+
+-mᴀk takes no plural and no possessive directly after it: ekmekleri is read from the noun ekmek. After another ending they are free: olmaklığımız, yapmaktakiler.
+
+The verbal noun -mᴀ does not stand directly before ["I am"](/objects/8213d915-4334-83ff-9bac-652084a8a8db), ["you are"](/objects/b8e957d1-3614-82ab-b094-a69e60e43a60), ["we are"](/objects/f4253b7e-5d95-852a-a894-f5ebbec957c9) or ["you are" (more than one)](/objects/12ec8669-2696-881f-bf96-f72f2808a9e7): bilmesin is only "let him not know". A case or a possessive may stand between.
+
+Converbs make an adverb, which takes no ending.
+
+- [-ɪp or -yɪp](/objects/21e05384-baf2-8f51-ae4c-1c696ce0a8ed) (and), [-ᴀ or -yᴀ](/objects/0745b634-f40a-8b05-ab2d-72a07282c563) (doing), [-ɪncᴀ or -yɪncᴀ](/objects/1fc66b3c-df08-8341-830c-a10b88a4eb9a) (when), [-ɪncᴀyᴀ or -yɪncᴀyᴀ](/objects/67400b08-1a0f-8ba5-8463-28cf6babafd3) (until), [-ᴀrᴀk or -yᴀrᴀk](/objects/d3194542-ec0a-8201-8c09-e78cc9532658) (by doing).
+- [-mᴀdᴀn](/objects/ff789b8f-7d02-8eb9-9526-02879dc1990f) (without), [-ᴀmᴀdᴀn or -yᴀmᴀdᴀn](/objects/4e9dc0c3-b10d-86cb-942c-a6fa93bbbd8e) (without being able to).
+- [-ᴅɪktᴀn](/objects/6a6a7372-0fac-8e2a-aca5-a9aae9b420d5) (after), [-ᴅɪkᶜᴀ](/objects/c116a2ed-db25-87d2-8c2c-7849a58a3f9b) (as long as), [-ᴀlɪ or -yᴀlɪ](/objects/1afc5012-ac4b-8298-b790-5cdf1018e2a9) (since).
+
+The shapes with y stand after a vowel.
+
+### Examples
+
+gelen, geldiği, gelecek, geleceğini, gelmiş, gelme, gelmek, gelmemek, gelebilecek.
+
+gelip, gelince, gelerek, gelmeden, geldikten, geldikçe, okuyan, olarak.
+
+A missing y and a missing ğ are refused: okuan and geldikim do not parse, and -mᴀk does not stand before a vowel: gelmeke does not parse.
+
+### Exceptions
+
+The environments of the shape -ᴅɪk allow it before -lᴀ and a high vowel (yaptıkları), and after the negation; prohibitions refuse directly after -ᴅɪk [the accusative](/objects/626eaf65-2901-82bd-bb2d-e287a9361aa7), [the genitive](/objects/020cefd5-4ea8-8853-a80e-a9f756fd998c), [the dative](/objects/23d17941-f5cd-8edf-8e33-bb2586739411), ["I am"](/objects/d756771d-1a50-8c52-80e9-0511ba3d475e), ["we are"](/objects/10f7f11f-71a9-86f7-b19a-1dbf97e026b7), and after its plural [the accusative](/objects/e8e7a366-94e0-83b5-ac10-75e3896a28d1), [the genitive](/objects/90593173-6c42-8ff3-bd5b-8a9554f1d76f), ["I am"](/objects/c865a227-d974-875f-bfbd-2c30f43a510c), ["we are"](/objects/71211904-e167-86cd-8b21-e7f644f3a95e). After -mᴀk they refuse [the plural](/objects/5451d1a3-c777-8875-b10c-d6b9f17b8cc0) and [their (-lᴀrɪ)](/objects/18487171-9b26-8bea-87d3-c414103384c7). [The ablative does not stand directly after -ᴅɪk](/objects/cfee8b8f-ddf9-8798-8af5-ac4538540d04): -ᴅɪktᴀn is one ending.
+
+A passive or causative verb takes these endings as any verb does: bilinen, tanınan. A converb takes no further ending, so gelipti does not parse.
+
+### Decisions
+
+Each ending changes the word class, so it is a derivation and not a slot: the noun templates then apply without a copy. Negation and ability stand in a template of their own, which is not final, so that one of these endings can follow them; the finite verb templates are final. A participle in -ᴀcᴀk is not read directly before a predicate ending, also with -lᴀr between: there the finite ending FUT says the same. The participle stays before a noun, and with the plural, a possessive or a case. The participle in -mɪş keeps its second reading beside the finite ending PRF: a rule that keeps states (kapatılmıştı) and refuses plain actions (vermişti) is not found.
+
+The participle in -ᴀcᴀk is not the predicate; -ᴀcᴀk takes no accusative alone and -mɪş no "my"; after a verbal noun with "your" comes no person, and -ᴀn with a possessive takes no -ᶜᴀ. Refused: [-AcAk participle, then "I am"](/objects/d0fa2f14-be96-867d-9b84-ce4fd3564507); [-AcAk participle, then "you are"](/objects/2e1a3cfa-58a5-82e6-ba21-bce0b7cd21c8); [-AcAk participle, then "we are"](/objects/36353dd1-af7f-805a-a580-c7b70df3e483); [-AcAk participle, then "you are (pl)"](/objects/4311e61c-675b-8a83-9065-6458e696546e); [-AcAk participle, then "while"](/objects/93dd080b-62c8-88ca-bdca-e1169dd29e6f); [-AcAk participle, then "-DIr"](/objects/36a305b3-d01c-88b7-99cb-04a75c3f97b6); [-AcAk participle, then "-DIrlar"](/objects/a232ac50-69e2-84fc-8212-d67a4382a3dc); [-AcAk participle, then "was"](/objects/4c8c0e38-dc35-8166-95d2-e6fdf2bc2cc5); [-AcAk participle, then "if"](/objects/b4c8c1eb-42b2-897d-a662-24f8045fbfe8); [-AcAk participle, then "reportedly"](/objects/4726a432-617e-8193-b936-ca4d21534591); [-AcAk participle, plural, then "while"](/objects/7d885614-fc8b-89ba-814f-12e30c177937); [-AcAk participle, plural, then "-DIr"](/objects/3c35f7d7-5f0d-82ae-bfd2-4844c9dfa5f9); [-AcAk participle, plural, then "-DIrlar"](/objects/781ffdcf-f0db-81a2-8deb-7e53690afe7a); [-AcAk participle, plural, then "was"](/objects/5322febc-9e96-8e2d-b651-316c55234b18); [-AcAk participle, plural, then "if"](/objects/df505500-df9b-8b3c-8013-05cebdeda1af); [-AcAk participle, plural, then "reportedly"](/objects/1cf056cf-4146-8caf-a6b2-9a8e5a6e111e); [-AcAk participle with the accusative alone](/objects/3b79134b-ee37-8317-8c93-7dd0354e19ee); [-mIş participle with "my"](/objects/e7dd8d53-cfa5-86a8-93ab-f7f4c26ff458); [verbal noun -mA, "your", then "I am"](/objects/758e2fa8-85a6-8abc-baa9-7f69a9fa96aa); [verbal noun -mA, "your", then "you are"](/objects/d63922d3-b9b8-84dd-9275-0d4432485bc0); [verbal noun -mA, "your", then "we are"](/objects/fd0812a7-d314-8440-a18d-0317866ce8cc); [verbal noun -mA, "your", then "you are (pl)"](/objects/426318ba-6bb9-8977-8ad1-5c5385515e53); [-An, "your", -cA](/objects/c7deb5aa-7738-8989-867e-8356b59523b7); [-An, "his", -cA](/objects/a633951b-e8ed-8b4f-9a32-ed3b227fb621).
+
+### Open questions
+
+Many words now read more than once: as a tense and as a participle, or as a stem of its own and as a verb with an ending, for example olan, ekmek and yaşama. Which of these a sentence means is not decided by the grammar. After a positive verb -ᴅɪk takes no -lɪk or -lɪ either, so bildiklik does not parse; an environment for it added 14% parser work and the text has none. The converb in -ᴅɪk with the locative (alındıkta, "when it is taken") is old and is refused; the text has none. tanıdık, bildik, alışıldık and bilindik are listed as words of their own, so bildiği also reads as "his acquaintance". Some negative imperatives as a verbal noun with your (olmasın); for these no sentence was found.
+:::
