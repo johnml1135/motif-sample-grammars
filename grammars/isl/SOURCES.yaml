@@ -1,0 +1,49 @@
+language:
+  code: isl
+  name: Icelandic
+outgoing_licence: CC-BY-SA-4.0
+sources:
+  - name: Kaikki English Wiktionary Icelandic extract (kaikki.org/dictionary/Icelandic/, enwiktionary 2026-10-01 dump, extracted 2026-10-30; dual CC BY-SA 4.0 / GFDL, CC BY-SA 4.0 elected; cite Tatu Ylonen, LREC 2022)
+    url: https://kaikki.org/dictionary/Icelandic/
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: 2,852 lexical entries (lemma, part of speech, gloss, inflectional patterns), each tagged kaikki@2026-10-01 CC-BY-SA-4.0 in its Bibliography
+  - name: Kaikki French Wiktionary Icelandic extract (fr-islandais, 2026-12-01 dump; dual CC BY-SA 4.0 / GFDL, CC BY-SA 4.0 elected)
+    url: https://kaikki.org/dictionary/Icelandic/
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: 3 supplementary proper-name lexical entries and declension patterns, each tagged fr-wiktionary@2026-12-01 CC-BY-SA-4.0 in its Bibliography
+  - name: Icelandic New Testament and Psalms (eBible isl, 1979, 1995; original work by Biblica, Inc., www.biblica.com and open.bible; the Biblica trademark is not used; no full Scripture text copied)
+    url: https://ebible.org/isl/copyright.htm
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: 279 lexical entries (Biblical proper-name forms and corpus-attested stems, tagged eBible-isl@2026-12-07 CC-BY-SA-4.0 in their Bibliography) and corpus word frequencies used to choose lemmas and test coverage (no full Scripture text copied)
+  - name: Lane-authored entries, rules, glosses, and Grammar Guide prose (Motif isl lane)
+    url: https://github.com/johnml1135/motif-sample-grammars
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: 312 untagged lexical/affix entries, morphological templates, phonological/ad hoc rules, glosses, and 16 Grammar Guide sections; released by the lane under the outgoing licence
+  - name: World English Bible (eBible engwebp), aligned parallel verses used for gloss and sense verification
+    url: https://ebible.org/engwebp/copyright.htm
+    licence: LicenseRef-PublicDomain
+    use: consulted
+  - name: OPUS Tatoeba (en-is, v2026-07-08), parallel reference sentences
+    url: https://object.pouta.csc.fi/OPUS-Tatoeba/v2026-07-08/moses/en-is.txt.zip
+    licence: CC-BY-2.0
+    use: consulted
+  - name: NTREX-128 (Microsoft Translator, newstest2019-ref.isl), parallel reference sentences
+    url: https://github.com/MicrosoftTranslator/NTREX
+    licence: CC-BY-SA-4.0
+    use: consulted
+  - name: Wikipedia and Wiktionary grammar reference pages (Icelandic grammar, Icelandic orthography, Template:is-ndecl/documentation, Template:is-adecl/documentation, Hljóðvarp, Hljóðskipti, Miðmynd)
+    url: https://en.wikipedia.org/wiki/Icelandic_grammar
+    licence: CC-BY-SA-4.0
+    use: consulted
+  - name: Database of Icelandic Morphology (Beygingarlýsing íslensks nútímamáls, BÍN), Árni Magnússon Institute for Icelandic Studies, ed. Kristín Bjarnadóttir (private verification only; nothing copied)
+    url: https://bin.arnastofnun.is
+    licence: LicenseRef-Restricted
+    use: consulted
+  - name: Universal Dependencies Icelandic treebanks (UD_Icelandic-Modern, UD_Icelandic-GC, UD_Icelandic-IcePaHC), held-out evaluation only
+    url: https://github.com/UniversalDependencies/UD_Icelandic-Modern
+    licence: CC-BY-SA-4.0
+    use: consulted
