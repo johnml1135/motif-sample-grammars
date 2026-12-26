@@ -187,8 +187,16 @@ const SAFE_ATTRS = new Set([
   'height',
 ]);
 
+function decodeBasicEntities(s) {
+  return s
+    .replace(/&#x([0-9a-f]+);?/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);?/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
+    .replace(/&colon;/gi, ':')
+    .replace(/&tab;|&newline;/gi, '');
+}
+
 function isSafeHref(href) {
-  const trimmed = href.trim();
+  const trimmed = decodeBasicEntities(href).replace(/[\u0000-\u0020]+/g, '').trim();
   if (!trimmed) return true;
   if (trimmed.startsWith('#') || trimmed.startsWith('./') || trimmed.startsWith('../')) return true;
   if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true;
@@ -224,11 +232,12 @@ export function postProcessRecordHtml(html, recordPrefix, referencedGuids) {
         return `${attr}="${hash}${kind}-${recordPrefix}-${rest}"`;
       },
     );
-    // Also handle colon-style markdown-it-footnote IDs (`fn1`, `fnref1`)
+    // Also handle colon-style markdown-it-footnote IDs (`fn1`, `fnref1`) and section id="footnotes"
     out = out.replace(
       /\b(id|href)="(#?)(fnref|fn)(\d+)"/g,
       (_m, attr, hash, kind, num) => `${attr}="${hash}${kind}-${recordPrefix}-${num}"`,
     );
+    out = out.replace(/\bid="footnotes"/g, `id="footnotes-${recordPrefix}"`);
   }
 
   // Attribute allow-list sanitizer on opening HTML tags
@@ -245,9 +254,9 @@ export function postProcessRecordHtml(html, recordPrefix, referencedGuids) {
       if (name.startsWith('on') || name.startsWith('data-on')) continue; // strip event handlers (including markdown-it-fwmd data-on* prefixed ones)
       if (name === 'style' || name === 'data-style') continue; // strip author-injected inline styles
       if (name === 'url' || name === 'data-url') continue; // strip silfw:// desktop links
-      if (name === 'href') {
+      if (name === 'href' || name === 'src') {
         if (!isSafeHref(val)) continue;
-        cleaned.push(`href="${val}"`);
+        cleaned.push(`${name}="${val}"`);
         continue;
       }
       if (name === 'class') {

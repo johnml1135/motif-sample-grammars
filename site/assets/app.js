@@ -812,6 +812,18 @@ function replaceOccurrenceInScratchpad(start, end, replacement) {
   scheduleScratchpadRun(true);
 }
 
+function formatForeignLetters(list) {
+  if (!Array.isArray(list) || !list.length) return '';
+  return list
+    .map((x) => (typeof x === 'string' ? x : x?.letter ? `${x.letter}${x.script ? ` (${x.script})` : ''}` : ''))
+    .filter(Boolean)
+    .join(', ');
+}
+
+function isFlaggedSpellStatus(status) {
+  return status === 'misspelled' || status === 'wrong-script' || status === 'incomplete';
+}
+
 function wordClassForStatus(status) {
   if (status === 'misspelled') return 'sp-word sp-word-misspelled';
   if (status === 'wrong-script') return 'sp-word sp-word-wrong-script';
@@ -830,16 +842,19 @@ function renderSpellCheckPreview(text) {
     const r = spResults[idx] || { status: 'accepted' };
     const status = r.status || 'accepted';
     const sel = idx === spSelectedIdx ? ' sp-word-selected' : '';
+    const foreignText = formatForeignLetters(r.foreignLetters);
     const titleAttr =
       status === 'incomplete'
         ? ` title="Incomplete check${r.limits ? ` (${esc(JSON.stringify(r.limits))})` : ''}"`
         : status === 'wrong-script'
-          ? ` title="Unexpected script characters${r.foreignLetters ? `: ${esc(r.foreignLetters.join(', '))}` : ''}"`
-          : status === 'misspelled'
-            ? ` title="Click for spelling suggestions"`
-            : '';
-    if (status === 'accepted') {
-      html += `<span class="${wordClassForStatus(status)}${sel}">${esc(text.slice(start, end))}</span>`;
+          ? ` title="Unexpected script characters${foreignText ? `: ${esc(foreignText)}` : ''}"`
+          : status === 'other-script'
+            ? ` title="Other script${foreignText ? `: ${esc(foreignText)}` : ''}"`
+            : status === 'misspelled'
+              ? ` title="Click for spelling suggestions"`
+              : '';
+    if (!isFlaggedSpellStatus(status)) {
+      html += `<span class="${wordClassForStatus(status)}${sel}"${titleAttr}>${esc(text.slice(start, end))}</span>`;
     } else {
       html += `<span class="${wordClassForStatus(status)}${sel}" data-sp-idx="${idx}" role="button" tabindex="0"${titleAttr}>${esc(text.slice(start, end))}</span>`;
     }
@@ -878,9 +893,10 @@ function openSuggestPopover(idx) {
     ? `<div style="margin-bottom:0.45rem;font-size:0.86rem">Script fix: <button type="button" class="sp-sugg-chip" data-replace="${esc(fixWord)}">${esc(fixWord)}</button></div>`
     : '';
 
+  const foreignText = formatForeignLetters(r.foreignLetters);
   const infoHtml =
-    r.status === 'wrong-script' && r.foreignLetters?.length
-      ? `<div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.4rem">Foreign letters: ${esc(r.foreignLetters.join(', '))}</div>`
+    r.status === 'wrong-script' && foreignText
+      ? `<div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.4rem">Foreign letters: ${esc(foreignText)}</div>`
       : r.status === 'incomplete'
         ? `<div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.4rem">Parser reached a limit before completing this word.</div>`
         : '';
@@ -914,6 +930,10 @@ function renderSuggestPopoverResult(msg) {
   if (!w) return;
   if (msg.error) {
     area.innerHTML = `<span>Could not fetch suggestions: ${esc(msg.error)}</span>`;
+    return;
+  }
+  if (msg.response?.type === 'error') {
+    area.innerHTML = `<span>${esc(msg.response.message || 'Could not fetch suggestions.')}</span>`;
     return;
   }
   const suggs = msg.response?.results?.[0]?.suggestions || [];
@@ -954,6 +974,7 @@ async function handleScratchpadCheckResult(msg) {
   const parts = [`${spWords.length} word${spWords.length === 1 ? '' : 's'}`, `${counts.accepted} accepted`];
   if (counts.misspelled) parts.push(`${counts.misspelled} misspelled`);
   if (counts['wrong-script']) parts.push(`${counts['wrong-script']} wrong script`);
+  if (counts['other-script']) parts.push(`${counts['other-script']} other script`);
   if (counts.incomplete) parts.push(`${counts.incomplete} incomplete`);
   if (Number.isFinite(msg.elapsedMs)) parts.push(`${msg.elapsedMs} ms`);
   if (spStatusBar) spStatusBar.textContent = parts.join(' · ');

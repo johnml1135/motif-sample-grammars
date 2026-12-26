@@ -78,7 +78,7 @@ jobs:
 
       - name: Install site dependencies
         working-directory: site
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Build static site
         working-directory: site
