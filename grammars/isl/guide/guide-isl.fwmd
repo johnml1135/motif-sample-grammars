@@ -477,6 +477,8 @@ Six verb and adjective classes have no word yet. They are there because some end
 - [V weak i past ᴛ](/objects/82f22618-b044-8de6-9b3c-a1aebe64289f){tool=posEdit}: a smaller group inside V weak i.
 - [V weak i supine ath](/objects/09f4a897-4d9f-877e-bc39-eddd8cf23560){tool=posEdit}
 - [V weak ur](/objects/a523f322-9cc7-86f8-8377-6db6bdc6b7d6){tool=posEdit}
+
+All gaps listed above for the initial twelve test words have since been closed across Stages 3–6 (`BI-14` through `BI-79`): full noun, adjective, comparative, verb, participle, small-word, and compounding rules are live (`4,786` lexical entries; `99.04%` parsed / `99.23%` accounted-for on the frozen builder NT corpus), with `isl-bi-79-gold` (`274` words) and `isl-bi-79-neg` (`82` non-words) extending the regression suite.
 :::
 
 ---
@@ -530,6 +532,7 @@ This part lists the names of the word classes, slots, inflection classes and sou
 - A -ur (class)
 - A assimilating r (class)
 - A bare nom (class)
+- A indeclinable (class)
 - A smart (class)
 - Q -ur (class)
 - Q -inn (class)
@@ -664,10 +667,13 @@ This part lists the names of the word classes, slots, inflection classes and sou
 - F-ar-ir -u (class)
 - N indeclinable (class)
 - F-ar-sg bare (class)
+- M-ar-ur (class)
+- M-a-ir weak (class)
 - 2 (gloss)
 - 3 (gloss)
 - inf (gloss)
 - ptcp (gloss)
+- no (gloss)
 :::
 
 ---
@@ -760,6 +766,8 @@ A noun's inflection class says which shape of each ending it takes.
 | [F-ar-ir -u](/objects/d439e5ff-c551-879a-abee-ea99301a265b){tool=posEdit} | Feminines with genitive -ar and plural -ir that may take -u in the accusative and dative singular. | jörð |
 | [N indeclinable](/objects/45cda511-6ed5-85a3-9b09-bd762b6153fb){tool=posEdit} | Singular proper names that take no case ending (zero ending in all four singular cases; paired with definite:none and number:sg). | Jerúsalem |
 | [F-ar-sg bare](/objects/f30b9c54-f708-81a8-b7ce-02c6892716cf){tool=posEdit} | Singular foreign feminine names with zero endings in nominative, accusative and dative (avoiding u-umlaut) and genitive -ar. | Jórdan |
+| [M-ar-ur](/objects/486efd70-25a0-862a-afdf-e50e3378e3ab){tool=posEdit} | Masculines with genitive -ar and umlauted plural -ur (reusing F-ar-ur plural endings with dat-i-second for DAT.SG). | fótur |
+| [M-a-ir weak](/objects/8608af32-9825-843b-b627-bf9d06885c03){tool=posEdit} | Weak masculines in -i with plural -ir and palatalized -j before a and u-consonant. | Grikki |
 
 Some endings go only with nouns that carry a mark. The mark is an exception feature on the noun. Each mark picks one of the less common endings.
 
@@ -811,6 +819,8 @@ Each row gives the nominative, accusative, dative and genitive. A dash means the
 | M-ar-ar | matur, mat, mat, matar | matar, mata, mötum, mata | maturinn, matinn, matnum, matarins | matarnir, matana, mötunum, matanna |
 | M-ar-bare | Jóhannes, Jóhannes, Jóhannesi, Jóhannesar | -, -, -, - | -, -, -, - | -, -, -, - |
 | M-ar-ir u-stem | vörður, vörð, verði, varðar | verðir, verði, vörðum, varða | vörðurinn, vörðinn, verðinum, varðarins | verðirnir, verðina, vörðunum, varðanna |
+| M-ar-ur | fótur, fót, fæti, fótar | fætur, fætur, fótum, fóta | fóturinn, fótinn, fætinum, fótarins | fæturnir, fæturna, fótunum, fótanna |
+| M-a-ir weak | Grikki, Grikkja, Grikkja, Grikkja | Grikkir, Grikki, Grikkjum, Grikkja | Grikkinn, Grikkjann, Grikkjanum, Grikkjans | Grikkirnir, Grikkina, Grikkjunum, Grikkjanna |
 | M-jar-ir gen ar | réttur, rétt, rétti, réttar | réttir, rétti, réttum, rétta | rétturinn, réttinn, réttinum, réttarins | réttirnir, réttina, réttunum, réttanna |
 | M-jar-ir gen s | styrkur, styrk, styrk, styrks | styrkir, styrki, styrkjum, styrkja | styrkurinn, styrkinn, styrknum, styrksins | styrkirnir, styrkina, styrkjunum, styrkjanna |
 | M-jar-ir gen s or ar | liður, lið, lið or liði, liðar or liðs | liðir, liði, liðum, liða | liðurinn, liðinn, liðnum, liðarins or liðsins | liðirnir, liðina, liðunum, liðanna |
@@ -845,6 +855,8 @@ Names are nouns in the same classes, written with their capital, such as Páll 
 Most names are marked with both definite:none and number:sg, so neither articles nor plural endings (including class-unrestricted dative plural -um) attach. *Satan* carries `dat-bare` alongside `dat-i-bare` and `proper-gen-compound` (matching *Jakob*, *Natan* and *Ísak*), so both *Satani* and bare dative *Satan* are read. Indeclinable names use N indeclinable (with Jesús adding nomsg stem Jesús beside main stem Jesú), and non-umlauting foreign feminines with genitive -ar use F-ar-sg bare. A few names of peoples (such as Rómverji and Samverji) and places keep the plural and article.
 
 In BI-73, 47 common nouns (including `kaup` as `compound-bare`, `eigingirni` and `miskunnsemi` in `F-i sg` keeping final `-i`, and `forstöðumann` and `afbrotamann` in `M-s-bare maður` with `nomsg` `...mað` and `second` `...menn`) and 67 proper names (47 `N indeclinable`, 11 `M-s-ar nom bare` with `number:sg`, `definite:none`, and `proper-gen-compound`, 2 `M-ar-bare`, and 7 `F-u-ur gen -a` with trailing `-a` stripped on the stem: `Priskill`, `Rebekk`, `Kóloss`, `Laódíke`, `Mýsí`, `Smýrn`, `Akke`) are added.
+
+In BI-79 (Stage 6->7 unseal super-slice), `GEN.PL -a` carries `second:no` so `second`-stem nouns (`önd`, `bók`, `hönd`, `fótur`, `maður`, `sonur`, etc.) take genitive plural `-a` only on their primary stem (blocking `*enda` from `önd`), and `M-ar-ur` (`fótur`) and `M-a-ir weak` (`Grikki`) are added alongside 132 unsealed/audit nouns (`Kristur`, `Pétur`, `Grikkland`, `sonur`, `lærisveinn`, `hjarta`, `móðir`, `land`, `hirðir`, etc.).
 :::
 
 ---
@@ -890,6 +902,8 @@ The derivational suffix `-leg` (`adjective -> adjective`, output class `A -ur`) 
 Known limits and held items: `margur` positive weak M/F singular (`*margi`, 0 tokens) is left as debt in `status/isl.black-debt.md` rather than splitting `WK.SG a` and `WK u`. `skammur` (paired with adverb `skammt`) and `lítill`'s comparative stem `min-` are now live; `langur` is now live (`comparative form: r`, `superlative form: st`, `degree stem` `leng`, keeping `*langum`, `*langari`, and `*langastur` blocked). `umskorinn` and `hreinskilinn` use the two-alternate `A -inn -ill` pattern (matching `ákveðin`); `raunverulegur` and `einkennilegur` use `comparative form: r`, `superlative form: ast`; `liðlangur` is added with no degrees.
 
 In BI-73, 13 adjectives are added: 7 `A -ur` (`syndug`, `mikilvæg`, `dýrmæt`, `ásett` with `none`/`none`, `náðug`, `heiðvirð`, `kleif`), `sanngjarn` in `A bare nom` (`ar`/`ast`), and 5 `A -inn -ill` (`tilbúin`, `óhlýðin`, `óttablandin`, `gagntekin` with `ar`/`ast`, and `fyrirheitin` with `none`/`none`), each carrying the two `PhoneEnv` alternates (`before ð`, `before n n`; and `before i`, `before final u`, `before u and a consonant but r`, `before a`). `N -> A -leg` remains deferred because it doubles 59 already-parsed types for 8 unread types.
+
+In BI-79, [A indeclinable](/objects/72c9d3f3-2d71-889a-bdff-082e1b2fba32){tool=posEdit} is added for indeclinable adjectives (`fullvaxta`, `vanmegna`, `niðrandi`, `óhuggandi`, `ótal`, `örmagna`), taking a bare `∅` `INDECL` suffix in the required `adjective ending` slot. `almáttugur` also gains `almáttk` (`before i`) for weak nominative singular `almáttki` while preserving `almáttuga`.
 :::
 
 ---
