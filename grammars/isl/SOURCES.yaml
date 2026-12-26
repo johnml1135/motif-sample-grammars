@@ -18,11 +18,15 @@ sources:
     licence: CC-BY-SA-4.0
     use: copied
     copied: 279 lexical entries (Biblical proper-name forms and corpus-attested stems, tagged eBible-isl@2026-12-07 CC-BY-SA-4.0 in their Bibliography) and corpus word frequencies used to choose lemmas and test coverage (no full Scripture text copied)
-  - name: Lane-authored entries, rules, glosses, and Grammar Guide prose (Motif isl lane)
+  - name: Lane-authored entries, rules, glosses, and Grammar Guide prose (Motif isl lane; includes 387 modern News + Wikipedia lemmas and 735 Stage-6 NT lemmas whose English definitions were verified against Kaikki CC BY-SA 4.0)
     url: https://github.com/johnml1135/motif-sample-grammars
     licence: CC-BY-SA-4.0
     use: copied
-    copied: 312 untagged lexical/affix entries, morphological templates, phonological/ad hoc rules, glosses, and 16 Grammar Guide sections; released by the lane under the outgoing licence
+    copied: 1,434 untagged lexical/affix entries (including 387 modern News/Wikipedia lemmas and 735 Stage-6 NT lemmas), morphological templates, phonological/ad hoc rules, glosses, and 16 Grammar Guide sections; released by the lane under the outgoing licence
+  - name: OPUS Wikimedia (en-is, v20230407), parallel Wikipedia reference sentences used for modern general-vocabulary coverage and verification
+    url: https://opus.nlpl.eu/wikimedia/en&is/v20230407/wikimedia
+    licence: CC-BY-SA-4.0
+    use: consulted
   - name: World English Bible (eBible engwebp), aligned parallel verses used for gloss and sense verification
     url: https://ebible.org/engwebp/copyright.htm
     licence: LicenseRef-PublicDomain
