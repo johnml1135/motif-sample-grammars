@@ -1,0 +1,1127 @@
+---
+fwmd: 1
+record: "/lists/GDR/GDR-14"
+guid: 01a2a544-df57-6032-0045-0706e8237471
+parent: ""
+position: 1
+---
+
+::: {field=title}
+Sounds and spelling
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+This part says how Cebuano sounds are spelled and which sound rules the grammar applies. Each rule has its name, what it does, its source and its test result.
+
+A *sound rule* changes the sounds of a word after its pieces are put together.
+
+This part documents all 38 phonological rules in the grammar across its subsections (GDR-1, GDR-3, and GDR-15 through GDR-22). For the inventory of word classes, slots, phonemes, and glosses see **Frame**; for templates and inflection classes see **Word classes and templates**; for reduplication and circumfix processes see **Affix processes and productive derivations**; and for productive restrictions see **Exception features and stem classes**. A *root* is the basic word, and a *suffix* or *prefix* is added after or before it.
+
+### Sources
+
+The main source is John U. Wolff, *A Dictionary of Cebuano Visayan* (1972), Project Gutenberg ebook 40074, https://www.gutenberg.org/ebooks/40074. "Introduction 5.12" means section 5.12 of its introduction. The text used has no page numbers, so "line 690" means line 690 of the plain text of ebook 40074.
+
+"Our own analysis" means that Wolff does not state the rule. He may still print words that fit it, and then the line is given.
+
+### How to read a result
+
+A *pair* is one real word together with the spelling it would have if the rule did not act. A pair is *met* when the real word is read and the unchanged spelling is not read as the same word. "14 of 20" means 20 pairs were tested and 14 were met. Where fewer than 20 pairs are given, that is all that were found in the texts and word list searched.
+
+Most results were measured on 23 December 2026, before the change made later that day. The change limited where the suffix [-a]{italic=on} that means "that particular one" attaches, made two nouns drop their vowel, and stored roots that end in *ds* with *dy*. The rules it touched say what was seen with the change in place.
+
+A test of the whole word list with the change (job/AaKlIpWoMTebg92wHpc8hg) found that no word lost all its readings, and that one more word, *salbidyun*, was read. It did not count pairs for each rule. A met pair shows that the grammar does what the rule says. It does not show that the grammar's reading of the word is the right one.
+
+::: {custom-style=""}
+Source: [A Dictionary of Cebuano Visayan](/objects/01a2a543-c6f6-a66b-430f-466840b78fb7){.nostyle url="silfw://localhost/link?database%3dceb%26tool%3dGuideSourcesEdit%26guid%3d01a2a543-c6f6-a66b-430f-466840b78fb7%26tag%3d"}, at: introduction and entries; the text has no page numbers
+:::
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-1"
+guid: 01a29c20-975a-1d6e-0e79-839a075e07ed
+parent: "AaKlRN9XYDIARQcG6CN0cQ"
+position: 2
+---
+
+::: {field=title}
+Spelling and pronunciation variants
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+Wolff's dictionary gives some words two pronunciations, for example [hímu, hímù]{italic=on} "make, do". They differ in vowel length, stress or a final glottal stop. Cebuano spelling does not write these, so the parser sees one form.
+
+Such a word has one entry. Its headword is the pronunciation Wolff lists first, or the plain spelling, and the entry's note keeps the other one with Wolff's marks. A separate variant entry is used only when the spelling itself differs.
+
+The entry option "Do Not Use For Parsing" does not stop an entry from parsing in FieldWorks, so it is not used for this.
+
+A final *ds* is one sound, the *j* of English. Before a vowel Wolff writes it *dy*: *salbids* "salvage", *salbidyun*. The project stores such roots with *dy*, and the sound rule [Palatal stop written ds finally](/objects/01a1b2c6-0140-1e44-8ca0-2638027d496f) writes *ds* at the end of a word. Phrases that end in *ds* are stored as written.
+
+For this rule Wolff gives introduction 3.23 (lines 575 to 579) and note 11 (lines 1407 to 1411). He writes the sound *dy* at the start and inside a word, and *ds* at the end.
+
+Result: no pair tested. With the root stored as *salbidy*, the tests of the change of 23 December 2026 read both *salbids* and *salbidyun*.
+
+Source: John U. Wolff, *A Dictionary of Cebuano Visayan* (1972), Project Gutenberg text 40074, introduction 3.1 to 3.23 (3.23 at dictionary text lines 562 to 579) and the entries [hímu, hímù]{italic=on} and *salbid, salbids* (line 82292).
+
+::: {custom-style=""}
+Source: [A Dictionary of Cebuano Visayan](/objects/01a2a543-c6f6-a66b-430f-466840b78fb7){.nostyle url="silfw://localhost/link?database%3dceb%26tool%3dGuideSourcesEdit%26guid%3d01a2a543-c6f6-a66b-430f-466840b78fb7%26tag%3d"}, at: introduction 3.23, lines 575-579; note 11
+:::
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-3"
+guid: 01a29fda-b56e-604e-26eb-dbca6412f2e7
+parent: "AaKlRN9XYDIARQcG6CN0cQ"
+position: 3
+---
+
+::: {field=title}
+Final glottal stop and h
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Some Cebuano roots end in a vowel followed by a glottal stop, and some end in a plain vowel. Spelling does not write the glottal stop, so both kinds look the same in running text. Wolff's dictionary marks a final glottal stop with a grave accent, as in [basà]{italic=on} "wet".
+
+The two kinds behave differently before a suffix that begins with a vowel:
+
+- A root that ends in a glottal stop keeps it, and the suffix follows with no added *h*: [bilanggù]{italic=on} "imprison" gives *bilanggúun*. Wolff does not state this as a rule. The project takes it from his examples: no root marked here has a form with *h* before a suffix in its dictionary entry. A few such roots also drop their last vowel, and the stop is then written with a hyphen (see "Vowels that drop before a suffix").
+- A root that ends in a plain vowel adds a sound before the suffix. Some roots add *h*, some add a glottal stop, and some add either one, depending on the suffix (Wolff, introduction 5.13).
+
+The project writes a root with a final glottal stop with that grave accent in its lexeme form. A sound rule, [A vowel with a glottal stop is written plain](/objects/d5745fc9-7e69-89c0-8e44-a89dabf1c8f3), applies before all other sound rules. It turns the marked vowel into the plain vowel, so the word on the page has no mark.
+
+The suffixes [-ha]{italic=on}, [-han]{italic=on}, [-hi]{italic=on} and [-hun]{italic=on} attach only after a plain vowel. A root marked with a glottal stop takes [-a]{italic=on}, [-an]{italic=on}, [-i]{italic=on} and [-un]{italic=on} instead. The other suffixes and the enclitics treat both kinds of root alike, except [-a]{italic=on} "that particular one". It attaches after a consonant (*balaya*), after a glottal stop (*isdaa*), and after a root that ends in *h* and a plain vowel (*trabahua*, *kinabuhia*, *karahua*, *ihua*). After any other plain vowel it has the form [-ha]{italic=on} (*dunyaha*, *klasiha*, *libruha*).
+
+The *h* rule comes from Wolff's examples. In the words that follow *ning*, *nang*, *tung*, *ring* or *nsang*, roots ending in *h* and a vowel have bare [-a]{italic=on} (53 examples, *trabahúa* most often) and never [-ha]{italic=on}; other roots ending in a plain vowel have [-ha]{italic=on} (126 different words).
+
+A few nouns that end in a plain vowel are printed by Wolff with bare [-a]{italic=on} all the same: *haligi* (*haligía*), *hílu* "thread" (*hilúa*, beside *hilúha*), *tása* (*tasáa*), *hudíyu* (*hudiyúa*) and *lagyu*, a form of *lagiw* (*lagyúa*, an exclamation). So is the pronoun [ákù]{italic=on} "my, mine" (*akúa*, *akoa*). Each has a second form of the stem with the glottal stop, used before *a*. The plain stem keeps every other form.
+
+Only a root that Wolff prints one way is marked. A root Wolff prints both with and without the glottal stop, or does not show, is left plain. It reads as before, except that [-a]{italic=on} "that particular one" is no longer read on it, although a pronunciation with the glottal stop would allow it.
+
+### Vowels that drop before a suffix
+
+Some roots lose a vowel before a suffix that begins with a vowel. A feature on the root says which way.
+
+The last vowel before the final consonant drops on a root marked "Syncopates before -an/-un". Where every analysis of a root carries the mark, only the short form is read before -an and -un. Nine of these roots (tibul, hubug, butuk, kabus, lusuk, kamut, tingub, and the noun *bakgráwun* and the noun and adjective *isláyis*, which carry the mark as their verbs do) are also marked to keep the vowel before -a and -i, so the full form is read there. Some roots, such as tawag, also have an analysis without the mark, and it reads the full form.
+
+Some roots have both shapes. Wolff prints both for most of them, for example lakunun (laknun) "be coiled". For bakus "belt", kapun and dayag he prints only the short shape, and the full one is in the New Testament (bakosan, kapunon, mapadayagan). These roots do not carry the feature. The short stem is a variant entry, used only before a vowel. This is done for apus, bakus, kutul, kuyut "get hold of", lakun, litik, singut, takilid, tapang "lucky hit", ukuy, kapun "castrate", gútum, tíngug, dayag, sabun and bálun. The short stem of bálun is bawn, with w for l (Wolff: bawnun, pabawnan). These variants belong to the whole root, so they also serve its noun and adjective meanings. Wolff also prints liktan for litik, with the consonants exchanged; this is not yet read.
+
+In four roots the vowel drops and the h before it moves after the last consonant: luhud "kneel" gives ludhi and naludhan, gahad "cut grass" gadhun, buhung "lose desire" gibunghan, and tahud "spur" tadhi and tadhan. Their short stems (ludh, gadh, bungh, tadh) are variant entries of the verb meaning only. Older entries do the same for other roots, for example talh for tahal.
+
+Where Wolff prints only the full form, the root has no mark: ikud, kágit, tágud "cut small", umag and ánud "current". A short form of these is no longer read. In ánud the d is written r before the suffix, as in *kapanganuran*, and the root is marked "d becomes r before -an/-un".
+
+Wolff has been compared for 250 of the 275 roots that had the syncope mark. For most of them he prints only the short shape, or neither. Some print a full form, often with another meaning, and still carry the mark, so that form is not read, for example *hunasun* from hunas. The other 25, such as tawag, have a verb analysis without the mark, which reads the full form; they have not been checked.
+
+A final a drops before the suffix on a few other roots. "Contracts final a to h before local suffix" puts h in its place: Wolff gives gigushan (gusa), labhanan (laba), gigubhan (guba "swarm over"), gisalingawhan, gikumhan (kuma "cute") and gipikhan. "Wolff source-final-glottal contraction class" writes a hyphen: gilud-an and lud-anan "spit on", printed under luwà, which the project reads from ludà "spit", tuk-un from tukà "strangle". ludhan is from luhud "kneel". lunga "give up" has both shapes in Wolff (lunghi, lung-i) and is marked with h only.
+
+### Roots that take no passive suffix
+
+A verb can be marked as taking no direct passive suffix (-un, -a) or no local passive suffix (-an, -i). Wolff's verb class says which a verb has: a class c verb normally takes -an unless it is c6, and a class a verb unless it is a1 or a12 (7.21, 7.23). So ngálan "give name" [A; c] is not marked: Wolff has [Ginganlan siyag baklà]{italic=on}. bís "reach a base" [A12] and kís "kiss" are marked against -an. So are kas "pay in cash" and lákit "wear a locket", although their classes allow it; no such form has been found in print.
+
+### Examples
+
+- [bilanggù]{italic=on} "imprison" with [-an]{italic=on} gives "prison", written *bilanggoan* in the New Testament. It ends in a glottal stop, so [-han]{italic=on} cannot follow it.
+- *bása* "read" ends in a plain vowel and adds *h*: Wolff gives *basáhun* "be read". [basà]{italic=on} "wet" looks the same in running text, but no suffix with *h* is read after it.
+- The entry for [walà]{italic=on} "no, not" is marked in the same way, and *wala* still parses.
+
+### Exceptions
+
+Six forms that Wolff marks have no entry of their own, because they would be read by mistake in very common words or repeat a word already listed. The note on the main entry records them: *àw*, [hì]{italic=on}, [ukù]{italic=on}, [dì]{italic=on} (for [dílì]{italic=on}), [ngà]{italic=on} (for [ingà]{italic=on}) and [ayà]{italic=on} (for [walà]{italic=on}). Other forms of this kind, such as [tsù]{italic=on} and [udù]{italic=on}, keep their entries.
+
+A grave accent belongs to its own entry only. Another entry with the same spelling keeps the form Wolff gives for it.
+
+Wolff prints a form with *h* before a suffix for a few roots that have a final grave. Those roots are not marked.
+
+### Open questions
+
+- Which roots add *h* is recorded only for some of the roots Wolff writes with *h* alone. So -ha, -han, -hi and -hun still attach to every plain root, and -a, -an, -i and -un still attach directly to a root that has no such mark, except the [-a]{italic=on} "that particular one".
+- Some variant entries of a marked root are left plain, because Wolff prints them plain or both ways, for example *tuwa*. The suffixes with *h* still attach to them.
+- Roots that Wolff prints both ways, and roots whose final sound is unknown, are not decided. So [-a]{italic=on} "that particular one" is not read on nouns such as *bansa*, *kawáli*, *lúta*, *síga* and *tambúli* (*tása* has its second form).
+
+### h before a vowel suffix
+
+Most roots that end in a plain vowel join -a, -an, -i, -un in one of two ways, and spelling does not say which. Wolff 5.13: some roots add an unwritten glottal stop, some add h, some either. Some of the roots that Wolff writes only with h carry the feature "Takes h before a vowel suffix, never without it". On such a root the suffix without h is not read. A root is left unmarked, and reads as before, when Wolff writes it both ways or shows no form, when it has a grave accent or ends in h, or when it shares its spelling with another word and it is not certain which article is its own.
+
+The verb suffixes -ha, -han, -hi, -hun attach to any root ending in a plain vowel. The h forms of the noun and adjective affixes (-han for places and adjectives, ka- -han, kina- -han, ma- -hun) are not in the grammar as affixes of their own. For marked roots such as *maayu* and *gwapa* the sound rule [Lexical nominal h before complete an suffix](/objects/01a1b558-3037-4c9f-c488-390d64d8ad3c) puts *h* before [-an]{italic=on}, so *kinagwapahan* is read (see "An h added before a suffix").
+
+Examples:
+
+- balaan is read as baláan "holy", and no longer as bala "bullet" + -an.
+- atua is no longer read as atu "keep doing" + -a.
+
+### In the grammar
+
+The sound rule "A vowel with a glottal stop is written plain", the classes "Vowels" and "Plain vowels", the environment "After a plain vowel" on the suffixes [-ha]{italic=on}, [-han]{italic=on}, [-hi]{italic=on} and [-hun]{italic=on}, the environments "after consonant", "After a vowel with a final glottal stop" and "After h and a plain vowel" on [-a]{italic=on} "that particular one", the glottal forms of five stems and the pronoun [ákù]{italic=on}, used before *a*, and the lexeme forms of the marked roots.
+
+### The two sound rules for this section
+
+[A vowel with a glottal stop is written plain](/objects/d5745fc9-7e69-89c0-8e44-a89dabf1c8f3)
+
+What it does: the mark for a final glottal stop is removed, because spelling does not write it. [anà]{italic=on} is written *Ana*, and [balà]{italic=on} is written *Bala*.
+
+Source: Wolff, introduction 3.22 (lines 543 to 556). He marks the stop with a grave accent and says Cebuano publications never show it.
+
+Result: 20 of 20 pairs.
+
+[A root that always takes h has no plain vowel suffix](/objects/623b38e7-254c-8435-9aa7-82755cf0af3c)
+
+What it does: some roots add *h* before a suffix that begins with a vowel, and never go without it. On these roots the form without *h* is not read. *alsa* "lift" gives *Alsahun*, and *alsaun* is not read.
+
+Source: Wolff, introduction 5.13 (lines 705 to 722) says that some roots add *h*. Which root does so comes from its entry, for example *Alsáhun* under *alsa* (line 4530). Treating a form he does not print as impossible is our own reading.
+
+Result: 20 of 20 pairs. One unchanged spelling, *asaan*, is also read, but from a different root.
+
+Source: John U. Wolff, *A Dictionary of Cebuano Visayan* (1972), Project Gutenberg text 40074, introduction 3.1 to 3.22 and 5.13, the headword of each marked root, the entry [-a(←)]{italic=on} {1} (dictionary text lines 1610 to 1618), for the *h* rule the examples with *trabahúa*, *kinabuhía*, *byahía*, *dibuhúa*, *mananahía* and *ihúa*, and for the second stem forms the examples at lines 33943 (*hudiyúa*), 32750 (*haligía*), 76238 (*hilúa*), 105035 (*tasáa*), 88005 (*lagyúa*) and 3394 (*akúa*).
+
+::: {custom-style=""}
+Source: [A Dictionary of Cebuano Visayan](/objects/01a2a543-c6f6-a66b-430f-466840b78fb7){.nostyle url="silfw://localhost/link?database%3dceb%26tool%3dGuideSourcesEdit%26guid%3d01a2a543-c6f6-a66b-430f-466840b78fb7%26tag%3d"}, at: introduction 3.22, lines 543-556; 5.13, lines 705-722; the entry -a(<-), lines 1610-1618
+:::
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-15"
+guid: 01a2a545-3d86-fb1d-6d9f-30bb35a6c6b5
+parent: "AaKlRN9XYDIARQcG6CN0cQ"
+position: 4
+---
+
+::: {field=title}
+An h added before a suffix
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Two more rules put an *h* between a root and a suffix. They are limited to marked words.
+
+### In the grammar
+
+[Lexical nominal h before complete an suffix](/objects/01a1b558-3037-4c9f-c488-390d64d8ad3c)
+
+What it does: *maayu* "good" and *gwapa* "pretty" add *h* before [-an]{italic=on} in nouns and adjectives. *kina- -an* on these gives *Kinamaayuhan* "the best" and *kinagwapahan* "the prettiest".
+
+Source: Wolff, introduction 5.13 (lines 705 to 722). He prints *Kinamaayuhan* (line 46495) and *kinagwapahan* (lines 26819 and 38618).
+
+Result: 2 of 2 pairs.
+
+[Particularized noun a hiatus h](/objects/01a1b96d-4c25-b095-bf40-6fe5b7e7209b)
+
+What it does: an *h* is put before the suffix [-a]{italic=on} that makes a noun mean a particular one, when the word before it ends in a plain *a*. Examples are *dunyaha* and *midisinaha*.
+
+Source: our own analysis. Wolff describes this [-a]{italic=on} (lines 1610 to 1618) with *isdáa* and *baláya*, and says in introduction 5.13 (lines 705 to 722) that some roots add *h*. He does not state that this suffix takes *h* after a plain *a*.
+
+The suffix itself now attaches only after a consonant (*balaya*), after a final glottal stop (*isdaa*), or after *h* and a plain vowel. In the last case Wolff has bare [-a]{italic=on}, as in *trabahúa*, and never [-ha]{italic=on}. After any other plain vowel the form is [-ha]{italic=on}, as in *dunyaha*.
+
+Result: 7 of 8 pairs, seen in the tests of the change before it was applied. The spellings without *h* *dunyaa*, *kumpanyaa*, *mutsatsaa* and *midisinaa* are no longer read, and *inaa* is read only as another word. In the eighth pair *inaana* is still read.
+
+### Where the suffixes with h attach
+
+The suffixes [-ha]{italic=on} (both), [-han]{italic=on}, [-hi]{italic=on} and [-hun]{italic=on} attach after a plain vowel, but not when *h* stands before that vowel. After *trabahu* Wolff has the bare suffix (*trabahúa*) and no *h* form. So *trabahuha*, *trabahuhan*, *trabahuhi*, *trabahuhun*, *patrabahuhun*, *kinabuhiha*, *kinabuhihan*, *gikabuhihan*, *byahiha*, *dibuhuha*, *ihuha*, *karahuha* and *mananahiha* are not read. The suffix [-hanun]{italic=on} needs no such limit: it joins only the roots marked for it, and none of them ends in *h* and *u*.
+
+::: {custom-style=""}
+Source: [A Dictionary of Cebuano Visayan](/objects/01a2a543-c6f6-a66b-430f-466840b78fb7){.nostyle url="silfw://localhost/link?database%3dceb%26tool%3dGuideSourcesEdit%26guid%3d01a2a543-c6f6-a66b-430f-466840b78fb7%26tag%3d"}, at: introduction 5.13, lines 705-722; the entry -a(<-), lines 1610-1618
+:::
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-16"
+guid: 01a2a545-696d-7025-e7bd-180faebb06c0
+parent: "AaKlRN9XYDIARQcG6CN0cQ"
+position: 5
+---
+
+::: {field=title}
+Vowels that drop before a suffix
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+When a suffix is added, some roots lose the vowel of their last syllable. Wolff says this mostly happens to roots stressed on the last syllable (introduction 5.12, lines 687 to 703). The grammar does not work this out from stress. It marks each root that does it.
+
+The suffix [-ay]{italic=on} does not drop the vowel: *higugmáay*, *hilákay*, *bihagay*, *piliay*. Among words that end in [-ay]{italic=on}, the only short forms Wolff prints are before [-anay]{italic=on}, as in *dakpánay*. Other short words that end in *ay*, such as *dagway* "face", *hapsay* "smooth" and *sapnay*, are words of their own. An earlier rule that dropped the vowel before [-ay]{italic=on} was removed. Source: the entries [-ay]{italic=on} (lines 8296 to 8308).
+
+Four more uses of marked roots now need the short form too: the nouns *ngalan* "name" and *takus*, and the adjectives *payit* and *sugut*. So the full forms *ngalanan*, *takusan*, *payitan* and *sugutan* are not read. The verb *palung* "put out a light" has both forms: Wolff has *pagngan* (line 785), and the New Testament has *palungon*. The noun *ngalan* has no short form in the grammar: *nganlan* (line 749) is read as the verb only.
+
+### In the grammar
+
+[Syncope before vowel-n suffix](/objects/01a199f9-242c-dcdf-d381-742b00302f84)
+
+What it does: the vowel drops before [-an]{italic=on} or [-un]{italic=on}. [hi-]{italic=on} + *sayup* + [-an]{italic=on} is written *Hisaypan*, and *bigay* + [-an]{italic=on} is written *Bigyan*.
+
+Source: Wolff, introduction 5.12 (lines 687 to 703). He prints *Hisaypan* (line 85186) and *Bigyan* (line 14298).
+
+Result: 18 of 20 pairs, seen in the tests of the change before it was applied. *bakgrawunan* and *islayisan* are no longer read. In two pairs the full form is still read, *hingpikasan* and *hingsabutan*, because the root also has a verb sense that does not drop the vowel.
+
+[Syncope before short vowel suffix](/objects/01a1b1c0-867a-ec64-a47e-900250e178d8)
+
+What it does: the vowel drops before [-a]{italic=on} or [-i]{italic=on}. *higut* "tie" + [-i]{italic=on} is written *Higti*, and *kulub* "lie face down" + [-a]{italic=on} is written *Kulba*. Some roots are marked to keep the vowel here.
+
+Source: Wolff, introduction 5.12 (lines 687 to 703). He prints *Higti* (line 32142) and *Kulba* (line 48874).
+
+Result: 20 of 20 pairs.
+
+[Contract iy only in suffixed biya](/objects/01a1b43e-afb6-933b-eee4-8d1a0af5b793)
+
+What it does: in the one root [biyà]{italic=on} "leave", the vowel *i* drops before a suffix, leaving *by*. [hi-]{italic=on} + [biyà]{italic=on} + [-an]{italic=on} is written *hibyaan* "be left behind".
+
+Source: Wolff, introduction 3.24 (lines 583 to 591), which gives [biyà]{italic=on} and *hibyaan*. He also prints *Byái* and *Hibyaan* in the entry [bíyà]{italic=on} (from line 15650).
+
+Result: 9 of 9 pairs. The later tests showed no change for these words.
+
+::: {custom-style=""}
+Source: [A Dictionary of Cebuano Visayan](/objects/01a2a543-c6f6-a66b-430f-466840b78fb7){.nostyle url="silfw://localhost/link?database%3dceb%26tool%3dGuideSourcesEdit%26guid%3d01a2a543-c6f6-a66b-430f-466840b78fb7%26tag%3d"}, at: introduction 5.12, lines 687-703; 3.24, lines 583-591; the entries -ay, lines 8296-8308
+:::
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-17"
+guid: 01a2a545-9518-1cf1-8fef-2fcb895f77cd
+parent: "AaKlRN9XYDIARQcG6CN0cQ"
+position: 6
+---
+
+::: {field=title}
+Changes after a vowel drops
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+These rules act where a root meets a suffix after a vowel has dropped. Each applies only to marked roots.
+
+### In the grammar
+
+[Source lateral becomes g before k after syncope](/objects/01a1b519-df0d-37e9-c3be-fac94cda0ae6)
+
+What it does: when the vowel drops and *l* comes to stand before *k*, the *l* becomes *g*. *haluk* "kiss" + [-an]{italic=on} is written *hagkan*.
+
+Source: Wolff, introduction 5.15 (lines 778 to 787), with *hagkan* as his example. His note 17 (line 1455) says some dialects have *d* instead. The grammar does not write that *d*.
+
+Result: 20 of 20 pairs.
+
+[Source lateral becomes g before ng after syncope](/objects/01a1b519-dffd-2130-137b-9cb4e162c1e3)
+
+What it does: the same change before *ng*. *pálung* "put out a light" + [-a]{italic=on} is written *Pagnga*.
+
+Source: Wolff, introduction 5.15 (lines 778 to 787), with *pagngan* as his example. He prints *Pagnga* under *pálung* (line 70008).
+
+Result: 20 of 20 pairs.
+
+[Write source-final-glottal a contraction before full suffix](/objects/01a1b49d-d366-43fc-02c5-b5b5ff81faf7)
+
+What it does: in [ludà]{italic=on} "spit" and [tukà]{italic=on} "strangle", the final *a* drops before a suffix and the glottal stop is written with a hyphen. [hi-]{italic=on} + [tukà]{italic=on} + [-an]{italic=on} is written *Hituk-an* "choked".
+
+Source: Wolff, introduction 5.14 (lines 724 to 736), where a glottal stop changes places with a following consonant, as in *kan-a*. He prints *Tuk-un* and *Hituk-an* (lines 100270 to 100273).
+
+Result: 4 of 4 pairs.
+
+[Source final a contracts to h before local suffix](/objects/01a1b5a7-ddbc-a2ba-d1a6-d5110723302e)
+
+What it does: in a few marked roots, a final *a* drops before the suffix and *h* takes its place. *laba* "wash" + [-an]{italic=on} is written *labhan*, and [gi-]{italic=on} + *gusa* + [-an]{italic=on} is written *gigushan*.
+
+Source: our own analysis. Wolff's introduction states no such rule. His entries print the forms, for example *Gilabhan* and *labhanan* (from line 52770) and *Gigushan* (from line 28370).
+
+Result: 20 of 20 pairs.
+
+::: {custom-style=""}
+Source: [A Dictionary of Cebuano Visayan](/objects/01a2a543-c6f6-a66b-430f-466840b78fb7){.nostyle url="silfw://localhost/link?database%3dceb%26tool%3dGuideSourcesEdit%26guid%3d01a2a543-c6f6-a66b-430f-466840b78fb7%26tag%3d"}, at: introduction 5.14, lines 724-736; 5.15, lines 778-787; entries laba, gusa
+:::
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-18"
+guid: 01a2a545-be1d-8d22-33e5-9ef0ace32472
+parent: "AaKlRN9XYDIARQcG6CN0cQ"
+position: 7
+---
+
+::: {field=title}
+d, r and l before a suffix
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+A consonant at the end of a root can change when a suffix puts it between two vowels.
+
+### In the grammar
+
+[d to r before vowel-initial suffix](/objects/01a19dd0-1953-c9be-1def-5d165dd4fff9)
+
+What it does: a final *d* becomes *r* before a suffix that begins with a vowel. *abanid* + [-a]{italic=on} is written *Abanira*. Roots marked to keep *d* are left alone.
+
+Source: Wolff, introduction 5.15 (lines 764 to 773). He prints *Abanira* (line 56528). He says *d* usually becomes *r* and sometimes *l*, as in *kabukílan*. This rule writes only *r*.
+
+Result: 20 of 20 pairs.
+
+[r or l becomes h before vowel-initial suffix](/objects/01a1c6c9-a430-b362-fa72-b1d8fd08a27e)
+
+What it does: in marked roots, mostly from Spanish, a final *r* or *l* becomes *h*. *kultibar* "cultivate" + [-un]{italic=on} is written *Kultibahun*.
+
+Source: Wolff, introduction 5.15 (lines 789 to 797). He prints *Kultibahun* (line 48809).
+
+Result: 20 of 20 pairs.
+
+::: {custom-style=""}
+Source: [A Dictionary of Cebuano Visayan](/objects/01a2a543-c6f6-a66b-430f-466840b78fb7){.nostyle url="silfw://localhost/link?database%3dceb%26tool%3dGuideSourcesEdit%26guid%3d01a2a543-c6f6-a66b-430f-466840b78fb7%26tag%3d"}, at: introduction 5.15, lines 764-797
+:::
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-19"
+guid: 01a2a545-e773-f525-ed63-1e8b9a9dcb76
+parent: "AaKlRN9XYDIARQcG6CN0cQ"
+position: 8
+---
+
+::: {field=title}
+n before -ng and g
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+A word ending in *n* can take the linker [-ng]{italic=on} or *g*, the short form of *ug*. The *n* is then not written.
+
+### In the grammar
+
+[n coalesces before attached ng linker](/objects/01a1b3b3-09a8-bf1e-a1a3-1d19c5d493eb)
+
+What it does: *n* before [-ng]{italic=on} is dropped. *daghan* "many" + [-ng]{italic=on} is written *Daghang*.
+
+Source: Wolff, entry *nga* (lines 67469 to 67471), gives the short form [-ng]{italic=on} after vowels, *n* and the glottal stop. He prints *daghang*, for example at line 4155. He does not say in so many words that the two *n* sounds merge.
+
+Result: 20 of 20 pairs.
+
+[n coalesces after a vowel before attached g (short ug)](/objects/01a1c68e-b4e0-ca2e-7e3d-c19cc0abb3fa)
+
+What it does: after a vowel, *n* before *g* is dropped. *bisan* "even" + *g* is written *Bisag*.
+
+Source: our own analysis. Wolff's entry *ug* (from line 103153) gives the short form *g* but says nothing about *n*. He writes *bisag* in examples (line 105522).
+
+Result: 20 of 20 pairs. The spelling with *n* kept, such as *bisang*, is also read in these pairs, but as another word or with another ending.
+
+::: {custom-style=""}
+Source: [A Dictionary of Cebuano Visayan](/objects/01a2a543-c6f6-a66b-430f-466840b78fb7){.nostyle url="silfw://localhost/link?database%3dceb%26tool%3dGuideSourcesEdit%26guid%3d01a2a543-c6f6-a66b-430f-466840b78fb7%26tag%3d"}, at: entries nga, line 67469; ug, line 103153
+:::
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-20"
+guid: 01a2a546-1201-0a2c-5dac-e867136c6d38
+parent: "AaKlRN9XYDIARQcG6CN0cQ"
+position: 9
+---
+
+::: {field=title}
+Prefixes that end in a nasal
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+The prefixes [paN-]{italic=on}, [maN-]{italic=on} and [hiN-]{italic=on} end in a *nasal*, a sound made through the nose. *N* stands for that nasal before its form is settled. Before *p* or *b* the nasal and the first consonant of the root become one *m*. Before *t*, *d* or *s* they become *n*, and before *k* they become *ng*. Elsewhere *N* is written *ng*.
+
+Wolff gives this in the chart of introduction note 24 (lines 1546 to 1567). The grammar does it in several small steps, one rule each. The split into steps is our own.
+
+The unmerged form, such as [pang-]{italic=on} with the consonant kept, is also read. It is treated as a free variant: Wolff himself prints words such as *pangtamban* (line 93829), *mangdagdag* (line 19757) and *mangdinamíta* (line 19247).
+
+### In the grammar
+
+[Exact stem nasal feature labial](/objects/01a1b3aa-9e61-b035-540d-a2cd9c7edd6d) and [Realize substituted m](/objects/01a1b257-c74a-46d3-230c-7c7c61e60496)
+
+What they do: the nasal and a following *p* or *b* give *m*. The first rule makes the change and the second writes it. [maN-]{italic=on} + *páak* "bite" is written *Mamaak*, and [hiN-]{italic=on} + *búlak* "flower" is written *Himulak*.
+
+Source: Wolff, note 24 (lines 1546 to 1567). He prints *Himulak* (line 17224).
+
+Result, for each rule: 20 of 20 pairs, counting the unmerged form as a free variant. In all 20 pairs some unchanged spelling is read too.
+
+[Exact stem nasal feature coronal](/objects/01a1b3aa-9e82-fe06-90a2-79b4a26e55b5) and [Realize substituted n](/objects/01a1b257-c75d-5a64-b26e-f07004c99446)
+
+What they do: the nasal and a following *t*, *d* or *s* give *n*. [maN-]{italic=on} + *dágat* "sea" is written *Managat*, and [hiN-]{italic=on} + *dumdum* "remember" + [-i]{italic=on} is written *Hinumdumi*. Some marked roots do this before a group of consonants.
+
+Source: Wolff, note 24. He prints *Hinumdumi* (line 13784).
+
+Result, for each rule: 20 of 20 pairs, counting the unmerged form as a free variant. In all 20 pairs some unchanged spelling is read too.
+
+[Exact stem nasal feature velar](/objects/01a1b3aa-9e94-6047-7f7a-06e0aeebda44) and [Realize substituted ng](/objects/01a1b257-c75e-df6e-01af-5fda7573c35c)
+
+What they do: the nasal and a following *k* give *ng*. [maN-]{italic=on} + *kinhas* "gather shells" is written *Manginhas*, and [maN-]{italic=on} + *kúhit* "poke" is written *Manguhit*.
+
+Source: Wolff, note 24. He prints *Manginhas* (line 34946).
+
+Result, for each rule: 20 of 20 pairs, counting the unmerged form as a free variant. In all 20 pairs some unchanged spelling is read too.
+
+[R2 ordered prefix cases](/objects/01a1b3f5-9e65-2a78-5722-bc8db1c182d2)
+
+What it does: after the nasal and the consonant have become one sound, the left-over *N* of the prefix is removed. [hiN-]{italic=on} + *daut* is written *Hinaut*, not *hingnaut*.
+
+Source: Wolff, note 24, where one nasal stands for both.
+
+Result: 20 of 20 pairs.
+
+[R3 ordered prefix cases](/objects/01a1b3f5-9e9d-80a0-1f66-25a1d9d79baf)
+
+What it does: an *N* that has not merged is written *ng*. [maN-]{italic=on} + *anak* "child" is written *Manganak*, and [maN-]{italic=on} + *gawas* "outside" is written *Manggawas*.
+
+Source: Wolff, note 24. He prints *Manganak* (line 5459).
+
+Result: 20 of 20 pairs. The spelling without *ng*, such as *maanak*, is also read in these pairs, but with another prefix or as a separate listed word.
+
+[Source-listed panga active forms](/objects/01a1b210-47d5-0b93-9a52-055620d9dedb)
+
+What it does: combines [maN-]{italic=on}/[naN-]{italic=on} with [ka-]{italic=on} ([manga-]{italic=on}/[nanga-]{italic=on}). The prefix *KA.PANGA* is no longer restricted to the 31 `PANGABASE` verbs; its exception-feature requirement was cleared so it applies to all `Verb` stems (e.g. *nangahadlok*, *nangaayo*, *mangahulog*, *nangasuko*). The 31 `PANGABASE` markings remain on the stem entries.
+
+Result: 40 newly read New Testament word types when the restriction was cleared. Frozen [pang-]{italic=on} stems (*pangandoy*, *pangatarongan*, *pangamuyo*) were subsequently added as non-blocking free variants so *nangandoy*, *mangandoy*, *nangatarongan*, *mangatarongan*, *nangamuyo*, and *mangamuyo* parse without losing *gipangandoy* or *pagpangandoy*. Hyphenated prefix allomorphs (such as [pang-]{italic=on}, [pagpang-]{italic=on}, [ipang-]{italic=on}, [gipang-]{italic=on}, and [nang-]{italic=on}) and [panga ka-]{italic=on} forms were added in the following wave.
+
+### Open questions
+
+- Before *l*, Wolff gives *ngl* or *nl*. The rules write only *ng*, so *nl* does not come from them.
+- For a root that begins with *ng*, Wolff's chart gives a single *ng*. No test pair covers this.
+
+::: {custom-style=""}
+Source: [A Dictionary of Cebuano Visayan](/objects/01a2a543-c6f6-a66b-430f-466840b78fb7){.nostyle url="silfw://localhost/link?database%3dceb%26tool%3dGuideSourcesEdit%26guid%3d01a2a543-c6f6-a66b-430f-466840b78fb7%26tag%3d"}, at: introduction note 24, lines 1546-1567
+:::
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-21"
+guid: 01a2a546-399d-1ad2-d58b-9459fef2d3e9
+parent: "AaKlRN9XYDIARQcG6CN0cQ"
+position: 10
+---
+
+::: {field=title}
+maN- with a doubled syllable
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+[maN-]{italic=on} with the first syllable of the root doubled names a person who does something as an occupation. Wolff writes it [maN-r-]{italic=on} (lines 64383 to 64386), with [Mangingisdà]{italic=on} "fisherman" and *Mananabang* "midwife". The nasal shows both in the doubled syllable and in the root: [maN-]{italic=on} + *dágat* "sea" is *mananagat* "fisherman".
+
+Wolff's note 24 (lines 1546 to 1567) says which nasal each consonant gives. He does not say how this works when a syllable is doubled. The order of steps below is our own.
+
+### In the grammar
+
+[Agent propagate NSLAB](/objects/01a1b210-4872-d4ea-5905-27da88a79d5f) and [Agent copy nasal NSLAB](/objects/01a1b210-4899-65f3-971b-f4e6873bc1f5)
+
+What they do: for *p* or *b*, the first rule puts *m* at the start of the root and the second puts *m* in the doubled syllable. [bunù]{italic=on} gives *mamumunu*.
+
+Source: our own analysis; Wolff prints forms of this kind, such as *mamumuu* "laborers" (line 34116).
+
+Result, for each rule: 11 of 11 pairs.
+
+[Agent propagate NSCOR](/objects/01a1b210-4892-bb22-3513-6e2d37b40617) and [Agent copy nasal NSCOR](/objects/01a1b210-489c-d72f-5168-1d9f4a0b4aa7)
+
+What they do: the same for *t*, *d* or *s*, with *n*. *dágat* gives *mananagat*.
+
+Source: our own analysis; Wolff prints *mananagat* (line 3610).
+
+Result, for each rule: 20 of 20 pairs.
+
+[Agent propagate NSVEL](/objects/01a1b210-4895-f55e-5504-e4554cb99dfc) and [Agent copy nasal NSVEL](/objects/01a1b210-48a3-fac5-2435-67a6115476ca)
+
+What they do: the same for *k*, with *ng*. *kúut* gives *mangunguut* "pickpocket".
+
+Source: our own analysis; Wolff prints *mangunguut* (line 12189).
+
+Result, for each rule: 5 of 5 pairs.
+
+[Agent delete realized archinasal](/objects/01a1b210-48a6-6315-a31f-13093c146f4e)
+
+What it does: once both nasals are in place, the *N* of the prefix is removed. *tambal* "treat an illness" gives *Mananambal* "folk doctor", not *mangnanambal*.
+
+Source: Wolff, note 24, where one nasal stands for both. He prints *mananambal* (line 12245).
+
+Result: 20 of 20 pairs.
+
+[Agent resolve nasal before two CV copies](/objects/01a1b210-7d30-5b1a-250f-95eeaca6292c)
+
+What it does: before a consonant that does not merge, the *N* is written *ng*. *gúbat* gives *manggugubat* "warrior".
+
+Source: Wolff, note 24, "other consonants". He prints *manggugubat* (line 98484).
+
+Result: 7 of 7 pairs.
+
+[Agent resolve nasal before vowel copies](/objects/01a1b210-7d4c-bc90-a995-a602471532c5)
+
+What it does: before a root that begins with a vowel, the *N* is written *ng*. [isdà]{italic=on} "fish" gives *Mangingisda* "fisherman".
+
+Source: Wolff, note 24. He prints [Mangingisdà]{italic=on} (line 64385).
+
+Result: 5 of 5 pairs.
+
+### Related: mag-r- (no nasal assimilation)
+
+[magR (consonant-initial)](/objects/01a19681-58ac-3c81-ea4e-dba59c616539) and [magR (vowel-initial)](/objects/01a1cda6-72ed-1aa7-a374-a92b36fd1a7b)
+
+Unlike [maN-r-]{italic=on}, [mag-r-]{italic=on} does not undergo nasal assimilation. `magR` carries both an inflectional analysis (*ACT.DUR.FUT.RED*, active durative future verb) and a derivational analysis (*AGT*, productive `Verb` to `Noun` agent noun, Wolff lines 63509 to 63513).
+
+Examples: *magtutudlo*, *magtutuo* (and linker *magtutuong*), *maghuhukom*, *magbubuhat*, *magmamando*, and vowel-initial *mag-aalpa*, *mag-aani*, *mag-uuma*, *mag-aambit*, *mag-uuna*. For the remaining reduplicative nominalizers (*igR*, *makiR*, *Ran*) see **Affix processes and productive derivations**.
+
+::: {custom-style=""}
+Source: [A Dictionary of Cebuano Visayan](/objects/01a2a543-c6f6-a66b-430f-466840b78fb7){.nostyle url="silfw://localhost/link?database%3dceb%26tool%3dGuideSourcesEdit%26guid%3d01a2a543-c6f6-a66b-430f-466840b78fb7%26tag%3d"}, at: maN-r-, lines 64383-64386; note 24
+:::
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-22"
+guid: 01a2a546-63c0-5867-be9d-6df881f0124b
+parent: "AaKlRN9XYDIARQcG6CN0cQ"
+position: 11
+---
+
+::: {field=title}
+Spanish loan words
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+A few words borrowed from Spanish have their own changes. Each rule is limited to the listed words.
+
+### In the grammar
+
+[Source feminine loan final u becomes a [tu]](/objects/01a1b80b-d13b-700f-81bd-6ad613516de4), [Source feminine loan final u becomes a [su]](/objects/01a1ed29-108c-e362-d0b7-c0de8ff7ae1f), [Source feminine loan final u becomes a [ku]](/objects/01a1ed29-10e6-fdba-9e3b-696dfc9df01a) and [Source feminine loan final u becomes a [du]](/objects/01a1ed29-1132-55fa-37da-ba2b7a79351f)
+
+What they do: a final *u* becomes *a* for the female form. The four rules differ only in the consonant before the vowel. *maldítu* "naughty" gives *maldita*, *rilihiyúsu* "religious" gives *rilihiyusa*, *simpatiku* "charming" gives *simpatika*, and *tituládu* "degree holder" gives *titulada*.
+
+Source: our own analysis. Wolff states no sound rule. He lists each female form as its own line: *maldíta* (line 63825), *istrikta* (line 40206), *rilihiyúsa* (line 79697), *simpatika* (line 86564) and *tituláda* (line 98555).
+
+Results: tu 3 of 3 pairs; su 1 of 1; ku 1 of 1; du 1 of 1. The form with *u* is also read, because it is the male word.
+
+[Source unya loses initial u in listed short form](/objects/01a1b7eb-ecb7-7d27-cbb5-c75171bb8698)
+
+What it does: [unyà]{italic=on} "later" has the short form *nya*.
+
+Source: Wolff, entry [unyà]{italic=on} (line 105499), "short forms: unyà, nyà", and [nyà]{italic=on} (line 68330).
+
+Result: 2 of 2 pairs. The long form *unya* is also read, as it should be.
+
+::: {custom-style=""}
+Source: [A Dictionary of Cebuano Visayan](/objects/01a2a543-c6f6-a66b-430f-466840b78fb7){.nostyle url="silfw://localhost/link?database%3dceb%26tool%3dGuideSourcesEdit%26guid%3d01a2a543-c6f6-a66b-430f-466840b78fb7%26tag%3d"}, at: entry unya, line 105499, and the entries of the female loan forms
+:::
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-2"
+guid: 01a29daa-14d2-fca7-4a2b-a7aa2f736400
+parent: ""
+position: 12
+---
+
+::: {field=title}
+Function words
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+Wolff's dictionary does not label the part of speech of small grammatical words such as *gíkan* "from" or *matag* "every". The project's choice is to give each one the class it has in its sentence. All of the function words listed below are live in the lexicon with these classes:
+
+- Preposition: comes before *sa* or a pronoun in the [kanákù]{italic=on} set. *gíkan* "from" (also Verb), *hangtud* "until" (also Verb), *bátuk* "against" (also Verb), *pinaági* "through", *mahitungud* "about", *sama* "like" (also Verb).
+- Connective: joins clauses or a comparison. *kun* "if", *kay* "because, than".
+- Pronoun: the possessive forms that come before a noun or verb. *ako* (with *aku* "I, my"; also Noun and Verb) and *atu* "our (including you)" (also Demonstrative and Verb).
+- Particle: modifies a word or a whole sentence and fits no other class. *matag* "every, each", *hinuun* "rather, instead".
+
+A new meaning goes under the word's existing class when that class already fits. *buut* "want to" (Noun, Verb) and *kinahangan* / *kinahanglan* "must, need" (Noun, Verb) stay under their existing classes, and [dihà]{italic=on} "when" stays under Adverb. A second class would give the parser two readings that look the same.
+
+The class also decides which linker the word can take. In this project [-ng]{italic=on} joins to pronouns, adverbs, particles, verbs, nouns, adjectives, demonstratives and numerals, but not to prepositions or connectives. So *dihang* "when" parses only through the adverb [dihà]{italic=on}.
+
+Source: John U. Wolff, *A Dictionary of Cebuano Visayan* (1972), Project Gutenberg text 40074, entries *aku*, *bátuk*, *buut*, [dihà]{italic=on}, *gíkan*, *hangtud*, *hinuun*, *kay*, *kinahángan*, *kita*, *kun*, *matag*, *agi*, *sama* and *tungud*. The classes are this project's choice.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-23"
+guid: 01a2a734-ff7b-7197-2dd6-7b757e93226e
+parent: ""
+position: 13
+---
+
+::: {field=title}
+Derived words listed as entries, and names
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Alongside productive derivational rules that live in the grammar (see below), a derived word keeps its own entry when its meaning cannot be worked out from the root and the affix, or when no rule of the grammar builds that meaning. *paagi* "way" is from *agi* "pass", and *katungud* "right" from *tungud*. Such an entry is a plain stem; older entries do not yet record the link to their root, while newer ones record it as a complex form.
+
+A meaning the dictionary lists for a derived word is kept as an entry even when a rule also builds the word (*diyusnun* "pious"); the word then has two readings. A phrase the dictionary gives is an entry of its own.
+
+A meaning that the source gives only for a derived word or a phrase is not a sense of the root: *wala* is "left side", and "spending freely" belongs to the phrase *wala ug tuu*.
+
+The names of people and places in the Bible are entries in the class `Proper Noun`, with spelling variants from the Cebuano Unlocked Literal Bible linked where needed.
+
+### Productive derivations and ma- adjectives
+
+- State nouns with [ka-]{italic=on}: [ka(state)](/objects/01a1b936-12d2-3ffe-36ee-bcd274c1dd43) (`Adjective` to `Noun`, Wolff *ka-3*, lines 40763 to 40770) is no longer restricted to the 19 `ADJSTATE` stems; its exception-feature requirement was cleared so it applies to all `Adjective` stems (including `Noun` + [-an]{italic=on} stems such as *kadaghanan*, *kaluwasan*, *kamingawan*, *katigulangan*, *kaigsoonan*, *kalangitan*, *kalibotan*). *kauban*, *kaaway*, and *katungud* remain separate lexical entries where the meaning is non-compositional or the base is not an adjective.
+- Agent nouns with [mag-r-]{italic=on}: see GDR-21. `magR` produces `Verb` to `Noun` agent nouns (*AGT*) alongside *ACT.DUR.FUT.RED*.
+- Derived [ma-]{italic=on} adjectives: the [ma-adj](/objects/3a9ead8e-07cf-888a-b9f7-a52f739aa139) inflection class holds 40 curated derived [ma-]{italic=on} `Adjective` stems. The optional `Adjective` template [ma-adj inflection](/objects/9c2828dc-903b-8596-8966-39e96b3df3c1) hosts [mag-]{italic=on}, [nag-]{italic=on}, [magma-]{italic=on}, and [nagma-]{italic=on} (plus [pag-]{italic=on} and [pagma-]{italic=on} `Adjective[ma-adj]` to `Noun`) without letting these forms enter `Verb inflection`. Non-`ma-adj` adjectives (such as *dako*, *mando*, *maya*, *mabdus*) are unaffected.
+- Circumfix *ma- -hun*: [ma- -hun](/objects/395d3628-7203-8280-9973-ab92eecbe9d9) requires `Takes h` and covers both [-hun]{italic=on} and [-hung]{italic=on} via *n*-coalescence before [=ng]{italic=on}. Examples: [maabiabihon(g)]{italic=on}, [maluyahon(g)]{italic=on}, [makugihon(g)]{italic=on}, [malinglahon(g)]{italic=on}.
+- Habitual *ma- -in- -un* and *ma- -in- -hun*: the atomic affix processes [ma- -in- -un](/objects/96bcd443-03cf-8d96-b769-b17849f7d246) and [ma- -in- -hun](/objects/7abd0269-2a72-89aa-83a3-96026b7e3e4c) derive `Verb` to `Adjective` (*ADJ.HAB*) and output into `ma-adj`, chaining with [mag-]{italic=on}, [nag-]{italic=on}, and [pag-]{italic=on} (*matinumanon*, *masinupakon*, *mabinantayon*, *matinuohon*, *pagmatinuohon*). Because a single affix process lacks an internal morpheme boundary, *d* to *r* and the *h*-insertion blocker rule do not fire inside it (*matinahurong* misses *tahud*, *mahinalaron* stays unread, and *matinuuun* / *matinuuon* leak).
+- Superlative *kina- -an*: [kina- -an](/objects/01a1b558-29bd-0ef3-66ae-b092eebd01f0) derives both `Adjective` to `Noun` and `Noun` to `Noun` (*kinasuloran*, *kinamanghoran*, *kinaubosang*, *kinamagulangan*, and with *d* to *r* plus clitic [=ng]{italic=on}, *kinasulorang*, *kinamanghorang*, *kahangturang*).
+- Demonym [-nun]{italic=on}: derives `Noun` to `Adjective` on `GENT` stems and `Proper Noun` to `Adjective` without `GENT` (*Nazaretnon*, *Areopagohanon*, *Cretanhon*).
+- *iya* and *ani*: both carry `Takes h` (supporting *panag-iyahan*, *gipanag-iyahan*, *anihonon*, and *anihunon*; giving *ani* `Takes h` also retired a spurious *ani* + [-a]{italic=on} parse on deictic *ania*).
+- Optional syncope and metathesis stems: *pagawson* / *pagawsa*, *lamyon* / *pagalamyon*, *gisirad-an*, *hinginlan*, *suginli*, *pasipad-an*, *pahimuslan*, *mabinlan*, *padak-on*, and *basli* parse via non-blocking alternate stems so unsyncopated forms (*pagawason*, *lamoyon*) stay readable.
+- Broader prefix and circumfix derivations: *mahinungdanun* and *kalibutanun* (`Adjective`, Wolff), [paka-]{italic=on} (with `PAKABASE` requirement cleared on the general prefix, supporting *gipakamatarong*), [pagka-]{italic=on} on proper nouns (*pagka-romanhon*, *pagka-israelita*) and selected non-doubling [pagka-in-]{italic=on} nouns, [pagkama-]{italic=on} on selected [ma-]{italic=on} adjectives, reciprocal [-anay]{italic=on} (*naghisgotanay*, *nagsultianay*, *magdinasigay*), [magaka-]{italic=on} / [nagaka-]{italic=on}, [mai-]{italic=on} / [nagkig-]{italic=on}, [dili-]{italic=on} / [pagkadili-]{italic=on} on adjectives and nouns (plus *dili-maalam*), [kada-]{italic=on}, [maki-]{italic=on} (*makihilawason*), *gi- -un* (*ginsakupan*), and [-unun]{italic=on} (`Verb` to `Noun` only, such as *laglagonon*, *kamatyunon*, *ihawonon*, *sunogonon*, and *kolektahonon*).
+- Known limit on *dili-matinuohon* / *pagkadili-matinoohon*: both parse, but their morpheme display places the atomic circumfix *ma- -in- -hun* before inner prefixes.
+- High-frequency nouns from Stage 5 audit fixes: *igsuun*, *kamatayun*, *matag-usa* (`Pronoun`, word-only), and *buluhatun* are listed as dedicated entries (removing misplaced alternate forms from *matay* and *búhat1*).
+- Stacking blocks from Stage 5 audit fixes: four active morpheme co-occurrence prohibitions block [pagka-]{italic=on} (`NMLZ.PERF`) + [-an]{italic=on} and adjacent [-an]{italic=on} + [-an]{italic=on} stacking; see GDR-26 for the full list and links.
+
+### Examples
+
+- *paagi* "way, means", *pinaagi* "by means of"
+- *kauban* "companion", *kaaway* "enemy"
+- *pangulu* "leader", *makasasala* "sinner", *panan-aw* "sight"
+- *bulawan* "gold", *ilalum* "underneath", *pagkaun* "food"
+- *Pablo* "Paul", *Maria* "Mary"
+
+*ginikanan* "parents", *kagikan* "ancestral origin", *pangaku* "task, responsibility"
+
+*maakuakuun* "wanting things for oneself", and the phrase *ala una* "one o’clock"
+
+Source: John U. Wolff, *A Dictionary of Cebuano Visayan* (1972), Project Gutenberg text 40074, the entries of the roots. *pamaagi*, *rihiyun* and the Bible names are taken from the Cebuano Unlocked Literal Bible.
+
+::: {custom-style=""}
+Source: [Cebuano Unlocked Literal Bible (cebulb)](/objects/01a2ab10-5be9-4629-f489-5c5dd7b37110){.nostyle url="silfw://localhost/link?database%3dceb%26tool%3dGuideSourcesEdit%26guid%3d01a2ab10-5be9-4629-f489-5c5dd7b37110%26tag%3d"}, at: proper names and spelling variants
+:::
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-24"
+guid: 01a2af49-3f8c-2551-14d2-14d829bf70d2
+parent: ""
+position: 14
+---
+
+::: {field=title}
+Frame
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+This part lists the grammar's word classes, affix slots, inflection classes, phonemes, and inflectional gloss abbreviations. Slots appear in word order (prefix slots outermost first, then suffix slots), matching the Verb inflection and Source-listed panga active forms templates.
+
+Note on the hyphen-spelled glottal stop phoneme: one phoneme entry in the Main phoneme set has only the single hyphen character as both its name and code, representing a glottal stop. It cannot be written as a Frame bullet in this format because leading hyphens are stripped as bullet markers; it is recorded here in prose instead.
+
+### Word classes
+
+- Adjective (word class)
+- Adverb (word class)
+- Article (word class)
+- Connective (word class)
+- Demonstrative (word class)
+- Interjection (word class)
+- Letter or note (word class)
+- Noun (word class)
+- Numeral (word class)
+- Particle (word class)
+- Preposition (word class)
+- Pronoun (word class)
+- Proper Noun (word class)
+- Verb (word class)
+
+### Affix slots
+
+- Voice-aspect prefix (slot)
+- panga inner ka component (slot)
+- panga active tense (slot)
+- Passive suffix (slot)
+- S-DEIC (slot)
+- ma-adj prefix (slot)
+
+### Inflection classes
+
+- ma-adj (class)
+
+### Phonemes
+
+- Glottal stop (phoneme)
+- Substituted coronal nasal (phoneme)
+- Substituted labial nasal (phoneme)
+- Substituted velar nasal (phoneme)
+- Unspecified prefix nasal (phoneme)
+- a (phoneme)
+- b (phoneme)
+- d (phoneme)
+- dy (phoneme)
+- f (phoneme)
+- g (phoneme)
+- h (phoneme)
+- i (phoneme)
+- j (phoneme)
+- k (phoneme)
+- l (phoneme)
+- literal 2013 (phoneme)
+- literal 2190 (phoneme)
+- literal 2192 (phoneme)
+- literal 31 (phoneme)
+- literal 33 (phoneme)
+- literal 43 (phoneme)
+- literal 61,300 (phoneme)
+- literal 61,301 (phoneme)
+- literal 61,302 (phoneme)
+- literal 61,304,300 (phoneme)
+- literal 61,304,301 (phoneme)
+- literal 69,300 (phoneme)
+- literal 69,301 (phoneme)
+- literal 71 (phoneme)
+- literal 75,300 (phoneme)
+- literal 75,301 (phoneme)
+- literal 75,302 (phoneme)
+- literal 75,304,300 (phoneme)
+- literal 75,304,301 (phoneme)
+- literal 75,304,302 (phoneme)
+- m (phoneme)
+- n (phoneme)
+- ng (phoneme)
+- p (phoneme)
+- r (phoneme)
+- s (phoneme)
+- t (phoneme)
+- ts (phoneme)
+- u (phoneme)
+- v (phoneme)
+- w (phoneme)
+- x (phoneme)
+- y (phoneme)
+- z (phoneme)
+
+### Inflectional glosses
+
+- act (gloss)
+- base (gloss)
+- def (gloss)
+- direct (gloss)
+- indef (gloss)
+- instrumental (gloss)
+- intens (gloss)
+- local (gloss)
+- no (gloss)
+- pass (gloss)
+- real (gloss)
+- subj (gloss)
+- yes (gloss)
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-25"
+guid: 01a2af49-9fe1-82a3-d038-dc17326f6169
+parent: ""
+position: 15
+---
+
+::: {field=title}
+Word classes and templates
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Cebuano words are assigned to fourteen parts of speech based on their syntactic distribution and inflectional behaviour. Open classes hold content roots (`Noun`, `Proper Noun`, `Verb`, `Adjective`, `Adverb`); closed classes hold grammatical words (`Preposition`, `Connective`, `Article`, `Demonstrative`, `Particle`, `Interjection`, `Pronoun`, `Numeral`); and `Letter or note` holds single letters and textual notes.
+
+Four affix templates govern slot-based inflection, and one inflection class (`ma-adj`) groups derived [ma-]{italic=on} adjectives that share a restricted verbal prefix pattern.
+
+### Affix templates
+
+- [Noun enclitics](/objects/01a1fc47-7d28-fdd5-b002-a764df9d5b28) (`Noun`): optional slot `S-DEIC` hosting the particularizing deictic suffix [-a]{italic=on} / [-ha]{italic=on} (see GDR-15). Nouns that take the linker [-ng]{italic=on} or short *ug* ([=g]{italic=on}) do so through phonological coalescence (see GDR-19).
+- [Verb inflection](/objects/01a144ea-38d7-2651-fab8-25dfa73a9a35) (`Verb`): two slots in word order, `Voice-aspect prefix` followed by `Passive suffix`. It hosts active and passive voice-aspect prefixes (punctual, durative, potential, and [mu-]{italic=on} / stative sets) and direct, locative, and instrumental passive suffixes.
+- [Source-listed panga active forms](/objects/01a1b210-47d5-0b93-9a52-055620d9dedb) (`Verb`): three slots in word order, `panga inner ka component`, `panga active tense`, and `Passive suffix`. The inner [ka-]{italic=on} component no longer requires the `PANGABASE` restriction, so [manga-]{italic=on} and [nanga-]{italic=on} active plural forms apply productively across verbs (see GDR-20).
+- [ma-adj inflection](/objects/9c2828dc-903b-8596-8966-39e96b3df3c1) (`Adjective`): optional slot `ma-adj prefix` hosting [mag-]{italic=on}, [nag-]{italic=on}, [magma-]{italic=on}, and [nagma-]{italic=on} (with corresponding [pag-]{italic=on} / [pagma-]{italic=on} nominalizations) on adjectives belonging to the `ma-adj` inflection class, without exposing those adjectives to full verb inflection.
+
+### Inflection classes
+
+- [ma-adj](/objects/3a9ead8e-07cf-888a-b9f7-a52f739aa139) (`Adjective`): holds 40 curated derived [ma-]{italic=on} adjective stems and serves as the output class of the habitual circumfixes *ma- -in- -un* and *ma- -in- -hun*. Non-`ma-adj` adjectives (such as *dako*, *maya*, and *mabdus*) do not enter the `ma-adj inflection` template. Because characterizing [-an]{italic=on} (`Adjective` to `Adjective`) preserves `ma-adj`, forms such as *magmalipayonan* also parse.
+
+### Word classes
+
+- `Noun`: common nouns, including derived nominalizations and loans; enters `Noun enclitics`.
+- `Proper Noun`: personal and place names from Wolff and the Cebuano Unlocked Literal Bible; takes the demonym suffix [-nun]{italic=on} without `GENT`.
+- `Verb`: verbal roots and stems; enters `Verb inflection` and `Source-listed panga active forms`, and participates in *TAKESMU*, *STATB*, and *MAKAGBASE* compatibility features.
+- `Adjective`: stative and quality words; stems in `ma-adj` enter `ma-adj inflection`.
+- `Adverb`: temporal, manner, and locative adverbs (including [dihà]{italic=on} "when", which takes [-ng]{italic=on}).
+- `Preposition`, `Connective`, `Article`, `Demonstrative`, `Particle`, `Interjection`, `Pronoun`, `Numeral`: closed grammatical classes (see GDR-2 for function-word classification and linker attachment).
+- `Letter or note`: single-letter abbreviations and textual markers.
+
+### In the grammar
+
+Inflectional feature abbreviations listed in the Frame (`act`, `pass`, `direct`, `local`, `instrumental`, `subj`, `real`, `base`, `intens`, `def`, `indef`, `yes`, `no`) encode voice family, passive focus, mood compatibility, verbal intensity, quantity definiteness, and Wolff set permissions.
+
+### Open questions
+
+- Proper names with deictic enclitics [-a]{italic=on} / [-ha]{italic=on} need a dedicated restriction review.
+- Reviewing the remaining restricted base classes against the morphological ladder remains open.
+
+::: {custom-style=""}
+Source: [A Dictionary of Cebuano Visayan](/objects/01a2a543-c6f6-a66b-430f-466840b78fb7){.nostyle url="silfw://localhost/link?database%3dceb%26tool%3dGuideSourcesEdit%26guid%3d01a2a543-c6f6-a66b-430f-466840b78fb7%26tag%3d"}, at: introduction and entries; the text has no page numbers
+:::
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-26"
+guid: 01a2af49-efc7-4013-e45c-d198775e6e4d
+parent: ""
+position: 16
+---
+
+::: {field=title}
+Affix processes and productive derivations
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Complex Cebuano morphology that cannot be expressed by simple prefix or suffix concatenation—such as reduplication combined with prefixation, circumfixation with internal infixation, and nasal-propagating reduplication—is modeled as affix processes. Twenty-five lexical entries own the grammar's 54 affix process records (including allomorphs).
+
+### Reduplicative voice-aspect prefixes
+
+These five entries occupy the `Voice-aspect prefix` slot of `Verb inflection` and copy the root's initial syllable (CV or vowel-initial variants):
+
+- [magR (ACT.DUR.FUT.RED / AGT)](/objects/01a19681-58a9-2e52-f1ac-d917632a21cf): two processes (consonant-initial and vowel-initial). Serves both as the active durative future reduplicative verb prefix and as a productive `Verb` to `Noun` agent nominalizer (see GDR-21). Examples: *magtutudlo*, *magbubuhat*, *mag-aalpa*, *mag-uuma*.
+- [nagR (ACT.DUR.PST.RED)](/objects/01a19e60-97ab-a2a7-8944-c8bb099d7632): two processes. Active durative past reduplicative prefix.
+- [makaR (ACT.POT.FUT.RED)](/objects/01a19681-5e15-0adb-d328-847b406ec5bf): two processes. Active potential future reduplicative prefix.
+- [nakaR (ACT.POT.PST.RED)](/objects/01a19e60-a2c0-df44-53a9-f6d5eb288533): two processes. Active potential past reduplicative prefix.
+- [umR (ACT.PUNC.RED)](/objects/01a19681-5dbf-c147-b87f-1b9f932732c3): three processes. Active punctual reduplicative prefix.
+
+### Iterative and habitual l-prefixes
+
+- [magL (ACT.DUR.FUT.L)](/objects/01a19fd6-fa9f-cb7f-8941-05cffd22923e): active durative future *l*-prefix in `Voice-aspect prefix`.
+- [nagL (ACT.DUR.PST.L)](/objects/01a19fd7-0339-eacb-90c3-e349a56d94e0): active durative past *l*-prefix in `Voice-aspect prefix`.
+- [tigL (AGT.HAB.L)](/objects/01a19fd7-047e-0751-a5e9-f322b5046465): habitual agent `Verb` to `Noun` derivation.
+
+### General and attenuative reduplication
+
+- [REDUP (single-process)](/objects/01a19fec-e09f-707b-e819-d41cb1dae206): full-stem reduplication across `Verb`, `Noun`, and `Adjective` (for example *apid-apid*).
+- [REDUP (17-process family)](/objects/01a1a107-a8bd-ed9c-4e82-796816df1828): seventeen partial and full reduplication processes across `Verb`, `Noun`, and `Adjective`.
+- [Culu- (CULU)](/objects/01a1d053-67b0-404b-1c16-a7c12f961b9b): initial-consonant [Culu-]{italic=on} reduplicative prefix on `Verb` and `Noun` bases (restricted by `CULUBASE`).
+
+### Occupational agent maN-r-
+
+- [maⁿ-R (occupational agent)](/objects/01a1b210-47e4-3ade-350e-1d81e895a5c2): four processes deriving `Verb` to `Noun` occupational agents with nasal assimilation propagated across the doubled syllable (for example *mananagat* "fisherman", *mamumuno* "killer", *mangingisda* "fisherman"). See GDR-21 for the nine associated phonological rules.
+
+### Habitual and resultative circumfixes
+
+- [ma- -in- -un (ADJ.HAB)](/objects/96bcd443-03cf-8d96-b769-b17849f7d246): two atomic processes (consonant- and vowel-initial) deriving `Verb` to `Adjective` and outputting into `ma-adj` (for example *matinumanon*, *masinupakon*).
+- [ma- -in- -hun (ADJ.HAB)](/objects/7abd0269-2a72-89aa-83a3-96026b7e3e4c): two atomic processes (consonant- and vowel-initial) deriving `Verb` to `Adjective` and outputting into `ma-adj` (for example *matinuohon*, *mabinantayon*). Because a single affix process has no internal morpheme boundary, *d* to *r* and the *h*-insertion blocker do not trigger inside it.
+- [-in-…-an (local result)](/objects/01a1b5a7-e1f0-99db-dc0b-912e0649e5f2): completed local-result `Verb` to `Noun` circumfix (for example *linabhan* "clean laundry"), restricted by `INANL`.
+
+### Action, manner, reciprocal, and infix processes
+
+- [pagCin (pag-C-in-)](/objects/01a1f746-d0c8-4536-4ff1-295fab4a17f6): `Verb` to `Noun` manner or act of V-ing.
+- [inayV (RECIP.INAY.V)](/objects/01a1d610-6e1f-9075-94e8-7bcf8c6cf72c): reciprocal `Verb` to `Verb` [-in-ay]{italic=on} (restricted by `INAYBASE`).
+- [inayN (RECIP.INAY.N)](/objects/01a1d610-7534-38dd-bc0c-c9f4a0397176): reciprocal `Verb` to `Noun` [-in-ay]{italic=on} (restricted by `INAYBASE`).
+- [umV (UM.V)](/objects/01a1d665-170c-28f6-59fd-fb9300287ad4): infix [-um-]{italic=on} `Verb` to `Verb` (restricted by `UMBASE`).
+- [umN (UM.N)](/objects/01a1d665-1c20-0b44-659c-04c22b35c89f): infix [-um-]{italic=on} `Verb` to `Noun` (restricted by `UMBASE`).
+
+### Reduplicative nominalizations and l-circumfixes
+
+- [igR (INSTR.NMLZ.RED)](/objects/01a1d60b-b9bc-1f67-8355-15b8346e5e24): instrumental `Verb` to `Noun` nominalization (for example *igsusukod*, *igsusulat*, *igdidihog*; restricted by `IGRBASE`).
+- [makiR (BEGGAR.RED)](/objects/01a1d60b-bef0-e6fe-2c89-3a9868a7454d): seeker or beggar `Verb` to `Noun` nominalization (restricted by `MAKIRBASE`).
+- [Ran (WHAT.HAPPENS.RED)](/objects/01a1d60b-bf62-a165-775f-d4c05c5e0a0c): what-happens `Verb` to `Noun` nominalization (restricted by `RANBASE`).
+- [l-an (L-AN)](/objects/01a1d04d-d8e4-3fdb-d780-bc7961da9c55): two processes deriving `Noun` to `Noun`, `Verb` to `Noun` (place, recipient, or obligation), and `Noun` to `Adjective` (prone to or infested with), restricted by `LANBASE` and `ALAN`.
+- [l-un (L-UN)](/objects/01a1d04d-e01f-e755-284e-804c14935dc6): two processes deriving `Noun` to `Adjective`, `Verb` to `Adjective`, and `Verb` to `Noun` (things to be V-ed), restricted by `LUNBASE` and `NLUN`.
+
+### Additional productive derivations
+
+Alongside the affix processes above, the live grammar includes productive regular derivations added across recent waves of rule work: [magma-]{italic=on} / [nagma-]{italic=on} / [pagma-]{italic=on} on `ma-adj` stems, reciprocal [-anay]{italic=on} (with `INVBASE` stems), [magaka-]{italic=on} / [nagaka-]{italic=on}, [mai-]{italic=on} / [nagkig-]{italic=on}, [pagka-]{italic=on} on proper nouns and selected non-doubling [pagka-in-]{italic=on} nouns, [dili-]{italic=on} / [pagkadili-]{italic=on} on adjectives and nouns, [kada-]{italic=on}, [panga ka-]{italic=on}, [maki-]{italic=on}, *gi- -un* (*ginsakupan*), [-unun]{italic=on} (`Verb` to `Noun`, such as *anihonon*, *laglagonon*, *kamatyunon*), [pagkama-]{italic=on} on selected [ma-]{italic=on} adjectives, and *kina- -an* (`Noun` to `Noun` as well as `Adjective` to `Noun`). See GDR-23 for examples and known limits.
+
+### Morpheme co-occurrence prohibitions
+
+Four active morpheme-oriented ad hoc rules block ungrammatical derivational stacking (added in the Stage 5 audit fixes, Black ladder rung 5; here `pagka-` is the `Verb`-to-`Noun` `NMLZ.PERF` prefix and `-an` is the homonym carrying `NMLZ.PLACE` and `ADJ.CHAR`):
+
+- [pagka- (V->N) + -an (NMLZ.PLACE, anywhere)](/objects/6e846006-bb8b-8c05-a431-b84a666b521f): blocks [pagka-]{italic=on} (`NMLZ.PERF`, `Verb` to `Noun`) from co-occurring anywhere with [-an]{italic=on} (`NMLZ.PLACE`, `Noun` to `Noun`), preventing double-nominalized parses such as *Pagkahuman*.
+- [pagka- (V->N) + -an (ADJ.CHAR, anywhere)](/objects/e36d198d-c9a6-8249-8693-8447f4a1560a): blocks [pagka-]{italic=on} (`NMLZ.PERF`, `Verb` to `Noun`) from co-occurring anywhere with [-an]{italic=on} (`ADJ.CHAR`, `Noun` to `Adjective`).
+- [-an (V->N) + -an (NMLZ.PLACE, adjacent-to-left)](/objects/5bbbc7f6-d3bf-8046-a479-d0a7b2491190): blocks [-an]{italic=on} (`NMLZ.PLACE`, `Verb` to `Noun`) immediately to the left of [-an]{italic=on} (`NMLZ.PLACE`, `Noun` to `Noun`), preventing recursive [-an]{italic=on} stacking such as *lubnganan*.
+- [-an (V->N) + -an (ADJ.CHAR, adjacent-to-left)](/objects/547c68f0-abea-88e9-8e70-e4000839d92d): blocks [-an]{italic=on} (`NMLZ.PLACE`, `Verb` to `Noun`) immediately to the left of [-an]{italic=on} (`ADJ.CHAR`, `Noun` to `Adjective`).
+
+::: {custom-style=""}
+Source: [A Dictionary of Cebuano Visayan](/objects/01a2a543-c6f6-a66b-430f-466840b78fb7){.nostyle url="silfw://localhost/link?database%3dceb%26tool%3dGuideSourcesEdit%26guid%3d01a2a543-c6f6-a66b-430f-466840b78fb7%26tag%3d"}, at: affix entries and introduction note 24
+:::
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-27"
+guid: 01a2af4a-45bc-6110-e42b-aea86ee3f798
+parent: ""
+position: 17
+---
+
+::: {field=title}
+Exception features and stem classes
+:::
+
+::: {field=description}
+
+:::
+
+::: {field=discussion}
+### How it works
+
+Exception features (FieldWorks productive restrictions) control which stems undergo specific phonological rules or license restricted affixes. The grammar defines 59 exception features. Stems remain tagged for historical and dictionary traceability even when an affix requirement has been broadened to a general word class.
+
+### Verb voice and class features
+
+- [Wolff class: takes the mu- set (TAKESMU)](/objects/01a1d6a7-ad6e-d3a7-1604-134300fae1d3) [11355 stems; 5 infl]: Marks verb stems that take the [mu-]{italic=on} punctual active set.
+- [Wolff stative (class B) (STATB)](/objects/01a1c4c2-9945-811d-3055-bb4e7df838e2) [2236 stems; 1 deriv-to, 2 infl]: Marks Wolff class B stative verb stems.
+- [Wolff-listed makag- base (MAKAGBASE)](/objects/01a1d042-02cd-6af8-165f-111788ea84e1) [5 stems; 2 infl]: Marks verb stems taking the [makag-]{italic=on} inflectional prefix.
+
+### Phonological and stem-shape features
+
+- [Syncopates before -an/-un (SYNC)](/objects/01a199f8-0da8-e65e-20a3-7e1bb05f0e58) [370 stems]: Drops the vowel of the final syllable before [-an]{italic=on} / [-un]{italic=on} (and [-a]{italic=on} / [-i]{italic=on} unless marked `KEEPVAI`). Obligatory on marked stems; optional syncope on roots such as *gawas* and *lamuy* is kept off `SYNC` so unsyncopated forms remain readable. See GDR-16.
+- [Retains root vowel before short suffix a or i (KEEPVAI)](/objects/01a1b1c0-82d6-708c-c32d-ca0e986b658a) [25 stems]: Retains the root vowel before the short suffixes [-a]{italic=on} and [-i]{italic=on}. See GDR-16.
+- [Contracts iy before suffixal syllable (IYCONTRACT)](/objects/01a1b43e-ae78-96c4-0ec7-1a56cd419139) [1 stems]: Contracts *iy* to *y* before a suffixal syllable (used on [biyà]{italic=on}). See GDR-16.
+- [Wolff source-final-glottal contraction class (GLOTCONTRACT)](/objects/01a1b49d-d1ee-3153-d93f-d36e2d84afd6) [3 stems]: Drops final *a* and writes the glottal stop with a hyphen before a full suffix (for example *hituk-an*). See GDR-17.
+- [Liquid assimilates before velar after syncope (LVEL)](/objects/01a1b519-de04-dd66-8c89-85b472b91df5) [2 stems]: Turns *l* into *g* before *k* or *ng* after vowel syncope (for example *hagkan*, *pagnga*). See GDR-17.
+- [Contracts final a to h before local suffix (AHLOC)](/objects/01a1b5a7-dd4f-10e9-b81c-65e1edf93f80) [8 stems]: Contracts final *a* to *h* before a local suffix (for example *labhan*, *gigushan*). See GDR-17.
+- [Source nominal h before an (NOMHAN)](/objects/01a1b558-2fff-9a76-31db-292d0936da02) [3 stems]: Inserts *h* before [-an]{italic=on} in marked nominal and adjectival roots (for example *kinamaayuhan*, *kinagwapahan*). See GDR-15.
+- [Takes h before a vowel suffix, never without it](/objects/1236476f-da53-88cf-a42d-9874950bd63d) [1532 stems; 3 deriv-from]: Requires [-h-]{italic=on} before vowel-initial suffixes (for example *iya*, *ani*, *maabiabihon*, *maluyahon*, *anihonon*). See GDR-15.
+- [d becomes r before -an/-un (D>R)](/objects/01a19dd0-1831-66f5-9573-c74ba07b1d4c) [2 stems; 1 deriv-to]: Turns final *d* into *r* before [-an]{italic=on} / [-un]{italic=on} (see GDR-18).
+- [Keeps final d before a vowel suffix (keep-d)](/objects/01a1e801-fbd9-5d75-9880-400b1b03b248) [49 stems]: Blocks *d* to *r* before a vowel-initial suffix on marked stems (see GDR-18).
+- [r or l becomes h before a suffix (r>h)](/objects/01a1c6c9-a381-f31d-8e09-f1a6bc5d46ae) [67 stems]: Turns final *r* or *l* into *h* before a vowel-initial suffix, mostly in Spanish loans (see GDR-18).
+- [Wolff nasal substitution in lexical cluster (NCLSUB)](/objects/01a1b257-c769-f719-a798-f348a0411390) [12 stems]: Allows nasal substitution before a root-initial consonant cluster (see GDR-20).
+- [Retains initial cluster under nasal prefix (NOREPL)](/objects/01a1b048-046f-f45f-726d-45b05501249f) [0 stems]: Retains an initial consonant cluster under a nasal prefix (currently 0 stems; see GDR-20).
+- [Source unya short realization (UNYASHORT)](/objects/01a1b7eb-ebee-5a84-07af-771bf32e74eb) [3 stems]: Licenses the short form *nya* of [unyà]{italic=on} "later" (see GDR-22).
+- [Source feminine loan vowel realization (FEMLOAN)](/objects/01a1b80b-d079-c2b8-53b0-8b601a2b8782) [6 stems]: Licenses feminine [-u]{italic=on} to [-a]{italic=on} realization in marked Spanish loans (see GDR-22).
+
+### Deictic, demonym, and adjective-state features
+
+- [takes demonym -nun (GENT)](/objects/01a19ede-5319-5a41-6e60-f080d1a80b38) [164 stems; 1 deriv-from]: Marks nouns taking the demonym suffix [-nun]{italic=on} (proper nouns take [-nun]{italic=on} without this feature).
+- [Reviewed noun particularizer hosts (DEICN)](/objects/01a1b96d-405b-1a6c-57d7-a80811af830e) [61 stems; 1 deriv-from]: Marks reviewed noun hosts for the particularizing suffix [-a]{italic=on} / [-ha]{italic=on} (see GDR-15).
+- [Particularized noun a hiatus h (DEICH)](/objects/01a1b96d-40c4-c47d-cde1-75214f100faa) [0 stems; 1 deriv-to]: Marks the hiatus-*h* realization of particularized noun [-a]{italic=on} (see GDR-15).
+- [Source adjective predicate for state abstraction (ADJSTATE)](/objects/01a1b936-126f-e8e1-6e1c-5863d9ab1cc1) [19 stems]: Formerly restricted [ka-]{italic=on} state abstraction on adjectives. The affix requirement was cleared so [ka-]{italic=on} applies to all adjectives; the feature remains tagged on its original 19 stems (see GDR-23).
+- [Source nominal predicate for state abstraction (NOMSTATE)](/objects/01a1b62c-0ee2-b4c4-4210-122487283499) [7 stems; 1 deriv-from]: Marks nominal predicates participating in state abstraction.
+- [Noun that takes di- (having, made of, for N) (DITAKE)](/objects/01a1c473-4b7d-8a6f-c6bf-23c5cfd8f829) [28 stems; 1 deriv-from]: Marks nouns taking [di-]{italic=on} ("having, made of, for N").
+- [Takes ha- (HA)](/objects/01a1c7ae-d99f-f40f-ecaa-294effeaf973) [26 stems; 2 deriv-from]: Marks stems taking the [ha-]{italic=on} prefix.
+- [CV agent derivation nasal propagation (AGRED)](/objects/01a1b210-4858-c08b-247c-0e5389c98253) [0 stems; 1 deriv-to]: Output marker for CV agent derivation nasal propagation (see GDR-21).
+
+### Restricted prefix and circumfix base classes
+
+The thirty-three features below correspond to Wolff-listed base sets that currently license a single affix or process. They are documented here as live grammar inventory while their long-term analysis (verb class, template, or productive derivation) remains under review.
+
+- [Wolff-listed panghiN base (PHBASE)](/objects/01a1b1f5-a792-3b5a-0b53-4c5e7bebd737) [52 stems; 1 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff paniN verb base (PANIV)](/objects/01a1b1f5-a82e-1314-b4d1-f9e93fb0aea9) [27 stems; 6 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff paniN noun base (PANIN)](/objects/01a1b1f5-a82e-47c4-fb39-92d425f75a77) [14 stems; 2 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff hiN v base by source sense (HIVBASE)](/objects/01a1b210-4334-baa1-b5fa-c9a30c51ecd5) [155 stems; 3 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff hiN a base by source sense (HIABASE)](/objects/01a1b210-434a-a9c3-eefa-b7d07c81229a) [109 stems; 2 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff hiN n base by source sense (HINBASE)](/objects/01a1b210-434b-b770-a765-12530584f688) [21 stems; 2 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff-listed panga base (PANGABASE)](/objects/01a1b210-4391-7cbc-0e1c-db24d4c5a1b8) [31 stems]: Formerly restricted the inner [ka-]{italic=on} component of [manga-]{italic=on} / [nanga-]{italic=on}. The affix requirement was cleared so *panga* active forms apply to all verbs; the feature remains tagged on its original 31 stems (see GDR-20).
+- [Source local result noun in-an base (INANL)](/objects/01a1b5a7-dd8f-c285-fcfa-626c47031072) [1 stems; 1 deriv-from]: Restricts the [-in-…-an]{italic=on} local-result circumfix process (see *Affix processes and productive derivations*).
+- [Wolff-listed -in- verb base (INVBASE)](/objects/01a1c747-d899-7861-5098-13892641011a) [267 stems; 3 deriv-from]: Marks Wolff-listed [-in-]{italic=on} verb stems (including stems added for reciprocal [-anay]{italic=on}).
+- [Wolff-listed paka- base (PAKABASE)](/objects/01a1c7f1-f8c4-1e61-f058-dd13f26f3f94) [133 stems]: Records Wolff-listed [paka-]{italic=on} stems; the requirement on the general [paka-]{italic=on} prefix was cleared to allow productive forms such as *gipakamatarong* (see GDR-23).
+- [Wolff-listed paki- base (PAKIBASE)](/objects/01a1c7f1-f91c-aff9-8051-04c997556b5b) [8 stems; 1 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff-listed tig- base (TIGBASE)](/objects/01a1c8c0-a23d-9f06-a580-0f4fdfcfaaaf) [3 stems; 1 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff-listed tag- base (TAGBASE)](/objects/01a1c8c0-a2b4-4058-5817-e29f9b1e6d5c) [3 stems; 1 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff-listed ka- verb base (KABASE)](/objects/01a1cfa4-63ae-829e-60b9-7d3a0ca1814f) [5 stems; 1 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff-listed tali- base (TALIBASE)](/objects/01a1cfed-0a10-8e80-4f85-afc02c13a473) [10 stems; 1 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff-listed ting- base (TINGBASE)](/objects/01a1cff4-94e9-2615-813f-dce1f3288c2c) [17 stems; 2 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff pala- base (restricted list) (PALABASE)](/objects/01a1d00c-afac-144b-e7bf-856d9e522970) [19 stems; 1 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff panig- base (WCED panig- sub-entries) (PANIGBASE)](/objects/01a1d016-983e-52fc-d110-edd518026ec3) [7 stems; 4 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff-listed tagi- base (TAGIBASE)](/objects/01a1d02f-fbe8-55b7-78f4-3bb7cbe955bf) [9 stems; 3 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff-listed tingpaN- base (TINGPANBASE)](/objects/01a1d047-cc2b-8946-09fb-1ec5c6daf38f) [6 stems; 1 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff-listed -l-an base (LANBASE)](/objects/01a1d04d-d870-e930-a66c-11f435a59dbd) [6 stems; 2 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff-listed -l-un base (LUNBASE)](/objects/01a1d04d-d8bb-0625-93ac-91900a84c33a) [9 stems; 2 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff-listed Culu- base (CULUBASE)](/objects/01a1d053-6763-6655-6fba-0968235b4525) [16 stems; 2 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff-listed katagi- base (KATAGIBASE)](/objects/01a1d2f1-b51e-5f26-b0c8-6e7d664a1394) [2 stems; 1 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff-listed ig-r- base (IGRBASE)](/objects/01a1d60b-b975-e3d0-acf0-450440236531) [26 stems; 1 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff-listed maki-r- base (MAKIRBASE)](/objects/01a1d60b-beef-1164-bb9f-78164983b839) [1 stems; 1 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff-listed r-an base (RANBASE)](/objects/01a1d60b-bf61-e0d6-fc97-ff9c612c48db) [1 stems; 1 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff-listed -in-ay base (INAYBASE)](/objects/01a1d610-6dbd-7419-1fb8-ef506c43a742) [12 stems; 2 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff-listed pangina- base (PANGINABASE)](/objects/01a1d614-df7b-569b-6a81-62351a5fbeca) [1 stems; 1 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff-listed -um- base (UMBASE)](/objects/01a1d665-16c9-d8ba-8c45-54aee2035d4e) [5 stems; 2 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff-listed nominal l-un verb base (NLUN)](/objects/01a1eb4b-23c2-e541-e7fe-bf2f175962cf) [2 stems; 1 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff-listed adjectival l-an noun base (ALAN)](/objects/01a1eb4b-2454-786a-29eb-22b681715d83) [1 stems; 1 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+- [Wolff-listed hika-haka involuntary base (HIKA)](/objects/01a1ebe3-c902-77b6-9614-ba5250eeba89) [2 stems; 1 deriv-from]: Records a Wolff-listed base set licensing the named affix or process. Pending systematic review against the morphological ladder.
+
+### Open questions
+
+- Audit the Wolff-listed single-affix base classes to determine which can be replaced by general word-class rules or inflection classes.
+- Confirm whether `NOREPL` (currently 0 stems) can be retired.
+
+::: {custom-style=""}
+Source: [A Dictionary of Cebuano Visayan](/objects/01a2a543-c6f6-a66b-430f-466840b78fb7){.nostyle url="silfw://localhost/link?database%3dceb%26tool%3dGuideSourcesEdit%26guid%3d01a2a543-c6f6-a66b-430f-466840b78fb7%26tag%3d"}, at: introduction 5.12-5.15, note 24, and dictionary entries
+:::
+:::

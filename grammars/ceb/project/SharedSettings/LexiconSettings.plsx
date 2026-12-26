@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ProjectLexiconSettings projectSharing="true">
+  <WritingSystems addToSldr="true">
+    <WritingSystem id="en">
+      <Abbreviation>Eng</Abbreviation>
+      <LanguageName>English</LanguageName>
+    </WritingSystem>
+    <WritingSystem id="ceb">
+      <Abbreviation>Ceb</Abbreviation>
+      <LanguageName>Cebuano</LanguageName>
+    </WritingSystem>
+  </WritingSystems>
+</ProjectLexiconSettings>

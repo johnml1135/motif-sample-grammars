@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ldml>
+  <identity>
+    <version number="$Revision$" />
+    <generation date="2026-11-10T14:29:57Z" />
+    <language type="ceb" />
+    <special xmlns:sil="urn://www.sil.org/ldml/0.1">
+      <sil:identity defaultRegion="PH" />
+    </special>
+  </identity>
+  <characters>
+    <exemplarCharacters>['\-abdeg-ik-pr-uwy]</exemplarCharacters>
+    <exemplarCharacters type="auxiliary">[cfjqvxz\u00F1]</exemplarCharacters>
+    <exemplarCharacters type="index">[A-Z]</exemplarCharacters>
+    <special xmlns:sil="urn://www.sil.org/ldml/0.1">
+      <sil:exemplarCharacters type="numbers">[%+-.0-9\u2011\u2030]</sil:exemplarCharacters>
+    </special>
+    <exemplarCharacters type="punctuation">[\u2018\u2019]</exemplarCharacters>
+  </characters>
+  <delimiters>
+    <quotationStart>“</quotationStart>
+    <quotationEnd>”</quotationEnd>
+    <alternateQuotationStart>‘</alternateQuotationStart>
+    <alternateQuotationEnd>’</alternateQuotationEnd>
+    <special xmlns:sil="urn://www.sil.org/ldml/0.1">
+      <sil:quotation-marks>
+        <sil:quotationContinue></sil:quotationContinue>
+      </sil:quotation-marks>
+    </special>
+  </delimiters>
+  <layout>
+    <orientation>
+      <characterOrder>left-to-right</characterOrder>
+    </orientation>
+  </layout>
+  <collations>
+    <defaultCollation>standard</defaultCollation>
+    <collation type="standard">
+      <cr><![CDATA[&N<ñ<<<Ñ<ng<<<Ng<<<NG]]></cr>
+    </collation>
+  </collations>
+  <special xmlns:sil="urn://www.sil.org/ldml/0.1">
+    <sil:external-resources>
+      <sil:font name="Charis SIL" types="default">
+        <sil:url>https://lff.api.languagetechnology.org/family/charissil</sil:url>
+      </sil:font>
+      <sil:font name="Noto Sans" types="default">
+        <sil:url>https://github.com/googlefonts/noto-fonts/raw/main/hinted/ttf/NotoSans/NotoSans-Regular.ttf</sil:url>
+      </sil:font>
+      <sil:font name="Noto Serif" types="default">
+        <sil:url>https://github.com/googlefonts/noto-fonts/raw/main/hinted/ttf/NotoSerif/NotoSerif-Regular.ttf</sil:url>
+      </sil:font>
+      <sil:font name="Arial" types="default" />
+      <sil:kbd id="sil_philippines" type="kmp">
+        <sil:url>https://keyman.com/go/keyboard/sil_philippines/download/kmp</sil:url>
+      </sil:kbd>
+    </sil:external-resources>
+  </special>
+</ldml>
