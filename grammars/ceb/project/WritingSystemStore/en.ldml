@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<ldml>
+  <identity>
+    <version number="" />
+    <generation date="2025-11-21T13:56:48Z" />
+    <language type="en" />
+    <special xmlns:sil="urn://www.sil.org/ldml/0.1">
+      <sil:identity windowsLCID="1033" />
+    </special>
+  </identity>
+  <characters>
+    <exemplarCharacters>[A-Za-z]</exemplarCharacters>
+    <exemplarCharacters type="punctuation">[!"%-,./\:;=?\[\]`\u00A7\u00AB\u00B4\u00BB\u05BE\u05C3\u1FCE\u1FDD\u1FDE\u2013\u2014\u2018\u2019\u201C\u2021{...}]</exemplarCharacters>
+    <special xmlns:sil="urn://www.sil.org/ldml/0.1">
+      <sil:exemplarCharacters type="wordFormingPunctuation">[',\-]</sil:exemplarCharacters>
+      <sil:exemplarCharacters type="footnotes">[]</sil:exemplarCharacters>
+      <sil:exemplarCharacters type="crossrefs">[]</sil:exemplarCharacters>
+      <sil:exemplarCharacters type="verseSegments">[]</sil:exemplarCharacters>
+      <sil:exemplarCharacters type="diacritics">[]</sil:exemplarCharacters>
+      <sil:exemplarCharacters type="wordBreaks">[]</sil:exemplarCharacters>
+    </special>
+  </characters>
+  <layout>
+    <orientation>
+      <characterOrder>left-to-right</characterOrder>
+    </orientation>
+  </layout>
+  <collations>
+    <defaultCollation>standard</defaultCollation>
+    <collation type="standard">
+      <cr><![CDATA[&[before 1] [first regular] < a\/A < b\/B < c\/C < d\/D < e\/E < f\/F < g\/G < h\/H < i\/I < j\/J < k\/K < l\/L < m\/M < n\/N < o\/O < p\/P < q\/Q < r\/R < s\/S < t\/T < u\/U < v\/V < w\/W < x\/X < y\/Y < z\/Z]]></cr>
+      <special xmlns:sil="urn://www.sil.org/ldml/0.1">
+        <sil:simple><![CDATA[a/A
+b/B
+c/C
+d/D
+e/E
+f/F
+g/G
+h/H
+i/I
+j/J
+k/K
+l/L
+m/M
+n/N
+o/O
+p/P
+q/Q
+r/R
+s/S
+t/T
+u/U
+v/V
+w/W
+x/X
+y/Y
+z/Z]]></sil:simple>
+      </special>
+    </collation>
+  </collations>
+  <special xmlns:sil="urn://www.sil.org/ldml/0.1">
+    <sil:external-resources>
+      <sil:font name="Times New Roman" types="default" />
+      <sil:font name="Doulos SIL" types="default" />
+      <sil:font name="Tahoma" types="default" />
+    </sil:external-resources>
+  </special>
+  <delimiters>
+    <special xmlns:sil="urn://www.sil.org/ldml/0.1">
+      <sil:matched-pairs>
+        <sil:matched-pair open="(" close=")" paraClose="false" />
+        <sil:matched-pair open="[" close="]" paraClose="false" />
+        <sil:matched-pair open="{" close="}" paraClose="false" />
+      </sil:matched-pairs>
+      <sil:quotation-marks paraContinueType="all">
+        <sil:quotationContinue>
+        </sil:quotationContinue>
+        <sil:quotation open="“" close="”" level="3" />
+      </sil:quotation-marks>
+    </special>
+    <quotationStart>“</quotationStart>
+    <quotationEnd>”</quotationEnd>
+    <alternateQuotationStart>‘</alternateQuotationStart>
+    <alternateQuotationEnd>’</alternateQuotationEnd>
+  </delimiters>
+</ldml>
