@@ -12,12 +12,12 @@ sources:
     url: https://kaikki.org/dictionary/Turkish/
     licence: CC-BY-SA-4.0
     use: copied
-    copied: lexical entries (lemmas, parts of speech, English glosses) harvested for standard Turkish stems appearing in the corpus
+    copied: lexical entries (lemmas, parts of speech, English glosses) harvested for standard Turkish stems appearing across the New Testament, News (NTREX-128), and Wikipedia (OPUS wikimedia) corpora
   - name: Wiktionary (Turkish edition, trwiktionary dump of 2026-10-30) via kaikki.org Wiktextract (text also under GFDL; the CC BY-SA 4.0 option is elected; cite Ylonen, LREC 2022)
     url: https://kaikki.org/trwiktionary/
     licence: CC-BY-SA-4.0
     use: copied
-    copied: Turkish stems and part-of-speech classifications (meanings translated into English by the lane)
+    copied: Turkish stems, morphophonemic inflection forms, and part-of-speech classifications (meanings translated into English by the lane)
   - name: Lane-authored entries, glosses, rules and Grammar Guide (Motif tur lane)
     url: https://github.com/johnml1135/motif-sample-grammars
     licence: CC-BY-SA-4.0
@@ -31,9 +31,17 @@ sources:
     url: https://tatoeba.org/
     licence: CC-BY-2.0-FR
     use: consulted
-  - name: NTREX-128 Turkish-English human-translated news benchmark (MicrosoftTranslator/NTREX), used only as modern parallel reference outside the project
+  - name: NTREX-128 Turkish-English human-translated news benchmark (MicrosoftTranslator/NTREX), used only as modern news frequency and parallel audit reference outside the project (nothing copied)
     url: https://github.com/MicrosoftTranslator/NTREX
     licence: CC-BY-SA-4.0
+    use: consulted
+  - name: OPUS Wikimedia Turkish-English parallel corpus (v20260327), used only for modern Wikipedia word-frequency ranking, parallel gloss verification, and held-out blind accuracy audits outside the project (nothing copied)
+    url: https://opus.nlpl.eu/wikimedia/en&tr/v20260327/wikimedia
+    licence: CC-BY-SA-4.0
+    use: consulted
+  - name: OPUS SETIMES Turkish-English news corpus (v2), consulted only for modern news word-frequency ranking outside the project (nothing copied)
+    url: https://opus.nlpl.eu/SETIMES/en&tr/v2/SETIMES
+    licence: LicenseRef-Unknown
     use: consulted
   - name: Universal Dependencies Turkish treebanks (UD_Turkish-BOUN, UD_Turkish-Kenet, UD_Turkish-Penn), held-out evaluation reference only
     url: https://github.com/UniversalDependencies/UD_Turkish-BOUN

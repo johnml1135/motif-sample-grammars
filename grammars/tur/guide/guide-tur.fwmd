@@ -289,22 +289,22 @@ Stems
 ::: {field=discussion}
 ### How it works
 
-The grammar has 3002 stems. The noun endings, the finite verb endings, the copula and the endings for participles, verbal nouns and converbs are in, and so are the passive and the causative, and so are the endings -lɪk, -lɪ, -sɪz and -ᶜɪ, which make words from nouns.
+The grammar has 5057 stems (plus 100 affixes, 5157 entries in all). The noun endings, the finite verb endings, the copula and the endings for participles, verbal nouns and converbs are in, and so are the passive and the causative, and so are the endings -lɪk, -lɪ, -sɪz and -ᶜɪ, which make words from nouns.
 
 The stems by word class:
 
-- noun: 1255
-- verb: 687
-- proper name: 444
-- adjective: 377
-- numeral: 24
-- adverb: 103
+- noun: 2461
+- proper name: 896
+- verb: 824
+- adjective: 594
+- adverb: 140
 - pronoun: 28
-- conjunction: 22
-- particle: 12
-- interjection: 16
+- numeral: 26
+- conjunction: 24
 - invariable particle: 18
-- postposition: 14
+- postposition: 17
+- interjection: 16
+- particle: 12
 - foreign word: 1
 
 Most stems are stored as they are written. 268 stems are stored with a final b, c, d or g; most of them can soften. 13 imported names end in one of these too; they never soften. 20 front loans are stored with an abstract vowel, for example harf, saat and kalp.
@@ -375,6 +375,8 @@ Words whose meaning the stem and ending do not give are listed with their verse 
 BI-78 and verse-check additions add 12 stems: yay (noun), aracı, dolan, benzetme, öncü; sakın, zorla, neden and teker (invariable particles, bare word only); doğrudan (adverb); edepsiz and okumuş (adjectives). yıkıl ("get out, clear off, begone; to collapse, fall down") is now entered with its passive prohibition (GDR-6). Two existing entries have their stored forms corrected: Kemeralt is lowercased to kemeralt ("arcade, portico", keeping title noun) and kurt is stored as kurd ("wolf; worm, maggot") so final devoicing reads both kurt/kurtlar and kurdun. kırıg already has both noun "shard, sherd" and adjective "broken".
 
 tur-s34-rules adds six stems and adjusts three existing entries: hakkımda ("about me"), hakkımızda ("about us"), hakkınızda ("about you (pl)") and haklarında ("about them") are invariable postpositions alongside hakkında (clarified as "about him/her/it; about you (sg), concerning"); yüzbaş ("captain (compound stem)") is a separate noun with possessor=third and three tight environments (s29 HinLo, s29 HinHi and [s34 HinDLo](/objects/7ff38d8d-395d-8ae7-b88c-b8fee28c7d96)) so yüzbaşına gets two clean readings while all six frozen yüzbaşı forms stay unchanged; yıkıl is added with [yıkıl, passive] refused; ayrıl adds the passive sense "to be separated, set apart (passive of ayır-)" on its single sense (matching çağrıl and buyrul without doubling); doğru ("toward") moves from postposition to adjective with copula-only environments (POS debt recorded under GDR-4); birbir stays noun because the stem name possessed is owned by noun and cannot yet be moved to common nominal.
+
+News and Wikipedia lexicon expansion (BI-93, BI-94, BI-95) adds 1,902 modern Turkish stems (875 nominals and months, 116 verbs and 431 world proper names, nationalities and languages, and 480 further stems including the postpositions dair and ila, the numeral milyar, geminating Arabic stems, vowel-drop nouns, and front-vowel loans) plus three spelling alternates on existing entries (hükumet, millî, hıristiyan), all with English glosses from the Turkish Wiktionary extracts (CC BY-SA 4.0) checked against aligned News and Wikipedia sentences without disturbing any existing wordforms.
 
 ### Open questions
 
@@ -687,6 +689,8 @@ The four templates are those of the frozen reference grammar. The person sets ar
 değ "touch" and güvenil- do not take -ᴅɪr after the aorist, "cannot" does not form an order to "you (pl)", taş "to overflow" has no causative in -ᴅɪr (it is taşır-) and kat "to add" no passive order. Refused: [değ "touch", aorist, then -DIr](/objects/a2a94d0b-d7fa-876b-aabd-681567393c38); [güven, passive, aorist, then -DIr](/objects/b238e615-dff1-8d8c-bbb3-58ee2cdcf3d1); [cannot, then an order to "you (pl)"](/objects/c7f50098-7cc2-8f1d-a7df-af63ba8b7222); [cannot, then an order to "you (pl)"](/objects/bfbccbff-b6ea-8c50-bc68-db562f73aabc); [taş "overflow", then -DIr](/objects/6bbf316e-11bc-8c78-86f5-cc171b10af05); [kat, passive, an order to "you (pl)"](/objects/23d06532-e618-8531-863d-d2bca54873a2).
 
 Intransitive and already-passive verbs checked in tur-s34-rules, tur-s36-heldout and tur-s37-polish: yıkıl, dal, dol and yüksel refuse the passive directly (adjacent-to-right, sparing doldurul\* and yükseltil\* causatives); yan ("to burn") refuses passive followed by any 1SG/2SG/1PL/2PL or IMP2PL ending (somewhere-to-left, sparing impersonal yanılır and fixing yanılıyorsunuz). kız is not prohibited, sparing grammatical impersonal kızılır and kızılmaz (open BI-86 debt alongside the 227 -mIş predicate words). Refused: [yıkıl, passive](/objects/7e2fd3ca-7f97-88e7-9aed-829cecc9f1ea); [dal, passive](/objects/914a177c-c6f7-8797-8473-c8f1c88ff788); [dol, passive](/objects/2a229d88-d60f-828f-a7d3-7a07ac729bdd); [yüksel, passive](/objects/5acdafa3-cf04-806a-b602-ff07ce009ba1); [katla, passive](/objects/30b35265-79c5-880d-8a47-98bf2970f8a9); [defol, passive](/objects/bc9fdc86-359f-8d85-b9a0-ab99bbf5f91e); [kaybol, passive](/objects/b4f0db36-558b-8948-8ac3-12f8988bbcfd); [kuru, passive](/objects/8d96ed53-766c-86a3-8f54-47e5941234e8); [yıl, passive](/objects/708f5b7a-e2ec-852b-91c8-d03d30cef09e); [yan, passive, 1SG (z)](/objects/24084565-6082-8c4a-8163-000c0e91d50d); [yan, passive, 2SG (z)](/objects/aa828968-d27a-8ffb-9de7-cf52997aa9b5); [yan, passive, 1PL (z)](/objects/6e1934e9-eb6f-8dac-bfb5-c4faf94a7cf2); [yan, passive, 2PL (z)](/objects/3baaae39-d86d-8d68-8914-77c7abd4ad86); [yan, passive, 1SG (k)](/objects/91d9e101-6bc5-8522-ac45-050fc0dfdd02); [yan, passive, 2SG (k)](/objects/6bcadfb4-c324-8055-9604-783d2c55b706); [yan, passive, 1PL (k)](/objects/5df7df93-6f8f-8651-9090-eb96c1cadf86); [yan, passive, 2PL (k)](/objects/b99a9e03-3aa9-84ac-82af-ea1730f6b2ca); [yan, passive, IMP2PL (-ɪn)](/objects/533901ef-ead4-8fe7-a87d-ca6575894a47); [yan, passive, IMP2PL (-ɪnɪz)](/objects/6fbbc1ff-00e6-8798-83a9-6cad2a553f76).
+
+Modern News and Wikipedia verbs added in tur-s42-nw-vn547 (BI-94) follow the same direct passive prohibition on intransitive, reflexive, and already-passive stems (adjacent-to-right, sparing causatives): [tüken, passive](/objects/01da6d71-c96b-81f6-a302-2889166444eb); [özelleş, passive](/objects/18e8fa64-5e0e-8497-b124-6dff6b411110); [kolaylaş, passive](/objects/3e1fcd87-b6a5-8ac5-bf6f-f693d6e873d0); [hızlan, passive](/objects/6c3d2ef2-ac09-8d89-97f9-a37287cb7153); [devril, passive](/objects/6bed185b-7948-858a-807b-15e755b6a163); [don, passive](/objects/4871e444-986b-82b7-831d-59ae3c3fba48); [eşleş, passive](/objects/f3b6365c-ae30-8e5d-9aaf-8a800efcbb34); [yozlaş, passive](/objects/4796632c-06f0-84d1-9fc8-755d3f19ceb8); [gerile, passive](/objects/f9fa986e-7840-8a1b-9864-e5a7db9a0507); [küreselleş, passive](/objects/eeb3dcd2-9fb8-8f68-b0cf-e13700485af0); [ayrış, passive](/objects/31f39209-da22-8daf-ae5b-c5473c9376a0); [havalan, passive](/objects/2acc558f-1f96-82c1-b354-d93b94bd2290); [kayna, passive](/objects/d376d6fe-0628-8faf-bcb8-fbb5c341593c); [fosilleş, passive](/objects/3af4c531-2aab-8c68-8dd3-86516e9291c4); [yaygınlaş, passive](/objects/10acfccf-e1b1-8db1-8dc3-bb6c0edc6ae8); [sonlan, passive](/objects/18ce55a4-391f-821c-a621-b96e294151ae).
 
 ### Open questions
 
