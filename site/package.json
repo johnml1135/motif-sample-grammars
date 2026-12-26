@@ -1,0 +1,19 @@
+{
+  "name": "pangloss-public-grammars-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static GitHub Pages Grammar Explorer and live PanGloss WASM Try-a-Word site for pangloss-public-grammars",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "markdown-it": "^14.1.0",
+    "markdown-it-fwmd": "https://github.com/johnml1135/Fieldworks-Markdown/releases/download/v0.8.0/markdown-it-fwmd-0.8.1.tgz"
+  }
+}

@@ -1,0 +1,1234 @@
+const root = document.getElementById('explorer-root');
+if (!root) throw new Error('Missing #explorer-root');
+
+const LANG = root.dataset.lang;
+const HAS_PACK = root.dataset.hasPack === 'true';
+const HAS_WASM = root.dataset.hasWasm === 'true';
+
+const cache = {
+  objects: null,
+  rules: null,
+  lexicon: null,
+  lexByGuid: null,
+  morphIndex: null,
+};
+
+let worker = null;
+let workerReady = false;
+let workerLoading = false;
+let parseSeq = 0;
+let currentTrace = null;
+let lexState = { query: '', pos: '', page: 0, pageSize: 100 };
+
+// Scratchpad state
+let spSeq = 0;
+let spSuggSeq = 0;
+let spBatchSeq = 0;
+let spDebounce = null;
+let spMode = 'spell'; // 'spell' | 'interlinear'
+let spIlDisplay = 'both'; // 'glosses' | 'morphemes' | 'both'
+let spWords = [];
+let spResults = [];
+let spSelectedIdx = -1; // selected word occurrence index
+let spPendingRun = false;
+const spParseCache = new Map(); // unique word -> parse response
+const spReadingChoice = new Map(); // word occurrence index -> reading index
+
+function esc(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+async function fetchJson(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Failed to load ${url} (${res.status})`);
+  return res.json();
+}
+
+async function ensureObjects() {
+  if (!cache.objects) {
+    cache.objects = await fetchJson('data/objects.json');
+  }
+  return cache.objects;
+}
+
+async function ensureRules() {
+  if (!cache.rules) {
+    cache.rules = await fetchJson('data/rules.json');
+  }
+  return cache.rules;
+}
+
+async function ensureLexicon() {
+  if (!cache.lexicon) {
+    const data = await fetchJson('data/lexicon.json');
+    cache.lexicon = data;
+    const byGuid = new Map();
+    for (const row of data.rows) byGuid.set(row[0], row);
+    cache.lexByGuid = byGuid;
+  }
+  return cache.lexicon;
+}
+
+async function ensureMorphIndex() {
+  if (!cache.morphIndex) {
+    cache.morphIndex = await fetchJson('data/morph-index.json');
+  }
+  return cache.morphIndex;
+}
+
+// ---- Tabs ----
+const tabButtons = [...document.querySelectorAll('.tab-btn')];
+const tabPanels = [...document.querySelectorAll('.tab-panel')];
+
+function activateTab(tabId) {
+  for (const btn of tabButtons) {
+    const on = btn.dataset.tab === tabId;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  for (const panel of tabPanels) {
+    panel.classList.toggle('active', panel.dataset.tabPanel === tabId);
+  }
+  if (tabId === 'rules') renderRulesTab();
+  if (tabId === 'lexicon') renderLexiconTab();
+  if ((tabId === 'try' || tabId === 'scratchpad') && HAS_PACK && HAS_WASM && !workerReady && !workerLoading) {
+    initWorker();
+  }
+  if (tabId === 'scratchpad') {
+    scheduleScratchpadRun(true);
+  }
+  try {
+    history.replaceState(null, '', `#${tabId}`);
+  } catch { /* ignore */ }
+}
+
+for (const btn of tabButtons) {
+  btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+}
+
+// ---- Object Inspector Drawer ----
+const drawer = document.getElementById('obj-drawer');
+const backdrop = document.getElementById('drawer-backdrop');
+const drawerClose = document.getElementById('drawer-close');
+const drawerKind = document.getElementById('drawer-kind');
+const drawerTitle = document.getElementById('drawer-title');
+const drawerSub = document.getElementById('drawer-subtitle');
+const drawerBody = document.getElementById('drawer-body');
+
+function closeDrawer() {
+  drawer.classList.remove('open');
+  backdrop.classList.remove('open');
+  drawer.setAttribute('aria-hidden', 'true');
+}
+
+drawerClose?.addEventListener('click', closeDrawer);
+backdrop?.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+});
+
+function showCard(card, fallbackGuid) {
+  drawerKind.textContent = card.kind || 'Object';
+  drawerTitle.textContent = card.name || fallbackGuid || 'Object';
+  drawerSub.textContent = card.subtitle || '';
+  const parts = [];
+  if (card.notation) {
+    parts.push(`<div class="rule-notation">${esc(card.notation)}</div>`);
+  }
+  if (card.description) {
+    parts.push(`<p>${esc(card.description)}</p>`);
+  }
+  if (card.fields && card.fields.length) {
+    parts.push('<dl class="drawer-dl">');
+    for (const [k, v] of card.fields) {
+      parts.push(`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`);
+    }
+    parts.push('</dl>');
+  }
+  if (card.tryWord) {
+    parts.push(
+      `<p style="margin-top:1rem;"><button type="button" class="btn btn-primary btn-sm" id="drawer-try-btn">Try "${esc(card.tryWord)}" in parser</button></p>`,
+    );
+  }
+  parts.push(`<div class="drawer-guid">GUID: ${esc(card.guid || fallbackGuid || '')}</div>`);
+  drawerBody.innerHTML = parts.join('');
+  if (card.tryWord) {
+    document.getElementById('drawer-try-btn')?.addEventListener('click', () => {
+      closeDrawer();
+      sendWordToTry(card.tryWord);
+    });
+  }
+  drawer.classList.add('open');
+  backdrop.classList.add('open');
+  drawer.setAttribute('aria-hidden', 'false');
+}
+
+async function openObject(guid) {
+  if (!guid) return;
+  const id = guid.toLowerCase();
+  const objects = await ensureObjects();
+  if (objects[id]) {
+    showCard(objects[id], id);
+    return;
+  }
+  // Fallback: look up stem in lexicon.json
+  const lex = await ensureLexicon();
+  const row = cache.lexByGuid?.get(id);
+  if (row) {
+    const [g, form, gloss, pos, morphType] = row;
+    showCard(
+      {
+        guid: g,
+        kind: morphType === 'stem' || morphType === 'root' ? 'Lexical Entry' : `Entry (${morphType})`,
+        name: form,
+        subtitle: [morphType, pos].filter(Boolean).join(' · '),
+        description: gloss,
+        fields: [
+          ['Morph type', morphType || 'stem'],
+          ...(pos ? [['Part of speech', pos]] : []),
+          ...(gloss ? [['Gloss', gloss]] : []),
+        ],
+        tryWord: form && !form.startsWith('-') && !form.endsWith('-') ? form : '',
+      },
+      g,
+    );
+    return;
+  }
+  showCard(
+    {
+      guid: id,
+      kind: 'Unresolved Object',
+      name: id.slice(0, 8) + '…',
+      subtitle: 'Not present in the current grammar snapshot',
+      description: 'This GUID is referenced in the Guide prose but was not found in the current .fwdata export (for example, a retired or renamed object).',
+      fields: [],
+    },
+    id,
+  );
+}
+
+// Intercept clicks on any Guide /objects/<guid> link or slot badge
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('.fw-obj-link[data-guid]');
+  if (!link) return;
+  e.preventDefault();
+  openObject(link.dataset.guid);
+});
+
+// ---- Grammar Guide Search ----
+const guideSearch = document.getElementById('guide-search');
+if (guideSearch) {
+  const sections = [...document.querySelectorAll('.guide-section')];
+  const tocItems = [...document.querySelectorAll('.toc-item')];
+  guideSearch.addEventListener('input', () => {
+    const q = guideSearch.value.trim().toLowerCase();
+    const visibleGuids = new Set();
+    for (const sec of sections) {
+      const match = !q || sec.dataset.search.includes(q);
+      sec.classList.toggle('hidden', !match);
+      if (match) visibleGuids.add(sec.id);
+    }
+    for (const item of tocItems) {
+      const target = item.dataset.target;
+      const anyChildVisible = [...item.querySelectorAll('.toc-item')].some((c) => visibleGuids.has(c.dataset.target));
+      item.classList.toggle('hidden', q && !visibleGuids.has(target) && !anyChildVisible);
+    }
+  });
+}
+
+// ---- Try a Word (PanGloss WASM Worker) ----
+const wordInput = document.getElementById('word-input');
+const parseBtn = document.getElementById('parse-btn');
+const traceToggle = document.getElementById('trace-toggle');
+const engineStatus = document.getElementById('engine-status');
+const parseOutput = document.getElementById('parse-output');
+
+function setStatus(kind, message) {
+  if (!engineStatus) return;
+  engineStatus.className = `engine-status ${kind || ''}`;
+  engineStatus.innerHTML = `<span class="status-dot"></span><span>${esc(message)}</span>`;
+}
+
+function initWorker() {
+  if (worker || !HAS_PACK || !HAS_WASM) return;
+  workerLoading = true;
+  setStatus('', 'Initializing PanGloss WASM worker…');
+  const workerUrl = new URL('../assets/pangloss-worker.js', location.href).href;
+  const wasmUrl = new URL('../wasm/pg_wasm.js', location.href).href;
+  const packUrl = new URL(`../packs/${LANG}.pgpack`, location.href).href;
+
+  worker = new Worker(workerUrl, { type: 'module' });
+  worker.addEventListener('message', async (ev) => {
+    const msg = ev.data || {};
+    if (msg.type === 'status') {
+      setStatus('', msg.message);
+    } else if (msg.type === 'ready') {
+      workerLoading = false;
+      workerReady = true;
+      const sizeKb = msg.packBytes ? `${(msg.packBytes / (1024 * 1024)).toFixed(2)} MB` : '';
+      const ver = msg.engineVersion ? `PanGloss ${msg.engineVersion}` : 'PanGloss';
+      setStatus('ready', `Ready · ${ver}${sizeKb ? ` · pack ${sizeKb}` : ''}`);
+      if (parseBtn) parseBtn.disabled = false;
+      updateSpEngineStatus('ready', `Ready · ${ver}${sizeKb ? ` · pack ${sizeKb}` : ''}`);
+      if (pendingWord) {
+        const w = pendingWord;
+        pendingWord = null;
+        runParse(w);
+      }
+      if (spPendingRun) {
+        spPendingRun = false;
+        runScratchpad();
+      }
+    } else if (msg.type === 'init-error') {
+      workerLoading = false;
+      workerReady = false;
+      setStatus('error', `Could not load WASM engine: ${msg.error}`);
+      updateSpEngineStatus('error', `Could not load WASM engine: ${msg.error}`);
+    } else if (msg.type === 'parse-result') {
+      if (msg.reqId !== parseSeq) return;
+      if (parseBtn) parseBtn.disabled = false;
+      if (msg.error) {
+        parseOutput.innerHTML = `<div class="notice">${esc(msg.error)}</div>`;
+        return;
+      }
+      await renderParseResult(msg.word, msg.response, msg.trace, msg.elapsedMs);
+    } else if (msg.type === 'scratchpad-check-result') {
+      if (msg.reqId !== spSeq) return;
+      await handleScratchpadCheckResult(msg);
+    } else if (msg.type === 'suggest-result') {
+      if (msg.reqId !== spSuggSeq) return;
+      renderSuggestPopoverResult(msg);
+    } else if (msg.type === 'parse-batch-result') {
+      if (msg.reqId !== spBatchSeq) return;
+      await handleScratchpadBatchResult(msg);
+    }
+  });
+  worker.addEventListener('error', (err) => {
+    workerLoading = false;
+    setStatus('error', `Worker error: ${err.message || 'failed to load worker'}`);
+  });
+  worker.postMessage({ type: 'init', wasmUrl, packUrl, lang: LANG });
+}
+
+let pendingWord = null;
+
+function sendWordToTry(word) {
+  activateTab('try');
+  if (wordInput) wordInput.value = word;
+  runParse(word);
+}
+
+function runParse(rawWord) {
+  const word = String(rawWord ?? wordInput?.value ?? '').trim();
+  if (!word) return;
+  if (!HAS_PACK || !HAS_WASM) {
+    parseOutput.innerHTML =
+      `<div class="notice">Live WASM parsing requires <code>packs/${esc(LANG)}.pgpack</code> and <code>wasm/pg_wasm.js</code>. ` +
+      `All static tabs (Grammar Guide, Rules &amp; Morphology, Lexicon, Sources) are active.</div>`;
+    return;
+  }
+  if (!workerReady) {
+    pendingWord = word;
+    if (!workerLoading) initWorker();
+    parseOutput.innerHTML = `<div class="parse-meta">Waiting for grammar pack to finish loading…</div>`;
+    return;
+  }
+  const reqId = ++parseSeq;
+  if (parseBtn) parseBtn.disabled = true;
+  parseOutput.innerHTML = `<div class="parse-meta">Parsing <strong>${esc(word)}</strong>…</div>`;
+  worker.postMessage({
+    type: 'parse',
+    reqId,
+    word,
+    traceDetails: Boolean(traceToggle?.checked),
+  });
+}
+
+function resolveMorphInfo(m, morphIndex, richMorph = null) {
+  const fRef = morphIndex.f?.[m.form] || null; // entryGuid OR [entryGuid, altForm]
+  const fEntryGuid = Array.isArray(fRef) ? fRef[0] : fRef;
+  const fAltForm = Array.isArray(fRef) ? fRef[1] : '';
+  const lexRow = fEntryGuid ? cache.lexByGuid?.get(fEntryGuid) : null; // [guid, form, gloss, pos, morphType]
+  const mInfo = morphIndex.m?.[m.msa] || null; // [pos, slotName, msaKind]
+
+  const entryGuid = richMorph?.identity?.entryId || fEntryGuid || m.form || '';
+  const text =
+    richMorph?.form?.text ||
+    fAltForm ||
+    lexRow?.[1] ||
+    m.guessedString ||
+    (m.suppliedEntry ? m.suppliedEntry : (m.form || '?').slice(0, 8));
+  const gloss = richMorph?.gloss?.text || lexRow?.[2] || '';
+  const pos =
+    richMorph?.msa?.category?.abbreviation ||
+    richMorph?.msa?.category?.name ||
+    mInfo?.[0] ||
+    lexRow?.[3] ||
+    '';
+  const slotName = richMorph?.slot?.name || mInfo?.[1] || '';
+  const msaKind = richMorph?.msa?.kind || mInfo?.[2] || '';
+  const isAffix =
+    msaKind === 'inflectional' ||
+    msaKind === 'derivational' ||
+    /prefix|suffix|infix|circumfix|clitic/i.test(lexRow?.[4] || '');
+  return {
+    entryGuid,
+    text,
+    gloss,
+    pos,
+    slotName,
+    isAffix,
+    guessed: Boolean(m.guessedString),
+  };
+}
+
+function shortenGloss(g) {
+  if (!g) return '';
+  const s = String(g).trim();
+  const first = s.split(/[;,]/)[0].trim();
+  return first.length > 18 ? first.slice(0, 17) + '…' : first;
+}
+
+async function renderParseResult(word, res, trace, elapsedMs) {
+  const [morphIndex] = await Promise.all([
+    ensureMorphIndex().catch(() => ({ f: {}, m: {} })),
+    ensureLexicon().catch(() => null),
+  ]);
+  const analyses = Array.isArray(res?.analyses) ? res.analyses : [];
+  const unavailable = Array.isArray(res?.unavailable) ? res.unavailable : [];
+  const status = res?.status || 'ok';
+  const formTried = res?.form ? ` · matched ${res.form}` : '';
+  const guessedBadge = res?.guessed ? `<span class="badge badge-warn">guessed root</span>` : '';
+  const statusBadgeClass = status === 'ok' ? (analyses.length ? 'badge-ok' : 'badge-warn') : 'badge-danger';
+  const statusLabel = status === 'ok' ? (analyses.length ? `${analyses.length} reading${analyses.length === 1 ? '' : 's'}` : 'no parse') : status;
+
+  const parts = [];
+  parts.push(`<div class="parse-meta">`);
+  parts.push(`<span class="badge ${statusBadgeClass}">${esc(statusLabel)}</span>`);
+  parts.push(guessedBadge);
+  if (Number.isFinite(res?.workSteps)) parts.push(`<span>${res.workSteps.toLocaleString()} work steps</span>`);
+  if (Number.isFinite(elapsedMs)) parts.push(`<span>${elapsedMs} ms</span>`);
+  if (formTried) parts.push(`<span>${esc(formTried.slice(3))}</span>`);
+  parts.push(`</div>`);
+
+  if (status !== 'ok') {
+    parts.push(`<div class="notice"><strong>INCOMPLETE — parsing did not finish (${esc(status)}).</strong> Any readings shown below were found before the limit was reached.</div>`);
+  }
+
+  if (analyses.length === 0 && unavailable.length === 0) {
+    parts.push(`<p style="color:var(--text-muted)">No analyses found for <strong>${esc(word)}</strong> in this grammar.</p>`);
+  }
+
+  // Prefer trace.result.result.analyses when present for extra gloss/slot details
+  const traceAnalyses = trace?.result?.result?.analyses || [];
+
+  analyses.forEach((a, idx) => {
+    const rich = traceAnalyses[idx]?.morphs || null;
+    parts.push(`<div class="analysis-card">`);
+    parts.push(`<div class="analysis-head">Analysis ${idx + 1}</div>`);
+    parts.push(`<div class="morph-strip">`);
+
+    (a.morphs || []).forEach((m, mi) => {
+      const info = resolveMorphInfo(m, morphIndex, rich?.[mi] || null);
+      parts.push(
+        `<button type="button" class="morph-chip ${info.isAffix ? 'affix' : 'root'}" data-guid="${esc(info.entryGuid)}" title="${esc(info.gloss || info.text)}">` +
+        `<span class="morph-form">${esc(info.text)}</span>` +
+        `<span class="morph-gloss">${esc(info.gloss || (info.isAffix ? 'affix' : 'stem'))}</span>` +
+        `<span class="morph-pos">${esc([info.pos, info.slotName].filter(Boolean).join(' · '))}</span>` +
+        `</button>`,
+      );
+    });
+
+    parts.push(`</div></div>`);
+  });
+
+  if (unavailable.length > 0) {
+    parts.push(`<div class="notice"><strong>Unprojected readings (${unavailable.length}):</strong> ${esc(unavailable.join('; '))}</div>`);
+  }
+
+  if (trace && trace.result) {
+    currentTrace = trace.result;
+    const cat = trace.result.categories || {};
+    const stepSummary = Object.entries(cat)
+      .filter(([, v]) => v && typeof v.work_steps === 'number' && v.work_steps > 0)
+      .sort((a, b) => b[1].work_steps - a[1].work_steps)
+      .map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.attempts ?? 0}</td><td>${v.outputs ?? 0}</td><td>${v.work_steps.toLocaleString()}</td></tr>`)
+      .join('');
+    parts.push(
+      `<details class="trace-details" open>` +
+      `<summary>Rule trace details (${(trace.result.search?.workSteps ?? 0).toLocaleString()} traced work steps)</summary>` +
+      `<div class="trace-body">` +
+      (stepSummary
+        ? `<table class="data-table" style="margin:0.65rem 0"><thead><tr><th>Category</th><th>Attempts</th><th>Outputs</th><th>Work steps</th></tr></thead><tbody>${stepSummary}</tbody></table>`
+        : '') +
+      `<pre class="trace-json">${esc(JSON.stringify(trace.result.trace || trace.result, null, 2).slice(0, 60000))}</pre>` +
+      `</div></details>`,
+    );
+  }
+
+  parseOutput.innerHTML = parts.join('');
+  for (const chip of parseOutput.querySelectorAll('.morph-chip[data-guid]')) {
+    chip.addEventListener('click', () => openObject(chip.dataset.guid));
+  }
+}
+
+parseBtn?.addEventListener('click', () => runParse(wordInput?.value));
+wordInput?.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    runParse(wordInput.value);
+  }
+});
+for (const chip of document.querySelectorAll('.example-chip')) {
+  chip.addEventListener('click', () => sendWordToTry(chip.dataset.word));
+}
+
+// ---- Rules & Morphology Tab ----
+let rulesRendered = false;
+let activeRuleView = 'phonRules';
+
+async function renderRulesTab() {
+  const container = document.getElementById('rules-container');
+  if (!container || rulesRendered) return;
+  rulesRendered = true;
+  container.innerHTML = `<p style="color:var(--text-muted)">Loading rules and morphology…</p>`;
+  const rules = await ensureRules();
+
+  const views = [
+    ['phonRules', `Phonological rules (${rules.phonRules.length})`],
+    ['templates', `Affix templates (${rules.templates.length})`],
+    ['inflClasses', `Inflection classes (${rules.inflClasses.length})`],
+    ['adHocRules', `Ad hoc prohibitions (${rules.adHocRules.length})`],
+    ['naturalClasses', `Natural classes (${rules.naturalClasses.length})`],
+    ['compounds', `Compounds (${rules.compounds.length})`],
+    ['stemNames', `Stem names (${rules.stemNames.length})`],
+  ];
+
+  container.innerHTML =
+    `<div class="subtabs">${views.map(([k, lbl]) => `<button type="button" class="subtab-btn${k === activeRuleView ? ' active' : ''}" data-view="${k}">${esc(lbl)}</button>`).join('')}</div>` +
+    `<div class="filter-bar"><input type="search" id="rules-filter" class="filter-input" placeholder="Filter by name, notation, POS, or member…"></div>` +
+    `<div id="rules-list"></div>`;
+
+  const filterEl = document.getElementById('rules-filter');
+  const draw = () => {
+    const q = (filterEl?.value || '').trim().toLowerCase();
+    const listEl = document.getElementById('rules-list');
+    if (activeRuleView === 'phonRules') {
+      const items = rules.phonRules.filter((r) => !q || `${r.name} ${r.notation} ${r.description}`.toLowerCase().includes(q));
+      listEl.innerHTML = items.length
+        ? items
+            .map(
+              (r) =>
+                `<div class="rule-card">` +
+                `<div class="rule-card-head">` +
+                `<div><span class="rule-order">#${r.order}</span><a href="#obj-${esc(r.guid)}" class="fw-obj-link" data-guid="${esc(r.guid)}"><strong>${esc(r.name)}</strong></a></div>` +
+                `<div><span class="badge">${esc(r.direction)}</span>${r.disabled ? ' <span class="badge badge-warn">disabled</span>' : ''}</div>` +
+                `</div>` +
+                `<div class="rule-notation">${esc(r.notation)}</div>` +
+                (r.description ? `<p style="margin:0.4rem 0 0;font-size:0.86rem;color:var(--text-muted)">${esc(r.description)}</p>` : '') +
+                `</div>`,
+            )
+            .join('')
+        : '<p style="color:var(--text-muted)">No matching phonological rules.</p>';
+    } else if (activeRuleView === 'templates') {
+      const items = rules.templates.filter((t) => !q || `${t.name} ${t.pos} ${t.prefixSlots.map((s) => s.name).join(' ')} ${t.suffixSlots.map((s) => s.name).join(' ')}`.toLowerCase().includes(q));
+      listEl.innerHTML = items.length
+        ? items
+            .map((t) => {
+              const slotHtml = (s) =>
+                `<button type="button" class="slot-box${s.optional ? ' optional' : ''} fw-obj-link" data-guid="${esc(s.guid)}">${esc(s.name)}${s.optional ? '?' : ''}</button>`;
+              const pre = t.prefixSlots.map(slotHtml).join('<span class="slot-plus">+</span>');
+              const suf = t.suffixSlots.map(slotHtml).join('<span class="slot-plus">+</span>');
+              return (
+                `<div class="rule-card">` +
+                `<div class="rule-card-head">` +
+                `<a href="#obj-${esc(t.guid)}" class="fw-obj-link" data-guid="${esc(t.guid)}"><strong>${esc(t.name)}</strong></a>` +
+                `<div>${t.pos ? `<span class="badge">${esc(t.pos)}</span> ` : ''}${t.final ? '<span class="badge badge-ok">final</span>' : '<span class="badge">non-final</span>'}${t.disabled ? ' <span class="badge badge-warn">disabled</span>' : ''}</div>` +
+                `</div>` +
+                `<div class="slot-strip">${pre ? `${pre}<span class="slot-plus">+</span>` : ''}<span class="slot-box stem">STEM</span>${suf ? `<span class="slot-plus">+</span>${suf}` : ''}</div>` +
+                `</div>`
+              );
+            })
+            .join('')
+        : '<p style="color:var(--text-muted)">No matching affix templates.</p>';
+    } else if (activeRuleView === 'inflClasses') {
+      const items = rules.inflClasses.filter((ic) => !q || `${ic.name} ${ic.abbreviation} ${ic.pos} ${ic.description}`.toLowerCase().includes(q));
+      listEl.innerHTML = items.length
+        ? `<div class="data-table-wrap"><table class="data-table"><thead><tr><th>Name</th><th>Abbrev</th><th>POS</th><th>Description</th></tr></thead><tbody>` +
+          items
+            .map(
+              (ic) =>
+                `<tr class="clickable fw-obj-link" data-guid="${esc(ic.guid)}"><td><strong>${esc(ic.name)}</strong></td><td><code>${esc(ic.abbreviation)}</code></td><td>${esc(ic.pos)}</td><td>${esc(ic.description)}</td></tr>`,
+            )
+            .join('') +
+          `</tbody></table></div>`
+        : '<p style="color:var(--text-muted)">No matching inflection classes.</p>';
+    } else if (activeRuleView === 'adHocRules') {
+      const items = rules.adHocRules.filter((ah) => !q || `${ah.first.label} ${ah.first.gloss} ${ah.rest.map((r) => `${r.label} ${r.gloss}`).join(' ')} ${ah.adjacency}`.toLowerCase().includes(q));
+      listEl.innerHTML = items.length
+        ? `<div class="data-table-wrap"><table class="data-table"><thead><tr><th>First morpheme</th><th>Blocked with</th><th>Adjacency</th><th>Status</th></tr></thead><tbody>` +
+          items
+            .map(
+              (ah) =>
+                `<tr class="clickable fw-obj-link" data-guid="${esc(ah.guid)}">` +
+                `<td class="vern-cell">${esc(ah.first.label)}${ah.first.gloss ? `<br><span style="font-weight:400;font-size:0.8rem;color:var(--text-muted)">${esc(ah.first.gloss)}</span>` : ''}</td>` +
+                `<td>${ah.rest.map((r) => `<span class="vern-cell">${esc(r.label)}</span>${r.gloss ? ` (${esc(r.gloss)})` : ''}`).join(', ')}</td>` +
+                `<td>${esc(ah.adjacency)}</td>` +
+                `<td>${ah.disabled ? '<span class="badge badge-warn">disabled</span>' : '<span class="badge badge-ok">active</span>'}</td>` +
+                `</tr>`,
+            )
+            .join('') +
+          `</tbody></table></div>`
+        : '<p style="color:var(--text-muted)">No matching ad hoc prohibitions.</p>';
+    } else if (activeRuleView === 'naturalClasses') {
+      const items = rules.naturalClasses.filter((nc) => !q || `${nc.name} ${nc.abbreviation} ${(nc.segments || []).join(' ')} ${(nc.features || []).join(' ')}`.toLowerCase().includes(q));
+      listEl.innerHTML = items.length
+        ? items
+            .map(
+              (nc) =>
+                `<div class="rule-card">` +
+                `<div class="rule-card-head">` +
+                `<a href="#obj-${esc(nc.guid)}" class="fw-obj-link" data-guid="${esc(nc.guid)}"><strong>${esc(nc.name)}</strong></a>` +
+                `<span class="badge">${esc(nc.abbreviation || nc.kind)}</span>` +
+                `</div>` +
+                `<div class="rule-notation">${esc(nc.segments ? nc.segments.join(' ') : (nc.features || []).join('; '))}</div>` +
+                `</div>`,
+            )
+            .join('')
+        : '<p style="color:var(--text-muted)">No matching natural classes.</p>';
+    } else if (activeRuleView === 'compounds') {
+      const items = rules.compounds.filter((c) => !q || `${c.name} ${c.leftPos} ${c.rightPos} ${c.resultPos}`.toLowerCase().includes(q));
+      listEl.innerHTML = items.length
+        ? items
+            .map(
+              (c) =>
+                `<div class="rule-card">` +
+                `<div class="rule-card-head">` +
+                `<a href="#obj-${esc(c.guid)}" class="fw-obj-link" data-guid="${esc(c.guid)}"><strong>${esc(c.name)}</strong></a>` +
+                `<span class="badge">${esc(c.kind)} · ${c.headLast ? 'head-last' : 'head-first'}</span>` +
+                `</div>` +
+                `<div class="rule-notation">${esc(c.leftPos || 'any')} + ${esc(c.rightPos || 'any')} → ${esc(c.resultPos || 'inherited')}</div>` +
+                `</div>`,
+            )
+            .join('')
+        : '<p style="color:var(--text-muted)">No compound rules defined in this grammar.</p>';
+    } else if (activeRuleView === 'stemNames') {
+      const items = rules.stemNames.filter((sn) => !q || `${sn.name} ${sn.pos} ${sn.regions.join(' ')}`.toLowerCase().includes(q));
+      listEl.innerHTML = items.length
+        ? items
+            .map(
+              (sn) =>
+                `<div class="rule-card">` +
+                `<div class="rule-card-head">` +
+                `<a href="#obj-${esc(sn.guid)}" class="fw-obj-link" data-guid="${esc(sn.guid)}"><strong>${esc(sn.name)}</strong></a>` +
+                `<span class="badge">${esc(sn.pos || 'POS')}</span>` +
+                `</div>` +
+                (sn.regions.length ? `<div class="rule-notation">${esc(sn.regions.join('; '))}</div>` : '') +
+                `</div>`,
+            )
+            .join('')
+        : '<p style="color:var(--text-muted)">No stem names defined in this grammar.</p>';
+    }
+  };
+
+  for (const btn of container.querySelectorAll('.subtab-btn')) {
+    btn.addEventListener('click', () => {
+      activeRuleView = btn.dataset.view;
+      for (const b of container.querySelectorAll('.subtab-btn')) b.classList.toggle('active', b === btn);
+      draw();
+    });
+  }
+  filterEl?.addEventListener('input', draw);
+  draw();
+}
+
+// ---- Lexicon Tab ----
+let lexRendered = false;
+
+async function renderLexiconTab() {
+  const container = document.getElementById('lexicon-container');
+  if (!container || lexRendered) return;
+  lexRendered = true;
+  container.innerHTML = `<p style="color:var(--text-muted)">Loading lexicon…</p>`;
+  const lex = await ensureLexicon();
+  const posValues = [...new Set(lex.rows.map((r) => r[3]).filter(Boolean))].sort();
+
+  container.innerHTML =
+    `<div class="filter-bar">` +
+    `<input type="search" id="lex-search" class="filter-input" placeholder="Search vernacular form or English gloss…">` +
+    `<select id="lex-pos" class="filter-select"><option value="">All parts of speech (${posValues.length})</option>${posValues.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select>` +
+    `</div>` +
+    `<div id="lex-summary" style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.55rem"></div>` +
+    `<div class="data-table-wrap"><table class="data-table"><thead><tr><th>Form</th><th>Gloss</th><th>POS</th><th>Type</th></tr></thead><tbody id="lex-tbody"></tbody></table></div>` +
+    `<div class="pagination"><span id="lex-page-info"></span><div style="display:flex;gap:0.45rem"><button type="button" class="btn btn-sm" id="lex-prev">Previous</button><button type="button" class="btn btn-sm" id="lex-next">Next</button></div></div>`;
+
+  const searchEl = document.getElementById('lex-search');
+  const posEl = document.getElementById('lex-pos');
+  const tbody = document.getElementById('lex-tbody');
+  const sumEl = document.getElementById('lex-summary');
+  const infoEl = document.getElementById('lex-page-info');
+  const prevBtn = document.getElementById('lex-prev');
+  const nextBtn = document.getElementById('lex-next');
+
+  const draw = () => {
+    const q = lexState.query.trim().toLowerCase();
+    const pos = lexState.pos;
+    const filtered = lex.rows.filter((r) => {
+      if (pos && r[3] !== pos) return false;
+      if (!q) return true;
+      return r[1].toLowerCase().includes(q) || r[2].toLowerCase().includes(q);
+    });
+    const totalPages = Math.max(1, Math.ceil(filtered.length / lexState.pageSize));
+    if (lexState.page >= totalPages) lexState.page = totalPages - 1;
+    const start = lexState.page * lexState.pageSize;
+    const slice = filtered.slice(start, start + lexState.pageSize);
+
+    sumEl.textContent = `${filtered.length.toLocaleString()} of ${lex.rows.length.toLocaleString()} entries`;
+    infoEl.textContent = `Page ${lexState.page + 1} of ${totalPages}`;
+    prevBtn.disabled = lexState.page === 0;
+    nextBtn.disabled = lexState.page + 1 >= totalPages;
+
+    tbody.innerHTML = slice
+      .map(
+        ([g, f, gl, p, t]) =>
+          `<tr class="clickable" data-guid="${esc(g)}"><td class="vern-cell">${esc(f)}</td><td>${esc(gl)}</td><td><code>${esc(p)}</code></td><td>${esc(t)}</td></tr>`,
+      )
+      .join('');
+
+    for (const tr of tbody.querySelectorAll('tr[data-guid]')) {
+      tr.addEventListener('click', () => openObject(tr.dataset.guid));
+    }
+  };
+
+  let timer = null;
+  searchEl?.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      lexState.query = searchEl.value;
+      lexState.page = 0;
+      draw();
+    }, 90);
+  });
+  posEl?.addEventListener('change', () => {
+    lexState.pos = posEl.value;
+    lexState.page = 0;
+    draw();
+  });
+  prevBtn?.addEventListener('click', () => {
+    if (lexState.page > 0) {
+      lexState.page--;
+      draw();
+    }
+  });
+  nextBtn?.addEventListener('click', () => {
+    lexState.page++;
+    draw();
+  });
+
+  draw();
+}
+
+// ---- Scratchpad (Spell Check + Vern-style Interlinear / Analysis View) ----
+const spTextarea = document.getElementById('sp-textarea');
+const spEngineStatus = document.getElementById('sp-engine-status');
+const spStatusBar = document.getElementById('sp-statusbar');
+const spSpellView = document.getElementById('sp-spell-view');
+const spPreview = document.getElementById('sp-preview');
+const spPopover = document.getElementById('sp-popover');
+const spIlView = document.getElementById('sp-interlinear-view');
+const spIlSurface = document.getElementById('sp-il-surface');
+const spIlPanel = document.getElementById('sp-il-panel');
+
+function updateSpEngineStatus(kind, message) {
+  if (!spEngineStatus) return;
+  spEngineStatus.className = `engine-status ${kind || ''}`;
+  spEngineStatus.innerHTML = `<span class="status-dot"></span><span>${esc(message)}</span>`;
+}
+
+function setScratchpadMode(mode) {
+  spMode = mode === 'interlinear' ? 'interlinear' : 'spell';
+  for (const btn of document.querySelectorAll('.sp-mode-btn')) {
+    const on = btn.dataset.spMode === spMode;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  if (spSpellView) spSpellView.style.display = spMode === 'spell' ? 'block' : 'none';
+  if (spIlView) spIlView.style.display = spMode === 'interlinear' ? 'block' : 'none';
+  if (spPopover) spPopover.style.display = 'none';
+  if (spIlPanel) spIlPanel.style.display = 'none';
+  spSelectedIdx = -1;
+  scheduleScratchpadRun(true);
+}
+
+function scheduleScratchpadRun(immediate = false) {
+  clearTimeout(spDebounce);
+  if (immediate) {
+    runScratchpad();
+    return;
+  }
+  spDebounce = setTimeout(runScratchpad, 350);
+}
+
+function runScratchpad() {
+  if (!spTextarea) return;
+  const text = spTextarea.value;
+  if (!HAS_PACK || !HAS_WASM) {
+    if (spStatusBar) spStatusBar.textContent = 'Static preview mode — live spell check & interlinear analysis require the grammar .pgpack and pg_wasm.js.';
+    if (spPreview) spPreview.textContent = text;
+    if (spIlSurface) spIlSurface.innerHTML = `<p style="margin:0;color:var(--text-muted)">Static preview mode (WASM pack not bundled in this local build).</p>`;
+    return;
+  }
+  if (!workerReady) {
+    spPendingRun = true;
+    if (!workerLoading) initWorker();
+    if (spStatusBar) spStatusBar.textContent = 'Waiting for grammar pack to finish loading…';
+    return;
+  }
+  if (!text.trim()) {
+    spWords = [];
+    spResults = [];
+    if (spStatusBar) spStatusBar.textContent = 'Type or pick a sample sentence above.';
+    if (spPreview) spPreview.innerHTML = '';
+    if (spIlSurface) spIlSurface.innerHTML = '';
+    if (spPopover) spPopover.style.display = 'none';
+    if (spIlPanel) spIlPanel.style.display = 'none';
+    return;
+  }
+  const reqId = ++spSeq;
+  if (spStatusBar) spStatusBar.textContent = spMode === 'spell' ? 'Checking spelling…' : 'Analyzing words…';
+  worker.postMessage({ type: 'scratchpad-check', reqId, text });
+}
+
+function replaceOccurrenceInScratchpad(start, end, replacement) {
+  if (!spTextarea) return;
+  const text = spTextarea.value;
+  spTextarea.value = text.slice(0, start) + replacement + text.slice(end);
+  if (spPopover) spPopover.style.display = 'none';
+  spSelectedIdx = -1;
+  scheduleScratchpadRun(true);
+}
+
+function formatForeignLetters(list) {
+  if (!Array.isArray(list) || !list.length) return '';
+  return list
+    .map((x) => (typeof x === 'string' ? x : x?.letter ? `${x.letter}${x.script ? ` (${x.script})` : ''}` : ''))
+    .filter(Boolean)
+    .join(', ');
+}
+
+function isFlaggedSpellStatus(status) {
+  return status === 'misspelled' || status === 'wrong-script' || status === 'incomplete';
+}
+
+function wordClassForStatus(status) {
+  if (status === 'misspelled') return 'sp-word sp-word-misspelled';
+  if (status === 'wrong-script') return 'sp-word sp-word-wrong-script';
+  if (status === 'incomplete') return 'sp-word sp-word-incomplete';
+  return 'sp-word';
+}
+
+function renderSpellCheckPreview(text) {
+  if (!spPreview) return;
+  let html = '';
+  let cursor = 0;
+  spWords.forEach((w, idx) => {
+    const start = Math.max(cursor, w.start);
+    const end = Math.max(start, w.end);
+    if (start > cursor) html += esc(text.slice(cursor, start));
+    const r = spResults[idx] || { status: 'accepted' };
+    const status = r.status || 'accepted';
+    const sel = idx === spSelectedIdx ? ' sp-word-selected' : '';
+    const foreignText = formatForeignLetters(r.foreignLetters);
+    const titleAttr =
+      status === 'incomplete'
+        ? ` title="Incomplete check${r.limits ? ` (${esc(JSON.stringify(r.limits))})` : ''}"`
+        : status === 'wrong-script'
+          ? ` title="Unexpected script characters${foreignText ? `: ${esc(foreignText)}` : ''}"`
+          : status === 'other-script'
+            ? ` title="Other script${foreignText ? `: ${esc(foreignText)}` : ''}"`
+            : status === 'misspelled'
+              ? ` title="Click for spelling suggestions"`
+              : '';
+    if (!isFlaggedSpellStatus(status)) {
+      html += `<span class="${wordClassForStatus(status)}${sel}"${titleAttr}>${esc(text.slice(start, end))}</span>`;
+    } else {
+      html += `<span class="${wordClassForStatus(status)}${sel}" data-sp-idx="${idx}" role="button" tabindex="0"${titleAttr}>${esc(text.slice(start, end))}</span>`;
+    }
+    cursor = end;
+  });
+  if (cursor < text.length) html += esc(text.slice(cursor));
+  spPreview.innerHTML = html;
+
+  for (const el of spPreview.querySelectorAll('[data-sp-idx]')) {
+    const open = () => openSuggestPopover(Number(el.dataset.spIdx));
+    el.addEventListener('click', open);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        open();
+      }
+    });
+  }
+}
+
+function openSuggestPopover(idx) {
+  const w = spWords[idx];
+  const r = spResults[idx];
+  if (!w || !r || !spPopover) return;
+  spSelectedIdx = idx;
+  renderSpellCheckPreview(spTextarea.value);
+
+  const fixWord = r.fix?.word;
+  const headerHtml =
+    `<div class="sp-popover-head">` +
+    `<div><strong>${esc(w.text)}</strong> <span class="badge ${r.status === 'misspelled' ? 'badge-danger' : 'badge-warn'}">${esc(r.status)}</span></div>` +
+    `<button type="button" class="btn btn-sm" id="sp-pop-close">Close</button>` +
+    `</div>`;
+
+  const quickFixHtml = fixWord
+    ? `<div style="margin-bottom:0.45rem;font-size:0.86rem">Script fix: <button type="button" class="sp-sugg-chip" data-replace="${esc(fixWord)}">${esc(fixWord)}</button></div>`
+    : '';
+
+  const foreignText = formatForeignLetters(r.foreignLetters);
+  const infoHtml =
+    r.status === 'wrong-script' && foreignText
+      ? `<div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.4rem">Foreign letters: ${esc(foreignText)}</div>`
+      : r.status === 'incomplete'
+        ? `<div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.4rem">Parser reached a limit before completing this word.</div>`
+        : '';
+
+  spPopover.innerHTML = `${headerHtml}${infoHtml}${quickFixHtml}<div id="sp-sugg-area" style="font-size:0.86rem;color:var(--text-muted)">Loading suggestions…</div>`;
+  spPopover.style.display = 'block';
+  document.getElementById('sp-pop-close')?.addEventListener('click', () => {
+    spPopover.style.display = 'none';
+    spSelectedIdx = -1;
+    renderSpellCheckPreview(spTextarea.value);
+  });
+  for (const btn of spPopover.querySelectorAll('[data-replace]')) {
+    btn.addEventListener('click', () => replaceOccurrenceInScratchpad(w.start, w.end, btn.dataset.replace));
+  }
+
+  const reqId = ++spSuggSeq;
+  worker.postMessage({
+    type: 'suggest',
+    reqId,
+    word: w.text,
+    maxSuggestions: 8,
+    maxEdits: 2,
+    timeoutMs: 1500,
+  });
+}
+
+function renderSuggestPopoverResult(msg) {
+  const area = document.getElementById('sp-sugg-area');
+  if (!area || spSelectedIdx < 0) return;
+  const w = spWords[spSelectedIdx];
+  if (!w) return;
+  if (msg.error) {
+    area.innerHTML = `<span>Could not fetch suggestions: ${esc(msg.error)}</span>`;
+    return;
+  }
+  if (msg.response?.type === 'error') {
+    area.innerHTML = `<span>${esc(msg.response.message || 'Could not fetch suggestions.')}</span>`;
+    return;
+  }
+  const suggs = msg.response?.results?.[0]?.suggestions || [];
+  const edits = msg.response?.maxEditsApplied ?? msg.response?.results?.[0]?.maxEditsApplied;
+  if (suggs.length === 0) {
+    area.innerHTML = `<span>No suggestions found${edits ? ` (within ${edits} edit${edits === 1 ? '' : 's'})` : ''}.</span>`;
+    return;
+  }
+  area.innerHTML =
+    `<div style="font-size:0.8rem;color:var(--text-muted)">Suggestions${Number.isFinite(msg.elapsedMs) ? ` (${msg.elapsedMs} ms)` : ''} — click to replace:</div>` +
+    `<div class="sp-sugg-list">` +
+    suggs
+      .map((s) => {
+        const sw = typeof s === 'string' ? s : s.word;
+        const ed = typeof s === 'object' && Number.isFinite(s.edits) ? s.edits : null;
+        return `<button type="button" class="sp-sugg-chip" data-sugg="${esc(sw)}">${esc(sw)}${ed ? `<span class="sp-sugg-meta">d=${ed}</span>` : ''}</button>`;
+      })
+      .join('') +
+    `</div>`;
+  for (const btn of area.querySelectorAll('[data-sugg]')) {
+    btn.addEventListener('click', () => replaceOccurrenceInScratchpad(w.start, w.end, btn.dataset.sugg));
+  }
+}
+
+async function handleScratchpadCheckResult(msg) {
+  if (msg.error) {
+    if (spStatusBar) spStatusBar.textContent = `Check failed: ${msg.error}`;
+    return;
+  }
+  spWords = msg.words || [];
+  spResults = msg.results || [];
+
+  const counts = { accepted: 0, misspelled: 0, 'wrong-script': 0, incomplete: 0 };
+  for (const r of spResults) {
+    const k = r?.status || 'accepted';
+    counts[k] = (counts[k] || 0) + 1;
+  }
+  const parts = [`${spWords.length} word${spWords.length === 1 ? '' : 's'}`, `${counts.accepted} accepted`];
+  if (counts.misspelled) parts.push(`${counts.misspelled} misspelled`);
+  if (counts['wrong-script']) parts.push(`${counts['wrong-script']} wrong script`);
+  if (counts['other-script']) parts.push(`${counts['other-script']} other script`);
+  if (counts.incomplete) parts.push(`${counts.incomplete} incomplete`);
+  if (Number.isFinite(msg.elapsedMs)) parts.push(`${msg.elapsedMs} ms`);
+  if (spStatusBar) spStatusBar.textContent = parts.join(' · ');
+
+  if (spMode === 'spell') {
+    renderSpellCheckPreview(spTextarea.value);
+    return;
+  }
+
+  // Interlinear mode: deduplicate unique words and parse uncached ones in batch
+  await Promise.all([
+    ensureMorphIndex().catch(() => ({ f: {}, m: {} })),
+    ensureLexicon().catch(() => null),
+  ]);
+  const missing = [...new Set(spWords.map((w) => w.text))].filter((w) => !spParseCache.has(w));
+  if (missing.length === 0) {
+    renderInterlinearView(spTextarea.value);
+    return;
+  }
+  renderInterlinearView(spTextarea.value); // immediate skeleton with cached words
+  const reqId = ++spBatchSeq;
+  worker.postMessage({ type: 'parse-batch', reqId, words: missing });
+}
+
+async function handleScratchpadBatchResult(msg) {
+  if (msg.error) {
+    if (spStatusBar) spStatusBar.textContent = `Analysis failed: ${msg.error}`;
+    return;
+  }
+  for (const [w, res] of Object.entries(msg.parsed || {})) {
+    spParseCache.set(w, res);
+  }
+  if (spMode === 'interlinear') {
+    renderInterlinearView(spTextarea.value);
+  }
+}
+
+function renderInterlinearView(text) {
+  if (!spIlSurface) return;
+  const morphIndex = cache.morphIndex || { f: {}, m: {} };
+
+  // Split words into line groups based on exact newline boundaries in `text`
+  const lineRanges = [];
+  let ls = 0;
+  while (true) {
+    const nl = text.indexOf('\n', ls);
+    if (nl === -1) {
+      lineRanges.push([ls, text.length]);
+      break;
+    }
+    lineRanges.push([ls, nl]);
+    ls = nl + 1;
+  }
+
+  let wCursor = 0;
+  const linesHtml = lineRanges.map(([start, end]) => {
+    const items = [];
+    let pos = start;
+    while (wCursor < spWords.length && spWords[wCursor].start < end) {
+      const idx = wCursor++;
+      const w = spWords[idx];
+      if (w.start > pos) {
+        const gap = text.slice(pos, w.start).trim();
+        if (gap) items.push(`<span class="il-punct">${esc(gap)}</span>`);
+      }
+      const pRes = spParseCache.get(w.text);
+      const analyses = Array.isArray(pRes?.analyses) ? pRes.analyses : null;
+      const readingIdx = analyses && analyses.length ? (spReadingChoice.get(idx) || 0) % analyses.length : 0;
+      const activeAnalysis = analyses && analyses.length ? analyses[readingIdx] : null;
+      const morphs = activeAnalysis ? (activeAnalysis.morphs || []).map((m) => resolveMorphInfo(m, morphIndex)) : [];
+      const isUnparsed = analyses !== null && analyses.length === 0;
+      const isSel = idx === spSelectedIdx;
+
+      const morphLine = morphs.map((m) => m.text).join('-');
+      const glossLine = morphs.map((m) => shortenGloss(m.gloss) || m.pos || '?').join('-');
+
+      items.push(
+        `<div class="il-word-card${isUnparsed ? ' is-unparsed' : ''}${isSel ? ' is-selected' : ''}" data-il-idx="${idx}" role="button" tabindex="0">` +
+        `<div class="il-w-head">` +
+        `<span class="il-w-surface">${esc(w.text)}</span>` +
+        (analyses && analyses.length > 1
+          ? `<button type="button" class="il-reading-btn" data-cycle-idx="${idx}" title="Cycle analysis (${readingIdx + 1} of ${analyses.length})">${readingIdx + 1}/${analyses.length} ▾</button>`
+          : '') +
+        `</div>` +
+        (isUnparsed
+          ? `<span class="il-w-miss">unparsed — click for fixes</span>`
+          : !analyses
+            ? `<span class="il-w-gloss">…</span>`
+            : `${spIlDisplay === 'morphemes' || spIlDisplay === 'both' ? `<span class="il-w-morphs">${esc(morphLine)}</span>` : ''}` +
+              `${spIlDisplay === 'glosses' || spIlDisplay === 'both' ? `<span class="il-w-gloss" title="${esc(morphs.map((m) => m.gloss || m.text).join(' - '))}">${esc(glossLine)}</span>` : ''}`) +
+        `</div>`,
+      );
+      pos = w.end;
+    }
+    if (pos < end) {
+      const tail = text.slice(pos, end).trim();
+      if (tail) items.push(`<span class="il-punct">${esc(tail)}</span>`);
+    }
+    return `<div class="il-line">${items.join('')}</div>`;
+  });
+
+  spIlSurface.innerHTML = linesHtml.join('');
+
+  for (const btn of spIlSurface.querySelectorAll('[data-cycle-idx]')) {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const idx = Number(btn.dataset.cycleIdx);
+      const w = spWords[idx];
+      const count = spParseCache.get(w?.text)?.analyses?.length || 1;
+      spReadingChoice.set(idx, ((spReadingChoice.get(idx) || 0) + 1) % count);
+      renderInterlinearView(spTextarea.value);
+      if (spSelectedIdx === idx) renderAnalysisPanel(idx);
+    });
+  }
+
+  for (const card of spIlSurface.querySelectorAll('[data-il-idx]')) {
+    const open = () => {
+      const idx = Number(card.dataset.ilIdx);
+      const w = spWords[idx];
+      const pRes = spParseCache.get(w?.text);
+      if (pRes && Array.isArray(pRes.analyses) && pRes.analyses.length === 0) {
+        // Jump to Spell Check suggestions for unparsed word
+        setScratchpadMode('spell');
+        openSuggestPopover(idx);
+        return;
+      }
+      spSelectedIdx = idx;
+      renderInterlinearView(spTextarea.value);
+      renderAnalysisPanel(idx);
+    };
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        open();
+      }
+    });
+  }
+}
+
+function renderAnalysisPanel(idx) {
+  if (!spIlPanel) return;
+  const w = spWords[idx];
+  if (!w) {
+    spIlPanel.style.display = 'none';
+    return;
+  }
+  const pRes = spParseCache.get(w.text);
+  const analyses = Array.isArray(pRes?.analyses) ? pRes.analyses : [];
+  const morphIndex = cache.morphIndex || { f: {}, m: {} };
+
+  if (!analyses.length) {
+    spIlPanel.style.display = 'none';
+    return;
+  }
+
+  const readingsHtml = analyses
+    .map((a, rIdx) => {
+      const morphs = (a.morphs || []).map((m) => resolveMorphInfo(m, morphIndex));
+      return (
+        `<div class="flex-reading">` +
+        `<div class="flex-reading-lbl">Analysis ${rIdx + 1} of ${analyses.length}</div>` +
+        `<table class="flex-table">` +
+        `<tbody>` +
+        `<tr class="flex-row-morphs"><th class="flex-label" scope="row">Morphemes</th>` +
+        morphs
+          .map(
+            (m) =>
+              `<td class="flex-col${m.guessed ? ' flex-col-guessed' : ''}"><button type="button" class="flex-cell-btn" data-guid="${esc(m.entryGuid)}">${esc(m.text)}</button></td>`,
+          )
+          .join('') +
+        `</tr>` +
+        `<tr class="flex-row-gloss"><th class="flex-label" scope="row">Gloss</th>` +
+        morphs
+          .map(
+            (m) =>
+              `<td class="flex-col${m.guessed ? ' flex-col-guessed' : ''}">${esc(shortenGloss(m.gloss) || '—')}</td>`,
+          )
+          .join('') +
+        `</tr>` +
+        `<tr class="flex-row-cat"><th class="flex-label" scope="row">Category</th>` +
+        morphs
+          .map(
+            (m) =>
+              `<td class="flex-col${m.guessed ? ' flex-col-guessed' : ''}">${esc(m.pos || '—')}</td>`,
+          )
+          .join('') +
+        `</tr>` +
+        `</tbody></table></div>`
+      );
+    })
+    .join('');
+
+  spIlPanel.innerHTML =
+    `<div class="il-panel-head">` +
+    `<h3>${esc(w.text)}</h3>` +
+    `<span style="font-size:0.82rem;color:var(--text-muted)">${analyses.length} analysis${analyses.length === 1 ? '' : 'es'} · click any morpheme to inspect</span>` +
+    `<button type="button" class="btn btn-sm" id="il-panel-close">Close</button>` +
+    `</div>` +
+    readingsHtml;
+  spIlPanel.style.display = 'block';
+
+  document.getElementById('il-panel-close')?.addEventListener('click', () => {
+    spIlPanel.style.display = 'none';
+    spSelectedIdx = -1;
+    renderInterlinearView(spTextarea.value);
+  });
+  for (const btn of spIlPanel.querySelectorAll('.flex-cell-btn[data-guid]')) {
+    btn.addEventListener('click', () => openObject(btn.dataset.guid));
+  }
+}
+
+spTextarea?.addEventListener('input', () => {
+  if (spPopover) spPopover.style.display = 'none';
+  if (spIlPanel) spIlPanel.style.display = 'none';
+  spSelectedIdx = -1;
+  scheduleScratchpadRun(false);
+});
+for (const btn of document.querySelectorAll('.sp-mode-btn')) {
+  btn.addEventListener('click', () => setScratchpadMode(btn.dataset.spMode));
+}
+for (const btn of document.querySelectorAll('.il-display-btn')) {
+  btn.addEventListener('click', () => {
+    spIlDisplay = btn.dataset.ilDisplay;
+    for (const b of document.querySelectorAll('.il-display-btn')) {
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    }
+    if (spMode === 'interlinear') renderInterlinearView(spTextarea?.value || '');
+  });
+}
+for (const btn of document.querySelectorAll('.sp-sample-btn')) {
+  btn.addEventListener('click', () => {
+    if (!spTextarea) return;
+    spTextarea.value = btn.dataset.text || '';
+    spSelectedIdx = -1;
+    spReadingChoice.clear();
+    if (spPopover) spPopover.style.display = 'none';
+    if (spIlPanel) spIlPanel.style.display = 'none';
+    scheduleScratchpadRun(true);
+  });
+}
+document.getElementById('sp-clear-btn')?.addEventListener('click', () => {
+  if (!spTextarea) return;
+  spTextarea.value = '';
+  spSelectedIdx = -1;
+  spReadingChoice.clear();
+  scheduleScratchpadRun(true);
+});
+
+// ---- Boot ----
+const initialHash = (location.hash || '').replace(/^#/, '');
+const validTabs = new Set(tabButtons.map((b) => b.dataset.tab));
+if (validTabs.has(initialHash)) {
+  activateTab(initialHash);
+} else if (HAS_PACK && HAS_WASM) {
+  initWorker();
+}

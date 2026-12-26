@@ -24,7 +24,7 @@ sources:
     use: copied
     copied: 4,999 lexical entries (lemma, part of speech, English gloss), each tagged kaikki@24fc43b2 CC-BY-SA-4.0 in its Bibliography
   - name: Lane-authored entries and glosses (Motif swh lane)
-    url: https://github.com/johnml1135/motif-sample-grammars
+    url: https://github.com/johnml1135/pangloss-public-grammars
     licence: CC-BY-SA-4.0
     use: copied
     copied: "1,634 lane-authored entries (1,632 tagged swh-lane@2026-12-18..2026-12-25 CC-BY-SA-4.0 in Bibliography: 2026-12-18 (660), 12-19 (9), 12-22 (192), 12-23 (447), 12-24 (128), 12-25 (196), plus 2 lane-authored affix entries without a Bibliography tag), morphological templates, phonological/ad hoc rules, and 69 Grammar Guide sections"

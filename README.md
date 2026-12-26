@@ -1,6 +1,6 @@
-# motif-sample-grammars
+# pangloss-public-grammars
 
-Open sample grammars built with Motif from openly licensed sources. Each grammar has its own data licence, provenance and release. vern pins a release by tag and checks its sha256.
+Open public grammars for PanGloss, built with Motif from openly licensed sources. Each grammar has its own data licence, provenance and release. vern pins a release by tag and checks its sha256.
 
 ## Layout
 
