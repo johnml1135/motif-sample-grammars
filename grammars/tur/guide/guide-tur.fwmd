@@ -289,15 +289,15 @@ Stems
 ::: {field=discussion}
 ### How it works
 
-The grammar has 5057 stems (plus 100 affixes, 5157 entries in all). The noun endings, the finite verb endings, the copula and the endings for participles, verbal nouns and converbs are in, and so are the passive and the causative, and so are the endings -lɪk, -lɪ, -sɪz and -ᶜɪ, which make words from nouns.
+The grammar has 5553 stems (plus 100 affixes, 5653 entries in all). The noun endings, the finite verb endings, the copula and the endings for participles, verbal nouns and converbs are in, and so are the passive and the causative, and so are the endings -lɪk, -lɪ, -sɪz and -ᶜɪ, which make words from nouns.
 
 The stems by word class:
 
-- noun: 2461
-- proper name: 896
-- verb: 824
-- adjective: 594
-- adverb: 140
+- noun: 2791
+- proper name: 921
+- verb: 829
+- adjective: 729
+- adverb: 141
 - pronoun: 28
 - numeral: 26
 - conjunction: 24
@@ -376,7 +376,7 @@ BI-78 and verse-check additions add 12 stems: yay (noun), aracı, dolan, benzetm
 
 tur-s34-rules adds six stems and adjusts three existing entries: hakkımda ("about me"), hakkımızda ("about us"), hakkınızda ("about you (pl)") and haklarında ("about them") are invariable postpositions alongside hakkında (clarified as "about him/her/it; about you (sg), concerning"); yüzbaş ("captain (compound stem)") is a separate noun with possessor=third and three tight environments (s29 HinLo, s29 HinHi and [s34 HinDLo](/objects/7ff38d8d-395d-8ae7-b88c-b8fee28c7d96)) so yüzbaşına gets two clean readings while all six frozen yüzbaşı forms stay unchanged; yıkıl is added with [yıkıl, passive] refused; ayrıl adds the passive sense "to be separated, set apart (passive of ayır-)" on its single sense (matching çağrıl and buyrul without doubling); doğru ("toward") moves from postposition to adjective with copula-only environments (POS debt recorded under GDR-4); birbir stays noun because the stem name possessed is owned by noun and cannot yet be moved to common nominal.
 
-News and Wikipedia lexicon expansion (BI-93, BI-94, BI-95) adds 1,902 modern Turkish stems (875 nominals and months, 116 verbs and 431 world proper names, nationalities and languages, and 480 further stems including the postpositions dair and ila, the numeral milyar, geminating Arabic stems, vowel-drop nouns, and front-vowel loans) plus three spelling alternates on existing entries (hükumet, millî, hıristiyan), all with English glosses from the Turkish Wiktionary extracts (CC BY-SA 4.0) checked against aligned News and Wikipedia sentences without disturbing any existing wordforms.
+News and Wikipedia lexicon expansion (BI-93, BI-94, BI-95, BI-97) adds 2,398 modern Turkish stems (including 496 Wave-3 stems, four gloss widenings, 37 live institutional title nouns, six temporal -ki adjectives, and spelling alternates şikayet and ünvan; earlier BI-93..95 added 1,902 stems) (875 nominals and months, 116 verbs and 431 world proper names, nationalities and languages, and 480 further stems including the postpositions dair and ila, the numeral milyar, geminating Arabic stems, vowel-drop nouns, and front-vowel loans) plus three spelling alternates on existing entries (hükumet, millî, hıristiyan), all with English glosses from the Turkish Wiktionary extracts (CC BY-SA 4.0) checked against aligned News and Wikipedia sentences without disturbing any existing wordforms.
 
 ### Open questions
 
