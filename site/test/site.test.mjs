@@ -188,5 +188,14 @@ test('built _site (when present) has relative paths, no .fwdata, and no local ho
     const html = fs.readFileSync(path.join(siteDir, lang, 'index.html'), 'utf8');
     assert.match(html, /href="\.\.\/assets\/style\.css"/);
     assert.match(html, /src="\.\.\/assets\/app\.js"/);
+    assert.match(html, /data-tab="scratchpad"/);
+    assert.match(html, /data-sp-mode="spell"/);
+    assert.match(html, /data-sp-mode="interlinear"/);
+    assert.match(html, /data-il-display="glosses"/);
+    assert.match(html, /data-il-display="morphemes"/);
+    assert.match(html, /data-il-display="both"/);
+    assert.match(html, /id="sp-textarea"/);
+    const meta = JSON.parse(fs.readFileSync(path.join(siteDir, lang, 'data', 'meta.json'), 'utf8'));
+    assert.ok(Array.isArray(meta.sentences) && meta.sentences.length >= 2, `${lang} missing sample sentences`);
   }
 });

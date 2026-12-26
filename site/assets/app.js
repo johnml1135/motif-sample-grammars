@@ -20,6 +20,20 @@ let parseSeq = 0;
 let currentTrace = null;
 let lexState = { query: '', pos: '', page: 0, pageSize: 100 };
 
+// Scratchpad state
+let spSeq = 0;
+let spSuggSeq = 0;
+let spBatchSeq = 0;
+let spDebounce = null;
+let spMode = 'spell'; // 'spell' | 'interlinear'
+let spIlDisplay = 'both'; // 'glosses' | 'morphemes' | 'both'
+let spWords = [];
+let spResults = [];
+let spSelectedIdx = -1; // selected word occurrence index
+let spPendingRun = false;
+const spParseCache = new Map(); // unique word -> parse response
+const spReadingChoice = new Map(); // word occurrence index -> reading index
+
 function esc(s) {
   return String(s ?? '')
     .replace(/&/g, '&amp;')
@@ -81,8 +95,11 @@ function activateTab(tabId) {
   }
   if (tabId === 'rules') renderRulesTab();
   if (tabId === 'lexicon') renderLexiconTab();
-  if (tabId === 'try' && HAS_PACK && HAS_WASM && !workerReady && !workerLoading) {
+  if ((tabId === 'try' || tabId === 'scratchpad') && HAS_PACK && HAS_WASM && !workerReady && !workerLoading) {
     initWorker();
+  }
+  if (tabId === 'scratchpad') {
+    scheduleScratchpadRun(true);
   }
   try {
     history.replaceState(null, '', `#${tabId}`);
@@ -256,15 +273,21 @@ function initWorker() {
       const ver = msg.engineVersion ? `PanGloss ${msg.engineVersion}` : 'PanGloss';
       setStatus('ready', `Ready · ${ver}${sizeKb ? ` · pack ${sizeKb}` : ''}`);
       if (parseBtn) parseBtn.disabled = false;
+      updateSpEngineStatus('ready', `Ready · ${ver}${sizeKb ? ` · pack ${sizeKb}` : ''}`);
       if (pendingWord) {
         const w = pendingWord;
         pendingWord = null;
         runParse(w);
       }
+      if (spPendingRun) {
+        spPendingRun = false;
+        runScratchpad();
+      }
     } else if (msg.type === 'init-error') {
       workerLoading = false;
       workerReady = false;
       setStatus('error', `Could not load WASM engine: ${msg.error}`);
+      updateSpEngineStatus('error', `Could not load WASM engine: ${msg.error}`);
     } else if (msg.type === 'parse-result') {
       if (msg.reqId !== parseSeq) return;
       if (parseBtn) parseBtn.disabled = false;
@@ -273,6 +296,15 @@ function initWorker() {
         return;
       }
       await renderParseResult(msg.word, msg.response, msg.trace, msg.elapsedMs);
+    } else if (msg.type === 'scratchpad-check-result') {
+      if (msg.reqId !== spSeq) return;
+      await handleScratchpadCheckResult(msg);
+    } else if (msg.type === 'suggest-result') {
+      if (msg.reqId !== spSuggSeq) return;
+      renderSuggestPopoverResult(msg);
+    } else if (msg.type === 'parse-batch-result') {
+      if (msg.reqId !== spBatchSeq) return;
+      await handleScratchpadBatchResult(msg);
     }
   });
   worker.addEventListener('error', (err) => {
@@ -316,6 +348,51 @@ function runParse(rawWord) {
   });
 }
 
+function resolveMorphInfo(m, morphIndex, richMorph = null) {
+  const fRef = morphIndex.f?.[m.form] || null; // entryGuid OR [entryGuid, altForm]
+  const fEntryGuid = Array.isArray(fRef) ? fRef[0] : fRef;
+  const fAltForm = Array.isArray(fRef) ? fRef[1] : '';
+  const lexRow = fEntryGuid ? cache.lexByGuid?.get(fEntryGuid) : null; // [guid, form, gloss, pos, morphType]
+  const mInfo = morphIndex.m?.[m.msa] || null; // [pos, slotName, msaKind]
+
+  const entryGuid = richMorph?.identity?.entryId || fEntryGuid || m.form || '';
+  const text =
+    richMorph?.form?.text ||
+    fAltForm ||
+    lexRow?.[1] ||
+    m.guessedString ||
+    (m.suppliedEntry ? m.suppliedEntry : (m.form || '?').slice(0, 8));
+  const gloss = richMorph?.gloss?.text || lexRow?.[2] || '';
+  const pos =
+    richMorph?.msa?.category?.abbreviation ||
+    richMorph?.msa?.category?.name ||
+    mInfo?.[0] ||
+    lexRow?.[3] ||
+    '';
+  const slotName = richMorph?.slot?.name || mInfo?.[1] || '';
+  const msaKind = richMorph?.msa?.kind || mInfo?.[2] || '';
+  const isAffix =
+    msaKind === 'inflectional' ||
+    msaKind === 'derivational' ||
+    /prefix|suffix|infix|circumfix|clitic/i.test(lexRow?.[4] || '');
+  return {
+    entryGuid,
+    text,
+    gloss,
+    pos,
+    slotName,
+    isAffix,
+    guessed: Boolean(m.guessedString),
+  };
+}
+
+function shortenGloss(g) {
+  if (!g) return '';
+  const s = String(g).trim();
+  const first = s.split(/[;,]/)[0].trim();
+  return first.length > 18 ? first.slice(0, 17) + '…' : first;
+}
+
 async function renderParseResult(word, res, trace, elapsedMs) {
   const [morphIndex] = await Promise.all([
     ensureMorphIndex().catch(() => ({ f: {}, m: {} })),
@@ -356,26 +433,12 @@ async function renderParseResult(word, res, trace, elapsedMs) {
     parts.push(`<div class="morph-strip">`);
 
     (a.morphs || []).forEach((m, mi) => {
-      const fRef = morphIndex.f?.[m.form] || null; // entryGuid OR [entryGuid, altForm]
-      const fEntryGuid = Array.isArray(fRef) ? fRef[0] : fRef;
-      const fAltForm = Array.isArray(fRef) ? fRef[1] : '';
-      const lexRow = fEntryGuid ? cache.lexByGuid?.get(fEntryGuid) : null; // [guid, form, gloss, pos, morphType]
-      const mInfo = morphIndex.m?.[m.msa] || null;  // [pos, slotName, msaKind]
-      const rMorph = rich?.[mi] || null;
-
-      const entryGuid = rMorph?.identity?.entryId || fEntryGuid || m.form || '';
-      const text = rMorph?.form?.text || fAltForm || lexRow?.[1] || m.guessedString || (m.suppliedEntry ? m.suppliedEntry : (m.form || '?').slice(0, 8));
-      const gloss = rMorph?.gloss?.text || lexRow?.[2] || '';
-      const pos = rMorph?.msa?.category?.abbreviation || rMorph?.msa?.category?.name || mInfo?.[0] || lexRow?.[3] || '';
-      const slotName = rMorph?.slot?.name || mInfo?.[1] || '';
-      const msaKind = rMorph?.msa?.kind || mInfo?.[2] || '';
-      const isAffix = msaKind === 'inflectional' || msaKind === 'derivational' || /prefix|suffix|infix|circumfix|clitic/i.test(lexRow?.[4] || '');
-
+      const info = resolveMorphInfo(m, morphIndex, rich?.[mi] || null);
       parts.push(
-        `<button type="button" class="morph-chip ${isAffix ? 'affix' : 'root'}" data-guid="${esc(entryGuid)}" title="${esc(gloss || text)}">` +
-        `<span class="morph-form">${esc(text)}</span>` +
-        `<span class="morph-gloss">${esc(gloss || (isAffix ? 'affix' : 'stem'))}</span>` +
-        `<span class="morph-pos">${esc([pos, slotName].filter(Boolean).join(' · '))}</span>` +
+        `<button type="button" class="morph-chip ${info.isAffix ? 'affix' : 'root'}" data-guid="${esc(info.entryGuid)}" title="${esc(info.gloss || info.text)}">` +
+        `<span class="morph-form">${esc(info.text)}</span>` +
+        `<span class="morph-gloss">${esc(info.gloss || (info.isAffix ? 'affix' : 'stem'))}</span>` +
+        `<span class="morph-pos">${esc([info.pos, info.slotName].filter(Boolean).join(' · '))}</span>` +
         `</button>`,
       );
     });
@@ -668,6 +731,477 @@ async function renderLexiconTab() {
 
   draw();
 }
+
+// ---- Scratchpad (Spell Check + Vern-style Interlinear / Analysis View) ----
+const spTextarea = document.getElementById('sp-textarea');
+const spEngineStatus = document.getElementById('sp-engine-status');
+const spStatusBar = document.getElementById('sp-statusbar');
+const spSpellView = document.getElementById('sp-spell-view');
+const spPreview = document.getElementById('sp-preview');
+const spPopover = document.getElementById('sp-popover');
+const spIlView = document.getElementById('sp-interlinear-view');
+const spIlSurface = document.getElementById('sp-il-surface');
+const spIlPanel = document.getElementById('sp-il-panel');
+
+function updateSpEngineStatus(kind, message) {
+  if (!spEngineStatus) return;
+  spEngineStatus.className = `engine-status ${kind || ''}`;
+  spEngineStatus.innerHTML = `<span class="status-dot"></span><span>${esc(message)}</span>`;
+}
+
+function setScratchpadMode(mode) {
+  spMode = mode === 'interlinear' ? 'interlinear' : 'spell';
+  for (const btn of document.querySelectorAll('.sp-mode-btn')) {
+    const on = btn.dataset.spMode === spMode;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  if (spSpellView) spSpellView.style.display = spMode === 'spell' ? 'block' : 'none';
+  if (spIlView) spIlView.style.display = spMode === 'interlinear' ? 'block' : 'none';
+  if (spPopover) spPopover.style.display = 'none';
+  if (spIlPanel) spIlPanel.style.display = 'none';
+  spSelectedIdx = -1;
+  scheduleScratchpadRun(true);
+}
+
+function scheduleScratchpadRun(immediate = false) {
+  clearTimeout(spDebounce);
+  if (immediate) {
+    runScratchpad();
+    return;
+  }
+  spDebounce = setTimeout(runScratchpad, 350);
+}
+
+function runScratchpad() {
+  if (!spTextarea) return;
+  const text = spTextarea.value;
+  if (!HAS_PACK || !HAS_WASM) {
+    if (spStatusBar) spStatusBar.textContent = 'Static preview mode — live spell check & interlinear analysis require the grammar .pgpack and pg_wasm.js.';
+    if (spPreview) spPreview.textContent = text;
+    if (spIlSurface) spIlSurface.innerHTML = `<p style="margin:0;color:var(--text-muted)">Static preview mode (WASM pack not bundled in this local build).</p>`;
+    return;
+  }
+  if (!workerReady) {
+    spPendingRun = true;
+    if (!workerLoading) initWorker();
+    if (spStatusBar) spStatusBar.textContent = 'Waiting for grammar pack to finish loading…';
+    return;
+  }
+  if (!text.trim()) {
+    spWords = [];
+    spResults = [];
+    if (spStatusBar) spStatusBar.textContent = 'Type or pick a sample sentence above.';
+    if (spPreview) spPreview.innerHTML = '';
+    if (spIlSurface) spIlSurface.innerHTML = '';
+    if (spPopover) spPopover.style.display = 'none';
+    if (spIlPanel) spIlPanel.style.display = 'none';
+    return;
+  }
+  const reqId = ++spSeq;
+  if (spStatusBar) spStatusBar.textContent = spMode === 'spell' ? 'Checking spelling…' : 'Analyzing words…';
+  worker.postMessage({ type: 'scratchpad-check', reqId, text });
+}
+
+function replaceOccurrenceInScratchpad(start, end, replacement) {
+  if (!spTextarea) return;
+  const text = spTextarea.value;
+  spTextarea.value = text.slice(0, start) + replacement + text.slice(end);
+  if (spPopover) spPopover.style.display = 'none';
+  spSelectedIdx = -1;
+  scheduleScratchpadRun(true);
+}
+
+function wordClassForStatus(status) {
+  if (status === 'misspelled') return 'sp-word sp-word-misspelled';
+  if (status === 'wrong-script') return 'sp-word sp-word-wrong-script';
+  if (status === 'incomplete') return 'sp-word sp-word-incomplete';
+  return 'sp-word';
+}
+
+function renderSpellCheckPreview(text) {
+  if (!spPreview) return;
+  let html = '';
+  let cursor = 0;
+  spWords.forEach((w, idx) => {
+    const start = Math.max(cursor, w.start);
+    const end = Math.max(start, w.end);
+    if (start > cursor) html += esc(text.slice(cursor, start));
+    const r = spResults[idx] || { status: 'accepted' };
+    const status = r.status || 'accepted';
+    const sel = idx === spSelectedIdx ? ' sp-word-selected' : '';
+    const titleAttr =
+      status === 'incomplete'
+        ? ` title="Incomplete check${r.limits ? ` (${esc(JSON.stringify(r.limits))})` : ''}"`
+        : status === 'wrong-script'
+          ? ` title="Unexpected script characters${r.foreignLetters ? `: ${esc(r.foreignLetters.join(', '))}` : ''}"`
+          : status === 'misspelled'
+            ? ` title="Click for spelling suggestions"`
+            : '';
+    if (status === 'accepted') {
+      html += `<span class="${wordClassForStatus(status)}${sel}">${esc(text.slice(start, end))}</span>`;
+    } else {
+      html += `<span class="${wordClassForStatus(status)}${sel}" data-sp-idx="${idx}" role="button" tabindex="0"${titleAttr}>${esc(text.slice(start, end))}</span>`;
+    }
+    cursor = end;
+  });
+  if (cursor < text.length) html += esc(text.slice(cursor));
+  spPreview.innerHTML = html;
+
+  for (const el of spPreview.querySelectorAll('[data-sp-idx]')) {
+    const open = () => openSuggestPopover(Number(el.dataset.spIdx));
+    el.addEventListener('click', open);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        open();
+      }
+    });
+  }
+}
+
+function openSuggestPopover(idx) {
+  const w = spWords[idx];
+  const r = spResults[idx];
+  if (!w || !r || !spPopover) return;
+  spSelectedIdx = idx;
+  renderSpellCheckPreview(spTextarea.value);
+
+  const fixWord = r.fix?.word;
+  const headerHtml =
+    `<div class="sp-popover-head">` +
+    `<div><strong>${esc(w.text)}</strong> <span class="badge ${r.status === 'misspelled' ? 'badge-danger' : 'badge-warn'}">${esc(r.status)}</span></div>` +
+    `<button type="button" class="btn btn-sm" id="sp-pop-close">Close</button>` +
+    `</div>`;
+
+  const quickFixHtml = fixWord
+    ? `<div style="margin-bottom:0.45rem;font-size:0.86rem">Script fix: <button type="button" class="sp-sugg-chip" data-replace="${esc(fixWord)}">${esc(fixWord)}</button></div>`
+    : '';
+
+  const infoHtml =
+    r.status === 'wrong-script' && r.foreignLetters?.length
+      ? `<div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.4rem">Foreign letters: ${esc(r.foreignLetters.join(', '))}</div>`
+      : r.status === 'incomplete'
+        ? `<div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.4rem">Parser reached a limit before completing this word.</div>`
+        : '';
+
+  spPopover.innerHTML = `${headerHtml}${infoHtml}${quickFixHtml}<div id="sp-sugg-area" style="font-size:0.86rem;color:var(--text-muted)">Loading suggestions…</div>`;
+  spPopover.style.display = 'block';
+  document.getElementById('sp-pop-close')?.addEventListener('click', () => {
+    spPopover.style.display = 'none';
+    spSelectedIdx = -1;
+    renderSpellCheckPreview(spTextarea.value);
+  });
+  for (const btn of spPopover.querySelectorAll('[data-replace]')) {
+    btn.addEventListener('click', () => replaceOccurrenceInScratchpad(w.start, w.end, btn.dataset.replace));
+  }
+
+  const reqId = ++spSuggSeq;
+  worker.postMessage({
+    type: 'suggest',
+    reqId,
+    word: w.text,
+    maxSuggestions: 8,
+    maxEdits: 2,
+    timeoutMs: 1500,
+  });
+}
+
+function renderSuggestPopoverResult(msg) {
+  const area = document.getElementById('sp-sugg-area');
+  if (!area || spSelectedIdx < 0) return;
+  const w = spWords[spSelectedIdx];
+  if (!w) return;
+  if (msg.error) {
+    area.innerHTML = `<span>Could not fetch suggestions: ${esc(msg.error)}</span>`;
+    return;
+  }
+  const suggs = msg.response?.results?.[0]?.suggestions || [];
+  const edits = msg.response?.maxEditsApplied ?? msg.response?.results?.[0]?.maxEditsApplied;
+  if (suggs.length === 0) {
+    area.innerHTML = `<span>No suggestions found${edits ? ` (within ${edits} edit${edits === 1 ? '' : 's'})` : ''}.</span>`;
+    return;
+  }
+  area.innerHTML =
+    `<div style="font-size:0.8rem;color:var(--text-muted)">Suggestions${Number.isFinite(msg.elapsedMs) ? ` (${msg.elapsedMs} ms)` : ''} — click to replace:</div>` +
+    `<div class="sp-sugg-list">` +
+    suggs
+      .map((s) => {
+        const sw = typeof s === 'string' ? s : s.word;
+        const ed = typeof s === 'object' && Number.isFinite(s.edits) ? s.edits : null;
+        return `<button type="button" class="sp-sugg-chip" data-sugg="${esc(sw)}">${esc(sw)}${ed ? `<span class="sp-sugg-meta">d=${ed}</span>` : ''}</button>`;
+      })
+      .join('') +
+    `</div>`;
+  for (const btn of area.querySelectorAll('[data-sugg]')) {
+    btn.addEventListener('click', () => replaceOccurrenceInScratchpad(w.start, w.end, btn.dataset.sugg));
+  }
+}
+
+async function handleScratchpadCheckResult(msg) {
+  if (msg.error) {
+    if (spStatusBar) spStatusBar.textContent = `Check failed: ${msg.error}`;
+    return;
+  }
+  spWords = msg.words || [];
+  spResults = msg.results || [];
+
+  const counts = { accepted: 0, misspelled: 0, 'wrong-script': 0, incomplete: 0 };
+  for (const r of spResults) {
+    const k = r?.status || 'accepted';
+    counts[k] = (counts[k] || 0) + 1;
+  }
+  const parts = [`${spWords.length} word${spWords.length === 1 ? '' : 's'}`, `${counts.accepted} accepted`];
+  if (counts.misspelled) parts.push(`${counts.misspelled} misspelled`);
+  if (counts['wrong-script']) parts.push(`${counts['wrong-script']} wrong script`);
+  if (counts.incomplete) parts.push(`${counts.incomplete} incomplete`);
+  if (Number.isFinite(msg.elapsedMs)) parts.push(`${msg.elapsedMs} ms`);
+  if (spStatusBar) spStatusBar.textContent = parts.join(' · ');
+
+  if (spMode === 'spell') {
+    renderSpellCheckPreview(spTextarea.value);
+    return;
+  }
+
+  // Interlinear mode: deduplicate unique words and parse uncached ones in batch
+  await Promise.all([
+    ensureMorphIndex().catch(() => ({ f: {}, m: {} })),
+    ensureLexicon().catch(() => null),
+  ]);
+  const missing = [...new Set(spWords.map((w) => w.text))].filter((w) => !spParseCache.has(w));
+  if (missing.length === 0) {
+    renderInterlinearView(spTextarea.value);
+    return;
+  }
+  renderInterlinearView(spTextarea.value); // immediate skeleton with cached words
+  const reqId = ++spBatchSeq;
+  worker.postMessage({ type: 'parse-batch', reqId, words: missing });
+}
+
+async function handleScratchpadBatchResult(msg) {
+  if (msg.error) {
+    if (spStatusBar) spStatusBar.textContent = `Analysis failed: ${msg.error}`;
+    return;
+  }
+  for (const [w, res] of Object.entries(msg.parsed || {})) {
+    spParseCache.set(w, res);
+  }
+  if (spMode === 'interlinear') {
+    renderInterlinearView(spTextarea.value);
+  }
+}
+
+function renderInterlinearView(text) {
+  if (!spIlSurface) return;
+  const morphIndex = cache.morphIndex || { f: {}, m: {} };
+
+  // Split words into line groups based on exact newline boundaries in `text`
+  const lineRanges = [];
+  let ls = 0;
+  while (true) {
+    const nl = text.indexOf('\n', ls);
+    if (nl === -1) {
+      lineRanges.push([ls, text.length]);
+      break;
+    }
+    lineRanges.push([ls, nl]);
+    ls = nl + 1;
+  }
+
+  let wCursor = 0;
+  const linesHtml = lineRanges.map(([start, end]) => {
+    const items = [];
+    let pos = start;
+    while (wCursor < spWords.length && spWords[wCursor].start < end) {
+      const idx = wCursor++;
+      const w = spWords[idx];
+      if (w.start > pos) {
+        const gap = text.slice(pos, w.start).trim();
+        if (gap) items.push(`<span class="il-punct">${esc(gap)}</span>`);
+      }
+      const pRes = spParseCache.get(w.text);
+      const analyses = Array.isArray(pRes?.analyses) ? pRes.analyses : null;
+      const readingIdx = analyses && analyses.length ? (spReadingChoice.get(idx) || 0) % analyses.length : 0;
+      const activeAnalysis = analyses && analyses.length ? analyses[readingIdx] : null;
+      const morphs = activeAnalysis ? (activeAnalysis.morphs || []).map((m) => resolveMorphInfo(m, morphIndex)) : [];
+      const isUnparsed = analyses !== null && analyses.length === 0;
+      const isSel = idx === spSelectedIdx;
+
+      const morphLine = morphs.map((m) => m.text).join('-');
+      const glossLine = morphs.map((m) => shortenGloss(m.gloss) || m.pos || '?').join('-');
+
+      items.push(
+        `<div class="il-word-card${isUnparsed ? ' is-unparsed' : ''}${isSel ? ' is-selected' : ''}" data-il-idx="${idx}" role="button" tabindex="0">` +
+        `<div class="il-w-head">` +
+        `<span class="il-w-surface">${esc(w.text)}</span>` +
+        (analyses && analyses.length > 1
+          ? `<button type="button" class="il-reading-btn" data-cycle-idx="${idx}" title="Cycle analysis (${readingIdx + 1} of ${analyses.length})">${readingIdx + 1}/${analyses.length} ▾</button>`
+          : '') +
+        `</div>` +
+        (isUnparsed
+          ? `<span class="il-w-miss">unparsed — click for fixes</span>`
+          : !analyses
+            ? `<span class="il-w-gloss">…</span>`
+            : `${spIlDisplay === 'morphemes' || spIlDisplay === 'both' ? `<span class="il-w-morphs">${esc(morphLine)}</span>` : ''}` +
+              `${spIlDisplay === 'glosses' || spIlDisplay === 'both' ? `<span class="il-w-gloss" title="${esc(morphs.map((m) => m.gloss || m.text).join(' - '))}">${esc(glossLine)}</span>` : ''}`) +
+        `</div>`,
+      );
+      pos = w.end;
+    }
+    if (pos < end) {
+      const tail = text.slice(pos, end).trim();
+      if (tail) items.push(`<span class="il-punct">${esc(tail)}</span>`);
+    }
+    return `<div class="il-line">${items.join('')}</div>`;
+  });
+
+  spIlSurface.innerHTML = linesHtml.join('');
+
+  for (const btn of spIlSurface.querySelectorAll('[data-cycle-idx]')) {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const idx = Number(btn.dataset.cycleIdx);
+      const w = spWords[idx];
+      const count = spParseCache.get(w?.text)?.analyses?.length || 1;
+      spReadingChoice.set(idx, ((spReadingChoice.get(idx) || 0) + 1) % count);
+      renderInterlinearView(spTextarea.value);
+      if (spSelectedIdx === idx) renderAnalysisPanel(idx);
+    });
+  }
+
+  for (const card of spIlSurface.querySelectorAll('[data-il-idx]')) {
+    const open = () => {
+      const idx = Number(card.dataset.ilIdx);
+      const w = spWords[idx];
+      const pRes = spParseCache.get(w?.text);
+      if (pRes && Array.isArray(pRes.analyses) && pRes.analyses.length === 0) {
+        // Jump to Spell Check suggestions for unparsed word
+        setScratchpadMode('spell');
+        openSuggestPopover(idx);
+        return;
+      }
+      spSelectedIdx = idx;
+      renderInterlinearView(spTextarea.value);
+      renderAnalysisPanel(idx);
+    };
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        open();
+      }
+    });
+  }
+}
+
+function renderAnalysisPanel(idx) {
+  if (!spIlPanel) return;
+  const w = spWords[idx];
+  if (!w) {
+    spIlPanel.style.display = 'none';
+    return;
+  }
+  const pRes = spParseCache.get(w.text);
+  const analyses = Array.isArray(pRes?.analyses) ? pRes.analyses : [];
+  const morphIndex = cache.morphIndex || { f: {}, m: {} };
+
+  if (!analyses.length) {
+    spIlPanel.style.display = 'none';
+    return;
+  }
+
+  const readingsHtml = analyses
+    .map((a, rIdx) => {
+      const morphs = (a.morphs || []).map((m) => resolveMorphInfo(m, morphIndex));
+      return (
+        `<div class="flex-reading">` +
+        `<div class="flex-reading-lbl">Analysis ${rIdx + 1} of ${analyses.length}</div>` +
+        `<table class="flex-table">` +
+        `<tbody>` +
+        `<tr class="flex-row-morphs"><th class="flex-label" scope="row">Morphemes</th>` +
+        morphs
+          .map(
+            (m) =>
+              `<td class="flex-col${m.guessed ? ' flex-col-guessed' : ''}"><button type="button" class="flex-cell-btn" data-guid="${esc(m.entryGuid)}">${esc(m.text)}</button></td>`,
+          )
+          .join('') +
+        `</tr>` +
+        `<tr class="flex-row-gloss"><th class="flex-label" scope="row">Gloss</th>` +
+        morphs
+          .map(
+            (m) =>
+              `<td class="flex-col${m.guessed ? ' flex-col-guessed' : ''}">${esc(shortenGloss(m.gloss) || '—')}</td>`,
+          )
+          .join('') +
+        `</tr>` +
+        `<tr class="flex-row-cat"><th class="flex-label" scope="row">Category</th>` +
+        morphs
+          .map(
+            (m) =>
+              `<td class="flex-col${m.guessed ? ' flex-col-guessed' : ''}">${esc(m.pos || '—')}</td>`,
+          )
+          .join('') +
+        `</tr>` +
+        `</tbody></table></div>`
+      );
+    })
+    .join('');
+
+  spIlPanel.innerHTML =
+    `<div class="il-panel-head">` +
+    `<h3>${esc(w.text)}</h3>` +
+    `<span style="font-size:0.82rem;color:var(--text-muted)">${analyses.length} analysis${analyses.length === 1 ? '' : 'es'} · click any morpheme to inspect</span>` +
+    `<button type="button" class="btn btn-sm" id="il-panel-close">Close</button>` +
+    `</div>` +
+    readingsHtml;
+  spIlPanel.style.display = 'block';
+
+  document.getElementById('il-panel-close')?.addEventListener('click', () => {
+    spIlPanel.style.display = 'none';
+    spSelectedIdx = -1;
+    renderInterlinearView(spTextarea.value);
+  });
+  for (const btn of spIlPanel.querySelectorAll('.flex-cell-btn[data-guid]')) {
+    btn.addEventListener('click', () => openObject(btn.dataset.guid));
+  }
+}
+
+spTextarea?.addEventListener('input', () => {
+  if (spPopover) spPopover.style.display = 'none';
+  if (spIlPanel) spIlPanel.style.display = 'none';
+  spSelectedIdx = -1;
+  scheduleScratchpadRun(false);
+});
+for (const btn of document.querySelectorAll('.sp-mode-btn')) {
+  btn.addEventListener('click', () => setScratchpadMode(btn.dataset.spMode));
+}
+for (const btn of document.querySelectorAll('.il-display-btn')) {
+  btn.addEventListener('click', () => {
+    spIlDisplay = btn.dataset.ilDisplay;
+    for (const b of document.querySelectorAll('.il-display-btn')) {
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    }
+    if (spMode === 'interlinear') renderInterlinearView(spTextarea?.value || '');
+  });
+}
+for (const btn of document.querySelectorAll('.sp-sample-btn')) {
+  btn.addEventListener('click', () => {
+    if (!spTextarea) return;
+    spTextarea.value = btn.dataset.text || '';
+    spSelectedIdx = -1;
+    spReadingChoice.clear();
+    if (spPopover) spPopover.style.display = 'none';
+    if (spIlPanel) spIlPanel.style.display = 'none';
+    scheduleScratchpadRun(true);
+  });
+}
+document.getElementById('sp-clear-btn')?.addEventListener('click', () => {
+  if (!spTextarea) return;
+  spTextarea.value = '';
+  spSelectedIdx = -1;
+  spReadingChoice.clear();
+  scheduleScratchpadRun(true);
+});
 
 // ---- Boot ----
 const initialHash = (location.hash || '').replace(/^#/, '');

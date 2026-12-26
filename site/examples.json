@@ -56,5 +56,30 @@
     { "word": "viessu", "hint": "house (nom.sg)" },
     { "word": "viesus", "hint": "in the house (loc.sg)" },
     { "word": "oahppat", "hint": "to learn (infinitive)" }
-  ]
+  ],
+  "sentences": {
+    "tur": [
+      { "label": "Clean", "text": "Evlerimizde kitaplarınızdan okuyoruz." },
+      { "label": "With typos", "text": "Çocuklarımızın evlerimzde güzel kitaplrı var." }
+    ],
+    "isl": [
+      { "label": "Clean", "text": "Hestarnir og konurnar koma heim." },
+      { "label": "With typo", "text": "Dögunum bókini hestunum talaði." }
+    ],
+    "swh": [
+      { "label": "Clean", "text": "Watoto walipokuja nyumbani walimwona." },
+      { "label": "With typos", "text": "Anapenda vitbu vyake ninakla leo." }
+    ],
+    "ceb": [
+      { "label": "Clean", "text": "Nagbasa ug nagkaon siya sa balay." },
+      { "label": "With typo", "text": "Gihigugma niya ang magluto ug nagbza." }
+    ],
+    "tam": [
+      { "label": "Clean", "text": "அவர்கள் வீடுகளில் செல்கிறேன் வருகிறார்." },
+      { "label": "With typo", "text": "மரத்தை கண்ணில் வந்தார்க்ல் போகிறோம்." }
+    ],
+    "sme": [
+      { "label": "Sample", "text": "Mun bázán viesus." }
+    ]
+  }
 }

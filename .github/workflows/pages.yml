@@ -37,7 +37,14 @@ jobs:
             fwdata="$(ls "${gdir}project/"*.fwdata 2>/dev/null | head -n 1 || true)"
             [ -z "$fwdata" ] && continue
             echo "Packing ${lang} from ${fwdata}..."
-            .bin/pangloss pack "$fwdata" --out "site/packs/${lang}.pgpack" --compress --no-screen
+            out="site/packs/${lang}.pgpack"
+            .bin/pangloss pack "$fwdata" --out "$out" --compress
+            size_bytes="$(stat -c%s "$out")"
+            # Keep SCRN for fast edit-2 suggest on compact packs (<=12 MiB); fall back to --no-screen for huge lexicons (e.g. ceb: 24 MiB -> 16 MiB).
+            if [ "$size_bytes" -gt 12582912 ]; then
+              echo "${lang}.pgpack with SCRN is ${size_bytes} bytes (>12 MiB); repacking with --no-screen..."
+              .bin/pangloss pack "$fwdata" --out "$out" --compress --no-screen
+            fi
           done
           ls -lh site/packs/
 

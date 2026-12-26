@@ -1,4 +1,4 @@
-// Web Worker hosting a PanGloss WASM session so parsing never blocks the UI thread.
+// Web Worker hosting a PanGloss WASM session so parsing and checking never block the UI thread.
 let session = null;
 let loadedLang = null;
 let reqSeq = 0;
@@ -54,7 +54,14 @@ async function loadGrammar({ wasmUrl, packUrl, lang }) {
     packBytes: packBuf.byteLength,
     engineVersion: ready?.engine?.version || '',
     grammarId: ready?.grammarId || '',
+    capabilities: ready?.capabilities || [],
   });
+}
+
+function invoke(payload) {
+  const id = String(++reqSeq);
+  const raw = session.call(JSON.stringify({ ...payload, id }));
+  return JSON.parse(raw);
 }
 
 self.addEventListener('message', async (ev) => {
@@ -71,39 +78,29 @@ self.addEventListener('message', async (ev) => {
     return;
   }
 
+  if (!session) {
+    const type = msg.type === 'parse' ? 'parse-result' : 'op-result';
+    self.postMessage({ type, reqId: msg.reqId, error: 'Grammar engine is not loaded yet.' });
+    return;
+  }
+
   if (msg.type === 'parse') {
-    const id = String(++reqSeq);
-    if (!session) {
-      self.postMessage({
-        type: 'parse-result',
-        reqId: msg.reqId,
-        error: 'Grammar engine is not loaded yet.',
-      });
-      return;
-    }
     try {
       const t0 = performance.now();
-      const baseReq = {
-        id,
+      const parsed = invoke({
         op: 'parse',
         word: msg.word,
         analyses: true,
         casePolicy: 'written-then-lower',
-      };
-      const raw = session.call(JSON.stringify(baseReq));
-      const parsed = JSON.parse(raw);
-
+      });
       let trace = null;
       if (msg.traceDetails) {
-        const traceReq = {
-          id: `${id}-t`,
+        trace = invoke({
           op: 'parse',
           word: msg.word,
           traceDetails: true,
           casePolicy: 'written-then-lower',
-        };
-        const rawTrace = session.call(JSON.stringify(traceReq));
-        trace = JSON.parse(rawTrace);
+        });
       }
       const elapsedMs = Math.round(performance.now() - t0);
       self.postMessage({
@@ -121,5 +118,92 @@ self.addEventListener('message', async (ev) => {
         error: err?.message || String(err),
       });
     }
+    return;
+  }
+
+  if (msg.type === 'scratchpad-check') {
+    try {
+      const t0 = performance.now();
+      const seg = invoke({ op: 'segment', mode: 'words', text: msg.text });
+      const words = Array.isArray(seg?.words) ? seg.words : [];
+      let check = { results: [] };
+      if (words.length > 0) {
+        check = invoke({
+          op: 'check',
+          checks: words.map((w) => ({ word: w.text })),
+          casePolicy: 'written-then-lower',
+        });
+      }
+      self.postMessage({
+        type: 'scratchpad-check-result',
+        reqId: msg.reqId,
+        words,
+        results: Array.isArray(check?.results) ? check.results : [],
+        elapsedMs: Math.round(performance.now() - t0),
+      });
+    } catch (err) {
+      self.postMessage({
+        type: 'scratchpad-check-result',
+        reqId: msg.reqId,
+        error: err?.message || String(err),
+      });
+    }
+    return;
+  }
+
+  if (msg.type === 'suggest') {
+    try {
+      const t0 = performance.now();
+      const res = invoke({
+        op: 'suggest',
+        word: msg.word,
+        maxSuggestions: msg.maxSuggestions || 8,
+        maxEdits: msg.maxEdits || 2,
+        timeoutMs: msg.timeoutMs || 1500,
+      });
+      self.postMessage({
+        type: 'suggest-result',
+        reqId: msg.reqId,
+        word: msg.word,
+        response: res,
+        elapsedMs: Math.round(performance.now() - t0),
+      });
+    } catch (err) {
+      self.postMessage({
+        type: 'suggest-result',
+        reqId: msg.reqId,
+        word: msg.word,
+        error: err?.message || String(err),
+      });
+    }
+    return;
+  }
+
+  if (msg.type === 'parse-batch') {
+    try {
+      const t0 = performance.now();
+      const parsed = {};
+      for (const word of msg.words || []) {
+        parsed[word] = invoke({
+          op: 'parse',
+          word,
+          analyses: true,
+          casePolicy: 'written-then-lower',
+        });
+      }
+      self.postMessage({
+        type: 'parse-batch-result',
+        reqId: msg.reqId,
+        parsed,
+        elapsedMs: Math.round(performance.now() - t0),
+      });
+    } catch (err) {
+      self.postMessage({
+        type: 'parse-batch-result',
+        reqId: msg.reqId,
+        error: err?.message || String(err),
+      });
+    }
+    return;
   }
 });

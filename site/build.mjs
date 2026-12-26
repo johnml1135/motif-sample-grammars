@@ -140,7 +140,7 @@ function renderSourcesHtml(sourcesData) {
   );
 }
 
-function renderGrammarPage({ code, name, sources, guide, extracted, examples, hasPack, hasWasm, packBytes }) {
+function renderGrammarPage({ code, name, sources, guide, extracted, examples, sentences, hasPack, hasWasm, packBytes }) {
   const sum = extracted.summary;
   const outLic = sources.outgoing_licence;
   const licDisplay = LICENCE_DISPLAY[outLic] || outLic;
@@ -166,6 +166,14 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, ha
         `<button type="button" class="chip example-chip" data-word="${esc(ex.word)}" title="${esc(ex.hint || ex.word)}">${esc(ex.word)}</button>`,
     )
     .join('');
+
+  const sentenceChipsHtml = (sentences || [])
+    .map(
+      (s) =>
+        `<button type="button" class="btn btn-sm sp-sample-btn" data-text="${esc(s.text)}">${esc(s.label)}</button>`,
+    )
+    .join('');
+  const defaultSentence = sentences?.[1]?.text || sentences?.[0]?.text || examples.slice(0, 3).map((e) => e.word).join(' ');
 
   const missingLiveNotice = !hasPack || !hasWasm
     ? `<div class="notice"><strong>Static preview mode:</strong> Live WASM parsing activates once <code>packs/${esc(code)}.pgpack</code> and <code>wasm/pg_wasm.js</code> are present (built automatically in GitHub Pages CI). All other tabs work right now.</div>`
@@ -214,6 +222,7 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, ha
 
     <div class="tabs" role="tablist" aria-label="Grammar explorer sections">
       <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="try">Try a Word</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="scratchpad">Scratchpad</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="guide">Grammar Guide</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="rules">Rules &amp; Morphology</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="lexicon">Lexicon</button>
@@ -236,6 +245,48 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, ha
         </div>
         ${chipsHtml ? `<div class="example-chips" aria-label="Example words">${chipsHtml}</div>` : ''}
         <div id="parse-output"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" data-tab-panel="scratchpad" role="tabpanel">
+      <div class="panel">
+        <div class="sp-toolbar">
+          <div class="sp-mode-group" role="group" aria-label="Scratchpad mode">
+            <button type="button" class="sp-mode-btn active" data-sp-mode="spell" aria-pressed="true">Spell Check</button>
+            <button type="button" class="sp-mode-btn" data-sp-mode="interlinear" aria-pressed="false">Interlinear</button>
+          </div>
+          <div class="sp-samples">
+            <span style="font-size:0.82rem;color:var(--text-muted)">Samples:</span>
+            ${sentenceChipsHtml}
+            <button type="button" class="btn btn-sm" id="sp-clear-btn">Clear</button>
+          </div>
+        </div>
+        ${missingLiveNotice}
+        <div class="engine-status" id="sp-engine-status">
+          <span class="status-dot"></span>
+          <span>${hasPack && hasWasm ? 'Ready to initialize WASM parser…' : 'Static preview mode (WASM pack not bundled in this local build)'}</span>
+        </div>
+        <label for="sp-textarea" class="sr-only">Scratchpad text</label>
+        <textarea id="sp-textarea" class="sp-textarea" placeholder="Type or paste ${esc(name)} sentences…" spellcheck="false">${esc(defaultSentence)}</textarea>
+        <div class="sp-statusbar" id="sp-statusbar">Type or pick a sample sentence above.</div>
+
+        <div id="sp-spell-view">
+          <div class="sp-preview" id="sp-preview" aria-live="polite"></div>
+          <div class="sp-popover" id="sp-popover" style="display:none"></div>
+        </div>
+
+        <div id="sp-interlinear-view" style="display:none">
+          <div class="il-toolbar">
+            <div class="il-display-modes" role="group" aria-label="Interlinear display lines">
+              <button type="button" class="il-display-btn" data-il-display="glosses" aria-pressed="false">Glosses</button>
+              <button type="button" class="il-display-btn" data-il-display="morphemes" aria-pressed="false">Morphemes</button>
+              <button type="button" class="il-display-btn" data-il-display="both" aria-pressed="true">Both</button>
+            </div>
+            <span style="font-size:0.8rem;color:var(--text-muted)">Click any word for FLEx-style analysis; click ▾ badge to cycle readings</span>
+          </div>
+          <div class="il-surface-area" id="sp-il-surface"></div>
+          <div class="il-analysis-panel" id="sp-il-panel" style="display:none"></div>
+        </div>
       </div>
     </section>
 
@@ -315,6 +366,7 @@ function renderIndexPage(grammars, hasWasm) {
         `<a class="btn btn-sm" href="${esc(g.code)}/#guide">Explore grammar</a>` +
         `</div>` +
         `<div class="card-meta-links">` +
+        `<a href="${esc(g.code)}/#scratchpad">Scratchpad</a>` +
         `<a href="${esc(g.code)}/#lexicon">Lexicon</a>` +
         `<a href="${esc(g.code)}/#sources">Sources</a>` +
         `${g.hasPack ? `<a href="packs/${esc(g.code)}.pgpack" download>.pgpack</a>` : ''}` +
@@ -457,6 +509,8 @@ async function main() {
           .slice(0, 6)
           .map((r) => ({ word: r[1], hint: r[2] || r[3] }));
 
+    const sentences = Array.isArray(examplesAll.sentences?.[code]) ? examplesAll.sentences[code] : [];
+
     const packName = `${code}.pgpack`;
     const hasPack = packSet.has(packName);
     const packBytes = hasPack ? fs.statSync(path.join(args.packs, packName)).size : 0;
@@ -478,6 +532,7 @@ async function main() {
       summary: extracted.summary,
       guideStats: { ...guideRaw.stats, resolvedLinks, totalLinks },
       examples,
+      sentences,
       hasPack,
       hasWasm,
       packBytes,
@@ -496,6 +551,7 @@ async function main() {
       guide: guideRaw,
       extracted,
       examples,
+      sentences,
       hasPack,
       hasWasm,
       packBytes,
