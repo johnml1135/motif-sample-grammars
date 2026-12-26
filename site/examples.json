@@ -1,0 +1,60 @@
+{
+  "tur": [
+    { "word": "evlerimizde", "hint": "in our houses (house-PL-P1PL-LOC)" },
+    { "word": "kitaplarınızdan", "hint": "from your books (book-PL-P2PL-ABL)" },
+    { "word": "geliyorum", "hint": "I am coming (come-PROG-1SG)" },
+    { "word": "göremeyecek", "hint": "will not be able to see (see-ABIL.NEG-FUT)" },
+    { "word": "çocuklarımızın", "hint": "of our children (child-PL-P1PL-GEN)" },
+    { "word": "Atatürk’ün", "hint": "Atatürk’s (proper name + apostrophe + GEN)" },
+    { "word": "arkadaşlarımla", "hint": "with my friends (friend-PL-P1SG-INS)" },
+    { "word": "gittik", "hint": "we went (go-PAST-1PL, devoicing)" }
+  ],
+  "isl": [
+    { "word": "hestarnir", "hint": "the horses (nom.pl.def)" },
+    { "word": "hestunum", "hint": "the horses (dat.pl.def)" },
+    { "word": "dögunum", "hint": "the days (dat.pl.def, u-umlaut)" },
+    { "word": "mannanna", "hint": "of the men (gen.pl.def)" },
+    { "word": "bókinni", "hint": "the book (dat.sg.def)" },
+    { "word": "húsinu", "hint": "the house (dat.sg.def)" },
+    { "word": "talaði", "hint": "spoke (weak verb past)" },
+    { "word": "sagði", "hint": "said (irregular weak past)" }
+  ],
+  "swh": [
+    { "word": "walipokuja", "hint": "when they came (SM-PST-REL-come)" },
+    { "word": "walimwona", "hint": "they saw him/her (SM-PST-OM-see)" },
+    { "word": "anapenda", "hint": "s/he loves (SM.1-PRES-love)" },
+    { "word": "tunakwenda", "hint": "we are going (SM.1PL-PRES-go)" },
+    { "word": "ninakula", "hint": "I am eating (SM.1SG-PRES-eat)" },
+    { "word": "nyumbani", "hint": "at/in the house (house-LOC)" },
+    { "word": "vitabu", "hint": "books (class 8 plural)" },
+    { "word": "watoto", "hint": "children (class 2 plural)" }
+  ],
+  "ceb": [
+    { "word": "gihigugma", "hint": "loved (object focus, past)" },
+    { "word": "nagbasa", "hint": "read / reading (actor focus)" },
+    { "word": "nagkaon", "hint": "ate / eating (actor focus)" },
+    { "word": "nagsulti", "hint": "spoke / speaking (actor focus)" },
+    { "word": "makita", "hint": "can be seen (potentive)" },
+    { "word": "gihatag", "hint": "was given (object focus)" },
+    { "word": "nalipay", "hint": "was/is happy (stative)" },
+    { "word": "magluto", "hint": "will cook (irrealis actor focus)" }
+  ],
+  "tam": [
+    { "word": "வீடுகளில்", "hint": "in the houses (house-PL-LOC)" },
+    { "word": "வந்தார்கள்", "hint": "they came (come-PST-3PL.HUM)" },
+    { "word": "செல்கிறேன்", "hint": "I go / am going (go-PRS-1SG)" },
+    { "word": "வருகிறார்", "hint": "s/he comes (come-PRS-3SG.HON)" },
+    { "word": "போகிறோம்", "hint": "we go (go-PRS-1PL)" },
+    { "word": "மரத்தை", "hint": "tree (accusative, oblique stem)" },
+    { "word": "கண்ணில்", "hint": "in the eye (eye-LOC, gemination)" },
+    { "word": "அவர்கள்", "hint": "they (3PL.HUM pronoun)" }
+  ],
+  "sme": [
+    { "word": "bázán", "hint": "I stay (1SG.PRS)" },
+    { "word": "muorra", "hint": "tree (nom.sg)" },
+    { "word": "muora", "hint": "tree (gen/acc.sg, gradation)" },
+    { "word": "viessu", "hint": "house (nom.sg)" },
+    { "word": "viesus", "hint": "in the house (loc.sg)" },
+    { "word": "oahppat", "hint": "to learn (infinitive)" }
+  ]
+}

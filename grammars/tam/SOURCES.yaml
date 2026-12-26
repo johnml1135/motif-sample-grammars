@@ -34,7 +34,7 @@ sources:
     use: copied
     copied: 186 tagged lexical entries, plus paradigm-derived stems and affixes
   - name: Lane-authored entries and glosses (Motif tam lane)
-    url: https://github.com/johnml1135/motif-sample-grammars
+    url: https://github.com/johnml1135/pangloss-public-grammars
     licence: CC-BY-SA-4.0
     use: copied
     copied: about 880 entries whose lemma forms were chosen by corpus frequency (the Bible and Wikipedia rows above) or described from the grammar literature, with glosses written by the lane, and the Grammar Guide prose; released by the lane under the outgoing licence

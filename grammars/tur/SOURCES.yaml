@@ -19,7 +19,7 @@ sources:
     use: copied
     copied: Turkish stems, morphophonemic inflection forms, and part-of-speech classifications (meanings translated into English by the lane)
   - name: Lane-authored entries, glosses, rules and Grammar Guide (Motif tur lane)
-    url: https://github.com/johnml1135/motif-sample-grammars
+    url: https://github.com/johnml1135/pangloss-public-grammars
     licence: CC-BY-SA-4.0
     use: copied
     copied: phonological rules, affix templates, inflectional/derivational affixes, stem names, ad hoc prohibitions, lane-written English glosses and proper-name entries, and the Grammar Guide prose; released by the lane under the outgoing licence

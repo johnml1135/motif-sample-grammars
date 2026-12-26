@@ -1,0 +1,98 @@
+name: Deploy Grammar Explorer to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  PANGLOSS_VERSION: v0.55.0
+  # Must match wasm-bindgen version in sillsdev/PanGloss rust/Cargo.lock at v0.55.0
+  WASM_BINDGEN_VERSION: 0.2.126
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout pangloss-public-grammars
+        uses: actions/checkout@v4
+
+      - name: Download PanGloss CLI and build .pgpack files
+        run: |
+          mkdir -p .bin site/packs
+          curl -fSL "https://github.com/sillsdev/PanGloss/releases/download/${PANGLOSS_VERSION}/pangloss-linux-x64" -o .bin/pangloss
+          chmod +x .bin/pangloss
+          for gdir in grammars/*/; do
+            [ -e "${gdir}.example" ] && continue
+            lang="$(basename "$gdir")"
+            fwdata="$(ls "${gdir}project/"*.fwdata 2>/dev/null | head -n 1 || true)"
+            [ -z "$fwdata" ] && continue
+            echo "Packing ${lang} from ${fwdata}..."
+            .bin/pangloss pack "$fwdata" --out "site/packs/${lang}.pgpack" --compress --no-screen
+          done
+          ls -lh site/packs/
+
+      - name: Cache pg-wasm bundle
+        id: cache-wasm
+        uses: actions/cache@v4
+        with:
+          path: site/wasm
+          key: pg-wasm-${{ env.PANGLOSS_VERSION }}-wbg-${{ env.WASM_BINDGEN_VERSION }}
+
+      - name: Install Rust toolchain (wasm32)
+        if: steps.cache-wasm.outputs.cache-hit != 'true'
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Build pg-wasm from PanGloss release tag
+        if: steps.cache-wasm.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch "${PANGLOSS_VERSION}" https://github.com/sillsdev/PanGloss.git pangloss-src
+          cargo install wasm-bindgen-cli --version "${WASM_BINDGEN_VERSION}" --locked
+          cargo build --manifest-path pangloss-src/rust/Cargo.toml -p pg-wasm --target wasm32-unknown-unknown --release --features pack-gzip
+          mkdir -p site/wasm
+          wasm-bindgen --target web --out-dir site/wasm pangloss-src/rust/target/wasm32-unknown-unknown/release/pg_wasm.wasm
+          ls -lh site/wasm/
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install site dependencies
+        working-directory: site
+        run: npm install --no-audit --no-fund
+
+      - name: Build static site
+        working-directory: site
+        run: node build.mjs --out ../_site --packs packs --wasm wasm
+
+      - name: Run site tests
+        working-directory: site
+        run: npm test
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
