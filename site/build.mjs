@@ -4,10 +4,14 @@ import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 import { loadGuideFile } from './lib/fwmd-guide.mjs';
 import { extractFwdata } from './lib/fwdata-extract.mjs';
+import { esc, extLink, newIssueUrl } from './lib/html.mjs';
+import { createRemote, warn } from './lib/remote.mjs';
+import { renderReadmePanel } from './lib/readme.mjs';
+import { readIssues, renderIssuesPanel } from './lib/issues.mjs';
+import { loadPanGloss, renderPanGlossMain } from './lib/pangloss.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
-const GRAMMARS_DIR = path.join(REPO_ROOT, 'grammars');
 const EXAMPLES_PATH = path.join(__dirname, 'examples.json');
 const ASSETS_DIR = path.join(__dirname, 'assets');
 
@@ -20,6 +24,7 @@ const LICENCE_DISPLAY = {
 function parseArgs(argv) {
   const args = {
     out: path.join(REPO_ROOT, '_site'),
+    grammars: path.join(REPO_ROOT, 'grammars'),
     packs: path.join(__dirname, 'packs'),
     wasm: path.join(__dirname, 'wasm'),
     langs: null,
@@ -27,29 +32,16 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--out' && argv[i + 1]) args.out = path.resolve(argv[++i]);
+    else if (a === '--grammars' && argv[i + 1]) args.grammars = path.resolve(argv[++i]);
     else if (a === '--packs' && argv[i + 1]) args.packs = path.resolve(argv[++i]);
     else if (a === '--wasm' && argv[i + 1]) args.wasm = path.resolve(argv[++i]);
     else if (a === '--langs' && argv[i + 1]) args.langs = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--help' || a === '-h') {
-      console.log('Usage: node build.mjs [--out DIR] [--packs DIR] [--wasm DIR] [--langs a,b,...]');
+      console.log('Usage: node build.mjs [--out DIR] [--grammars DIR] [--packs DIR] [--wasm DIR] [--langs a,b,...]');
       process.exit(0);
     }
   }
   return args;
-}
-
-function esc(s) {
-  return String(s ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-function safeExternalUrl(url) {
-  const s = String(url ?? '').trim();
-  if (/^https?:\/\//i.test(s)) return s;
-  return '#';
 }
 
 function ensureDir(dir) {
@@ -96,51 +88,11 @@ function renderTocHtml(nodes) {
   );
 }
 
-function renderSourcesHtml(sourcesData) {
-  const outLic = sourcesData.outgoing_licence;
-  const licDisplay = LICENCE_DISPLAY[outLic] || outLic;
-  const copied = (sourcesData.sources || []).filter((s) => s.use === 'copied');
-  const consulted = (sourcesData.sources || []).filter((s) => s.use === 'consulted');
+const DEMO_NOTE = 'This is a demo. Everything runs on your device, and nothing you type is uploaded or saved.';
 
-  const copiedRows = copied
-    .map(
-      (s) =>
-        `<tr><td><a href="${esc(safeExternalUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a></td>` +
-        `<td><span class="badge">${esc(s.licence)}</span></td>` +
-        `<td>${esc(s.copied || '')}</td></tr>`,
-    )
-    .join('');
+const readText = (file) => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '');
 
-  const consultedRows = consulted
-    .map(
-      (s) =>
-        `<tr><td><a href="${esc(safeExternalUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a></td>` +
-        `<td><span class="badge">${esc(s.licence)}</span></td></tr>`,
-    )
-    .join('');
-
-  return (
-    `<div class="panel">` +
-    `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem">` +
-    `<div><h2 style="margin:0">Sources &amp; Licence</h2>` +
-    `<p style="margin:0.25rem 0 0;color:var(--text-muted);font-size:0.9rem">Material copied from the sources below keeps its original licence. The rest of this grammar is under <strong>${esc(licDisplay)}</strong> (<code>${esc(outLic)}</code>).</p></div>` +
-    `<div style="display:flex;gap:0.5rem;align-items:center">` +
-    `<span class="badge badge-licence">${esc(outLic)}</span>` +
-    `<a class="btn btn-sm" href="LICENSE.txt">View full LICENSE</a>` +
-    `</div></div>` +
-    `<h3>Sources copied</h3>` +
-    (copied.length
-      ? `<div class="data-table-wrap"><table class="data-table"><thead><tr><th>Source</th><th>Licence</th><th>What was copied</th></tr></thead><tbody>${copiedRows}</tbody></table></div>`
-      : `<p>None.</p>`) +
-    `<h3 style="margin-top:1.5rem">Sources consulted (cited, not copied)</h3>` +
-    (consulted.length
-      ? `<div class="data-table-wrap"><table class="data-table"><thead><tr><th>Source</th><th>Licence</th></tr></thead><tbody>${consultedRows}</tbody></table></div>`
-      : `<p>None.</p>`) +
-    `</div>`
-  );
-}
-
-function renderGrammarPage({ code, name, sources, guide, extracted, examples, sentences, hasPack, hasWasm, packBytes }) {
+function renderGrammarPage({ code, name, sources, guide, extracted, examples, sentences, hasPack, hasWasm, packBytes, readme, guideReadme, issues }) {
   const sum = extracted.summary;
   const outLic = sources.outgoing_licence;
   const licDisplay = LICENCE_DISPLAY[outLic] || outLic;
@@ -196,6 +148,7 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
       </a>
       <nav class="header-nav">
         <a href="../">All grammars</a>
+        <a href="../pangloss/">About PanGloss</a>
         <a href="LICENSE.txt">Licence</a>
         <a href="https://github.com/johnml1135/pangloss-public-grammars" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
@@ -217,6 +170,7 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
       <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
         ${hasPack ? `<a class="btn btn-sm" href="../packs/${esc(code)}.pgpack" download>Download .pgpack${esc(packLabel)}</a>` : ''}
         <a class="btn btn-sm" href="https://github.com/johnml1135/pangloss-public-grammars/tree/main/grammars/${esc(code)}" target="_blank" rel="noopener noreferrer">Source files</a>
+        ${extLink(newIssueUrl(code, name), 'Report a problem with this grammar', 'btn btn-sm')}
       </div>
     </section>
 
@@ -226,7 +180,8 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="guide">Grammar Guide</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="rules">Rules &amp; Morphology</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="lexicon">Lexicon</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sources">Sources &amp; Licence</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sources">README &amp; Licence</button>
+      ${issues.issues.length ? '<button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="issues">Issues</button>' : ''}
     </div>
 
     <section class="tab-panel active" data-tab-panel="try" role="tabpanel">
@@ -267,7 +222,9 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
           <span>${hasPack && hasWasm ? 'Ready to initialize WASM parser…' : 'Static preview mode (WASM pack not bundled in this local build)'}</span>
         </div>
         <label for="sp-textarea" class="sr-only">Scratchpad text</label>
-        <textarea id="sp-textarea" class="sp-textarea" placeholder="Type or paste ${esc(name)} sentences…" spellcheck="false">${esc(defaultSentence)}</textarea>
+        <textarea id="sp-textarea" class="sp-textarea" placeholder="Type or paste ${esc(name)} sentences…" spellcheck="false" autocomplete="off">${esc(defaultSentence)}</textarea>
+        <p class="muted">A word this grammar cannot parse is not proof of a misspelling. The grammar or its lexicon may be incomplete.</p>
+        <p class="muted">${DEMO_NOTE}</p>
         <div class="sp-statusbar" id="sp-statusbar">Type or pick a sample sentence above.</div>
 
         <div id="sp-spell-view">
@@ -293,7 +250,7 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
     <section class="tab-panel" data-tab-panel="guide" role="tabpanel">
       <div class="guide-layout">
         <aside class="guide-sidebar" aria-label="Grammar Guide contents">
-          <input type="search" id="guide-search" class="guide-search" placeholder="Search guide sections…">
+          <input type="search" id="guide-search" class="guide-search" spellcheck="false" autocomplete="off" placeholder="Search guide sections…">
           ${renderTocHtml(guide.tree)}
         </aside>
         <div class="guide-content">
@@ -315,9 +272,13 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
     </section>
 
     <section class="tab-panel" data-tab-panel="sources" role="tabpanel">
-      ${renderSourcesHtml(sources)}
+      ${renderReadmePanel({ code, readme, guideReadme })}
     </section>
-  </main>
+${
+  issues.issues.length
+    ? `\n    <section class="tab-panel" data-tab-panel="issues" role="tabpanel">\n      ${renderIssuesPanel(issues)}\n    </section>\n`
+    : ''
+}  </main>
 
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
   <aside class="drawer" id="obj-drawer" aria-hidden="true" aria-label="Object inspector">
@@ -368,7 +329,7 @@ function renderIndexPage(grammars, hasWasm) {
         `<div class="card-meta-links">` +
         `<a href="${esc(g.code)}/#scratchpad">Scratchpad</a>` +
         `<a href="${esc(g.code)}/#lexicon">Lexicon</a>` +
-        `<a href="${esc(g.code)}/#sources">Sources</a>` +
+        `<a href="${esc(g.code)}/#sources">README &amp; Licence</a>` +
         `${g.hasPack ? `<a href="packs/${esc(g.code)}.pgpack" download>.pgpack</a>` : ''}` +
         `<a href="https://github.com/johnml1135/pangloss-public-grammars/tree/main/grammars/${esc(g.code)}" target="_blank" rel="noopener noreferrer">Source</a>` +
         `</div>` +
@@ -397,6 +358,7 @@ function renderIndexPage(grammars, hasWasm) {
         <span class="brand-sub">Open FieldWorks &amp; PanGloss Grammars</span>
       </a>
       <nav class="header-nav">
+        <a href="pangloss/">About PanGloss</a>
         <a href="https://github.com/johnml1135/pangloss-public-grammars" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://github.com/sillsdev/PanGloss" target="_blank" rel="noopener noreferrer">PanGloss Engine</a>
       </nav>
@@ -407,6 +369,8 @@ function renderIndexPage(grammars, hasWasm) {
     <section class="hero">
       <h1>PanGloss Public Grammars</h1>
       <p>Open-licensed morphological grammars built with Motif and FieldWorks for the <a href="https://github.com/sillsdev/PanGloss" target="_blank" rel="noopener noreferrer">PanGloss</a> parser. Browse each Grammar Guide, inspect phonological rules and affix templates, search the lexicon, and test real words${hasWasm ? ' live in your browser via WebAssembly' : ''}.</p>
+      <p><a href="pangloss/">About PanGloss: downloads and performance</a></p>
+      <p class="muted">${DEMO_NOTE}</p>
       <div class="banner-sub" style="margin-top:0.9rem">
         <span class="badge">${grammars.length} languages</span>
         <span class="badge">${totalEntries.toLocaleString()} lexical entries</span>
@@ -423,6 +387,43 @@ function renderIndexPage(grammars, hasWasm) {
   <footer class="site-footer">
     <span>Each grammar retains the licence stated in its <code>SOURCES.yaml</code> and <code>LICENSE</code> file.</span>
     <span>No raw <code>.fwdata</code> binaries are served on GitHub Pages — compact data extracts are generated at build time.</span>
+  </footer>
+</body>
+</html>
+`;
+}
+
+function renderPanGlossPage(main) {
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About PanGloss — PanGloss Public Grammars</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <span>PanGloss Public Grammars</span>
+        <span class="brand-sub">/ About PanGloss</span>
+      </a>
+      <nav class="header-nav">
+        <a href="../">All grammars</a>
+        <a href="./" aria-current="page">About PanGloss</a>
+        <a href="https://github.com/sillsdev/PanGloss" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    ${main}
+  </main>
+
+  <footer class="site-footer">
+    <span>PanGloss is MIT licensed. Text taken from its README is shown as published there.</span>
+    <span><a href="../">All grammars</a></span>
   </footer>
 </body>
 </html>
@@ -461,10 +462,10 @@ async function main() {
 
   // Discover non-.example grammar directories
   let langDirs = fs
-    .readdirSync(GRAMMARS_DIR, { withFileTypes: true })
+    .readdirSync(args.grammars, { withFileTypes: true })
     .filter((d) => d.isDirectory())
     .map((d) => d.name)
-    .filter((name) => !fs.existsSync(path.join(GRAMMARS_DIR, name, '.example')))
+    .filter((name) => !fs.existsSync(path.join(args.grammars, name, '.example')))
     .sort();
 
   if (args.langs && args.langs.length) {
@@ -472,12 +473,23 @@ async function main() {
     langDirs = langDirs.filter((n) => want.has(n));
   }
 
+  const remote = createRemote({ token: process.env.GITHUB_TOKEN || '' });
+  const version = (process.env.PANGLOSS_VERSION || '').trim();
+  if (!version) warn('PANGLOSS_VERSION is not set; the PanGloss page will link to GitHub only');
+  const readSources = (code) => yaml.load(fs.readFileSync(path.join(args.grammars, code, 'SOURCES.yaml'), 'utf8'));
+  const pangloss = await loadPanGloss(remote, version);
+  ensureDir(path.join(args.out, 'pangloss'));
+  fs.writeFileSync(
+    path.join(args.out, 'pangloss', 'index.html'),
+    renderPanGlossPage(renderPanGlossMain(pangloss)),
+    'utf8',
+  );
+
   const builtGrammars = [];
   for (const code of langDirs) {
     const t0 = Date.now();
-    const gDir = path.join(GRAMMARS_DIR, code);
-    const sourcesPath = path.join(gDir, 'SOURCES.yaml');
-    const sources = yaml.load(fs.readFileSync(sourcesPath, 'utf8'));
+    const gDir = path.join(args.grammars, code);
+    const sources = readSources(code);
     const name = sources.language?.name || code;
 
     const fwdataPath = findFirstMatching(path.join(gDir, 'project'), (f) => f.endsWith('.fwdata'));
@@ -492,8 +504,9 @@ async function main() {
       ? loadGuideFile(guidePath, { vernacular: code, analysis: 'en' })
       : { records: [], tree: [], referencedGuids: [], stats: { totalRecords: 0, rootSections: 0, objectLinks: 0 } };
 
+    const issues = await readIssues(fwdataPath);
     const extracted = await extractFwdata(fwdataPath, {
-      referencedGuids: guideRaw.referencedGuids,
+      referencedGuids: [...guideRaw.referencedGuids, ...issues.referencedGuids],
     });
 
     // Compute exact Guide /objects/<guid> resolution rate
@@ -555,6 +568,9 @@ async function main() {
       hasPack,
       hasWasm,
       packBytes,
+      readme: readText(path.join(gDir, 'README.md')),
+      guideReadme: readText(path.join(gDir, 'guide', `README-guide-${code}.md`)),
+      issues,
     });
     fs.writeFileSync(path.join(langOut, 'index.html'), html, 'utf8');
 

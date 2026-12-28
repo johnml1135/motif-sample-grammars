@@ -1,0 +1,6 @@
+# A synthetic project for the Issues tab test and screenshots. Not a language.
+language:
+  code: zzz
+  name: Fixture
+outgoing_licence: CC-BY-4.0
+sources: []

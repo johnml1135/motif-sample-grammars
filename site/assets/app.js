@@ -16,6 +16,7 @@ const cache = {
 let worker = null;
 let workerReady = false;
 let workerLoading = false;
+let engineError = '';
 let parseSeq = 0;
 let currentTrace = null;
 let lexState = { query: '', pos: '', page: 0, pageSize: 100 };
@@ -219,24 +220,25 @@ document.addEventListener('click', (e) => {
   openObject(link.dataset.guid);
 });
 
-// ---- Grammar Guide Search ----
-const guideSearch = document.getElementById('guide-search');
-if (guideSearch) {
-  const sections = [...document.querySelectorAll('.guide-section')];
-  const tocItems = [...document.querySelectorAll('.toc-item')];
-  guideSearch.addEventListener('input', () => {
-    const q = guideSearch.value.trim().toLowerCase();
-    const visibleGuids = new Set();
+// ---- Section search (Grammar Guide and Issues) ----
+for (const layout of document.querySelectorAll('.guide-layout')) {
+  const search = layout.querySelector('.guide-search');
+  const sections = [...layout.querySelectorAll('.guide-section')];
+  const tocItems = [...layout.querySelectorAll('.toc-item')];
+  search?.addEventListener('input', () => {
+    const q = search.value.trim().toLowerCase();
+    const visible = new Set();
     for (const sec of sections) {
       const match = !q || sec.dataset.search.includes(q);
       sec.classList.toggle('hidden', !match);
-      if (match) visibleGuids.add(sec.id);
+      if (match) visible.add(sec.id);
     }
     for (const item of tocItems) {
-      const target = item.dataset.target;
-      const anyChildVisible = [...item.querySelectorAll('.toc-item')].some((c) => visibleGuids.has(c.dataset.target));
-      item.classList.toggle('hidden', q && !visibleGuids.has(target) && !anyChildVisible);
+      const anyChildVisible = [...item.querySelectorAll('.toc-item')].some((c) => visible.has(c.dataset.target));
+      item.classList.toggle('hidden', Boolean(q) && !visible.has(item.dataset.target) && !anyChildVisible);
     }
+    // Matches must not stay folded away in the closed group.
+    if (q) for (const group of layout.querySelectorAll('details')) group.open = true;
   });
 }
 
@@ -286,8 +288,7 @@ function initWorker() {
     } else if (msg.type === 'init-error') {
       workerLoading = false;
       workerReady = false;
-      setStatus('error', `Could not load WASM engine: ${msg.error}`);
-      updateSpEngineStatus('error', `Could not load WASM engine: ${msg.error}`);
+      showEngineError(`Could not load WASM engine: ${msg.error}`);
     } else if (msg.type === 'parse-result') {
       if (msg.reqId !== parseSeq) return;
       if (parseBtn) parseBtn.disabled = false;
@@ -309,12 +310,23 @@ function initWorker() {
   });
   worker.addEventListener('error', (err) => {
     workerLoading = false;
-    setStatus('error', `Worker error: ${err.message || 'failed to load worker'}`);
+    showEngineError(`Worker error: ${err.message || 'failed to load worker'}`);
   });
   worker.postMessage({ type: 'init', wasmUrl, packUrl, lang: LANG });
 }
 
 let pendingWord = null;
+
+// The engine does not retry, so nothing may be left saying it is still loading.
+function showEngineError(message) {
+  engineError = message;
+  pendingWord = null;
+  spPendingRun = false;
+  setStatus('error', message);
+  updateSpEngineStatus('error', message);
+  if (parseOutput) parseOutput.innerHTML = '';
+  if (spStatusBar) spStatusBar.textContent = 'Live checking is not available for this grammar. The other tabs still work.';
+}
 
 function sendWordToTry(word) {
   activateTab('try');
@@ -325,6 +337,10 @@ function sendWordToTry(word) {
 function runParse(rawWord) {
   const word = String(rawWord ?? wordInput?.value ?? '').trim();
   if (!word) return;
+  if (engineError) {
+    parseOutput.innerHTML = `<div class="notice">The live parser is not available for this grammar. The other tabs still work.</div>`;
+    return;
+  }
   if (!HAS_PACK || !HAS_WASM) {
     parseOutput.innerHTML =
       `<div class="notice">Live WASM parsing requires <code>packs/${esc(LANG)}.pgpack</code> and <code>wasm/pg_wasm.js</code>. ` +
@@ -510,7 +526,7 @@ async function renderRulesTab() {
 
   container.innerHTML =
     `<div class="subtabs">${views.map(([k, lbl]) => `<button type="button" class="subtab-btn${k === activeRuleView ? ' active' : ''}" data-view="${k}">${esc(lbl)}</button>`).join('')}</div>` +
-    `<div class="filter-bar"><input type="search" id="rules-filter" class="filter-input" placeholder="Filter by name, notation, POS, or member…"></div>` +
+    `<div class="filter-bar"><input type="search" id="rules-filter" class="filter-input" spellcheck="false" autocomplete="off" placeholder="Filter by name, notation, POS, or member…"></div>` +
     `<div id="rules-list"></div>`;
 
   const filterEl = document.getElementById('rules-filter');
@@ -659,7 +675,7 @@ async function renderLexiconTab() {
 
   container.innerHTML =
     `<div class="filter-bar">` +
-    `<input type="search" id="lex-search" class="filter-input" placeholder="Search vernacular form or English gloss…">` +
+    `<input type="search" id="lex-search" class="filter-input" spellcheck="false" autocomplete="off" placeholder="Search vernacular form or English gloss…">` +
     `<select id="lex-pos" class="filter-select"><option value="">All parts of speech (${posValues.length})</option>${posValues.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select>` +
     `</div>` +
     `<div id="lex-summary" style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.55rem"></div>` +
@@ -782,6 +798,7 @@ function runScratchpad() {
     if (spIlSurface) spIlSurface.innerHTML = `<p style="margin:0;color:var(--text-muted)">Static preview mode (WASM pack not bundled in this local build).</p>`;
     return;
   }
+  if (engineError) return;
   if (!workerReady) {
     spPendingRun = true;
     if (!workerLoading) initWorker();
@@ -818,6 +835,11 @@ function formatForeignLetters(list) {
     .map((x) => (typeof x === 'string' ? x : x?.letter ? `${x.letter}${x.script ? ` (${x.script})` : ''}` : ''))
     .filter(Boolean)
     .join(', ');
+}
+
+// The parser's "misspelled" only means this grammar could not parse the word.
+function scratchStatusLabel(status) {
+  return status === 'misspelled' ? 'not recognised' : status;
 }
 
 function isFlaggedSpellStatus(status) {
@@ -885,7 +907,7 @@ function openSuggestPopover(idx) {
   const fixWord = r.fix?.word;
   const headerHtml =
     `<div class="sp-popover-head">` +
-    `<div><strong>${esc(w.text)}</strong> <span class="badge ${r.status === 'misspelled' ? 'badge-danger' : 'badge-warn'}">${esc(r.status)}</span></div>` +
+    `<div><strong>${esc(w.text)}</strong> <span class="badge ${r.status === 'misspelled' ? 'badge-danger' : 'badge-warn'}">${esc(scratchStatusLabel(r.status))}</span></div>` +
     `<button type="button" class="btn btn-sm" id="sp-pop-close">Close</button>` +
     `</div>`;
 
@@ -919,7 +941,7 @@ function openSuggestPopover(idx) {
     word: w.text,
     maxSuggestions: 8,
     maxEdits: 2,
-    timeoutMs: 1500,
+    timeoutMs: 5000,
   });
 }
 
@@ -938,12 +960,15 @@ function renderSuggestPopoverResult(msg) {
   }
   const suggs = msg.response?.results?.[0]?.suggestions || [];
   const edits = msg.response?.maxEditsApplied ?? msg.response?.results?.[0]?.maxEditsApplied;
+  const timedOut = (msg.response?.results?.[0]?.stopReason ?? msg.response?.stopReason) === 'deadline';
   if (suggs.length === 0) {
-    area.innerHTML = `<span>No suggestions found${edits ? ` (within ${edits} edit${edits === 1 ? '' : 's'})` : ''}.</span>`;
+    area.innerHTML = timedOut
+      ? `<span>No suggestions found before the time limit. The search did not finish.</span>`
+      : `<span>No suggestions found${edits ? ` (within ${edits} edit${edits === 1 ? '' : 's'})` : ''}.</span>`;
     return;
   }
   area.innerHTML =
-    `<div style="font-size:0.8rem;color:var(--text-muted)">Suggestions${Number.isFinite(msg.elapsedMs) ? ` (${msg.elapsedMs} ms)` : ''} — click to replace:</div>` +
+    `<div style="font-size:0.8rem;color:var(--text-muted)">Suggestions${Number.isFinite(msg.elapsedMs) ? ` (${msg.elapsedMs} ms)` : ''} — click to replace:${timedOut ? ' (the search reached its time limit, so the list may be incomplete)' : ''}</div>` +
     `<div class="sp-sugg-list">` +
     suggs
       .map((s) => {
@@ -972,7 +997,7 @@ async function handleScratchpadCheckResult(msg) {
     counts[k] = (counts[k] || 0) + 1;
   }
   const parts = [`${spWords.length} word${spWords.length === 1 ? '' : 's'}`, `${counts.accepted} accepted`];
-  if (counts.misspelled) parts.push(`${counts.misspelled} misspelled`);
+  if (counts.misspelled) parts.push(`${counts.misspelled} not recognised`);
   if (counts['wrong-script']) parts.push(`${counts['wrong-script']} wrong script`);
   if (counts['other-script']) parts.push(`${counts['other-script']} other script`);
   if (counts.incomplete) parts.push(`${counts.incomplete} incomplete`);
@@ -1224,10 +1249,33 @@ document.getElementById('sp-clear-btn')?.addEventListener('click', () => {
   scheduleScratchpadRun(true);
 });
 
+// ---- Links to a Guide section or an issue (in-page or from a shared URL) ----
+function showSection(id) {
+  const section = /^(sec|issue)-/.test(id) ? document.getElementById(id) : null;
+  if (!section) return false;
+  activateTab(section.closest('.tab-panel').dataset.tabPanel);
+  const group = section.closest('details');
+  if (group) group.open = true;
+  try {
+    history.replaceState(null, '', `#${id}`);
+  } catch { /* ignore */ }
+  section.scrollIntoView();
+  return true;
+}
+window.addEventListener('hashchange', () => {
+  const id = location.hash.slice(1);
+  if (showSection(id)) return;
+  if (tabButtons.some((b) => b.dataset.tab === id)) activateTab(id);
+  // Not every grammar has issues; an old link then shows the first tab.
+  else if (id === 'issues') activateTab(tabButtons[0].dataset.tab);
+});
+
 // ---- Boot ----
 const initialHash = (location.hash || '').replace(/^#/, '');
 const validTabs = new Set(tabButtons.map((b) => b.dataset.tab));
-if (validTabs.has(initialHash)) {
+if (showSection(initialHash)) {
+  // A shared link to one section.
+} else if (validTabs.has(initialHash)) {
   activateTab(initialHash);
 } else if (HAS_PACK && HAS_WASM) {
   initWorker();

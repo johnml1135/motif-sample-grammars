@@ -161,6 +161,7 @@ test('built _site (when present) has relative paths, no .fwdata, and no local ho
 
   assert.ok(fs.existsSync(path.join(siteDir, '.nojekyll')));
   assert.ok(fs.existsSync(path.join(siteDir, 'index.html')));
+  assert.ok(fs.existsSync(path.join(siteDir, 'pangloss', 'index.html')));
 
   const walk = (dir) => {
     const out = [];
@@ -199,6 +200,8 @@ test('built _site (when present) has relative paths, no .fwdata, and no local ho
     assert.match(html, /data-il-display="morphemes"/);
     assert.match(html, /data-il-display="both"/);
     assert.match(html, /id="sp-textarea"/);
+    assert.match(html, /not proof of a misspelling/);
+    assert.match(html, /href="\.\.\/pangloss\/"/);
     const meta = JSON.parse(fs.readFileSync(path.join(siteDir, lang, 'data', 'meta.json'), 'utf8'));
     assert.ok(Array.isArray(meta.sentences) && meta.sentences.length >= 2, `${lang} missing sample sentences`);
   }
