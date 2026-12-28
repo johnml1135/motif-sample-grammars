@@ -11,7 +11,7 @@ import { createRemote, warn } from './lib/remote.mjs';
 import { renderReadmePanel } from './lib/readme.mjs';
 import { readIssues } from './lib/issues.mjs';
 import { renderIssuesSection } from './lib/issues-section.mjs';
-import { makeProjectZip, readChanged, readReleases, renderDownloads } from './lib/download.mjs';
+import { makeProjectZip, readChanged, readReleases, renderDownloads, zipFooter } from './lib/download.mjs';
 import { loadPanGloss, renderPanGlossMain } from './lib/pangloss.mjs';
 import { loadQuality, renderQualityCard, renderQualityPanel } from './lib/quality.mjs';
 import { renderHome } from './lib/home.mjs';
@@ -396,7 +396,7 @@ function renderIndexPage(grammars) {
 
   <footer class="site-footer">
     <span>Each grammar retains the licence stated in its <code>SOURCES.yaml</code> and <code>LICENSE</code> file.</span>
-    <span>Each grammar’s page offers its FieldWorks project as a zip made from this repository.</span>
+    ${zipFooter(grammars)}
   </footer>
 </body>
 </html>
@@ -603,6 +603,7 @@ async function main() {
       warn(`${code}: quality not measured (${quality.reason})`);
     }
 
+    const zip = makeProjectZip(gDir, langOut, code);
     const html = renderGrammarPage({
       code,
       name,
@@ -619,7 +620,7 @@ async function main() {
       issues,
       quality,
       phonology,
-      downloads: renderDownloads({ code, zip: makeProjectZip(gDir, langOut, code), changed: await readChanged(remote, code), releases }),
+      downloads: renderDownloads({ code, zip, changed: await readChanged(remote, code), releases }),
     });
     fs.writeFileSync(path.join(langOut, 'index.html'), html, 'utf8');
 
@@ -637,6 +638,7 @@ async function main() {
       summary: extracted.summary,
       guideStats: guideRaw.stats,
       hasPack,
+      hasZip: Boolean(zip),
       quality,
     });
   }

@@ -36,10 +36,11 @@ async function page({ hash = '', data = {} }) {
   globalThis.location = { hash };
   globalThis.history = { replaceState() {} };
   globalThis.fetch = async (url) => ({ ok: true, json: async () => data[url] });
-  await import(`../assets/app.js?run=${++runs}`);
+  const app = await import(`../assets/app.js?run=${++runs}`);
   const settle = () => new Promise((done) => setTimeout(done, 10));
   await settle();
   return {
+    ...app,
     byId: byIdOf,
     subtab,
     async openObject(guid) {
@@ -74,4 +75,10 @@ test('the inflection class table has a Description column only when a class has 
     assert.equal(table.includes('<th>Description</th>'), Boolean(description));
     assert.equal((table.match(/<td/g) || []).length, description ? 4 : 3);
   }
+});
+
+test('the Scratchpad gloss line never cuts the words a variant names', async () => {
+  const app = await page({});
+  assert.equal(app.shortenGloss('variant of abakahanon, abaka'), 'var. of abakahanon, abaka');
+  assert.equal(app.shortenGloss('a gloss that is much too long to fit; more'), 'a gloss that is m…');
 });

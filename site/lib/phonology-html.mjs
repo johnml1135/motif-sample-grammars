@@ -234,7 +234,7 @@ function featureList(model) {
 function controls(model) {
   const aside = model.features.filter((f) => f.aside).length;
   const asideNote = aside
-    ? `<p class="muted">The list leaves out ${count(aside, 'more feature')} that the table hides too; tick \u201cShow ${count(aside, 'more feature')}\u201d under Features to list ${aside === 1 ? 'it' : 'them'}.</p>`
+    ? `<p class="muted" data-aside-note>The list leaves out ${count(aside, 'more feature')} that the table hides too; tick \u201cShow ${count(aside, 'more feature')}\u201d under Features to list ${aside === 1 ? 'it' : 'them'}.</p>`
     : '';
   const featureOptions = model.features
     .map(

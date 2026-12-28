@@ -74,13 +74,15 @@ const NO_LEXEME_FORM = '(no lexeme form)';
 
 /**
  * A process affix in words: what it matches and what it makes of it, as in "X → X-X". Sounds in
- * [ ] are a natural class and X is any stretch of sounds.
+ * [ ] are a natural class and X is any stretch of sounds; two or more stretches are numbered.
  */
 function describeProcess({ input = [], output = [] }, { classes, phonemes }) {
+  const variables = input.filter((part) => part.kind === 'variable');
   const label = (part) => {
     if (part?.kind === 'naturalClass') return `[${classes.get(part.natural_class) || '?'}]`;
     if (part?.kind === 'segment') return phonemes.get(part.phoneme) || '?';
-    return part?.kind === 'variable' ? 'X' : '?';
+    if (part?.kind !== 'variable') return '?';
+    return variables.length > 1 ? `X${variables.indexOf(part) + 1}` : 'X';
   };
   const made = output.map((o) => {
     if (o.kind === 'insertSegments') return o.text;
@@ -210,7 +212,8 @@ export async function buildGrammar(snapshot, rawEntries, referencedGuids = [], l
     const mains = mainEntries(e);
     return {
       form: formOf(e),
-      gloss: e.glosses[0] || (mains.length ? `variant of ${mains.map(formOf).join(', ')}` : ''),
+      // A variant with a sense of its own shows that sense's gloss, empty as it may be.
+      gloss: e.glosses[0] || (!e.senses.length && mains.length ? `variant of ${mains.map(formOf).join(', ')}` : ''),
       mains,
       allGlosses: e.glosses,
       pos: posIds.map(posLabel).filter(Boolean).join(', '),

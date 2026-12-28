@@ -8,9 +8,9 @@
 --pangloss  a pangloss program: it imports the snapshots when --snapshots is not given,
             and parses the site's example words and clean sentences (site/examples.json)
 --quality   <lang>.json results of tools/quality.py, for the two Quality criteria
---check     exit 1 unless every LANG passes this one criterion; without it the exit code is 0
+--check     report one criterion: exit 0 met, 1 not met, 2 could not measure (with the reason)
 
-It only reports. CI must not run it on the grammars: they reach the standard over time.
+Without --check the exit code is 0, or 2 when a LANG is unknown or there is no grammar. It only reports. CI must not run it on the grammars: they reach the standard over time.
 """
 import argparse, collections, json, os, re, subprocess, tempfile, unicodedata
 
@@ -36,6 +36,13 @@ TOPICS = {
     'exceptions': r'exception|irregular',
     'sources': r'\bsources?\b',
 }
+
+
+SCHEMA = ('pangloss.snapshot', 4)
+
+
+class CouldNotMeasure(Exception):
+    pass
 
 
 def forms(xs):
@@ -74,18 +81,50 @@ def plain(xml):
 
 def read_fwdata(path):
     text = open(path, encoding='utf-8').read()
-    guids, issues = set(), []
+    guids, notebook, numbered = set(), set(), {}
+    classes = collections.Counter()
     for m in re.finditer(r'<rt class="(\w+)" guid="([^"]+)"[^>]*?(?:/>|>(.*?)</rt>)', text, re.S):
         cls, guid, body = m.group(1), m.group(2).lower(), m.group(3) or ''
         guids.add(guid)
-        if cls == 'RnGenericRec':
-            num = re.search(r'<Custom name="MotifIssueNumber"[^>]*?(?:/>|>(.*?)</Custom>)', body, re.S)
-            if num:
-                status = re.search(r'<Custom name="MotifIssueStatus"[^>]*?>(.*?)</Custom>', body, re.S)
-                status = plain(status.group(1)).lower() if status else 'open'
-                issues.append(status or 'open')
-    texts = len(re.findall(r'<rt class="Text" ', text))
-    return guids, issues, texts
+        classes[cls] += 1
+        if cls == 'RnResearchNbk':
+            records = re.search(r'<Records>(.*?)</Records>', body, re.S)
+            notebook.update(x.lower() for x in re.findall(r'guid="([^"]+)"', records.group(1) if records else ''))
+        elif cls == 'RnGenericRec' and custom(body, 'MotifIssueNumber'):
+            numbered[guid] = custom(body, 'MotifIssueStatus').lower() or 'open'
+    if not guids:
+        raise CouldNotMeasure(f'no <rt> element in {path}')
+    # As the site (site/lib/issues.mjs): only a record directly in the notebook is an issue.
+    issues = [status for guid, status in numbered.items() if guid in notebook]
+    return guids, issues, classes
+
+
+def custom(body, name):
+    m = re.search(rf'<Custom name="{name}"[^>]*?(?:/>|>(.*?)</Custom>)', body, re.S)
+    return plain(m.group(1) or '') if m else ''
+
+
+def load_snapshot(path, fwpath, classes):
+    """The snapshot, refused unless it is one this script reads and was made from this .fwdata."""
+    remake = f'make a new one with: pangloss import {fwpath} --out {path}'
+    with open(path, encoding='utf-8') as f:
+        snap = json.load(f)
+    if (snap.get('schema'), snap.get('schemaVersion')) != SCHEMA:
+        raise CouldNotMeasure(f'{path} is not a {SCHEMA[0]} version {SCHEMA[1]}, the only one this script reads')
+    census = snap.get('conversionProvenance', {}).get('sourceCensus', {}).get('classOccurrences')
+    if census is not None and census != classes:
+        raise CouldNotMeasure(f'stale snapshot: {path} counts other objects than the .fwdata holds; {remake}')
+    if os.path.getmtime(path) < os.path.getmtime(fwpath):
+        raise CouldNotMeasure(f'stale snapshot: {path} is older than the .fwdata; {remake}')
+    return snap
+
+
+def check_nothing_lost(classes, found):
+    """An empty list may be omitted from a snapshot, so "none" is believed only if the project has none."""
+    for what, count, names in found:
+        held = sum(classes[n] for n in names)
+        if held and not count:
+            raise CouldNotMeasure(f'the .fwdata holds {held} {what} and the snapshot none')
 
 
 def guide_records(path):
@@ -115,23 +154,27 @@ def has_glossed_example(body):
 
 def measure(lang, a):
     base = os.path.join(a.repo, 'grammars', lang)
-    snap = json.load(open(os.path.join(a.snapshots, lang + '.json'), encoding='utf-8'))
+    fwpath = os.path.join(base, 'project', lang + '.fwdata')
+    guids, issues, classes = read_fwdata(fwpath)
+    texts = classes['Text']
+    snap = load_snapshot(os.path.join(a.snapshots, lang + '.json'), fwpath, classes)
     morph, phon = snap['morphology'], snap['phonology']
     entries = snap['lexicon']['entries']
-    fwpath = os.path.join(base, 'project', lang + '.fwdata')
-    guids, issues, texts = read_fwdata(fwpath)
     R = {}
 
     def put(key, ok, value, examples=(), **more):
         R[key] = dict(ok=ok, value=value, examples=list(examples)[:3], **more)
+
+    def cannot(key, reason):
+        put(key, None, {}, reason=reason)
 
     # Lexicon
     faults, ex = collections.Counter(), collections.defaultdict(list)
     judged = variants_bare = nopos = 0
     nopos_ex, affix_bad, affix_ex, affixes = [], collections.Counter(), collections.defaultdict(list), 0
     for e in entries:
-        head = forms(e['allomorphs'][-1].get('forms')) if e.get('allomorphs') else ''
-        senses, msas = e.get('senses', []), e.get('msas', [])
+        head = forms(e['allomorphs'][-1].get('forms')) if e['allomorphs'] else ''
+        senses, msas = e['senses'], e['msas']
         variant = any(r.get('kind') == 'variant' for r in e.get('entryRefs', []))
         if variant and not senses:
             variants_bare += 1
@@ -147,7 +190,7 @@ def measure(lang, a):
         if not any(m.get('part_of_speech') or m.get('to_part_of_speech') for m in msas):
             nopos += 1
             nopos_ex.append(f'{head} "{glosses[0][:40]}"')
-        if e.get('lexemeMorphType') in AFFIX:
+        if e['lexemeMorphType'] in AFFIX:
             affixes += 1
             why = set()
             if all(found):
@@ -155,7 +198,7 @@ def measure(lang, a):
             if not msas:
                 why.add('no analysis (MSA)')
             for m in msas:
-                k = m.get('kind')
+                k = m['kind']
                 if k == 'inflectional' and not m.get('slots'):
                     why.add('inflectional without slot')
                 elif k == 'inflectional' and not m.get('part_of_speech'):
@@ -181,13 +224,15 @@ def measure(lang, a):
         [f'{k}: {v[0]}' for k, v in affix_ex.items()])
 
     # Phonology and names
-    feats = snap['featureSystems']['phonological'].get('closedFeatures', [])
-    junk = []
+    feats = snap['featureSystems']['phonological']['closedFeatures']
+    junk, listed = [], []
     for f in feats:
-        names = [f.get('name', '')] + [v.get('name', '') for v in f.get('values', [])]
-        if len(f.get('values', [])) > 12 or any(MACHINE_ID.search(n) for n in names):
-            junk.append(f"{f.get('name')} ({len(f['values'])} values)")
-    put('features_linguistic', not junk, {'not_linguistic': len(junk), 'of': len(feats)}, junk)
+        names = [f['name']] + [v['name'] for v in f['values']]
+        listed.append(f"{f['name']} ({len(f['values'])} values)")
+        if len(f['values']) > 12 or any(MACHINE_ID.search(n) for n in names):
+            junk.append(listed[-1])
+            listed[-1] += ' <- not linguistic'
+    put('features_linguistic', not junk, {'not_linguistic': len(junk), 'of': len(feats)}, junk, features=listed)
     pn = phon['phonemes']
     withf = sum(1 for p in pn if (p.get('features') or {}).get('values'))
     gsrc, records = guide_records(os.path.join(base, 'guide', f'guide-{lang}.fwmd'))
@@ -195,10 +240,19 @@ def measure(lang, a):
     put('features_or_reason', withf == len(pn) or explained,
         {'phonemes_with_features': withf, 'of': len(pn), 'guide_explains': explained})
 
-    pos = list(walk_pos(morph.get('partsOfSpeech')))
+    pos = list(walk_pos(morph['partsOfSpeech']))
     templates = [t for p in pos for t in p.get('affixTemplates', [])]
     slots = [s for p in pos for s in p.get('affixSlots', [])]
     named = {'rule': phon['rules'], 'natural class': phon['naturalClasses'], 'template': templates, 'slot': slots}
+    check_nothing_lost(classes, [
+        ('lexical entries', len(entries), ['LexEntry']),
+        ('affixes', affixes, ['MoInflAffMsa', 'MoDerivAffMsa']),
+        ('phonemes', len(pn), ['PhPhoneme']),
+        ('sound rules', len(phon['rules']), ['PhRegularRule', 'PhMetathesisRule', 'PhReduplicationRule']),
+        ('natural classes', len(phon['naturalClasses']), ['PhNCSegments', 'PhNCFeatures']),
+        ('affix templates', len(templates), ['MoInflAffixTemplate']),
+        ('affix slots', len(slots), ['MoInflAffixSlot']),
+    ])
     codes, cex, total = collections.Counter(), [], 0
     for kind, objs in named.items():
         for o in objs:
@@ -247,11 +301,16 @@ def measure(lang, a):
     dead = sorted(links - guids)
     put('guide_links_resolve', not dead, {'dead': len(dead), 'of': len(links)}, dead)
 
+    if not records:
+        for key in ('guide_links_rules', 'guide_topics', 'guide_examples', 'guide_words_marked', 'guide_plain',
+                    'guide_review_claims', 'guide_links_resolve'):
+            cannot(key, 'no record found in the Guide file')
+
     # Project
     opened = [s for s in issues if s not in ('done', 'answered', 'dropped')]
     open_q = len(re.findall(r'^#{2,4} Open questions', gsrc, re.M))
     put('issues', bool(opened), {'open': len(opened), 'all': len(issues), 'guide_open_question_blocks': open_q})
-    parser = morph.get('parserParameters', {}).get('activeParser', '')
+    parser = morph['parserParameters']['activeParser']
     ws = snap['project']['vernacularWritingSystems'] + snap['project']['analysisWritingSystems']
     nold = [w for w in ws if not os.path.exists(os.path.join(base, 'project', 'WritingSystemStore', w + '.ldml'))]
     put('opens', parser.lower() == 'hc' and not nold, {'active_parser': parser, 'missing_ldml': nold})
@@ -276,28 +335,42 @@ def measure(lang, a):
             for line in open(t + '/o', encoding='utf-8'):
                 c = line.rstrip('\n').split('\t')
                 res[c[1]] = c[3] == 'ok' and c[4] not in ('', '-')
+        unread = [w for w in words if w not in res]
+        if unread:
+            raise CouldNotMeasure(f'pangloss batch gave no result for {len(unread)} of {len(words)} words')
         # As the site does: a capitalised word may pass in lower case.
         fail = [w for w in words if not res.get(w) and not (w.lower() != w and res.get(w.lower()))]
         fail = [w for w in fail if w.lower() == w or w.lower() not in words]
-        put('demo_words', bool(words) and not fail, {'unparsed': len(fail), 'of': len(words)}, fail)
+        put('demo_words', not fail, {'unparsed': len(fail), 'of': len(words)}, fail)
     else:
-        put('demo_words', None, {'words': len(words)})
+        cannot('demo_words', 'pass --pangloss to parse them' if words else
+               f'no example word for {lang} in site/examples.json')
     urls = re.findall(r'url:\s*(\S+)', src_yaml)
     corpora = [c for c in json.load(open(os.path.join(a.repo, 'quality', 'corpora.json'), encoding='utf-8'))['corpora']
                if c['lang'] == lang]
     unlisted = [c['id'] for c in corpora if not any(m in u for m in c.get('sourceMatch', []) for u in urls)]
     put('texts_related', bool(corpora) and not unlisted, {'unknown': len(unlisted), 'of': len(corpora)}, unlisted)
     qp = os.path.join(a.quality or '', lang + '.json')
+    q = None
     if a.quality and os.path.exists(qp):
-        q = json.load(open(qp, encoding='utf-8'))
-        other = q['groups'].get('other', {}).get('tokens', {})
-        cov = pct(other.get('covered', 0), other.get('total', 0))
-        put('coverage', cov is not None and cov >= 80, {'other_text_running_words_pct': cov})
-        nw = q['nonWords']
-        put('nonwords', pct(nw['accepted'], nw['total']) <= 5, {'accepted_pct': pct(nw['accepted'], nw['total'])})
-    else:
-        put('coverage', None, {})
-        put('nonwords', None, {})
+        with open(qp, encoding='utf-8') as f:
+            q = json.load(f)
+    for key, label, part, got, ok in (
+            ('coverage', 'other_text_running_words_pct', lambda: q['groups']['other']['tokens'], 'covered', lambda x: x >= 80),
+            ('nonwords', 'accepted_pct', lambda: q['nonWords'], 'accepted', lambda x: x <= 5)):
+        if q is None:
+            cannot(key, f'no quality results for {lang}: pass --quality with the results of tools/quality.py')
+            continue
+        try:
+            counts = part()
+            share = pct(counts[got], counts['total'])
+        except KeyError as e:
+            cannot(key, f'{qp} lacks {e}')
+            continue
+        if share is None:
+            cannot(key, f'{qp} measured nothing')
+        else:
+            put(key, ok(share), {label: share})
     return R
 
 
@@ -315,7 +388,7 @@ CRITERIA = [
     ('guide_review_claims', 'Guide', 'must', 'no claim of human review that did not happen'),
     ('guide_links_resolve', 'Guide', 'must', 'every Guide link resolves'),
     ('names', 'Rules', 'better', 'rules, classes, templates, slots have readable names'),
-    ('features_linguistic', 'Phonology', 'must', 'every phonological feature is a linguistic one'),
+    ('features_linguistic', 'Phonology', 'must', 'no phonological feature that a script recognises as bookkeeping'),
     ('features_or_reason', 'Phonology', 'better', 'phonemes have features, or the Guide says why not'),
     ('gloss', 'Lexicon', 'must', 'every entry has a meaningful gloss'),
     ('pos', 'Lexicon', 'better', 'every entry has a part of speech'),
@@ -329,6 +402,10 @@ CRITERIA = [
 def short(r):
     v = r['value']
     head = {True: 'ok', False: 'NO', None: 'n/m'}[r['ok']]
+    if r['ok'] is None:
+        return head
+    if r['ok'] and v.get('of', v.get('of_sections')) == 0:
+        return f'{head} none in this grammar'
     if 'marked' in v:
         return f"{head} {v['marked']} marked, {v['sections_without']}/{v['of']} sections none"
     for a, b in (('bad', 'of'), ('missing', 'of'), ('not_linguistic', 'of'), ('codes', 'of'), ('unlinked', 'of'),
@@ -349,39 +426,82 @@ def main():
     p.add_argument('--quality')
     p.add_argument('--pangloss')
     p.add_argument('--json')
-    p.add_argument('--check', metavar='NAME', help='exit 1 unless every LANG passes this criterion')
+    p.add_argument('--check', metavar='NAME', help='exit 0 met, 1 not met, 2 could not measure')
     p.add_argument('langs', nargs='*')
     a = p.parse_args()
-    langs = a.langs or sorted(d for d in os.listdir(os.path.join(a.repo, 'grammars'))
-                              if os.path.exists(os.path.join(a.repo, 'grammars', d, 'project', d + '.fwdata')))
     if a.check and a.check not in [c[0] for c in CRITERIA]:
         p.error('unknown criterion: ' + a.check)
+
+    def project(lang):
+        return os.path.join(a.repo, 'grammars', lang, 'project', lang + '.fwdata')
+
+    grammars = os.path.join(a.repo, 'grammars')
+    langs = a.langs or sorted(d for d in (os.listdir(grammars) if os.path.isdir(grammars) else [])
+                              if os.path.exists(project(d)))
+    if not langs:
+        print(f'could not measure: no grammar found in {grammars}')
+        raise SystemExit(2)
+    unknown = [l for l in langs if not os.path.exists(project(l))]
+    res, errors = {}, {l: f'unknown language: no {project(l)}' for l in unknown}
     with tempfile.TemporaryDirectory() as tmp:
+        importing = not a.snapshots and a.pangloss
         if not a.snapshots:
-            if a.pangloss:
-                a.snapshots = tmp
-                for l in langs:
-                    project = os.path.join(a.repo, 'grammars', l, 'project', l + '.fwdata')
-                    subprocess.run([a.pangloss, 'import', project, '--out', os.path.join(tmp, l + '.json')],
+            a.snapshots = tmp if importing else os.path.join(a.repo, 'site', 'snapshots')
+        for lang in [l for l in langs if l not in errors]:
+            try:
+                snapshot = os.path.join(a.snapshots, lang + '.json')
+                if importing:
+                    subprocess.run([a.pangloss, 'import', project(lang), '--out', snapshot],
                                    check=True, capture_output=True)
-            else:
-                a.snapshots = os.path.join(a.repo, 'site', 'snapshots')
-        missing = [l for l in langs if not os.path.exists(os.path.join(a.snapshots, l + '.json'))]
-        if missing:
-            p.error(f"no snapshot for {' '.join(missing)} in {a.snapshots}: pass --pangloss or --snapshots")
-        res = {l: measure(l, a) for l in langs}
+                elif not os.path.exists(snapshot):
+                    raise CouldNotMeasure(f'no snapshot {snapshot}: pass --pangloss or --snapshots')
+                res[lang] = measure(lang, a)
+            except CouldNotMeasure as e:
+                errors[lang] = str(e)
+            except KeyError as e:
+                errors[lang] = f'the snapshot or an input file lacks the field {e}'
+            except subprocess.CalledProcessError as e:
+                said = (e.stderr or b'').decode('utf-8', 'replace').strip().splitlines()
+                errors[lang] = f'pangloss failed: {said[-1] if said else e}'
+            except (OSError, ValueError, TypeError, AttributeError, IndexError, subprocess.SubprocessError) as e:
+                errors[lang] = f'{type(e).__name__}: {e}'
+    for lang, reason in errors.items():
+        res[lang] = {key: dict(ok=None, value={}, examples=[], reason=reason) for key, *_ in CRITERIA}
     print('| criterion | tab | level | ' + ' | '.join(langs) + ' |')
     print('|' + '---|' * (len(langs) + 3))
     for key, tab, level, text in CRITERIA:
-        print(f'| {text} | {tab} | {level} | ' + ' | '.join(short(res[l][key]) for l in langs) + ' |')
+        if not a.check or key == a.check:
+            print(f'| {text} | {tab} | {level} | ' + ' | '.join(short(res[l][key]) for l in langs) + ' |')
+    for lang, reason in errors.items():
+        print(f'could not measure {lang}: {reason}')
+    if a.check in (None, 'features_linguistic'):
+        for lang in langs:
+            listed = res[lang]['features_linguistic'].get('features')
+            if listed:
+                print(f'{lang} phonological features. Only features that a script can recognise are counted; '
+                      'read the list:')
+                for name in listed:
+                    print(f'  {name}')
     if a.json:
         with open(a.json, 'w', encoding='utf-8') as f:
             json.dump({'criteria': [dict(zip(('key', 'tab', 'level', 'text'), c)) for c in CRITERIA], 'grammars': res},
                       f, ensure_ascii=False, indent=1)
     if a.check:
-        failed = [l for l in langs if res[l][a.check]['ok'] is not True]
-        print(f"check {a.check}: {'FAIL ' + ' '.join(failed) if failed else 'pass'}")
-        raise SystemExit(1 if failed else 0)
+        failed = [l for l in langs if res[l][a.check]['ok'] is False]
+        unmeasured = [l for l in langs if res[l][a.check]['ok'] is None]
+        for lang in unmeasured:
+            if lang not in errors:
+                print(f"could not measure {lang}: {res[lang][a.check]['reason']}")
+        if failed:
+            print(f"check {a.check}: not met: {' '.join(failed)}")
+        if unmeasured:
+            print(f"check {a.check}: could not measure: {' '.join(unmeasured)}")
+        if not failed and not unmeasured:
+            met = ('met as far as a script can tell: read the list'
+                   if a.check == 'features_linguistic' else 'met')
+            print(f'check {a.check}: {met}')
+        raise SystemExit(2 if unmeasured else 1 if failed else 0)
+    raise SystemExit(2 if unknown else 0)
 
 
 if __name__ == '__main__':

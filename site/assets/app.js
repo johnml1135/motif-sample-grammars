@@ -483,9 +483,11 @@ function resolveMorphInfo(m, morphIndex, richMorph = null) {
   };
 }
 
-function shortenGloss(g) {
+export function shortenGloss(g) {
   if (!g) return '';
   const s = String(g).trim();
+  // "variant of X" names words of the language, which a cut would turn into other words.
+  if (s.startsWith('variant of ')) return `var. of ${s.slice('variant of '.length)}`;
   const first = s.split(/[;,]/)[0].trim();
   return first.length > 18 ? first.slice(0, 17) + '…' : first;
 }

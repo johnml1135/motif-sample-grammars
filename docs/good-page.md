@@ -27,7 +27,7 @@ Every criterion below is a fact about the grammar's own files and can be checked
 
 ## Rules and Phonology
 
-11. **Must.** Every phonological feature describes a sound. A feature used only to keep track of segments or rule steps is not shown as linguistics.
+11. **Must.** Every phonological feature describes a sound. A feature used only to keep track of segments or rule steps is not shown as linguistics. A script can recognise only some of these, so it prints the list of features each time and a person reads it.
 12. **Better.** Phonemes have features, or the Guide says why the grammar lists its classes by their members instead. Both are sound ways to write a grammar.
 13. **Better.** Rules, natural classes, templates and slots have names a person can read, such as "final devoicing", not a bare code.
 
@@ -57,11 +57,13 @@ A script cannot say whether a gloss is right, an analysis is right, or an explan
 ```
 python tools/good_page.py --pangloss path/to/pangloss                  # every grammar; imports the snapshots itself
 python tools/good_page.py --snapshots site/snapshots ceb               # ready snapshots
-python tools/good_page.py --check gloss ceb --snapshots site/snapshots # exit 1 unless ceb passes this criterion
+python tools/good_page.py --check gloss ceb --snapshots site/snapshots # exit 0 met, 1 not met, 2 could not measure
 ```
 
 `--quality DIR` adds the two Quality figures from the files `tools/quality.py` writes, and the example words are parsed only with `--pangloss`. A criterion that was not measured reads "n/m". `--json FILE` keeps the names of the checks and every count.
 
+The exit code of `--check` is evidence only because it never reports "met" for something it did not read. It exits 2 and says why for an unknown language or no grammar at all, an input that is missing, a snapshot of another version or with a field absent or renamed, and a stale snapshot: one older than the `.fwdata`, or one that counts other objects. File time is the only test of an edit that adds and removes nothing, so import again after any change. A count of zero is met only when the project has none of the thing, and reads "none in this grammar".
+
 The names taken by `--check` are `demo_words` (1), `nonwords` (2), `texts_related` (3), `coverage` (4), `guide_links_resolve` and `guide_links_rules` (5), `guide_plain` (6), `guide_review_claims` (7), `guide_topics` (8), `guide_examples` (9), `guide_words_marked` (10), `features_linguistic` (11), `features_or_reason` (12), `names` (13), `gloss` (14), `affix` (15), `pos` (16), `issues` (17), `opens` (18) and `texts` (19).
 
-Several checks are pattern matches, so read their figures as estimates: working notes, glossed examples, readable names and bookkeeping features. The last one flags only a feature with more than twelve values or with machine identifiers in its names, and can miss others.
+Several checks are pattern matches, so read their figures as estimates: working notes, glossed examples, readable names and bookkeeping features. For bookkeeping features only those with more than twelve values or with machine identifiers in their names are recognised, so `met` there means no more than that: read the printed list.

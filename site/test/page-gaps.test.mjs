@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { makeProjectZip, readChanged, readReleases, renderDownloads } from '../lib/download.mjs';
+import { makeProjectZip, readChanged, readReleases, renderDownloads, zipFooter } from '../lib/download.mjs';
 import { buildGrammar } from '../lib/grammar.mjs';
 import { renderIssuesSection } from '../lib/issues-section.mjs';
 import { renderPhonologyPanel } from '../lib/phonology-html.mjs';
@@ -44,6 +44,7 @@ test('a variant without a gloss of its own names and links its main entry; a mai
     variant('var', 'e-phrase'),
     variant('of-sense', 'e-phrase-sense'),
     variant('own', 'e-phrase', [{ guid: 's', gloss: [{ ws: 'fr', form: 'toit' }] }]),
+    variant('empty', 'e-phrase', [{ guid: 's2', gloss: [] }]),
   );
   const data = await build(snapshot);
   for (const guid of ['var', 'of-sense']) {
@@ -51,6 +52,7 @@ test('a variant without a gloss of its own names and links its main entry; a mai
     assert.deepEqual(data.objects[guid].links, [['Variant of', [['mota mota', 'e-phrase']]]]);
   }
   assert.equal(row(data, 'own')[2], 'toit');
+  assert.equal(row(data, 'empty')[2], '', 'a sense of its own with no gloss stays visibly empty');
   assert.equal(row(data, 'e-stem')[2], '');
 });
 
@@ -76,6 +78,12 @@ test('a process affix with no form is described, not left unnamed', async () => 
   const data = await build(snapshot);
   assert.equal(row(data, 'e-suffix')[1], 'process: t[C]X → [C]aX');
   assert.equal(data.objects['e-suffix'].notation, 't[C]X → [C]aX');
+
+  snapshot.lexicon.entries[1].allomorphs[0].process = {
+    input: [{ kind: 'variable' }, { kind: 'segment', phoneme: 'ph' }, { kind: 'variable' }],
+    output: [{ kind: 'copyFromInput', part: 3 }, { kind: 'copyFromInput', part: 1 }],
+  };
+  assert.equal((await build(snapshot)).objects['e-suffix'].notation, 'X1tX2 → X2X1');
 });
 
 test('the value list marks the features the table sets aside, and the page says they exist', () => {
@@ -90,7 +98,7 @@ test('the value list marks the features the table sets aside, and the page says 
   const html = renderPhonologyPanel(buildPhonology(snapshot));
   assert.match(html, /<optgroup label="idle" data-aside>/);
   assert.match(html, /<optgroup label="voice">/);
-  assert.match(html, /leaves out 1 more feature that the table hides too/);
+  assert.match(html, /<p class="muted" data-aside-note>The list leaves out 1 more feature that the table hides too/);
 });
 
 const record = (slug, title, discussionHtml = '') => ({ slug, title, titleHtml: title, descriptionHtml: '', discussionHtml });
@@ -130,7 +138,10 @@ test('the zip is offered with its size and date, beside only the latest release'
   const html = renderDownloads({ code: 'xx', zip, changed, releases });
   assert.match(html, /href="xx-fieldworks\.zip" download>Download the FieldWorks project \(zip, 3\.0 MB, 2005-06-07\)</);
   assert.deepEqual([...html.matchAll(/>Latest release \(([^)]+)\)</g)].map((m) => m[1]), ['xx-v1.1.0']);
-  assert.match(html, /FieldWorks Projects folder/);
+  assert.ok(html.includes('<code>Projects/xx/xx.fwdata</code>. If you already have a project named xx, rename or back it up first.'));
+  assert.match(html, /Unzip it directly into your FieldWorks Projects folder/);
+  // The instruction belongs to the zip's button, so the release comes after it.
+  assert.ok(html.indexOf('download-note') < html.indexOf('Latest release'));
   assert.doesNotMatch(renderDownloads({ code: 'zz', zip, changed, releases }), /release/i);
   const offline = renderDownloads({ code: 'xx', zip, changed: await readChanged(api(null), 'xx'), releases: await readReleases(api(null)) });
   assert.match(offline, /\(zip, 3\.0 MB\)/);
@@ -147,4 +158,9 @@ test('the build writes the zip, and goes on without a download when there is no 
   assert.equal(makeProjectZip(grammar, dir, 'xx', ['no-such-python']), null);
   assert.doesNotMatch(renderDownloads({ code: 'xx', zip: null, changed: '', releases: [] }), /Download/);
   fs.rmSync(dir, { recursive: true });
+});
+
+test('the home page claims a zip for each grammar only when each has one', () => {
+  assert.match(zipFooter([{ hasZip: true }]), /offers its FieldWorks project as a zip/);
+  assert.equal(zipFooter([{ hasZip: true }, { hasZip: false }]), '');
 });

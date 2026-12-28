@@ -155,7 +155,9 @@ if (panel && source) {
   for (const button of viewButtons) button.addEventListener('click', () => showView(button.dataset.showView));
   // The value list offers the same features as the table shows.
   const asideGroups = valueSelect ? [...valueSelect.querySelectorAll('optgroup[data-aside]')] : [];
+  const asideNote = panel.querySelector('[data-aside-note]');
   function listAside(show) {
+    if (asideNote) asideNote.hidden = show;
     const chosen = valueSelect.selectedOptions[0]?.parentElement;
     for (const group of asideGroups) {
       if (show) valueSelect.append(group);

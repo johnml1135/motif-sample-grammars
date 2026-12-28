@@ -46,13 +46,21 @@ function latestRelease(code, releases) {
   return latest ? extLink(latest.html_url, `Latest release (${latest.tag_name})`, 'btn btn-sm') : '';
 }
 
+/** The home page's word on the downloads, only when every grammar has one. */
+export function zipFooter(grammars) {
+  return grammars.length && grammars.every((g) => g.hasZip)
+    ? '<span>Each grammar’s page offers its FieldWorks project as a zip made from this repository.</span>'
+    : '';
+}
+
 export function renderDownloads({ code, zip, changed, releases }) {
   if (!zip) return latestRelease(code, releases);
   const about = ['zip', `${(zip.size / (1024 * 1024)).toFixed(1)} MB`, changed].filter(Boolean).join(', ');
   return (
     `<a class="btn btn-sm" href="${esc(zip.name)}" download>Download the FieldWorks project (${esc(about)})</a>` +
-    latestRelease(code, releases) +
-    `<p class="muted download-note">Unzip it into the FieldWorks Projects folder, which gives a folder ` +
-    `<code>${esc(code)}</code> holding <code>${esc(code)}.fwdata</code>, then open that project in FieldWorks.</p>`
+    `<p class="muted download-note">Unzip it directly into your FieldWorks Projects folder, so that you get ` +
+    `<code>Projects/${esc(code)}/${esc(code)}.fwdata</code>. If you already have a project named ${esc(code)}, ` +
+    `rename or back it up first.</p>` +
+    latestRelease(code, releases)
   );
 }

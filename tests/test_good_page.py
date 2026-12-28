@@ -1,5 +1,6 @@
 """tools/good_page.py on a small invented grammar: each criterion passes on it and fails when spoiled."""
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -50,6 +51,7 @@ Sounds and spelling
 """
     return {
         "snapshot": {
+            "schema": "pangloss.snapshot", "schemaVersion": 4,
             "project": {"vernacularWritingSystems": ["xx"], "analysisWritingSystems": ["en"]},
             "featureSystems": {"phonological": {"closedFeatures": [
                 {"name": "voice", "values": [{"name": "+"}, {"name": "-"}]}]}},
@@ -66,6 +68,7 @@ Sounds and spelling
         "guide": guide,
         "rt": [f'<rt class="PhRule" guid="{RULE}"/>', f'<rt class="MoInflAffixTemplate" guid="{TEMPLATE}"/>',
                '<rt class="Text" guid="t"/>',
+               '<rt class="RnResearchNbk" guid="n"><Records><objsur guid="i" t="o" /></Records></rt>',
                '<rt class="RnGenericRec" guid="i"><Custom name="MotifIssueNumber"><Uni>1</Uni></Custom></rt>'],
         "ldml": ["xx", "en"],
         "status": "Demo",
@@ -97,6 +100,9 @@ def build(root, g):
     fake = root / "pangloss"
     write(fake, FAKE_PANGLOSS.format(python=sys.executable, snapshot=str(root / "snap" / "xx.json")))
     fake.chmod(0o755)
+    if os.name == "nt":  # Windows reads no shebang line.
+        script, fake = fake, root / "pangloss.cmd"
+        write(fake, f'@"{sys.executable}" "{script}" %*\n')
     return ["--repo", str(root), "--quality", str(root / "results"), "--pangloss", str(fake)]
 
 
@@ -158,7 +164,7 @@ def test_criterion_passes_then_fails(name, tmp_path, capsys):
     SPOIL[name](spoiled)
     code, out = check(build(tmp_path / "bad", spoiled), name, capsys)
     assert code == 1
-    assert f"check {name}: FAIL xx" in out
+    assert f"check {name}: not met: xx" in out
 
 
 @pytest.mark.parametrize("gloss, fault", [
@@ -171,7 +177,8 @@ def test_gloss_faults(gloss, fault):
 
 def test_a_variant_without_a_sense_relies_on_its_main_entry(tmp_path, capsys):
     g = invented()
-    entries(g).append({"allomorphs": [{"forms": text("mot")}], "entryRefs": [{"kind": "variant"}]})
+    entries(g).append({"lexemeMorphType": "stem", "allomorphs": [{"forms": text("mot")}], "senses": [], "msas": [],
+                       "entryRefs": [{"kind": "variant"}]})
     assert check(build(tmp_path, g), "gloss", capsys)[0] == 0
 
 
@@ -179,7 +186,9 @@ def test_reporting_never_fails_and_marks_what_was_not_measured(tmp_path, capsys)
     g = invented()
     SPOIL["gloss"](g)
     build(tmp_path, g)
-    run(["--repo", str(tmp_path), "--snapshots", str(tmp_path / "snap")])
+    with pytest.raises(SystemExit) as stop:
+        run(["--repo", str(tmp_path), "--snapshots", str(tmp_path / "snap")])
+    assert stop.value.code == 0
     out = capsys.readouterr().out
     assert "| every entry has a meaningful gloss | Lexicon | must | NO 1/2 |" in out
     assert "| at most 5% of made-up non-words accepted | Quality | better | n/m |" in out
@@ -210,3 +219,105 @@ def test_a_marked_word_counts_with_or_without_a_link(marked):
 ])
 def test_a_rule_code_or_another_writing_system_does_not_count(unmarked):
     assert re.findall(good_page.MARKED, f"Say {unmarked} now.") == []
+
+
+def ready(root, g, *extra):
+    """Arguments that measure from the ready snapshot, with no pangloss."""
+    build(root, g)
+    return ["--repo", str(root), "--snapshots", str(root / "snap"), *extra]
+
+
+def unmeasured(args, name, capsys, lang="xx"):
+    with pytest.raises(SystemExit) as stop:
+        run(args, "--check", name, lang)
+    assert stop.value.code == 2
+    out = capsys.readouterr().out
+    assert f"check {name}: could not measure: {lang}" in out
+    assert f"check {name}: met" not in out
+    return out
+
+
+@pytest.mark.parametrize("name", ["gloss", "affix", "issues", "opens"])
+def test_no_grammar_is_not_a_pass(name, tmp_path, capsys):
+    (tmp_path / "grammars" / "x").mkdir(parents=True)
+    with pytest.raises(SystemExit) as stop:
+        run(["--repo", str(tmp_path)], "--check", name)
+    assert stop.value.code == 2
+    assert "no grammar found" in capsys.readouterr().out
+
+
+def test_an_unknown_language_is_not_a_pass(tmp_path, capsys):
+    args = build(tmp_path, invented())
+    assert "unknown language" in unmeasured(args, "gloss", capsys, lang="zz")
+
+
+@pytest.mark.parametrize("path", [
+    ("featureSystems", "phonological", "closedFeatures"),
+    ("morphology", "partsOfSpeech"),
+    ("morphology", "parserParameters", "activeParser"),
+    ("lexicon", "entries", 1, "lexemeMorphType"),
+])
+def test_an_absent_snapshot_field_is_not_a_pass(path, tmp_path, capsys):
+    g = invented()
+    at = g["snapshot"]
+    for key in path[:-1]:
+        at = at[key]
+    del at[path[-1]]
+    assert f"lacks the field '{path[-1]}'" in unmeasured(build(tmp_path, g), "opens", capsys)
+
+
+@pytest.mark.parametrize("key, rt", [("affixTemplates", "MoInflAffixTemplate"), ("affixSlots", "MoInflAffixSlot")])
+def test_a_renamed_field_that_may_be_omitted_is_not_a_pass(key, rt, tmp_path, capsys):
+    g = invented()
+    pos = g["snapshot"]["morphology"]["partsOfSpeech"][0]
+    pos["renamed"] = pos.pop(key)
+    g["rt"].append(f'<rt class="{rt}" guid="extra"/>')
+    assert "and the snapshot none" in unmeasured(build(tmp_path, g), "names", capsys)
+
+
+def test_none_in_the_grammar_is_met_and_said(tmp_path, capsys):
+    args = build(tmp_path, invented())
+    code, out = check(args, "features_linguistic", capsys)
+    assert code == 0 and "read the list" in out and "voice (2 values)" in out
+    g = invented()
+    g["snapshot"]["featureSystems"]["phonological"]["closedFeatures"] = []
+    code, out = check(build(tmp_path / "none", g), "features_linguistic", capsys)
+    assert code == 0 and "none in this grammar" in out
+
+
+def test_another_snapshot_version_is_not_a_pass(tmp_path, capsys):
+    g = invented()
+    g["snapshot"]["schemaVersion"] = 5
+    assert "version 4" in unmeasured(build(tmp_path, g), "gloss", capsys)
+
+
+def test_a_snapshot_older_than_the_project_is_refused(tmp_path, capsys):
+    args = ready(tmp_path, invented())
+    os.utime(tmp_path / "snap" / "xx.json", (1000, 1000))
+    out = unmeasured(args, "gloss", capsys)
+    assert "stale snapshot" in out and "pangloss import" in out
+
+
+def test_a_snapshot_of_other_objects_is_refused_whatever_its_time(tmp_path, capsys):
+    g = invented()
+    g["snapshot"]["conversionProvenance"] = {"sourceCensus": {"classOccurrences": {"LexEntry": 1}}}
+    assert "stale snapshot" in unmeasured(ready(tmp_path, g), "gloss", capsys)
+
+
+def test_a_guide_with_no_record_is_not_a_pass(tmp_path, capsys):
+    g = invented()
+    g["guide"] = "A guide in another shape.\n"
+    assert "no record found" in unmeasured(build(tmp_path, g), "guide_plain", capsys)
+
+
+@pytest.mark.parametrize("name, reason", [
+    ("demo_words", "pass --pangloss"), ("coverage", "pass --quality"), ("nonwords", "pass --quality"),
+])
+def test_what_needs_more_input_says_so(name, reason, tmp_path, capsys):
+    assert reason in unmeasured(ready(tmp_path, invented()), name, capsys)
+
+
+def test_an_issue_outside_the_notebook_is_not_counted(tmp_path, capsys):
+    g = invented()
+    g["rt"] = [r for r in g["rt"] if "RnResearchNbk" not in r]
+    assert check(build(tmp_path, g), "issues", capsys)[0] == 1
