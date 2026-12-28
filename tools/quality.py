@@ -8,8 +8,9 @@
 Coverage is the share of words the grammar gives at least one analysis. It is not accuracy.
 Words are asked through `pangloss serve`'s `check` operation under the site's case policy,
 with the root guesser off. A measuring text (tools/measuring.py) is asked twice, with the grammar
-as it is and with its added stems loaded; there a word with a single spelling fix counts as parsed.
-Only counts are written or printed for it, never its words. `key` prints the cache key of those inputs. `cacheable` fails when a
+as it is and with its added stems loaded; there a word with a single spelling fix counts as parsed (a change
+of accents only once a reader has confirmed it). Only counts are written or printed for it, never
+its words; `fixes` writes the words to read to a git-ignored file, and never in CI. `key` prints the cache key of those inputs. `cacheable` fails when a
 result holds words whose search did not finish, which another run might decide.
 """
 import argparse
@@ -21,6 +22,7 @@ import os
 import random
 import subprocess
 import sys
+import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -39,7 +41,10 @@ HELD_OUT = M.GROUP
 BATCH = 500
 FIX_KINDS = ("script", "case", "diacritic")  # a `suggest` answer that changes no letter
 FIX_TIMEOUT_MS = 10000
-FIX_PROCESS_SECONDS = 3600
+# For all measuring texts of one grammar together: half the quality job's 20 minutes, so a slow
+# pair loses only itself.
+HELD_SECONDS = 600
+LOCAL_SECONDS = 3600  # `fixes`, on a reader's own machine
 
 
 def file_sha256(path):
@@ -182,12 +187,12 @@ def lexicon_request(document):
     return {"id": "lexicon", "op": "lexicon", "document": document}
 
 
-def ask(pangloss, fwdata, words, document=None, private=False):
+def ask(pangloss, fwdata, words, document=None, private=False, timeout=900):
     """The `check` result of every word, in order, with the added stems of `document` if given."""
     requests = [] if document is None else [lexicon_request(document)]
     requests += [{"id": str(i), "op": "check", "casePolicy": CASE_POLICY,
                   "checks": [{"word": w} for w in words[i:i + BATCH]]} for i in range(0, len(words), BATCH)]
-    replies = serve(pangloss, fwdata, requests, private)
+    replies = serve(pangloss, fwdata, requests, private, timeout)
     results = [r for i in range(0, len(words), BATCH) for r in replies.get(str(i), {}).get("results", [])]
     if len(results) != len(words):
         raise SystemExit(f"pangloss serve answered {len(results)} of {len(words)} words")
@@ -217,12 +222,12 @@ def outcome(result, held_out=False):
     return "rejected"
 
 
-def check_words(pangloss, fwdata, words, jobs, document=None, held_out=False):
+def check_words(pangloss, fwdata, words, jobs, document=None, held_out=False, timeout=900):
     """The outcome of every word. `held_out` also keeps the words out of failure messages."""
     shares = [words[i::jobs] for i in range(jobs)]
     with ThreadPoolExecutor(jobs) as pool:
         answers = list(pool.map(
-            lambda share: ask(pangloss, fwdata, share, document, held_out) if share else [], shares))
+            lambda share: ask(pangloss, fwdata, share, document, held_out, timeout) if share else [], shares))
     return {w: outcome(r, held_out) for share, results in zip(shares, answers) for w, r in zip(share, results)}
 
 
@@ -250,39 +255,53 @@ def nfc(text):
     return unicodedata.normalize("NFC", text)
 
 
-def in_grammar(entry, classes, rows):
-    """Whether the grammar already has a root of this form, part of speech and class."""
-    stem = nfc(entry["stem"]).casefold()
-    for signature in entry["signatures"]:
-        row_class = classes[signature]
-        wanted = {m["label"] for m in row_class.get("mpr", [])}
-        for row in rows:
-            forms = [row.get("form"), row.get("lexemeForm"), *row.get("allomorphs", [])]
-            if (row.get("kind") == "root" and row.get("category") == (row_class.get("pos") or {}).get("label")
-                    and wanted <= set(row.get("features", []))
-                    and stem in {nfc(f).casefold() for f in forms if isinstance(f, str)}):
-                return True
-    return False
+def casings(stem):
+    """The stem as written, in lower case and capitalised, also with the Turkic dotted capital."""
+    stem = nfc(stem)
+    low = stem.lower()
+    return {stem, low, low[:1].upper() + low[1:]} | ({"\u0130" + low[1:]} if low.startswith("i") else set())
 
 
-def load_added(pangloss, fwdata, document, same_word):
-    """How many words the added stems are, and how many listed stems the grammar had already.
+def has_entry(stem, rows):
+    """Whether a `lexiconSearch` reply has a root entry of this form, ignoring case."""
+    wanted = nfc(stem).casefold()
+    return any(
+        row.get("kind") == "root" and isinstance(form, str) and nfc(form).casefold() == wanted
+        for row in rows for form in [row.get("form"), row.get("lexemeForm"), *row.get("allomorphs", [])])
 
-    Fails unless PanGloss takes every entry. Each entry is a word of its own unless `same_word`
-    says which entries are one word.
+
+def left(deadline):
+    seconds = deadline - time.monotonic()
+    if seconds <= 0:
+        raise M.Refused("the time allowed for measuring texts ran out")
+    return seconds
+
+
+def load_added(pangloss, fwdata, document, same_word, deadline):
+    """The list of added stems as this grammar can load it, and what became of each entry.
+
+    An entry whose class the grammar does not have is left out. One the grammar already has (the
+    stem parses, or a root entry has its form) is not counted. PanGloss must take every other.
+    Each entry counted is a word of its own unless `same_word` says which entries are one word.
     """
     entries = document["entries"]
+    words = sorted({w for e in entries for w in casings(e["stem"])})
     searches = [{"id": f"s{n}", "op": "lexiconSearch", "query": e["stem"], "wholeWord": True, "limit": 500}
                 for n, e in enumerate(entries)]
+    first = serve(pangloss, fwdata, [{"id": "inventory", "op": "inventory"}, *searches], True, left(deadline))
+    classes = {row["id"] for row in first["inventory"].get("stemClasses", [])}
+    dropped = [e for e in entries if not set(e["signatures"]) <= classes]
+    kept = [e for e in entries if set(e["signatures"]) <= classes]
+    used = {i for e in kept for i in e["signatures"]}
+    loadable = {**document, "signatures": [s for s in document["signatures"] if s["id"] in used], "entries": kept}
+    parses = dict(zip(words, (r["status"] == "accepted" for r in ask(
+        pangloss, fwdata, words, private=True, timeout=left(deadline))))) if words else {}
     try:
-        replies = serve(pangloss, fwdata, [{"id": "inventory", "op": "inventory"}, *searches,
-                                           lexicon_request(document)], private=True)
+        reply = serve(pangloss, fwdata, [lexicon_request(loadable)], True, left(deadline))["lexicon"]
     except ServeError as error:
         if error.request != "lexicon":
             raise
         raise M.Refused(f"PanGloss refused the list of added stems ({error.code})") from None
-    classes = {row["id"]: row for row in replies["inventory"].get("stemClasses", [])}
-    reply = replies["lexicon"]
     if reply["inactiveEntries"]:
         codes = {}
         for e in reply.get("inactive", []):
@@ -290,22 +309,12 @@ def load_added(pangloss, fwdata, document, same_word):
                 codes[code] = codes.get(code, 0) + 1
         why = ", ".join(f"{code} {n}" for code, n in sorted(codes.items()))
         raise M.Refused(f"PanGloss cannot use {len(reply['inactiveEntries'])} added stems ({why})")
-
-    def ids(signature):
-        return ((signature.get("pos") or {}).get("id"), sorted(m["id"] for m in signature.get("mpr", [])))
-
-    signatures = {s["id"]: s for s in document["signatures"]}
-    used = {i for e in entries for i in e["signatures"]}
-    wrong = [i for i in used if i not in classes or ids(classes[i]) != ids(signatures[i])]
-    if wrong:
-        raise M.Refused(f"{len(wrong)} classes in the list of added stems differ from the grammar's")
-    # An entry the grammar has taken over, or a root it already has, is not an added stem.
     had = set(reply["supersededEntries"])
-    had |= {e["id"] for n, e in enumerate(entries)
-            if in_grammar(e, classes, replies[f"s{n}"].get("rows", []))}
-    added = {e["id"] for e in entries} - had
-    words = len(added) - sum(len(group & added) - 1 for group in same_word if group & added)
-    return words, len(had)
+    had |= {e["id"] for n, e in enumerate(entries) if e in kept and (
+        any(parses[w] for w in casings(e["stem"])) or has_entry(e["stem"], first[f"s{n}"].get("rows", [])))}
+    added = {e["id"] for e in kept} - had
+    count = len(added) - sum(len(group & added) - 1 for group in same_word if group & added)
+    return {"document": loadable, "words": count, "had": len(had), "dropped": dropped}
 
 
 def fix_of(group):
@@ -320,15 +329,16 @@ def fix_of(group):
     return None
 
 
-def suggest_fixes(pangloss, fwdata, words, jobs, document=None):
+def suggest_fixes(pangloss, fwdata, words, jobs, document=None, deadline=None):
     """`fix_of` for each word, asked without edits. A word over the engine's 64 letters is not asked."""
     words = [w for w in words if len(nfc(w)) <= 64]
+    timeout = left(deadline) if deadline else HELD_SECONDS
 
     def ask_share(share):
         requests = [] if document is None else [lexicon_request(document)]
         requests += [{"id": str(i), "op": "suggest", "word": w, "maxEdits": 0, "maxSuggestions": 10,
                       "timeoutMs": FIX_TIMEOUT_MS} for i, w in enumerate(share)]
-        replies = serve(pangloss, fwdata, requests, private=True, timeout=FIX_PROCESS_SECONDS)
+        replies = serve(pangloss, fwdata, requests, private=True, timeout=timeout)
         return {w: fix_of(replies[str(i)]["results"][0]) for i, w in enumerate(share)}
 
     fixes = {}
@@ -338,56 +348,95 @@ def suggest_fixes(pangloss, fwdata, words, jobs, document=None):
     return fixes
 
 
-def held_row(pangloss, fwdata, counts, jobs, wrong_fixes, document=None):
-    """The figures of one pass over a measuring text: parsed as written, or after its single fix."""
+def held_row(pangloss, fwdata, counts, jobs, right_fixes, deadline, document=None):
+    """The figures of one pass over a measuring text, and its single fixes by word.
+
+    A word counts as parsed as written, or after its single fix of case or script, or after its
+    single fix of accents if `right_fixes` confirms that one.
+    """
     words = sorted(counts)
-    outcomes = check_words(pangloss, fwdata, words, jobs, document, held_out=True)
-    fixes = suggest_fixes(pangloss, fwdata, [w for w in words if outcomes[w] != "accepted"], jobs, document)
-    fixed, refused = [], 0
-    for word, fix in fixes.items():
-        if isinstance(fix, dict):
-            if (word, nfc(fix["word"])) in wrong_fixes:
-                refused += 1
-            else:
-                fixed.append(word)
+    outcomes = check_words(pangloss, fwdata, words, jobs, document, held_out=True, timeout=left(deadline))
+    said = suggest_fixes(pangloss, fwdata, [w for w in words if outcomes[w] != "accepted"], jobs, document, deadline)
+    single = {w: (nfc(f["word"]), f["kind"]) for w, f in said.items() if isinstance(f, dict)}
+    unread = [w for w, (fix, kind) in single.items() if kind == "diacritic" and (nfc(w), fix) not in right_fixes]
+    fixed = [w for w in single if w not in set(unread)]
     row = tally(counts, outcomes)
     row["types"]["covered"] += len(fixed)
     row["tokens"]["covered"] += sum(counts[w] for w in fixed)
     row["skipped"] -= sum(1 for w in fixed if outcomes[w] == "skipped")
     row["fixed"] = {"types": len(fixed), "tokens": sum(counts[w] for w in fixed)}
-    said = list(fixes.values())
-    row["ambiguous"] = said.count("ambiguous")
-    row["incomplete"] = said.count("incomplete") + said.count("deadline")
-    row["fixTimedOut"] = said.count("deadline")
-    row["wrongFixes"] = refused
-    return row
+    row["unread"] = {"types": len(unread), "tokens": sum(counts[w] for w in unread)}
+    answers = list(said.values())
+    row["ambiguous"] = answers.count("ambiguous")
+    row["incomplete"] = answers.count("incomplete") + answers.count("deadline")
+    row["fixTimedOut"] = answers.count("deadline")
+    return row, single
 
 
-def measure_held_out(pangloss, fwdata, corpus, jobs, root=ROOT):
-    """A measuring text's pair, or why it has none. Its failure costs no other figure."""
+def measure_held_out(pangloss, fwdata, corpus, jobs, root=ROOT, deadline=None, found=None):
+    """A measuring text's pair, or why it has none. Its failure costs no other figure.
+
+    `found`, for `fixes` only, takes the unread fixes and the stems left out: these hold words.
+    """
+    deadline = deadline or time.monotonic() + HELD_SECONDS
     try:
         text = M.read(corpus, root)
-        counts, not_valid = text["words"], text["notValid"]
+        counts, not_valid, right = text["words"], text["notValid"], text["rightFixes"]
         valid = {w: n for w, n in counts.items() if w not in not_valid}
         if not valid:
             raise M.Refused("the text has no valid word")
-        stems, had = load_added(pangloss, fwdata, text["document"], text["sameWord"])
-        before = held_row(pangloss, fwdata, valid, jobs, text["wrongFixes"])
-        after = held_row(pangloss, fwdata, valid, jobs, text["wrongFixes"], text["document"])
+        stems = load_added(pangloss, fwdata, text["document"], text["sameWord"], deadline)
+        before, first = held_row(pangloss, fwdata, valid, jobs, right, deadline)
+        after, second = held_row(pangloss, fwdata, valid, jobs, right, deadline, stems["document"])
     except M.Refused as why:
         return not_measured(corpus, str(why))
     except (Exception, SystemExit) as error:  # their text may quote the word being asked
         return not_measured(corpus, "the engine did not complete the measurement", type(error).__name__)
+    offered = {(w, fix, kind) for single in (first, second) for w, (fix, kind) in single.items()}
+    if found is not None:
+        found["fixes"] = sorted((w, fix, kind, counts[w]) for w, fix, kind in offered
+                                if kind == "diacritic" and (nfc(w), fix) not in right)
+        found["dropped"] = [(e["id"], e["stem"], "its class is not in this grammar") for e in stems["dropped"]]
     return {
         "id": corpus["id"],
         "before": before,
         "after": after,
-        "stemsAdded": stems,
-        "alreadyInGrammar": had,
+        "stemsAdded": stems["words"],
+        "alreadyInGrammar": stems["had"],
+        "droppedStems": len(stems["dropped"]),
+        "staleFixes": len(right - {(nfc(w), fix) for w, fix, _ in offered}),
         "excluded": {"types": len(not_valid), "tokens": sum(counts[w] for w in not_valid)},
         "setAside": text["setAside"],
         "judgedBy": text["judgedBy"],
     }
+
+
+def write_for_reader(lang, pangloss, out=None, root=ROOT, jobs=None):
+    """Write each measuring text's unread fixes and left-out stems to git-ignored files."""
+    if os.environ.get("CI"):
+        raise SystemExit("`fixes` writes words of a measuring text, so it does not run in CI")
+    out = (out or M.local_dir(root)).resolve()
+    held = [c for c in corpora_of(lang, root) if c["group"] == HELD_OUT]
+    if not held:
+        raise SystemExit(f"quality/corpora.json sets no text apart for {lang}")
+    files = {c["id"]: (out / f"{c['id']}.unread-fixes.tsv", out / f"{c['id']}.dropped-stems.tsv") for c in held}
+    for path in (p for pair in files.values() for p in pair):
+        if subprocess.run(["git", "-C", str(root), "check-ignore", "-q", str(path)],
+                          capture_output=True).returncode != 0:
+            raise SystemExit(f"{path} is not ignored by git, so no words are written there")
+    fwdata = sorted((root / "grammars" / lang / "project").glob("*.fwdata"))[0]
+    out.mkdir(parents=True, exist_ok=True)
+    for corpus in held:
+        found = {}
+        result = measure_held_out(pangloss, fwdata, corpus, jobs or min(4, os.cpu_count() or 1), root,
+                                  time.monotonic() + LOCAL_SECONDS, found)
+        if "notMeasured" in result:
+            raise SystemExit(f"{corpus['id']}: {result['notMeasured']}")
+        for path, header, rows in zip(files[corpus["id"]], ("word\tfix\tkind\tcount", "entry\tstem\treason"),
+                                      (found["fixes"], found["dropped"])):
+            path.write_text("".join(f"{line}\n" for line in [header, *("\t".join(map(str, r)) for r in rows)]),
+                            encoding="utf-8")
+            print(f"{corpus['id']}: {len(rows)} lines in {path}")
 
 
 def not_measured(corpus, why, kind=None):
@@ -421,7 +470,8 @@ def measure(lang, pangloss, version, root=ROOT, jobs=None):
                     total[word] = total.get(word, 0) + n
         if total:
             groups[group] = tally(total, outcomes)
-    held_out = [measure_held_out(pangloss, fwdata, c, jobs, root) for c in held]
+    deadline = time.monotonic() + HELD_SECONDS
+    held_out = [measure_held_out(pangloss, fwdata, c, jobs, root, deadline) for c in held]
     return {
         "schema": SCHEMA,
         "language": lang,
@@ -442,17 +492,22 @@ def measure(lang, pangloss, version, root=ROOT, jobs=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("command", choices=("measure", "key", "cacheable"))
+    parser.add_argument("command", choices=("measure", "key", "cacheable", "fixes"))
     parser.add_argument("lang")
     parser.add_argument("--pangloss-version", help="(measure, key)")
-    parser.add_argument("--pangloss", type=Path, help="the pangloss binary (measure)")
-    parser.add_argument("--out", type=Path, help="the result JSON (measure writes it, cacheable reads it)")
+    parser.add_argument("--pangloss", type=Path, help="the pangloss binary (measure, fixes)")
+    parser.add_argument("--out", type=Path, help="the result JSON (measure, cacheable) or a git-ignored folder (fixes)")
     args = parser.parse_args()
     if args.command == "cacheable":
         if not args.out:
             parser.error("cacheable needs --out")
         if not cacheable(json.loads(args.out.read_text(encoding="utf-8"))):
             raise SystemExit("some words were not decided: the result is not kept")
+        return
+    if args.command == "fixes":
+        if not args.pangloss:
+            parser.error("fixes needs --pangloss")
+        write_for_reader(args.lang, args.pangloss.resolve(), args.out)
         return
     if not args.pangloss_version:
         parser.error(f"{args.command} needs --pangloss-version")
@@ -475,9 +530,10 @@ def main():
                   f"{row['types']['covered']}/{row['types']['total']} distinct; spelling fixes "
                   f"{row['fixed']['tokens']} running, {row['fixed']['types']} distinct; "
                   f"{row['ambiguous']} ambiguous, {row['incomplete']} incomplete, "
-                  f"{row['wrongFixes']} listed wrong, {row['skipped']} skipped")
+                  f"{row['unread']['types']} unread accent fixes, {row['skipped']} skipped")
         print(f"{text['id']}: {text['stemsAdded']} stems added, {text['alreadyInGrammar']} already in the "
-              f"grammar, {text['setAside']} set aside as numerals or symbols")
+              f"grammar, {text['droppedStems']} left out for an unknown class, {text['staleFixes']} confirmed "
+              f"fixes matching nothing, {text['setAside']} set aside as numerals or symbols")
     print(f"non-words accepted: {result['nonWords']['accepted']}/{result['nonWords']['total']}")
 
 

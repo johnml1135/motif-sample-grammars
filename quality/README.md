@@ -26,14 +26,16 @@ computed. The complete example at the end of this section can be copied.
 
 A measuring text is a text set apart for one pair of figures, **parses / parses with added
 stems**: the share of words the grammar parses as it is, then with a list of stems missing from its
-dictionary loaded. The stems are chosen after seeing the text's unparsed words, so the pair is a
+dictionary loaded. Each text has a domain and is shown by itself; figures are never pooled or averaged. The stems are chosen after seeing the text's unparsed words, so the pair is a
 measure during development, not a final test, and it is coverage, not accuracy. The site states
-how the text stands to the grammar, from `SOURCES.yaml`. A grammar with no measuring text shows
-neither figure.
+that the text was not used to build the grammar: registering it here says so, and the check fails if
+the grammar's `SOURCES.yaml` also lists it (by `sourceMatch`) as `copied` or `consulted`. A grammar
+with no measuring text shows neither figure.
 
 Each measuring text has:
 
-1. An entry in `corpora.json` with `"group": "heldout"`. It is left out of every other figure.
+1. An entry in `corpora.json` with `"group": "heldout"` and a `"domain"` (any name until the
+   allowed list is chosen; then `DOMAINS` in `tools/measuring.py`). It is left out of every other figure.
 2. `wordlists/<id>.tsv.gz`, made with `python tools/wordlists.py --cache DIR <id>`.
 3. `added-stems/<id>.roots.json`: the stems, as a PanGloss LexiconDocument (`schemaVersion` 2,
    the file `pangloss batch --lexicon` loads; see
@@ -46,8 +48,10 @@ counts, but anyone can read the committed files.
 ### Words of a measuring text
 
 The text is split at white space, en and em dashes, ellipses (`…` or two or more dots) and a
-slash between words. Punctuation at the outer edges is removed. A hyphen, apostrophe or digit
-never splits: `1990'larda` and `sosyo-ekonomik` are one word each. A token with no letter (`1990`,
+slash between words. Punctuation, symbols and invisible marks at the outer edges are removed, and
+zero-width spaces, soft hyphens and direction marks anywhere. An apostrophe straight after the last
+letter stays with the word (`paris’`), unless the line has an open single quote, which it then
+closes. A hyphen, apostrophe or digit never splits: `1990'larda` and `sosyo-ekonomik` are one word each. A token with no letter (`1990`,
 `12:30`, `50%`) is set aside as a numeral or symbol and counted. Other word lists are made by the
 rule under "Words" below.
 
@@ -56,23 +60,39 @@ reason.** A word the engine skips or ignores is valid and not parsed unless a sp
 
 ### Spelling fixes
 
-In both figures of the pair, and nowhere else, a word that does not parse as it stands counts as
-parsed when PanGloss's `suggest`, with no edits, finishes and offers exactly one fix of accents,
-capital letters or look-alike letters. Several fixes, or an unfinished answer, do not count. Each
-pass, with and without the stems, is judged by itself. The grade follows the first figure, fixes
-included.
+In both figures of the pair, and nowhere else, a word that does not parse as it stands is put to
+PanGloss's `suggest` with no edits. It counts as parsed when the answer is finished and holds
+exactly one fix, and that fix is
+
+- of capital letters or look-alike letters (`case`, `script`), or
+- of accents (`diacritic`) **and** listed in `rightFixes`, because a reader confirmed it.
+
+Several fixes, or an unfinished answer, do not count. The page shows how many words have an accent
+fix nobody has confirmed. Each pass, with and without the stems, is judged by itself. The grade
+follows the first figure, fixes included.
+
+To read the fixes, on your own machine:
+
+```sh
+python tools/quality.py fixes <lang> --pangloss <binary>
+```
+
+It writes `quality/local/<id>.unread-fixes.tsv` (word, fix, kind, count) and
+`quality/local/<id>.dropped-stems.tsv` (entry id, stem, reason). Git ignores the folder. The
+command refuses to run when `CI` is set or git would not ignore the files, and it prints only counts.
+A fix you reject stays unlisted, so it stays unread.
 
 ### Judgements
 
 `judged.json` holds `judgedBy` (`"AI"` or a named person; required) and any of:
 
 - `notValid`: words that leave both totals, each `{"word", "reason"}`.
-- `wrongFixes`: a single fix that must not count, each `{"word", "fix", "reason"}`. The word stays
-  valid and not parsed.
+- `rightFixes`: accent fixes that are right, each `{"word", "fix"}`. The page counts those that no
+  longer match anything.
 - `sameWord`: lists of entry ids that are forms of one word. Every other entry counts as one word
   in "stems added".
 
-A word is written exactly as in the word list.
+A word is written exactly as in the word list. Without the file, no accent fix counts.
 
 ### Stems
 
@@ -84,10 +104,12 @@ A word is written exactly as in the word list.
 - An added stem has one form. An irregular word can need two or three entries; join them in
   `sameWord`.
 - A name is a stem whose class has the grammar's part of speech for proper nouns, if it has one.
-- A stem the grammar already has with that part of speech and class is not counted as added; the
-  site says how many there were.
+- A stem the grammar already has is not counted as added: one that parses as written, in lower case
+  or capitalised, or that has a root entry of that form in any class. The site says how many there were.
+- A class id changes only when the class itself changes. A stem whose class the grammar no longer
+  has is left out, both figures stay, and the site says how many there were.
 
-A list PanGloss refuses, a class the grammar no longer has or a bad judgement costs only the pair:
+A list PanGloss refuses, a bad judgement or a measurement longer than ten minutes costs only the pair:
 the page says why, with counts and codes and no words. `python -m pytest tests` checks the form of
 the committed files, without measuring.
 
@@ -96,7 +118,7 @@ the committed files, without measuring.
 `corpora.json` entry:
 
 ```json
-{"id": "sample-xx", "lang": "xx", "group": "heldout", "title": "Sample news", "format": "lines",
+{"id": "sample-xx", "lang": "xx", "group": "heldout", "domain": "news", "title": "Sample news", "format": "lines",
  "url": "https://example.org/news.txt", "pin": "what fixes the version", "sha256": "<of the file>",
  "licence": "CC-BY-SA-4.0", "licenceUrl": "https://example.org/licence",
  "attribution": "Who wrote it.", "sourceMatch": ["example.org/news"]}
@@ -125,7 +147,7 @@ the committed files, without measuring.
 ```json
 {"judgedBy": "AI",
  "notValid": [{"word": "mtooto", "reason": "typing error for mtoto"}],
- "wrongFixes": [{"word": "olmus", "fix": "ölmüş", "reason": "the text means olmuş"}],
+ "rightFixes": [{"word": "guzel", "fix": "güzel"}],
  "sameWord": []}
 ```
 

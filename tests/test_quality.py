@@ -1,6 +1,7 @@
 import gzip
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -104,7 +105,7 @@ class FakePangloss:
         self.accepts, self.drop, self.returncode, self.extra = set(accepts), drop, returncode, extra
         self.unlocks, self.refuses, self.statuses = unlocks or {}, set(refuses), statuses or {}
         self.suggestions, self.roots, self.crash_on = suggestions or {}, list(roots), crash_on
-        self.suggested = []
+        self.suggested, self.documents = [], []
         self.commands, self.requests, self.asked = [], [], []
 
     def __call__(self, args, input=None, **kwargs):
@@ -122,7 +123,7 @@ class FakePangloss:
                 lines.append(json.dumps({"type": "result", "id": request["id"], "stemClasses": CLASSES}))
                 continue
             if request["op"] == "lexiconSearch":
-                rows = [r for r in self.roots if r["form"] == request["query"]]
+                rows = self.roots
                 lines.append(json.dumps({"type": "result", "id": request["id"], "rows": rows}))
                 continue
             if request["op"] == "suggest":
@@ -133,6 +134,7 @@ class FakePangloss:
                 lines.append(json.dumps({"type": "result", "id": request["id"], "results": [group]}))
                 continue
             if request["op"] == "lexicon":
+                self.documents.append(request["document"])
                 entries = request["document"]["entries"]
                 bad = [e for e in entries if e["stem"] in self.refuses]
                 stems = [e["stem"] for e in entries if e not in bad]
@@ -244,11 +246,12 @@ def write_held_list(root, words, tokeniser=Q.M.TOKENISER, aside=0):
     (root / "quality" / "wordlists" / "h.tsv.gz").write_bytes(gzip.compress(text.encode(), mtime=0))
 
 
-def make_held_root(tmp_path, stems=STEMS, judged=JUDGED, words=HELD_WORDS, **listed):
+def make_held_root(tmp_path, stems=STEMS, judged=JUDGED, words=HELD_WORDS, registered=None, **listed):
     root = make_measured_root(tmp_path)
     corpora = json.loads((root / "quality" / "corpora.json").read_text())["corpora"]
-    corpora.append({"id": "h", "lang": "xx", "group": "heldout", "title": "T", "attribution": "A",
-                    "licence": "L", "licenceUrl": "u", "sourceMatch": ["x"]})
+    corpora.append({"id": "h", "lang": "xx", "group": "heldout", "title": "T", "domain": "News",
+                    "attribution": "A", "licence": "L", "licenceUrl": "u", "sourceMatch": ["x.org/h"],
+                    **(registered or {})})
     (root / "quality" / "corpora.json").write_text(json.dumps({"corpora": corpora}), encoding="utf-8")
     write_held_list(root, words, **listed)
     (root / "quality" / "added-stems").mkdir()
@@ -282,15 +285,40 @@ def test_each_entry_is_a_word_unless_the_judged_file_joins_them(monkeypatch, tmp
     assert result["heldOut"][0]["stemsAdded"] == 3
 
 
-def test_a_stem_the_grammar_has_is_counted_apart(monkeypatch, tmp_path):
-    roots = [{"kind": "root", "form": "mu", "category": "n", "features": ["gen:9", "G9"]},
-             {"kind": "root", "form": "wa", "category": "v", "features": []},  # another part of speech
-             {"kind": "root", "form": "lim", "category": "v", "features": []},
-             {"kind": "prefix", "form": "lima", "category": "v", "features": []}]
+def test_a_stem_with_a_root_entry_or_that_parses_is_not_counted(monkeypatch, tmp_path):
+    roots = [{"kind": "root", "form": "mu", "category": "n"},
+             {"kind": "root", "form": "WA", "category": "v"},  # any class, ignoring case
+             {"kind": "root", "form": "lim\u2019", "lexemeForm": "lim", "category": "v"},
+             {"kind": "prefix", "form": "lima", "category": "v"}]
     result, _ = measure_held(monkeypatch, make_held_root(tmp_path), roots=roots)
     held = result["heldOut"][0]
-    # "mu" and "lim" are there already; "lima" still makes its word one that is added.
-    assert (held["stemsAdded"], held["alreadyInGrammar"]) == (2, 2)
+    # "lima" has only an affix of its form, so its word is still added.
+    assert (held["stemsAdded"], held["alreadyInGrammar"]) == (1, 3)
+
+
+# The grammar stores these under another form (kitab, kitap\u2019, reng, ankara\u2019), but they parse.
+@pytest.mark.parametrize("stem, parses", [("kitap", "kitap"), ("a\u011fa\u00e7", "a\u011fa\u00e7"),
+                                          ("renk", "Renk"), ("ankara", "Ankara"), ("istanbul", "\u0130stanbul"),
+                                          ("Masa", "masa")])
+def test_a_stem_that_parses_in_some_casing_is_not_counted(monkeypatch, tmp_path, stem, parses):
+    fake = FakePangloss(["held-known", parses])
+    monkeypatch.setattr(Q.subprocess, "run", fake)
+    root = make_held_root(tmp_path, stems=document(entry(1, stem)), judged=None)
+    held = Q.measure("xx", "pangloss", "v1.0.0", root, jobs=2)["heldOut"][0]
+    assert (held["stemsAdded"], held["alreadyInGrammar"]) == (0, 1)
+
+
+def test_a_stem_of_an_unknown_class_is_left_out_and_the_pair_stays(monkeypatch, capsys, tmp_path):
+    gone = {"id": "sig_x", "pos": {"id": "pos-n", "label": "n"}, "mpr": []}
+    stems = document(*STEMS["entries"], entry(9, "held-gone", signature="sig_x"), signatures=[*CLASSES, gone])
+    result, fake = measure_held(monkeypatch, make_held_root(tmp_path, stems=stems))
+    held = result["heldOut"][0]
+    assert (held["droppedStems"], held["stemsAdded"]) == (1, 3)
+    assert held["after"]["tokens"] == {"covered": 10, "total": 11}
+    [sent] = {json.dumps(d) for d in fake.documents}
+    assert "held-gone" not in sent and "sig_x" not in sent
+    said = capsys.readouterr()
+    assert "held-" not in json.dumps(result) + said.out + said.err
 
 
 def fixes(monkeypatch, tmp_path, suggestions, judged=JUDGED, **fake):
@@ -300,22 +328,40 @@ def fixes(monkeypatch, tmp_path, suggestions, judged=JUDGED, **fake):
     return result, result["heldOut"][0]["before"], used
 
 
-def test_a_word_with_one_spelling_fix_counts_as_parsed(monkeypatch, tmp_path):
-    result, row, used = fixes(monkeypatch, tmp_path, {"guzel": [("g\u00fczel", "diacritic")],
-                                                      "apart": [("apar\u00fe", "diacritic")]})
+GUZEL = [("g\u00fczel", "diacritic")]
+CONFIRMED = {**JUDGED, "rightFixes": [{"word": "guzel", "fix": "g\u00fczel"}]}
+
+
+@pytest.mark.parametrize("kind", ["case", "script"])
+def test_a_single_fix_of_case_or_script_counts_by_itself(monkeypatch, tmp_path, kind):
+    result, row, used = fixes(monkeypatch, tmp_path, {"guzel": [("Guzel", kind)]})
     assert row["tokens"] == {"covered": 10, "total": 16}
-    assert row["fixed"] == {"types": 1, "tokens": 5}
-    assert (row["ambiguous"], row["incomplete"]) == (0, 0)
+    assert (row["fixed"], row["unread"]) == ({"types": 1, "tokens": 5}, {"types": 0, "tokens": 0})
     # Only words the text's pass turned down are asked, without edits and with bounds.
     asked = [(word, request) for word, _, request in used.suggested]
     assert {w for w, _ in asked} == {"held-one", "held-two", "held-three", "guzel"}
     assert all(r["maxEdits"] == 0 and r["timeoutMs"] <= 10000 and r["maxSuggestions"] <= 50 for _, r in asked)
-    assert "fixed" not in result["sources"][0] and result["sources"][2]["tokens"]["covered"] == 0
+    assert "fixed" not in result["sources"][0]
+
+
+@pytest.mark.parametrize("judged", [None, JUDGED, {**JUDGED, "rightFixes": [{"word": "guzel", "fix": "other"}]}])
+def test_an_accent_fix_nobody_confirmed_does_not_count(monkeypatch, tmp_path, judged):
+    result, row, _ = fixes(monkeypatch, tmp_path, {"guzel": GUZEL}, judged=judged)
+    assert row["fixed"] == {"types": 0, "tokens": 0}
+    assert row["unread"] == {"types": 1, "tokens": 5}
+    assert result["heldOut"][0]["staleFixes"] == (1 if judged and "rightFixes" in judged else 0)
+
+
+def test_a_confirmed_accent_fix_counts_and_an_unmatched_one_is_counted(monkeypatch, tmp_path):
+    judged = {**CONFIRMED, "rightFixes": [*CONFIRMED["rightFixes"], {"word": "held-absent", "fix": "x"}]}
+    result, row, _ = fixes(monkeypatch, tmp_path, {"guzel": GUZEL}, judged=judged)
+    assert (row["fixed"]["tokens"], row["unread"]["tokens"]) == (5, 0)
+    assert result["heldOut"][0]["staleFixes"] == 1
 
 
 @pytest.mark.parametrize("answer, ambiguous, incomplete, cached", [
     ([("olmu\u015f", "diacritic"), ("\u00f6lm\u00fc\u015f", "diacritic")], 1, 0, True),
-    ({"complete": False, "stopReason": "deadline", "suggestions": [{"word": "x", "kind": "diacritic"}]}, 0, 1, False),
+    ({"complete": False, "stopReason": "deadline", "suggestions": [{"word": "x", "kind": "case"}]}, 0, 1, False),
     ({"complete": True, "limits": ["diacritic_variants_capped"], "suggestions": []}, 0, 1, True),
     ([("x", "edit")], 0, 0, True),
     ([], 0, 0, True),
@@ -327,19 +373,94 @@ def test_only_a_single_complete_fix_counts(monkeypatch, tmp_path, answer, ambigu
     assert Q.cacheable(result) is cached
 
 
-def test_a_listed_wrong_fix_leaves_the_word_valid_and_not_parsed(monkeypatch, tmp_path):
-    judged = {**JUDGED, "wrongFixes": [{"word": "guzel", "fix": "g\u00fczel", "reason": "another word"}]}
-    _, row, _ = fixes(monkeypatch, tmp_path, {"guzel": [("g\u00fczel", "diacritic")]}, judged=judged)
-    assert row["tokens"] == {"covered": 5, "total": 16}
-    assert (row["fixed"]["types"], row["wrongFixes"]) == (0, 1)
-
-
 def test_with_stems_a_fix_can_become_ambiguous(monkeypatch, tmp_path):
-    one = [("g\u00fczel", "diacritic")]
-    result, _, _ = fixes(monkeypatch, tmp_path, {("guzel", False): one, ("guzel", True): one + [("x", "diacritic")]})
+    two = GUZEL + [("x", "diacritic")]
+    result, _, _ = fixes(monkeypatch, tmp_path, {("guzel", False): GUZEL, ("guzel", True): two}, judged=CONFIRMED)
     held = result["heldOut"][0]
     assert (held["before"]["fixed"]["types"], held["after"]["fixed"]["types"]) == (1, 0)
-    assert held["after"]["ambiguous"] == 1
+    assert (held["after"]["ambiguous"], held["staleFixes"]) == (1, 0)
+
+
+def reader(monkeypatch, tmp_path, ignored=True):
+    fake = FakePangloss(["held-known", "shared"], unlocks=UNLOCKS, suggestions={"guzel": GUZEL})
+
+    def run(args, input=None, **kwargs):
+        if args[0] == "git":
+            return subprocess.CompletedProcess(args, 0 if ignored else 1, "", "")
+        return fake(args, input=input, **kwargs)
+
+    monkeypatch.setattr(Q.subprocess, "run", run)
+    monkeypatch.delenv("CI", raising=False)
+    gone = {"id": "sig_x", "pos": {"id": "pos-n", "label": "n"}, "mpr": []}
+    stems = document(entry(9, "held-gone", signature="sig_x"), signatures=[gone])
+    return make_held_root(tmp_path, stems=stems, judged=None, words={**HELD_WORDS, "guzel": 5})
+
+
+def test_fixes_writes_the_unread_fixes_and_left_out_stems_and_prints_counts(monkeypatch, capsys, tmp_path):
+    root = reader(monkeypatch, tmp_path)
+    Q.write_for_reader("xx", "pangloss", root=root, jobs=2)
+    written = root / "quality" / "local"
+    assert (written / "h.unread-fixes.tsv").read_text(encoding="utf-8") == (
+        "word\tfix\tkind\tcount\nguzel\tg\u00fczel\tdiacritic\t5\n")
+    assert f"{eid(9)}\theld-gone\t" in (written / "h.dropped-stems.tsv").read_text(encoding="utf-8")
+    said = capsys.readouterr()
+    assert "guzel" not in said.out + said.err and "held-" not in said.out + said.err
+
+
+@pytest.mark.parametrize("ci, ignored, why", [("true", True, "CI"), ("1", True, "CI"), (None, False, "not ignored")])
+def test_fixes_writes_nothing_in_ci_or_where_git_would_see_it(monkeypatch, tmp_path, ci, ignored, why):
+    root = reader(monkeypatch, tmp_path, ignored)
+    if ci:
+        monkeypatch.setenv("CI", ci)
+    with pytest.raises(SystemExit, match=why):
+        Q.write_for_reader("xx", "pangloss", root=root, jobs=2)
+    assert not (root / "quality" / "local").exists()
+
+
+def test_the_default_folder_for_words_is_ignored_by_git():
+    root = Path(__file__).resolve().parent.parent
+    path = Q.M.local_dir(root) / "h.unread-fixes.tsv"
+    assert subprocess.run(["git", "-C", str(root), "check-ignore", "-q", str(path)]).returncode == 0
+
+
+def test_an_unexpected_error_is_named_by_its_type_only(monkeypatch, capsys, tmp_path):
+    def fail(*args):
+        raise ValueError("held-one")
+
+    monkeypatch.setattr(Q, "load_added", fail)
+    result, _ = measure_held(monkeypatch, make_held_root(tmp_path))
+    said = capsys.readouterr()
+    assert "(ValueError)" in said.out
+    assert "held-" not in json.dumps(result) + said.out + said.err
+
+
+def test_the_time_for_measuring_texts_fits_in_the_quality_job(monkeypatch, tmp_path):
+    workflow = (Path(__file__).resolve().parent.parent / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+    [minutes] = re.findall(r"timeout-minutes: (\d+)", workflow)
+    assert Q.HELD_SECONDS <= int(minutes) * 60 / 2
+    monkeypatch.setattr(Q, "HELD_SECONDS", 0)
+    result, _ = measure_held(monkeypatch, make_held_root(tmp_path))
+    assert result["heldOut"] == [{"id": "h", "notMeasured": "the time allowed for measuring texts ran out"}]
+    assert result["groups"]["nt"]["tokens"]["total"] == 6
+
+
+@pytest.mark.parametrize("use", ["copied", "consulted"])
+def test_the_check_refuses_a_text_the_grammar_lists_as_a_source(tmp_path, use):
+    root = make_held_root(tmp_path)
+    (root / "grammars" / "xx" / "SOURCES.yaml").write_text(
+        f"sources:\n  - name: A text\n    url: https://X.org/h/all\n    use: {use}\n", encoding="utf-8")
+    [problem] = Q.M.problems(Q.corpora_of("xx", root), root)
+    assert f"SOURCES.yaml lists the same text as {use}" in problem
+
+
+def test_a_text_needs_a_domain_from_the_list(monkeypatch, tmp_path):
+    none = make_held_root(tmp_path / "none", registered={"domain": ""})
+    assert any("domain" in p for p in Q.M.problems(Q.corpora_of("xx", none), none))
+    result, _ = measure_held(monkeypatch, make_held_root(tmp_path / "other"))
+    assert "notMeasured" not in result["heldOut"][0]
+    monkeypatch.setattr(Q.M, "DOMAINS", ("Health",))
+    result, _ = measure_held(monkeypatch, make_held_root(tmp_path / "listed"))
+    assert "domain" in result["heldOut"][0]["notMeasured"]
 
 
 @pytest.mark.parametrize("word, status", [
@@ -380,15 +501,12 @@ BAD = {
     "missing": ({"stems": None}, {}, "the list of added stems is missing"),
     "not json": ({"stems": "held-one {"}, {}, "cannot be read as JSON"),
     "unmapped": ({"stems": document(entry(1, "held-one", signature="sig_x"))}, {}, "entry 1 of"),
-    "class": ({"stems": document(entry(1, "mu"), signatures=[
-        {"id": "sig_n", "pos": {"id": "gone", "label": "n"}, "mpr": []}]), "judged": None}, {}, "1 classes"),
     "unsigned": ({"judged": {"notValid": JUDGED["notValid"]}}, {}, "judgedBy"),
     "bad word": ({"judged": {"judgedBy": "AI", "notValid": [{"word": "held-absent", "reason": "x"}]}}, {},
                  "notValid item 1"),
-    "bad fix": ({"judged": {"judgedBy": "AI", "wrongFixes": [{"word": "held-one", "fix": "x"}]}}, {},
-                "wrongFixes item 1"),
+    "bad fix": ({"judged": {"judgedBy": "AI", "rightFixes": [{"word": "held-one"}]}}, {}, "rightFixes item 1"),
     "bad group": ({"judged": {"judgedBy": "AI", "sameWord": [[eid(1), "held-one"]]}}, {}, "sameWord item 1"),
-    "typo": ({"judged": {"judgedBy": "AI", "wrongfixes": []}}, {}, "a field it may not have"),
+    "typo": ({"judged": {"judgedBy": "AI", "wrongFixes": []}}, {}, "a field it may not have"),
     "old list": ({"tokeniser": "letters-and-marks-1"}, {}, "rule for measuring texts"),
     "crash": ({}, {"crash_on": "held-two"}, "the engine did not complete the measurement"),
 }
@@ -463,7 +581,13 @@ def test_the_format_check_finds_bad_files_without_the_engine(tmp_path):
 @pytest.mark.parametrize("text, expected", [
     ("Ankara 1990'larda,", ["Ankara", "1990'larda"]),
     ("(Sosyo-ekonomik) durum.", ["Sosyo-ekonomik", "durum"]),
-    ("yapt\u0131klar\u0131' dedi", ["yapt\u0131klar\u0131", "dedi"]),
+    ("yapt\u0131klar\u0131' dedi.", ["yapt\u0131klar\u0131'", "dedi"]),
+    ("paris\u2019.", ["paris\u2019"]),
+    ("\u2018iki evi\u2019 dedi", ["iki", "evi", "dedi"]),
+    ("'masa', dedi", ["masa", "dedi"]),
+    ("\"kitap\u2019\" `ev` Ankara|", ["kitap\u2019", "ev", "Ankara"]),
+    ("\u200bAnka\u200bra\u200e \ufeffev\u00ad \u200c\u00f6z\u200c", ["Ankara", "ev", "\u00f6z"]),
+    ("mi\u200cravam \u00b0C +ev=", ["mi\u200cravam", "C", "ev"]),
     ("Ankara\u2019n\u0131n \u2018evi\u2019", ["Ankara\u2019n\u0131n", "evi"]),
     ("gitti\u2014geldi ve/veya", ["gitti", "geldi", "ve", "veya"]),
     ("evet\u2013hay\u0131r", ["evet", "hay\u0131r"]),

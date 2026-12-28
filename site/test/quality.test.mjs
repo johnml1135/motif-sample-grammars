@@ -32,22 +32,22 @@ test('a percentage never rounds up to a boundary', () => {
   assert.equal(percent(1, 1), '100.0%');
 });
 
-test('relation comes from the use SOURCES.yaml records', () => {
+test('relation comes from where a text is registered and the use SOURCES.yaml records', () => {
   const corpora = [
     { id: 'old', sourceMatch: ['example.org/old/'] },
     { id: 'new', sourceMatch: ['example.org/new/'], revisionOf: 'old' },
+    { id: 'h', sourceMatch: ['example.org/h/'], group: 'heldout' },
   ];
   const sources = (...list) => ({ sources: list });
   const copied = { url: 'https://example.org/old/x', use: 'copied' };
-  const heldOut = { url: 'https://example.org/new/x', use: 'held-out', name: 'A text' };
   const consulted = { url: 'https://example.org/new/x', use: 'consulted', name: 'A text, held-out evaluation only' };
   assert.equal(relationOf(corpora[0], sources(copied), corpora), 'built');
-  assert.equal(relationOf(corpora[1], sources(copied, heldOut), corpora), 'built-revision');
-  assert.equal(relationOf(corpora[1], sources(heldOut), corpora), 'independent');
+  assert.equal(relationOf(corpora[1], sources(copied, consulted), corpora), 'built-revision');
   assert.equal(relationOf(corpora[1], sources(consulted), corpora), 'consulted');
-  assert.equal(relationOf(corpora[1], sources(heldOut, consulted), corpora), 'consulted');
-  assert.equal(relationOf(corpora[0], sources({ ...copied, use: 'consulted' }), corpora), 'consulted');
+  assert.equal(relationOf(corpora[1], sources({ ...consulted, use: 'held-out' }), corpora), 'consulted');
   assert.equal(relationOf(corpora[0], sources(), corpora), 'unknown');
+  assert.equal(relationOf(corpora[2], sources(copied), corpora), 'independent');
+  assert.equal(relationOf(corpora[2], sources({ url: 'https://example.org/h/x', use: 'consulted' }), corpora), 'consulted');
 });
 
 const share = (covered, total) => ({ covered, total });
@@ -62,7 +62,7 @@ function fixture(t) {
     fs.writeFileSync(path.join(root, file), text);
   };
   const corpus = (id, group) => ({
-    id, group, lang: 'xx', title: `Text ${id}`, attribution: 'Someone.', licence: 'CC-BY-SA-4.0',
+    id, group, lang: 'xx', title: `Text ${id}`, domain: 'News', attribution: 'Someone.', licence: 'CC-BY-SA-4.0',
     licenceUrl: 'https://example.org/l', sourceMatch: [`example.org/${id}/`],
   });
   write('quality/corpora.json', JSON.stringify({ corpora: [corpus('b', 'other'), corpus('a', 'nt')] }));
@@ -93,11 +93,17 @@ function fixture(t) {
   const listed = () => JSON.parse(fs.readFileSync(path.join(root, 'quality/corpora.json'), 'utf8')).corpora;
   const heldRow = () => ({
     id: 'h',
-    before: { ...row(7), tokens: share(729, 1000), fixed: { types: 2, tokens: 31 } },
-    after: { ...row(8), tokens: share(819, 1000), fixed: { types: 3, tokens: 47 } },
+    before: {
+      ...row(7), tokens: share(729, 1000), fixed: { types: 2, tokens: 31 }, unread: { types: 4, tokens: 61 },
+    },
+    after: {
+      ...row(8), tokens: share(819, 1000), fixed: { types: 3, tokens: 47 }, unread: { types: 6, tokens: 71 },
+    },
     stemsAdded: 23,
     alreadyInGrammar: 5,
     setAside: 17,
+    droppedStems: 2,
+    staleFixes: 3,
     excluded: { types: 4, tokens: 56 },
     judgedBy: 'Ann Example',
   });
@@ -270,8 +276,12 @@ test('a measuring text shows both figures in order, graded on the first', (t) =>
     assert.doesNotMatch(held, /held[- ]out/i);
     assert.match(held, /Parses \/ parses with added stems/);
     assert.match(held, /<strong>72% \/ 81%<\/strong>/);
-    assert.match(held, /of 1,000 running words, of which 31 \/ 47 after a spelling fix/);
-    assert.match(held, /70% \/ 80% of 10 distinct words, of which 2 \/ 3 after a spelling fix/);
+    assert.match(held, /of 1,000 running words; the parsed ones include 31 \/ 47 parsed only after a spelling fix/);
+    assert.match(held, /70% \/ 80% of 10 distinct words; the parsed ones include 2 \/ 3 parsed only after/);
+    assert.match(held, /Measuring text(: | \()News/);
+    assert.match(held, /4 \/ 6 distinct words \(61 \/ 71 running\) have an accent fix nobody has confirmed/);
+    assert.match(held, /2 listed stems left out: the class is not in this grammar/);
+    assert.match(held, /3 confirmed fixes no longer match anything/);
     assert.match(held, /class="grade grade-unusable">Unusable</);
     assert.match(held, /grade is for the first figure, spelling fixes included/);
     assert.match(held, /23 stems added/);

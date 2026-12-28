@@ -80,15 +80,15 @@ A text kept away from the people who build a **Grammar**, so that its **Coverage
 _Avoid_: test set, blind text
 
 **Measuring text**:
-A text set apart to measure a **Grammar** as it is and again with **Added stems**. The stems are chosen after seeing its unparsed words, so it is not a **Held-out text** for the second figure and not a final test.
-_Avoid_: held-out text (unless it is one)
+A **Held-out text** of one domain, measured as the grammar is and again with **Added stems**. The stems are chosen after its words were seen unparsed, so the second figure is not a final test.
+_Avoid_: corpus (for one domain's text)
 
 **Added stem**:
 A dictionary stem that a **Grammar** lacks, listed for one **Measuring text** and loaded only to measure it a second time. It shows how much of the gap is missing dictionary entries. It is not part of the grammar.
 _Avoid_: guessed root, new entry
 
 **Spelling fix**:
-The one change of accents, capital letters or look-alike letters that turns a word into one a **Grammar** parses. It counts only in the figures of a **Measuring text**, and only when there is just one.
+The one change of capital letters, look-alike letters or accents that turns a word into one a **Grammar** parses; a change of accents is one only once a reader confirms it. It counts only in the figures of a **Measuring text**.
 _Avoid_: correction, suggestion
 
 **Non-word**:

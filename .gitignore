@@ -7,3 +7,4 @@ site/wasm/
 _site/
 site/quality-results/
 site/snapshots/
+quality/local/

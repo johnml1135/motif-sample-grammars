@@ -10,10 +10,16 @@ import re
 import unicodedata
 
 GROUP = "heldout"  # the group in quality/corpora.json: measured apart, with and without added stems
-TOKENISER = "whitespace-dash-slash-1"  # recorded in the header of a measuring text's word list
+TOKENISER = "whitespace-dash-slash-2"  # recorded in the header of a measuring text's word list
+DOMAINS = ()  # the domains a measuring text may have; empty until the list is chosen: any name
+APOSTROPHES = "'\u2019\u02bc"
+QUOTE_OPENERS = "'\u2018\u201a"
+# Invisible marks removed wherever they are. The two joiners spell words, so they go only at an edge.
+INVISIBLE = dict.fromkeys(map(ord, "\u00ad\u200b\u200e\u200f\u2060\ufeff\u202a\u202b\u202c\u202d\u202e"
+                                   "\u2066\u2067\u2068\u2069"))
 BREAKS = re.compile(r"[\s\u2013\u2014\u2026]+|\.{2,}")
 ENTRY_ID = re.compile(r"pgl_[A-Za-z0-9_-]{21}[AQgw]")
-CORPUS_FIELDS = ("title", "attribution", "licence", "licenceUrl", "sourceMatch")
+CORPUS_FIELDS = ("title", "domain", "attribution", "licence", "licenceUrl", "sourceMatch")
 
 
 class Refused(Exception):
@@ -34,6 +40,11 @@ def files_of(corpus, root):
     return [stems_path(corpus, root), judged_path(corpus, root)]
 
 
+def local_dir(root):
+    """Where words are written for a reader, on their own machine. Git ignores it."""
+    return root / "quality" / "local"
+
+
 def list_path(corpus, root):
     return root / "quality" / "wordlists" / f"{corpus['id']}.tsv.gz"
 
@@ -42,28 +53,37 @@ def _has(text, *categories):
     return any(unicodedata.category(c)[0] in categories for c in text)
 
 
-def _strip_punctuation(token):
-    start, end = 0, len(token)
-    while start < end and unicodedata.category(token[start])[0] == "P":
-        start += 1
-    while end > start and unicodedata.category(token[end - 1])[0] == "P":
-        end -= 1
-    return token[start:end]
+def _is_edge(char):
+    return unicodedata.category(char)[0] in "PS" or unicodedata.category(char) == "Cf"
 
 
 def tokens(text):
-    """Each token of a measuring text as (token, is a word).
+    """Each token of one line of a measuring text as (token, is a word).
 
-    Split at white space, en and em dashes, ellipses and a slash between words; punctuation at the
-    outer edges is removed. A hyphen, apostrophe or digit never splits. A token with a digit or
-    symbol and no letter is not a word. Punctuation standing alone is nothing.
+    Split at white space, en and em dashes, ellipses and a slash between words; punctuation,
+    symbols and invisible marks are removed from the outer edges, and zero-width spaces, soft
+    hyphens and direction marks from anywhere. A hyphen, apostrophe or digit never splits. An
+    apostrophe straight after the last letter belongs to the word, unless the line has an open
+    single quote, which it then closes. A token with a digit or symbol and no letter is not a word.
+    Punctuation standing alone is nothing.
     """
-    for chunk in BREAKS.split(unicodedata.normalize("NFC", text)):
+    quoted = False
+    for chunk in BREAKS.split(unicodedata.normalize("NFC", text).translate(INVISIBLE)):
         parts = chunk.split("/")
         if len(parts) > 1 and not all(_has(p, "L") for p in parts):
             parts = [chunk]
         for part in parts:
-            token = _strip_punctuation(part)
+            start, end = 0, len(part)
+            while start < end and _is_edge(part[start]):
+                quoted = quoted or part[start] in QUOTE_OPENERS
+                start += 1
+            while end > start and _is_edge(part[end - 1]):
+                if part[end - 1] in APOSTROPHES:
+                    if not quoted and end - 1 > start and _has(part[end - 2], "L", "M"):
+                        break
+                    quoted = False
+                end -= 1
+            token = part[start:end]
             if _has(token, "L"):
                 yield token, True
             elif _has(part, "N", "S"):
@@ -127,6 +147,9 @@ def _check_document(document):
 
 def read(corpus, root):
     """The word list, added stems and judgements of a measuring text, or Refused."""
+    domain = corpus.get("domain")
+    if not _text(domain) or (DOMAINS and domain not in DOMAINS):
+        raise Refused("quality/corpora.json gives the text no domain, or one that is not allowed")
     try:
         words, tokeniser, set_aside = read_list(list_path(corpus, root))
     except (OSError, ValueError, EOFError):
@@ -138,23 +161,22 @@ def read(corpus, root):
     document = _json(stems_path(corpus, root), "the list of added stems")
     ids = _check_document(document)
     judged = _json(judged_path(corpus, root), "the judged file") if judged_path(corpus, root).is_file() else {}
-    lists = ("notValid", "wrongFixes", "sameWord")
+    lists = ("notValid", "rightFixes", "sameWord")
     if set(judged) - {"judgedBy", *lists} or not all(isinstance(judged.get(k, []), list) for k in lists):
         raise Refused("the judged file has a field it may not have")
     if judged and not _text(judged.get("judgedBy")):
         raise Refused('judgedBy in the judged file must say "AI" or name a person')
 
-    not_valid, wrong = set(), set()
+    not_valid, right = set(), set()
     for number, item in enumerate(judged.get("notValid", []), 1):
         word = item.get("word") if isinstance(item, dict) else None
         if not isinstance(word, str) or word not in words or word in not_valid or not _text(item.get("reason")):
             raise Refused(f"notValid item {number} needs a reason and a word of the list, named once")
         not_valid.add(word)
-    for number, item in enumerate(judged.get("wrongFixes", []), 1):
-        word = item.get("word") if isinstance(item, dict) else None
-        if not isinstance(word, str) or word not in words or not _text(item.get("fix")) or not _text(item.get("reason")):
-            raise Refused(f"wrongFixes item {number} needs a word of the list, a fix and a reason")
-        wrong.add((word, unicodedata.normalize("NFC", item["fix"])))
+    for number, item in enumerate(judged.get("rightFixes", []), 1):
+        if not (isinstance(item, dict) and set(item) == {"word", "fix"} and all(map(_text, item.values()))):
+            raise Refused(f"rightFixes item {number} needs a word and a fix")
+        right.add(tuple(unicodedata.normalize("NFC", item[k]) for k in ("word", "fix")))
     same, grouped = [], set()
     for number, group in enumerate(judged.get("sameWord", []), 1):
         if not (isinstance(group, list) and len(group) > 1 and all(isinstance(i, str) and i in ids for i in group)
@@ -164,8 +186,23 @@ def read(corpus, root):
         same.append(set(group))
     return {
         "words": words, "setAside": set_aside, "document": document, "notValid": not_valid,
-        "judgedBy": judged["judgedBy"].strip() if judged else None, "wrongFixes": wrong, "sameWord": same,
+        "judgedBy": judged["judgedBy"].strip() if judged else None, "rightFixes": right, "sameWord": same,
     }
+
+
+def listed_sources(corpus, root):
+    """The `use` of each entry of the grammar's SOURCES.yaml that is this text."""
+    import yaml  # only the check needs it; the measurement runs without third-party packages
+
+    path = root / "grammars" / corpus["lang"] / "SOURCES.yaml"
+    if not path.is_file():
+        return []
+    uses = []
+    for entry in (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("sources") or []:
+        text = f"{entry.get('url') or ''} {entry.get('name') or ''}".lower()
+        if any(match.lower() in text for match in corpus.get("sourceMatch") or []):
+            uses.append(entry.get("use"))
+    return uses
 
 
 def problems(corpora, root):
@@ -177,6 +214,10 @@ def problems(corpora, root):
         missing = [k for k in CORPUS_FIELDS if not corpus.get(k)]
         if missing:
             found.append(f"{corpus['id']}: quality/corpora.json lacks {', '.join(missing)}")
+        used = sorted({u for u in listed_sources(corpus, root) if u in ("copied", "consulted")})
+        if used:
+            found.append(f"{corpus['id']}: registered as held out, but grammars/{corpus['lang']}/SOURCES.yaml "
+                         f"lists the same text as {' and '.join(used)}")
         try:
             read(corpus, root)
         except Refused as why:

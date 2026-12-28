@@ -22,7 +22,7 @@ const RELATION_LABEL = {
   built: 'built from this text',
   'built-revision': 'built from an earlier version of this text',
   consulted: 'consulted while building the grammar',
-  independent: 'held out: not used to build the grammar',
+  independent: 'not used to build the grammar',
   unknown: 'unknown: not in the grammar’s source list',
 };
 export const NOT_MEASURED = 'Not measured for this build';
@@ -94,12 +94,12 @@ const isRow = (row) =>
   isShare(row?.types) && isShare(row?.tokens) && ['capped', 'timedOut', 'skipped'].every((k) => isCount(row[k]));
 
 const isPass = (row) =>
-  isRow(row) && isShare({ covered: row.fixed?.types, total: row.types.total }) && isCount(row.fixed?.tokens);
+  isRow(row) && [row.fixed?.types, row.fixed?.tokens, row.unread?.types, row.unread?.tokens].every(isCount);
 const isHeldRow = (row) =>
   typeof row?.notMeasured === 'string' ||
   (isPass(row?.before) &&
     isPass(row?.after) &&
-    [row.stemsAdded, row.alreadyInGrammar, row.setAside, row.excluded?.types, row.excluded?.tokens].every(isCount) &&
+    [row.stemsAdded, row.alreadyInGrammar, row.droppedStems, row.staleFixes, row.setAside, row.excluded?.types, row.excluded?.tokens].every(isCount) &&
     (row.excluded.types === 0 || typeof row.judgedBy === 'string'));
 
 // Returns { data } when the file is a complete result for these inputs, else { reason }.
@@ -142,9 +142,9 @@ export function relationOf(corpus, sources, corpora) {
   if (entries.some((s) => s.use === 'copied')) return 'built';
   const original = corpora.find((c) => c.id === corpus.revisionOf);
   if (original && relationOf(original, sources, corpora) === 'built') return 'built-revision';
-  if (!entries.length) return 'unknown';
-  // Only the recorded `use` can say a text was held out; a source's free text is not evidence.
-  return entries.every((s) => s.use === 'held-out') ? 'independent' : 'consulted';
+  // A text is held out where it is registered (group `heldout`), and CI refuses one SOURCES.yaml lists.
+  if (!entries.length) return isHeldOut(corpus) ? 'independent' : 'unknown';
+  return 'consulted';
 }
 
 const isBuilt = (relation) => relation === 'built' || relation === 'built-revision';
@@ -173,7 +173,7 @@ function relationNote(rows, labels) {
   return rows.map((r) => `${r.short || r.title}: ${labels[r.relation]}`).join('; ');
 }
 
-const SHORT_LABEL = { consulted: 'consulted', independent: 'held out', unknown: 'relation unknown' };
+const SHORT_LABEL = { consulted: 'consulted', unknown: 'relation unknown' };
 
 function groupSummary(quality, group) {
   const rows = quality.rows.filter((r) => r.group === group);
@@ -196,8 +196,8 @@ function gradeMark(result, built, note) {
 
 const PAIR_LABEL = 'Parses / parses with added stems';
 const FIX_EXPLANATION =
-  'A spelling fix is the one change of accents, capital letters or look-alike letters that makes a word parse; ' +
-  'a word with more than one such change to choose from does not count.';
+  'A spelling fix is one change of capital letters or look-alike letters that makes a word parse, or one change of ' +
+  'accents that a reader has confirmed; a word with more than one change to choose from does not count.';
 const pairExplanation = (stems) =>
   `The first figure is the grammar as it is. The second also loads ${counted(stems, 'dictionary stem', 'dictionary stems')} ` +
   'chosen after seeing this text’s unparsed words, so it estimates what the rules could reach with a fuller ' +
@@ -208,17 +208,21 @@ const pairExplanation = (stems) =>
 const whole = ({ covered, total }) => `${Math.floor((covered * 100) / total)}%`;
 const pair = ({ before, after }, basis) => `${whole(before[basis])} / ${whole(after[basis])}`;
 const counted = (n, one, many) => `${n.toLocaleString('en')} ${n === 1 ? one : many}`;
-// The words a figure is of, and how many of those parsed needed a spelling fix.
+// The words a figure is of, and how many of the parsed ones needed a spelling fix.
 const under = ({ before, after }, basis) =>
-  `of ${before[basis].total.toLocaleString('en')} ${BASIS_LABEL[basis]}, of which ` +
-  `${before.fixed[basis].toLocaleString('en')} / ${after.fixed[basis].toLocaleString('en')} after a spelling fix`;
+  `of ${before[basis].total.toLocaleString('en')} ${BASIS_LABEL[basis]}; the parsed ones include ` +
+  `${before.fixed[basis].toLocaleString('en')} / ${after.fixed[basis].toLocaleString('en')} parsed only after a spelling fix`;
+const unreadNote = ({ before, after }) =>
+  `${before.unread.types.toLocaleString('en')} / ${after.unread.types.toLocaleString('en')} distinct words ` +
+  `(${before.unread.tokens.toLocaleString('en')} / ${after.unread.tokens.toLocaleString('en')} running) have an ` +
+  'accent fix nobody has confirmed, and count as not parsed.';
 
 function heldOutParts(text, data) {
   const { result } = text;
   const credit = `${extLink(text.licenceUrl, text.title)}, ${esc(`${text.attribution} ${text.licence}.`)}`;
   const relation = esc(`Relation to the grammar: ${RELATION_LABEL[text.relation]}.`);
   if (result.notMeasured) return { reason: esc(`${NOT_MEASURED}: ${result.notMeasured}.`), credit, relation };
-  const { excluded, stemsAdded, alreadyInGrammar, setAside, judgedBy } = result;
+  const { excluded, stemsAdded, alreadyInGrammar, droppedStems, staleFixes, setAside, judgedBy } = result;
   const judged = excluded.types
     ? `${counted(excluded.tokens, 'running word', 'running words')} (${excluded.types.toLocaleString('en')} distinct) ` +
       `left out as not valid words, judged by ${judgedBy}.`
@@ -231,7 +235,14 @@ function heldOutParts(text, data) {
     ...(alreadyInGrammar
       ? [`${counted(alreadyInGrammar, 'listed stem was', 'listed stems were')} already in the grammar and not counted.`]
       : []),
+    ...(droppedStems
+      ? [`${counted(droppedStems, 'listed stem', 'listed stems')} left out: the class is not in this grammar.`]
+      : []),
     judged,
+    unreadNote(result),
+    ...(staleFixes
+      ? [`${counted(staleFixes, 'confirmed fix no longer matches', 'confirmed fixes no longer match')} anything.`]
+      : []),
     ...(setAside ? [`Set aside: ${counted(setAside, 'numeral or symbol', 'numerals or symbols')}.`] : []),
   ];
   return {
@@ -253,7 +264,7 @@ const heldOutCard = (quality) =>
         : `${PAIR_LABEL}: <strong>${pair(text.result, GRADE_BASIS)}</strong> ${under(text.result, GRADE_BASIS)} ${p.mark}` +
           `<div>${pair(text.result, otherBasis)} ${under(text.result, otherBasis)}</div>`;
       const detail = p.reason ? [p.relation, p.credit] : [p.explanation, p.gradeNote, p.relation, p.facts, p.credit];
-      return `<div class="quality-heldout">Measuring text. ${figure}<div class="muted">${detail.join(' ')}</div></div>`;
+      return `<div class="quality-heldout">Measuring text (${esc(text.domain)}). ${figure}<div class="muted">${detail.join(' ')}</div></div>`;
     })
     .join('');
 
@@ -268,7 +279,7 @@ const heldOutPanel = (quality) =>
           `<div>${pair(text.result, otherBasis)} ${under(text.result, otherBasis)}</div>` +
           `<p>${p.explanation} ${p.gradeNote}</p><div class="muted">${p.facts}</div>`;
       return (
-        `<div class="quality-figure quality-heldout"><h3>Measuring text</h3><div>${PAIR_LABEL}</div>${body}` +
+        `<div class="quality-figure quality-heldout"><h3>Measuring text: ${esc(text.domain)}</h3><div>${PAIR_LABEL}</div>${body}` +
         `<div class="muted">${p.relation} ${p.credit}</div></div>`
       );
     })
