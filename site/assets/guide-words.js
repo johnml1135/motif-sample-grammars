@@ -296,8 +296,8 @@ export function createGuideWords({ tryWord, fetchData = () => fetch('data/words.
     if (e?.type === 'scroll' && (rect.bottom <= 0 || rect.top >= win.innerHeight)) close();
     else place(card.el, card.word);
   };
-  win.addEventListener('resize', follow);
-  win.addEventListener('scroll', follow, true);
+  win?.addEventListener('resize', follow);
+  win?.addEventListener('scroll', follow, true);
 
   return { load, close };
 }
