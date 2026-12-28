@@ -821,6 +821,7 @@ const spUndoBtn = document.getElementById('sp-undo-btn');
 let spEditor = null; // the rich text editor, once loaded; the plain text box stands in until then
 let spEditorLoading = null;
 let spByTouch = false;
+let spComposing = false; // an input method is composing in the plain text box
 let spAnnounceTimer = null;
 let spUndo = null; // { before, after } of the last replacement
 
@@ -853,28 +854,41 @@ function loadStyle(href) {
 function loadEditor() {
   if (!spEditorBox || !spTextarea) return null;
   spEditorLoading ||= Promise.all([import('./editor.js'), loadStyle(new URL('./editor.css', import.meta.url).href)])
-    .then(([{ createTextEditor }]) => {
-      const hadFocus = document.activeElement === spTextarea;
-      spEditorBox.hidden = false;
-      spEditor = createTextEditor(spEditorBox, spTextarea.value, {
-        label: 'Scratchpad text',
-        placeholder: spTextarea.placeholder,
-        onChange: scratchTextChanged,
-        onLookup: lookUpAtCaret,
-      });
-      spTextarea.hidden = true;
-      document.querySelector('label[for="sp-textarea"]')?.setAttribute('hidden', '');
-      if (spPreview) spPreview.hidden = true;
-      if (spNextBtn) spNextBtn.hidden = false;
-      wireEditor();
-      if (hadFocus) spEditor.focus();
-      paintSpelling();
+    .then(async ([{ createTextEditor }]) => {
+      // Taking the text box away in the middle of a composition would lose what is being composed.
+      while (spComposing) {
+        await new Promise((resolve) => spTextarea.addEventListener('compositionend', () => setTimeout(resolve), { once: true }));
+      }
+      replaceTextBox(createTextEditor);
     })
     .catch((error) => {
       spEditorBox.hidden = true;
       console.warn('The text editor did not load; the plain text box stays.', error);
     });
   return spEditorLoading;
+}
+
+// The visitor may be typing: the text, caret, selection, scroll and focus all move to the editor.
+function replaceTextBox(createTextEditor) {
+  const hadFocus = document.activeElement === spTextarea;
+  const { selectionStart, selectionEnd, scrollTop } = spTextarea;
+  spEditorBox.hidden = false;
+  spEditor = createTextEditor(spEditorBox, spTextarea.value, {
+    label: 'Scratchpad text',
+    placeholder: spTextarea.placeholder,
+    onChange: scratchTextChanged,
+    onLookup: lookUpAtCaret,
+  });
+  spTextarea.hidden = true;
+  document.querySelector('label[for="sp-textarea"]')?.setAttribute('hidden', '');
+  if (spPreview) spPreview.hidden = true;
+  if (spNextBtn) spNextBtn.hidden = false;
+  wireEditor();
+  spEditor.element.scrollTop = scrollTop;
+  if (hadFocus) spEditor.select(selectionStart, selectionEnd);
+  // A card opened from the preview has lost its word.
+  wordCards.reset();
+  paintSpelling();
 }
 
 // Results are read out once, after the visitor pauses; underlines say nothing to a screen reader.
@@ -1599,6 +1613,8 @@ function renderAnalysisPanel(idx) {
 }
 
 spTextarea?.addEventListener('input', () => scratchTextChanged(spTextarea.value));
+spTextarea?.addEventListener('compositionstart', () => { spComposing = true; });
+spTextarea?.addEventListener('compositionend', () => { spComposing = false; });
 for (const btn of document.querySelectorAll('.sp-mode-btn')) {
   btn.addEventListener('click', () => setScratchpadMode(btn.dataset.spMode));
 }

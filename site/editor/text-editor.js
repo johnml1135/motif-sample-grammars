@@ -174,6 +174,11 @@ export function createTextEditor(container, text, { onChange, onLookup, label = 
       const at = markdownStart() + offset;
       editor.revealRange(at, at, { focus: false });
     },
+    /** Select from `start` to `end` of the text and take the keyboard focus. */
+    select(start, end) {
+      const at = markdownStart();
+      editor.revealRange(at + start, at + end);
+    },
     focus: () => editor.focus(),
     rangeOf,
     offsetAtPoint,

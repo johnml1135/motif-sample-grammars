@@ -1,0 +1,166 @@
+// The Scratchpad's page script, run as served: with the bundled editor and a stand-in for the parser.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { bundleEditor } from '../lib/editor-bundle.mjs';
+import { makePage } from './dom.mjs';
+
+const assets = path.join(path.dirname(fileURLToPath(import.meta.url)), '../assets');
+const served = fs.mkdtempSync(path.join(os.tmpdir(), 'site-assets-'));
+for (const name of fs.readdirSync(assets)) {
+  if (name.endsWith('.js')) fs.copyFileSync(path.join(assets, name), path.join(served, name));
+}
+fs.writeFileSync(path.join(served, 'package.json'), '{"type":"module"}');
+await bundleEditor(served);
+test.after(() => fs.rmSync(served, { recursive: true, force: true }));
+
+const window = makePage('', { url: 'https://example.test/grammar/x/' });
+const { document } = window;
+
+class StubWorker {
+  posted = [];
+  addEventListener(type, listener) {
+    if (type === 'message') this.listener = listener;
+  }
+  postMessage(message) {
+    this.posted.push(message);
+  }
+  reply(data) {
+    return this.listener({ data });
+  }
+  last(type) {
+    return this.posted.filter((m) => m.type === type).at(-1);
+  }
+}
+let worker;
+globalThis.Worker = class extends StubWorker {
+  constructor() {
+    super();
+    worker = this;
+  }
+};
+
+const tick = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));
+async function until(condition, what) {
+  for (let i = 0; i < 300; i++) {
+    if (condition()) return;
+    await tick(10);
+  }
+  assert.fail(`timed out waiting for ${what}`);
+}
+
+const $ = (selector) => document.querySelector(selector);
+const textbox = () => $('#sp-textarea');
+const editorText = () => $('#sp-editor code')?.textContent;
+const underlined = () => [...document.querySelectorAll('.fwmd-ext-deco-underline')].map((el) => el.textContent);
+const press = (key, more) => $('.fwmd-pm').dispatchEvent(new window.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...more }));
+
+/** Answer the latest check: words that start with x are not recognised. */
+function answerCheck() {
+  const { reqId, text } = worker.last('scratchpad-check');
+  const words = [...text.matchAll(/\S+/g)].map((m) => ({ start: m.index, end: m.index + m[0].length, text: m[0] }));
+  return worker.reply({
+    type: 'scratchpad-check-result',
+    reqId,
+    words,
+    results: words.map((w) => ({ status: w.text.startsWith('x') ? 'misspelled' : 'accepted' })),
+    checked: words.length,
+    pending: 0,
+  });
+}
+
+let runs = 0;
+/** A fresh page on the Scratchpad tab, its editor held back until `release()`. */
+async function openScratchpad(text) {
+  document.head.innerHTML = '<link rel="stylesheet" href="style.css">';
+  document.body.innerHTML = `<div id="explorer-root" data-lang="x" data-has-pack="true" data-has-wasm="true" data-pack-bytes="1000">
+    <button class="tab-btn" data-tab="scratchpad"></button>
+    <div class="tab-panel" data-tab-panel="scratchpad">
+      <button id="sp-undo-btn" hidden></button><button id="sp-next-btn" hidden></button>
+      <label for="sp-textarea">Scratchpad text</label><textarea id="sp-textarea">${text}</textarea>
+      <div id="sp-editor" hidden></div><div id="sp-card-host"></div>
+      <p id="sp-announce" role="status"></p><div id="sp-statusbar"></div>
+      <div id="sp-spell-view"><div id="sp-preview"></div><div id="sp-popover" style="display:none"></div></div>
+    </div></div>`;
+  await import(`${pathToFileURL(path.join(served, 'app.js'))}?run=${++runs}`);
+  $('.tab-btn').click();
+  await worker.reply({ type: 'ready' });
+  return {
+    async release() {
+      await until(() => $('link[href$="editor.css"]'), 'the editor stylesheet');
+      $('link[href$="editor.css"]').onload();
+    },
+    async mounted() {
+      await until(() => textbox().hidden, 'the editor');
+    },
+  };
+}
+
+test('the editor takes over the text and the caret of someone already typing', async () => {
+  const page = await openScratchpad('one two');
+  textbox().value = 'one AB two';
+  textbox().focus();
+  textbox().setSelectionRange(6, 6);
+  await page.release();
+  await page.mounted();
+  assert.equal(editorText(), 'one AB two');
+  assert.equal(document.activeElement, $('.fwmd-pm'));
+  press('Enter', { shiftKey: true });
+  assert.equal(editorText(), 'one AB\n two');
+});
+
+test('a selection moves to the editor with the text', async () => {
+  const page = await openScratchpad('one two three');
+  textbox().focus();
+  textbox().setSelectionRange(4, 7, 'backward');
+  await page.release();
+  await page.mounted();
+  press('Enter', { ctrlKey: true });
+  assert.equal(editorText(), 'one \n three');
+});
+
+test('the text box stays while an input method is composing in it', async () => {
+  const page = await openScratchpad('one');
+  textbox().focus();
+  textbox().dispatchEvent(new window.Event('compositionstart'));
+  await page.release();
+  await tick(50);
+  assert.equal(textbox().hidden, false);
+  textbox().value = 'one two';
+  textbox().dispatchEvent(new window.Event('compositionend'));
+  await page.mounted();
+  assert.equal(editorText(), 'one two');
+});
+
+test('a suggestion replaces exactly the word it was made for', async () => {
+  const page = await openScratchpad('one xtwo three');
+  await page.release();
+  await page.mounted();
+  await answerCheck();
+  assert.deepEqual(underlined(), ['xtwo']);
+  await until(() => $('#sp-announce').textContent, 'the announcement');
+  assert.equal($('#sp-announce').textContent, '1 word not recognised.');
+
+  $('#sp-next-btn').click();
+  const { reqId } = worker.last('suggest');
+  await worker.reply({ type: 'suggest-result', reqId, maxEdits: 1, elapsedMs: 1, response: { results: [{ suggestions: [{ word: 'two' }] }] } });
+  [...document.querySelectorAll('.sp-sugg-list button')].find((b) => b.textContent.includes('two')).click();
+  assert.equal(editorText(), 'one two three');
+});
+
+test('an answer about text that has since changed is dropped', async () => {
+  const page = await openScratchpad('one xtwo');
+  await page.release();
+  await page.mounted();
+  const status = $('#sp-statusbar').textContent;
+  textbox().focus();
+  press('Enter', { shiftKey: true });
+  const text = editorText();
+  assert.notEqual(text, 'one xtwo');
+  await answerCheck(); // for 'one xtwo': the check of the new text is not sent yet
+  assert.deepEqual(underlined(), []);
+  assert.equal($('#sp-statusbar').textContent, status);
+});

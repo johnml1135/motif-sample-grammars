@@ -1,12 +1,13 @@
 // A page for the tests of the modules that need one.
 import { JSDOM } from 'jsdom';
 
-export function makePage(body = '') {
-  const { window } = new JSDOM(`<!DOCTYPE html><body>${body}</body>`, { pretendToBeVisual: true });
-  for (const name of ['window', 'document', 'navigator', 'Node', 'Element', 'HTMLElement', 'DOMParser', 'MutationObserver', 'getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame', 'DOMRect', 'Event', 'CustomEvent', 'KeyboardEvent', 'MouseEvent', 'DocumentFragment', 'Text', 'Range', 'ShadowRoot', 'SVGElement', 'HTMLAnchorElement', 'HTMLInputElement', 'HTMLTextAreaElement']) {
+export function makePage(body = '', options = {}) {
+  const { window } = new JSDOM(`<!DOCTYPE html><body>${body}</body>`, { pretendToBeVisual: true, ...options });
+  for (const name of ['window', 'document', 'navigator', 'Node', 'Element', 'HTMLElement', 'DOMParser', 'MutationObserver', 'getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame', 'DOMRect', 'location', 'history', 'Event', 'CustomEvent', 'KeyboardEvent', 'MouseEvent', 'DocumentFragment', 'Text', 'Range', 'ShadowRoot', 'SVGElement', 'HTMLAnchorElement', 'HTMLInputElement', 'HTMLTextAreaElement']) {
     Object.defineProperty(globalThis, name, { value: name === 'window' ? window : window[name], configurable: true, writable: true });
   }
-  // jsdom lays nothing out.
+  // jsdom lays nothing out, and scrolls nothing.
+  window.Element.prototype.scrollIntoView = () => {};
   const rect = () => new window.DOMRect(10, 10, 40, 16);
   window.DOMRect ||= class {
     constructor(x = 0, y = 0, width = 0, height = 0) {
