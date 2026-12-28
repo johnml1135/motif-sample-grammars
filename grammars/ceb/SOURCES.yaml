@@ -7,12 +7,12 @@ sources:
     url: https://www.gutenberg.org/ebooks/40074
     licence: LicenseRef-PublicDomain
     use: copied
-    copied: 18,420 lexical entries tagged WCED@1972 (plus 7 dual-tagged entries and earlier untagged WCED-derived entries), glosses, stem shapes, and cross-reference replacements drawn from Wolff (1972)
+    copied: 18,420 lexical entries tagged WCED@1972 (plus 7 dual-tagged entries); a further 1,644 entries traced to Wolff that carry no tag in the project file yet, 5 of them also from cebulb; glosses, stem shapes, and cross-reference replacements drawn from Wolff (1972)
   - name: Balaan nga Bibliya / Cebuano Unlocked Literal Bible (eBible cebulb, via BibleNLP/ebible rev 2bde52b4, sha256 67393ffd; copyright 2019 Door43 World Missions Community; no verse text is included in the project)
     url: https://ebible.org/cebulb/copyright.htm
     licence: CC-BY-SA-4.0
     use: copied
-    copied: 573 lexical entries tagged cebulb@2019 (plus 1 dual-tagged entry), proper-name lemmas, spelling variants, and corpus frequency used to choose lemma forms and rank grammar gaps (no sentences or Bible verse text in the project)
+    copied: 573 lexical entries tagged cebulb@2019 (plus 1 dual-tagged entry); a further 108 entries traced to cebulb that carry no tag in the project file yet (the definitions of 68 of them wrongly name the Open Cebuano Contemporary Bible); proper-name lemmas, spelling variants, and corpus frequency used to choose lemma forms and rank grammar gaps (no sentences or Bible verse text in the project)
   - name: Wiktionary (English edition) via kaikki.org Wiktextract Cebuano extract (2026-10-30 dump, sha256 d5dcd86b; dual-licensed under CC BY-SA 4.0 and GFDL, the CC BY-SA 4.0 option is elected; attribute Wiktionary contributors and cite Tatu Ylonen, LREC 2022)
     url: https://en.wiktionary.org/wiki/Wiktionary:Copyrights
     licence: CC-BY-SA-4.0
@@ -22,12 +22,12 @@ sources:
     url: https://ebible.org/cebocb/copyright.htm
     licence: CC-BY-SA-4.0
     use: copied
-    copied: pre-freeze corpus-derived spelling-variant evidence (e.g. proper-name variant Miguel, noted in LexEntry 01a19e1e-902b-3a76-a4b0-b35878fa5797); no sentences or Bible verse text in the project
-  - name: Lane-authored entries, glosses, rules and Grammar Guide (Motif ceb lane)
+    copied: 835 proper-name entries whose Cebuano spelling was taken from this translation before it was frozen, adapted into dictionary entries with English glosses (they carry no tag in the project file yet; an earlier version of this notice wrongly said that only spelling evidence was taken); also spelling-variant evidence (e.g. proper-name variant Miguel, noted in LexEntry 01a19e1e-902b-3a76-a4b0-b35878fa5797); no sentences or Bible verse text in the project
+  - name: Lane-authored entries, glosses, rules and Grammar Guide (Motif ceb lane), and a statement on 4,850 entries with NO RECORDED SOURCE
     url: https://github.com/johnml1135/pangloss-public-grammars
     licence: CC-BY-SA-4.0
     use: copied
-    copied: phonological rules (38), ad hoc prohibitions (4), exception features (59), affix templates (4), inflection class (1), affix processes (54), lane-authored lexical entries and glosses (including earlier seed entries without Bibliography tags), and 17 Grammar Guide records (62 sections); released by the lane under the outgoing licence
+    copied: phonological rules (38), ad hoc prohibitions (4), exception features (59), affix templates (4), inflection class (1), affix processes (54), 389 lane-authored lexical entries (affixes, clitics and bound stems, untagged), and 17 Grammar Guide records (62 sections); released by the lane under the outgoing licence. NOT COVERED BY THAT STATEMENT - 4,850 of the 26,839 entries carry no tag and have no recorded source, so we cannot say where they came from and claim no licence for them. They are 3,001 entries from the first import of 2025-11-21 (mostly spelling variants), 1,389 Bible names (the definitions of 332 name the Open Cebuano Contemporary Bible, which we could not confirm) and 460 others. Each will be re-sourced and tagged, or removed, before the next release
   - name: World English Bible (eBible engwebp, via BibleNLP/ebible rev 2bde52b4, sha256 a9cbd39e), used as aligned English parallel reference for verse-grounded glossing and blind accuracy audits (nothing copied into the project)
     url: https://ebible.org/engwebp/copyright.htm
     licence: LicenseRef-PublicDomain
