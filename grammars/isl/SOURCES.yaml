@@ -7,7 +7,7 @@ sources:
     url: https://kaikki.org/dictionary/Icelandic/
     licence: CC-BY-SA-4.0
     use: copied
-    copied: 2,852 lexical entries (lemma, part of speech, gloss, inflectional patterns), each tagged kaikki@2026-10-01 CC-BY-SA-4.0 in its Bibliography
+    copied: '3,799 lexical entries (lemma, part of speech, gloss, inflectional patterns), including 387 modern news and Wikipedia lemmas that an earlier notice wrongly listed as lane-authored. 3,798 are tagged kaikki@2026-10-01 CC-BY-SA-4.0 in their Bibliography; one, the noun taka, is not yet tagged and will be tagged in the next release. Some glosses are shortened, combined or reworded'
   - name: Kaikki French Wiktionary Icelandic extract (fr-islandais, 2026-12-01 dump; dual CC BY-SA 4.0 / GFDL, CC BY-SA 4.0 elected)
     url: https://kaikki.org/dictionary/Icelandic/
     licence: CC-BY-SA-4.0
@@ -17,14 +17,19 @@ sources:
     url: https://ebible.org/isl/copyright.htm
     licence: CC-BY-SA-4.0
     use: copied
-    copied: 279 lexical entries (Biblical proper-name forms and corpus-attested stems, tagged eBible-isl@2026-12-07 CC-BY-SA-4.0 in their Bibliography) and corpus word frequencies used to choose lemmas and test coverage (no full Scripture text copied)
-  - name: Lane-authored entries, rules, glosses, and Grammar Guide prose (Motif isl lane; includes 387 modern News + Wikipedia lemmas, 735 Stage-6 NT lemmas, and 217 Stage-6->7 unseal super-slice lemmas whose English definitions were verified against Kaikki CC BY-SA 4.0)
+    copied: '722 lexical entries, each tagged eBible-isl@2026-12-07 CC-BY-SA-4.0 in its Bibliography, and corpus word frequencies used to choose lemmas and test coverage (no full Scripture text copied). For 443 of the 722 the evidence is that the record of the import that added them names the aligned verses as an input; there is no record for each gloss'
+  - name: Lane-authored entries, rules and Grammar Guide prose (Motif isl lane), and a statement on 97 entries with no recorded source
     url: https://github.com/johnml1135/pangloss-public-grammars
     licence: CC-BY-SA-4.0
     use: copied
-    copied: 1,652 untagged lexical/affix entries (including 387 modern News/Wikipedia lemmas, 735 Stage-6 NT lemmas, and 218 Stage-6->7 unseal super-slice entries/affix), morphological templates, phonological/ad hoc rules, glosses, and 16 Grammar Guide sections; released by the lane under the outgoing licence
-  - name: OPUS Wikimedia (en-is, v20230407), parallel Wikipedia reference sentences used for modern general-vocabulary coverage and verification
-    url: https://opus.nlpl.eu/wikimedia/en&is/v20230407/wikimedia
+    copied: '176 lexical entries (affixes, compound linkers and listed variant forms, 11 of those variants added in this release), morphological templates, phonological and ad hoc rules, and 16 Grammar Guide sections; released by the lane under the outgoing licence. NOT COVERED BY THAT STATEMENT: 97 of the 4,797 entries came with earlier imports, carry no tag and have no recorded source yet. They will be sourced again in the next release. Earlier notices called 1,652 entries lane-authored; that was wrong, as most were taken from Kaikki or the eBible text'
+  - name: English Wiktionary Icelandic inflection (paradigm) tables, read through Kaikki (dual CC BY-SA 4.0 / GFDL, CC BY-SA 4.0 elected)
+    url: https://en.wiktionary.org/wiki/Wiktionary:Copyrights
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: inflection classes and stem shapes taken from the paradigm tables, and table forms used to test them
+  - name: OPUS Wikimedia (en-is, v20260327), parallel Wikipedia reference sentences used for modern general-vocabulary coverage and verification
+    url: https://object.pouta.csc.fi/OPUS-wikimedia/v20260327/moses/en-is.txt.zip
     licence: CC-BY-SA-4.0
     use: consulted
   - name: World English Bible (eBible engwebp), aligned parallel verses used for gloss and sense verification
