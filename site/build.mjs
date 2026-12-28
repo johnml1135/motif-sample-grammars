@@ -164,7 +164,7 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
     </div>
   </header>
 
-  <main class="container" id="explorer-root" data-lang="${esc(code)}" data-has-pack="${hasPack}" data-has-wasm="${hasWasm}">
+  <main class="container" id="explorer-root" data-lang="${esc(code)}" data-has-pack="${hasPack}" data-has-wasm="${hasWasm}" data-pack-bytes="${packBytes || 0}">
     <section class="grammar-banner">
       <div>
         <h1>${esc(name)} <span class="lang-code">${esc(code)}</span></h1>
