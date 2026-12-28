@@ -47,7 +47,7 @@ Many languages pack a whole phrase into one word. Turkish [<i lang="tr">evlerimi
 
 ## Start with your language
 
-1. Open or create your project in [FieldWorks](https://software.sil.org/fieldworks/download/) (Windows). It has everything you need to build a grammar by hand. PanGloss reads the rules of the HermitCrab parser, so choose it in Texts & Words: **Parser > Choose Parser > Phonological Rule-based Parser (HermitCrab.NET)**.
+1. Open or create your project in [FieldWorks](https://software.sil.org/fieldworks/download/) (Windows). It has everything you need to build a grammar by hand.
 2. To try building with AI, make a copy of the project, [install Motif](https://github.com/sillsdev/motif/blob/main/src/SIL.Motif.Help/Content/en/guide/install.md), and connect it to Claude or VS Code. Work only on the copy.
 3. Ask the assistant to work on one small part of the grammar, such as plurals.
 4. Read the test results. Close the copy in FieldWorks, [apply the changes you agree with](https://github.com/sillsdev/motif/blob/main/src/SIL.Motif.Help/Content/en/guide/apply-to-fieldworks.md) yourself on the command line (the assistant cannot do this step), then open it again to check them. Motif has no undo, so keep a backup.
