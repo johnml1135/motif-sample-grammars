@@ -682,7 +682,14 @@ async function renderRulesTab() {
   if (!container || rulesRendered) return;
   rulesRendered = true;
   container.innerHTML = `<p style="color:var(--text-muted)">Loading rules and morphology…</p>`;
-  const rules = await ensureRules();
+  let rules;
+  try {
+    rules = await ensureRules();
+  } catch {
+    rulesRendered = false;
+    container.innerHTML = `<p class="notice">The rules and morphology could not be loaded. Open the tab again to retry.</p>`;
+    return;
+  }
 
   const views = [
     ['templates', `Affix templates (${rules.templates.length})`],
@@ -808,7 +815,14 @@ async function renderLexiconTab() {
   if (!container || lexRendered) return;
   lexRendered = true;
   container.innerHTML = `<p style="color:var(--text-muted)">Loading lexicon…</p>`;
-  const lex = await ensureLexicon();
+  let lex;
+  try {
+    lex = await ensureLexicon();
+  } catch {
+    lexRendered = false;
+    container.innerHTML = `<p class="notice">The lexicon could not be loaded. Open the tab again to retry.</p>`;
+    return;
+  }
   const posValues = [...new Set(lex.rows.map((r) => r[3]).filter(Boolean))].sort();
 
   container.innerHTML =
