@@ -62,7 +62,7 @@ function fixture(t) {
     fs.writeFileSync(path.join(root, file), text);
   };
   const corpus = (id, group) => ({
-    id, group, lang: 'xx', title: `Text ${id}`, domain: 'News', attribution: 'Someone.', licence: 'CC-BY-SA-4.0',
+    id, group, lang: 'xx', title: `Text ${id}`, domain: 'news', attribution: 'Someone.', licence: 'CC-BY-SA-4.0',
     licenceUrl: 'https://example.org/l', sourceMatch: [`example.org/${id}/`],
   });
   write('quality/corpora.json', JSON.stringify({ corpora: [corpus('b', 'other'), corpus('a', 'nt')] }));
@@ -71,7 +71,7 @@ function fixture(t) {
   write('grammars/xx/project/xx.fwdata', 'grammar');
   write('grammars/xx/project/Store/xx.ldml', 'ldml');
   fs.mkdirSync(path.join(root, 'tools'));
-  for (const name of ['quality.py', 'measuring.py']) {
+  for (const name of ['quality.py', 'heldout.py']) {
     fs.copyFileSync(path.join(REPO_ROOT, 'tools', name), path.join(root, 'tools', name));
   }
   const edit = (change) => {
@@ -99,13 +99,20 @@ function fixture(t) {
     after: {
       ...row(8), tokens: share(819, 1000), fixed: { types: 3, tokens: 47 }, unread: { types: 6, tokens: 71 },
     },
+    states: {
+      parses: { types: 7, tokens: 729 },
+      needsStem: { types: 1, tokens: 90 },
+      grammarGap: { types: 1, tokens: 11 },
+      setAside: { types: 4, tokens: 56 },
+      notJudged: { types: 1, tokens: 170 },
+    },
+    judges: { agent: 12, person: 3 },
+    staleGaps: 2,
     stemsAdded: 23,
     alreadyInGrammar: 5,
-    setAside: 17,
+    numerals: 17,
     droppedStems: 2,
     staleFixes: 3,
-    excluded: { types: 4, tokens: 56 },
-    judgedBy: 'Ann Example',
   });
   const result = () => ({
     ...(listed().some((c) => c.group === 'heldout') ? { heldOut: [heldRow()] } : {}),
@@ -168,7 +175,7 @@ for (const [what, file] of [
   ['grammar', 'grammars/xx/project/xx.fwdata'],
   ['word list', 'quality/wordlists/a.tsv.gz'],
   ['script', 'tools/quality.py'],
-  ['file layout', 'tools/measuring.py'],
+  ['file layout', 'tools/heldout.py'],
   ['list of added stems', 'quality/added-stems/h.roots.json'],
   ['list of words judged not valid', 'quality/added-stems/h.judged.json'],
 ]) {
@@ -266,49 +273,76 @@ test('a language note comes from the data file and only on that language', (t) =
 
 const views = (quality) => [renderQualityPanel(quality), renderQualityCard(quality, 'xx/')];
 
-test('a measuring text shows both figures in order, graded on the first', (t) => {
+test('a held-out set shows both figures in order, graded on the first', (t) => {
   const f = fixture(t);
   f.addHeldOut();
   f.save(f.result());
   for (const html of views(f.load())) {
-    const held = html.slice(html.indexOf('quality-heldout'));
-    assert.match(held, /Measuring text/);
-    assert.doesNotMatch(held, /held[- ]out/i);
+    const held = html.slice(html.indexOf('quality-heldout')).split('Non-words accepted: 12.5%</strong>')[0];
+    assert.match(held, /Held-out set(: | \()news/);
+    assert.doesNotMatch(held, /measuring|test set|coverage/i);
     assert.match(held, /Parses \/ parses with added stems/);
     assert.match(held, /<strong>72% \/ 81%<\/strong>/);
     assert.match(held, /of 1,000 running words; the parsed ones include 31 \/ 47 parsed only after a spelling fix/);
-    assert.match(held, /70% \/ 80% of 10 distinct words; the parsed ones include 2 \/ 3 parsed only after/);
-    assert.match(held, /Measuring text(: | \()News/);
-    assert.match(held, /4 \/ 6 distinct words \(61 \/ 71 running\) have an accent fix nobody has confirmed/);
-    assert.match(held, /2 listed stems left out: the class is not in this grammar/);
-    assert.match(held, /3 confirmed fixes no longer match anything/);
+    assert.match(held, /70% \/ 80% of 10 different words; the parsed ones include 2 \/ 3 parsed only after/);
     assert.match(held, /class="grade grade-unusable">Unusable</);
     assert.match(held, /grade is for the first figure, spelling fixes included/);
-    assert.match(held, /23 stems added/);
-    assert.match(held, /5 listed stems were already in the grammar and not counted/);
-    assert.match(held, /56 running words \(4 distinct\) left out as not valid words, judged by Ann Example\./);
-    assert.match(held, /Set aside: 17 numerals or symbols/);
-    assert.match(held, /2000-01-02/);
+    assert.match(held, /23 added stems, chosen after seeing this set’s unparsed words/);
+    assert.match(held, /show only that a word parses, not that the reading is right/);
     assert.match(held, /Text h/);
-    assert.match(held, /chosen after seeing this text’s unparsed words/);
-    assert.match(held, /it is not the final test/);
-    assert.match(held, /coverage, not accuracy/);
-    assert.match(held, /A spelling fix is/);
   }
 });
 
-test('a measuring text states its real relation to the grammar', (t) => {
+test('the Quality tab counts the words of each state and names the kind of judge', (t) => {
+  const f = fixture(t);
+  f.addHeldOut();
+  f.save(f.result());
+  const [panel] = views(f.load());
+  const cells = [...panel.matchAll(/<tr><td>([^<]+)<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td><\/tr>/g)].map((m) => m.slice(1));
+  assert.deepEqual(cells.slice(0, 5), [
+    ['Parses', '729 (of which 31 after a spelling fix)', '7 (of which 2 after a spelling fix)'],
+    ['Needs a stem', '90', '1'],
+    ['Grammar gap', '11', '1'],
+    ['Set aside', '56', '4'],
+    ['Not judged yet', '170', '1'],
+  ]);
+  assert.match(panel, /Judgements: 12 by an agent, 3 by a named person\./);
+  assert.match(panel, /A word not judged yet counts as a failure/);
+  assert.match(panel, /A spelling fix is/);
+  assert.match(panel, /5 listed stems were already in the grammar and not counted/);
+  assert.match(panel, /2 listed stems left out: the class is not in this grammar/);
+  assert.match(panel, /4 \/ 6 different words \(61 \/ 71 running\) have an accent fix nobody has confirmed/);
+  assert.match(panel, /3 confirmed fixes no longer match anything/);
+  assert.match(panel, /2 grammar gaps no longer match a failing word/);
+  assert.match(panel, /Also set aside by rule: 17 numerals or symbols/);
+  assert.match(panel, /2000-01-02/);
+});
+
+test('one kind of judge is named alone', (t) => {
+  const f = fixture(t);
+  f.addHeldOut();
+  const result = f.result();
+  for (const [judges, said] of [
+    [{ agent: 4, person: 0 }, /Judgements: 4, all by an agent\./],
+    [{ agent: 0, person: 2 }, /Judgements: 2, all by a named person\./],
+    [{ agent: 0, person: 0 }, /Nothing in this set has been judged yet\./],
+  ]) {
+    f.save({ ...result, heldOut: [{ ...result.heldOut[0], judges }] });
+    assert.match(views(f.load())[0], said);
+  }
+});
+
+test('a held-out set states its real relation to the grammar', (t) => {
   const f = fixture(t);
   f.addHeldOut();
   f.save(f.result());
   for (const html of views(f.load([{ url: 'https://example.org/h/', use: 'consulted' }]))) {
     const held = html.slice(html.indexOf('quality-heldout'));
     assert.match(held, /Relation to the grammar: consulted while building the grammar\./);
-    assert.doesNotMatch(held, /held[- ]out/i);
   }
 });
 
-test('a measuring text that could not be measured says why and costs no other figure', (t) => {
+test('a held-out set that could not be measured says why and costs no other figure', (t) => {
   const f = fixture(t);
   f.save(f.result());
   const plain = views(f.load());
@@ -324,28 +358,27 @@ test('a measuring text that could not be measured says why and costs no other fi
   assert.match(card, /New Testament: <strong>90\.0%<\/strong>/);
 });
 
-test('a measuring text changes no other figure, and without one nothing is said of it', (t) => {
+test('a held-out set changes no other figure, and without one nothing is said of it', (t) => {
   const f = fixture(t);
   f.save(f.result());
   const plain = views(f.load());
-  for (const html of plain) assert.doesNotMatch(html, /measuring text|added stems|quality-heldout/i);
+  for (const html of plain) assert.doesNotMatch(html, /held-out set|added stems|quality-heldout/i);
   f.addHeldOut();
   f.save(f.result());
   const [panel, card] = views(f.load());
   const figures = (html) => html.split('<div class="quality-figure">').slice(1, 3).map((x) => x.split('</div></div>')[0]);
   assert.deepEqual(figures(panel), figures(plain[0]));
-  assert.ok(card.startsWith(plain[1].split('<div class="muted">Coverage')[0]));
-  assert.ok(card.endsWith('<div class="muted">Coverage' + plain[1].split('<div class="muted">Coverage')[1]));
-  assert.doesNotMatch(panel, /<td>.*Text h/);
+  assert.ok(card.startsWith(plain[1].replace(/<\/div>$/, '')));
+  assert.doesNotMatch(panel, /<td><a [^>]*>Text h/);
 });
 
-test('a result that lacks its measuring figures shows nothing', (t) => {
+test('a result that lacks its held-out figures shows nothing', (t) => {
   const f = fixture(t);
   f.addHeldOut();
   const { heldOut, ...rest } = f.result();
   f.save(rest);
   assertNotMeasured(f.load());
-  f.save({ ...rest, heldOut: [{ ...heldOut[0], judgedBy: null }] });
+  f.save({ ...rest, heldOut: [{ ...heldOut[0], states: null }] });
   assertNotMeasured(f.load());
 });
 
@@ -371,7 +404,7 @@ test('a failed measurement warns and never blocks the deploy', () => {
   assert.equal(warning.if, 'failure() || cancelled()');
 });
 
-test('the measuring job checks the binary and keeps only decided results', () => {
+test('the held-out job checks the binary and keeps only decided results', () => {
   const { jobs } = yaml.load(fs.readFileSync(path.join(REPO_ROOT, '.github/workflows/pages.yml'), 'utf8'));
   const steps = jobs.quality.steps;
   const script = steps.find((s) => s.name === 'Measure').run;

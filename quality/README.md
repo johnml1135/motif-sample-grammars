@@ -18,83 +18,101 @@ distinct words too. `notes` in `corpora.json` holds known limits of one language
 How a text stands to a grammar (built from it, consulted, held out, or not listed) is read from
 the grammar's `SOURCES.yaml`. Text the grammar was built from gets no grade.
 
-## Measuring texts and added stems
+## Held-out sets and added stems
 
-The layout of these files is provisional. Only `../tools/measuring.py` knows it (and the list of
-files that `../site/lib/quality.mjs` hashes). The files hold judgements only; every figure is
-computed. The complete example at the end of this section can be copied.
+**Whoever builds the grammar does not read these files** (the word list of a held-out set, its
+added stems and its judgements), and **the judge is not that lane**. The files are public in this
+repository; this rule is what keeps a set held out.
 
-A measuring text is a text set apart for one pair of figures, **parses / parses with added
-stems**: the share of words the grammar parses as it is, then with a list of stems missing from its
-dictionary loaded. Each text has a domain and is shown by itself; figures are never pooled or averaged. The stems are chosen after seeing the text's unparsed words, so the pair is a
-measure during development, not a final test, and it is coverage, not accuracy. The site states
-that the text was not used to build the grammar: registering it here says so, and the check fails if
-the grammar's `SOURCES.yaml` also lists it (by `sourceMatch`) as `copied` or `consulted`. A grammar
-with no measuring text shows neither figure.
+Only `../tools/heldout.py` knows the layout of these files (and the list of files that
+`../site/lib/quality.mjs` hashes). They hold judgements only; every figure, and every word's state,
+is computed on every run.
 
-Each measuring text has:
+A held-out set is a text of one domain that was not used to build the grammar. Its figures are
+**parses / parses with added stems**: the share of words the grammar parses as it is, then with its
+added stems loaded, by running words and by different words. **They show only that a word parses,
+not that the reading is right.** The added stems are chosen after seeing the set's unparsed words,
+so the second figure estimates what the rules could reach with a fuller dictionary. Each set is
+shown by itself; figures are never averaged or summed over domains. A grammar with no held-out set
+shows none of this. Which of the two counts leads is `HELD_OUT_LEAD` in `../site/lib/quality.mjs`.
 
-1. An entry in `corpora.json` with `"group": "heldout"` and a `"domain"` (any name until the
-   allowed list is chosen; then `DOMAINS` in `tools/measuring.py`). It is left out of every other figure.
+Registering a set says it was not used to build the grammar. The check fails if the grammar's
+`SOURCES.yaml` also lists the text (by `sourceMatch`) as `copied` or `consulted`.
+
+### Files of a set
+
+1. An entry in `corpora.json` with `"group": "heldout"` and one `"domain"` of `Scripture`, `news`,
+   `encyclopedia`, `conversation`, `fiction`, `official`. It is left out of every other figure.
 2. `wordlists/<id>.tsv.gz`, made with `python tools/wordlists.py --cache DIR <id>`.
-3. `added-stems/<id>.roots.json`: the stems, as a PanGloss LexiconDocument (`schemaVersion` 2,
+3. `added-stems/<id>.roots.json`: the added stems, as a PanGloss LexiconDocument (`schemaVersion` 2,
    the file `pangloss batch --lexicon` loads; see
-   [PanGloss's format](https://github.com/sillsdev/PanGloss/blob/v0.56.0/docs/formats/serve-protocol.md#op-lexicon-replace-the-sessions-added-stems)).
-4. `added-stems/<id>.judged.json`, optional: our judgements.
+   [PanGloss's format](https://github.com/sillsdev/PanGloss/blob/v0.56.1/docs/formats/serve-protocol.md#op-lexicon-replace-the-sessions-added-stems)).
+4. `added-stems/<id>.judged.json`: the judgements.
 
-These files are public. The measurement never prints a word of the text, and the site shows only
-counts, but anyone can read the committed files.
+### The state of each word
 
-### Words of a measuring text
+Every different word of a set is in exactly one state:
+
+| State | How it is known |
+|---|---|
+| parses (of which some only after a spelling fix) | computed: the grammar as it is |
+| needs a stem | computed: it parses only with the added stems |
+| grammar gap | it fails with the added stems, and `grammarGaps` lists it |
+| set aside | `setAside` lists it, with a reason; it is not a valid word and is in neither figure |
+| not judged yet | it fails with the added stems and nothing is stored; it counts as a failure |
+
+Names and loanwords are valid words. A word the engine skips or ignores is valid and fails unless a
+spelling fix applies.
+
+### Judgements
+
+`judged.json` holds these lists. **Every item has `judgedBy`**: `"agent"`, or a person's name. The
+page says which kind of judge was used, with counts.
+
+- `setAside`: `{"word", "reason", "judgedBy"}`.
+- `addedStems`: `{"id", "judgedBy"}`, one for every entry of the list of added stems.
+- `rightFixes`: an accent fix that is right, `{"word", "fix", "judgedBy"}`.
+- `grammarGaps`: a word that fails because of the grammar's rules, `{"word", "judgedBy"}`.
+
+It may also hold `sameWord`, lists of entry ids that are forms of one word; every other entry counts
+as one added stem. A word is written exactly as in the word list. A confirmed fix or a grammar gap
+that no longer matches is counted on the page.
+
+To read what needs judging, on your own machine:
+
+```sh
+python tools/quality.py to-judge <lang> --pangloss <binary>
+```
+
+It writes to `quality/local/`, which git ignores: `<id>.unread-fixes.tsv` (word, fix, kind,
+count), `<id>.not-judged.tsv` (word, count) and `<id>.dropped-stems.tsv` (entry id, stem, reason).
+It refuses to run when `CI` is set or git would not ignore the files, and it prints only counts.
+No failing word reaches a log, a result, a cache or a page. A fix you reject stays unlisted, so it
+stays unread.
+
+### Words of a held-out set
 
 The text is split at white space, en and em dashes, ellipses (`…` or two or more dots) and a
 slash between words. Punctuation, symbols and invisible marks at the outer edges are removed, and
 zero-width spaces, soft hyphens and direction marks anywhere. An apostrophe straight after the last
 letter stays with the word (`paris’`), unless the line has an open single quote, which it then
-closes. A hyphen, apostrophe or digit never splits: `1990'larda` and `sosyo-ekonomik` are one word each. A token with no letter (`1990`,
-`12:30`, `50%`) is set aside as a numeral or symbol and counted. Other word lists are made by the
-rule under "Words" below.
-
-**Every word is in the total of both figures unless `judged.json` lists it as not valid, with a
-reason.** A word the engine skips or ignores is valid and not parsed unless a spelling fix applies.
+closes. A hyphen, apostrophe or digit never splits: `1990'larda` and `sosyo-ekonomik` are one word
+each. A token with no letter (`1990`, `12:30`, `50%`) is set aside by rule as a numeral or symbol
+and counted. Other word lists are made by the rule under "Words" below.
 
 ### Spelling fixes
 
-In both figures of the pair, and nowhere else, a word that does not parse as it stands is put to
-PanGloss's `suggest` with no edits. It counts as parsed when the answer is finished and holds
+In the figures of a held-out set, and nowhere else, a word that does not parse as it stands is put
+to PanGloss's `suggest` with no edits. It counts as parsed when the answer is finished and holds
 exactly one fix, and that fix is
 
 - of capital letters or look-alike letters (`case`, `script`), or
-- of accents (`diacritic`) **and** listed in `rightFixes`, because a reader confirmed it.
+- of accents (`diacritic`) **and** listed in `rightFixes`.
 
-Several fixes, or an unfinished answer, do not count. The page shows how many words have an accent
-fix nobody has confirmed. Each pass, with and without the stems, is judged by itself. The grade
-follows the first figure, fixes included.
+Several fixes, or an unfinished answer, do not count. Each pass, with and without the added stems,
+is judged by itself. The grade follows the first figure, fixes included.
 
-To read the fixes, on your own machine:
-
-```sh
-python tools/quality.py fixes <lang> --pangloss <binary>
-```
-
-It writes `quality/local/<id>.unread-fixes.tsv` (word, fix, kind, count) and
-`quality/local/<id>.dropped-stems.tsv` (entry id, stem, reason). Git ignores the folder. The
-command refuses to run when `CI` is set or git would not ignore the files, and it prints only counts.
-A fix you reject stays unlisted, so it stays unread.
-
-### Judgements
-
-`judged.json` holds `judgedBy` (`"AI"` or a named person; required) and any of:
-
-- `notValid`: words that leave both totals, each `{"word", "reason"}`.
-- `rightFixes`: accent fixes that are right, each `{"word", "fix"}`. The page counts those that no
-  longer match anything.
-- `sameWord`: lists of entry ids that are forms of one word. Every other entry counts as one word
-  in "stems added".
-
-A word is written exactly as in the word list. Without the file, no accent fix counts.
-
-### Stems
+### Added stems
 
 - A stem is a real stem, never a whole inflected form. The grammar's rules must do the rest.
 - A compound or derived word whose parts are all in the grammar does not go in the list. It stays
@@ -104,23 +122,23 @@ A word is written exactly as in the word list. Without the file, no accent fix c
 - An added stem has one form. An irregular word can need two or three entries; join them in
   `sameWord`.
 - A name is a stem whose class has the grammar's part of speech for proper nouns, if it has one.
-- A stem the grammar already has is not counted as added: one that parses as written, in lower case
-  or capitalised, or that has a root entry of that form in any class. The site says how many there were.
+- A stem the grammar already has is not counted: one that parses as written, in lower case or
+  capitalised, or that has a root entry of that form in any class. The page says how many.
 - A class id changes only when the class itself changes. A stem whose class the grammar no longer
-  has is left out, both figures stay, and the site says how many there were.
+  has is left out, both figures stay, and the page says how many.
 
-A list PanGloss refuses, a bad judgement or a measurement longer than ten minutes costs only the pair:
-the page says why, with counts and codes and no words. `python -m pytest tests` checks the form of
-the committed files, without measuring.
+A list PanGloss refuses, a bad judgement or a measurement that takes too long costs only that set's
+figures: the page says why, with counts and codes and no words. `python -m pytest tests` checks the
+form of the committed files, without measuring.
 
 ### Complete example
 
 `corpora.json` entry:
 
 ```json
-{"id": "sample-xx", "lang": "xx", "group": "heldout", "domain": "news", "title": "Sample news", "format": "lines",
- "url": "https://example.org/news.txt", "pin": "what fixes the version", "sha256": "<of the file>",
- "licence": "CC-BY-SA-4.0", "licenceUrl": "https://example.org/licence",
+{"id": "sample-xx", "lang": "xx", "group": "heldout", "domain": "news", "title": "Sample news",
+ "format": "lines", "url": "https://example.org/news.txt", "pin": "what fixes the version",
+ "sha256": "<of the file>", "licence": "CC-BY-SA-4.0", "licenceUrl": "https://example.org/licence",
  "attribution": "Who wrote it.", "sourceMatch": ["example.org/news"]}
 ```
 
@@ -145,9 +163,10 @@ the committed files, without measuring.
 `added-stems/sample-xx.judged.json`:
 
 ```json
-{"judgedBy": "AI",
- "notValid": [{"word": "mtooto", "reason": "typing error for mtoto"}],
- "rightFixes": [{"word": "guzel", "fix": "güzel"}],
+{"setAside": [{"word": "mtooto", "reason": "typing error for mtoto", "judgedBy": "agent"}],
+ "addedStems": [{"id": "pgl_BwcHBwcHBwcHBwcHBwcHBw", "judgedBy": "agent"}],
+ "rightFixes": [{"word": "guzel", "fix": "güzel", "judgedBy": "Ann Example"}],
+ "grammarGaps": [{"word": "walipikiana", "judgedBy": "agent"}],
  "sameWord": []}
 ```
 

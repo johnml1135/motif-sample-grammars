@@ -75,21 +75,21 @@ _Avoid_: coverage
 Said of a word for which a **Grammar** gives no analysis. The word may still be correct.
 _Avoid_: misspelled, wrong
 
-**Held-out text**:
-A text kept away from the people who build a **Grammar**, so that its **Coverage** shows how the grammar does on text it was not built from. Once a builder reads it, it is no longer held out.
-_Avoid_: test set, blind text
-
-**Measuring text**:
-A **Held-out text** of one domain, measured as the grammar is and again with **Added stems**. The stems are chosen after its words were seen unparsed, so the second figure is not a final test.
-_Avoid_: corpus (for one domain's text)
+**Held-out set**:
+A text of one domain that was not used to build a **Grammar** and that whoever builds it does not read. It is measured as the grammar is and again with **Added stems**.
+_Avoid_: test set, measuring text, blind text
 
 **Added stem**:
-A dictionary stem that a **Grammar** lacks, listed for one **Measuring text** and loaded only to measure it a second time. It shows how much of the gap is missing dictionary entries. It is not part of the grammar.
+A dictionary stem that a **Grammar** lacks, listed for one **Held-out set** and loaded only to measure it a second time. It shows how much of the gap is missing dictionary entries. It is not part of the grammar.
 _Avoid_: guessed root, new entry
 
 **Spelling fix**:
-The one change of capital letters, look-alike letters or accents that turns a word into one a **Grammar** parses; a change of accents is one only once a reader confirms it. It counts only in the figures of a **Measuring text**.
+The one change of capital letters, look-alike letters or accents that turns a word into one a **Grammar** parses; a change of accents is one only once a judge confirms it. It counts only in the figures of a **Held-out set**.
 _Avoid_: correction, suggestion
+
+**Grammar gap**:
+A word of a **Held-out set** that a judge says fails because of the **Grammar**'s rules, not for want of a stem.
+_Avoid_: bug, miss
 
 **Non-word**:
 A string made for testing by altering a real word, and not found in our word lists. A few may still be real words that nobody has checked. The share of non-words a **Grammar** accepts is reported beside its **Coverage**, because accepting everything would also give high coverage.

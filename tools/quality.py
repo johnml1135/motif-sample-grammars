@@ -7,10 +7,10 @@
 
 Coverage is the share of words the grammar gives at least one analysis. It is not accuracy.
 Words are asked through `pangloss serve`'s `check` operation under the site's case policy,
-with the root guesser off. A measuring text (tools/measuring.py) is asked twice, with the grammar
+with the root guesser off. A held-out set (tools/heldout.py) is asked twice, with the grammar
 as it is and with its added stems loaded; there a word with a single spelling fix counts as parsed (a change
 of accents only once a reader has confirmed it). Only counts are written or printed for it, never
-its words; `fixes` writes the words to read to a git-ignored file, and never in CI. `key` prints the cache key of those inputs. `cacheable` fails when a
+its words; `to-judge` writes the words to judge to a git-ignored file, and never in CI. `key` prints the cache key of those inputs. `cacheable` fails when a
 result holds words whose search did not finish, which another run might decide.
 """
 import argparse
@@ -28,7 +28,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import measuring as M  # noqa: E402
+import heldout as M  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = 1
@@ -39,12 +39,13 @@ SEED = 20261228
 GROUPS = ("nt", "other")
 HELD_OUT = M.GROUP
 BATCH = 500
+STATES = ("parses", "needsStem", "grammarGap", "setAside", "notJudged")  # of a word of a held-out set
 FIX_KINDS = ("script", "case", "diacritic")  # a `suggest` answer that changes no letter
 FIX_TIMEOUT_MS = 10000
-# For all measuring texts of one grammar together: half the quality job's 20 minutes, so a slow
+# For all held-out sets of one grammar together: half the quality job's 20 minutes, so a slow
 # pair loses only itself.
 HELD_SECONDS = 600
-LOCAL_SECONDS = 3600  # `fixes`, on a reader's own machine
+LOCAL_SECONDS = 3600  # `to-judge`, on a reader's own machine
 
 
 def file_sha256(path):
@@ -80,7 +81,7 @@ def inputs_of(lang, version, root=ROOT):
         "wordlistsSha256": hashlib.sha256(lists.encode()).hexdigest(),
         "addedStemsSha256": hashlib.sha256(added.encode()).hexdigest(),
         "scriptSha256": hashlib.sha256(
-            "".join(file_sha256(root / "tools" / n) for n in ("quality.py", "measuring.py")).encode()).hexdigest(),
+            "".join(file_sha256(root / "tools" / n) for n in ("quality.py", "heldout.py")).encode()).hexdigest(),
     }
 
 
@@ -202,7 +203,7 @@ def ask(pangloss, fwdata, words, document=None, private=False, timeout=900):
 def outcome(result, held_out=False):
     """accepted, rejected, or the reason the search gave no answer.
 
-    For a held-out text, a word the engine passes over (ignored, or in the wrong or another script)
+    For a held-out set, a word the engine passes over (ignored, or in the wrong or another script)
     counts as skipped: it stays in the total and is not covered.
     """
     status = result["status"]
@@ -273,7 +274,7 @@ def has_entry(stem, rows):
 def left(deadline):
     seconds = deadline - time.monotonic()
     if seconds <= 0:
-        raise M.Refused("the time allowed for measuring texts ran out")
+        raise M.Refused("the time allowed for held-out sets ran out")
     return seconds
 
 
@@ -349,7 +350,7 @@ def suggest_fixes(pangloss, fwdata, words, jobs, document=None, deadline=None):
 
 
 def held_row(pangloss, fwdata, counts, jobs, right_fixes, deadline, document=None):
-    """The figures of one pass over a measuring text, and its single fixes by word.
+    """The figures of one pass over a held-out set, its single fixes by word, and the words that parse.
 
     A word counts as parsed as written, or after its single fix of case or script, or after its
     single fix of accents if `right_fixes` confirms that one.
@@ -370,57 +371,90 @@ def held_row(pangloss, fwdata, counts, jobs, right_fixes, deadline, document=Non
     row["ambiguous"] = answers.count("ambiguous")
     row["incomplete"] = answers.count("incomplete") + answers.count("deadline")
     row["fixTimedOut"] = answers.count("deadline")
-    return row, single
+    return row, single, {w for w in words if outcomes[w] == "accepted"} | set(fixed)
+
+
+def word_states(counts, set_aside, gaps, parses, parses_with_stems):
+    """Each different word of a set in its one state. Computed on every run; only judgements are stored."""
+    states = {}
+    for word in counts:
+        if word in set_aside:
+            state = "setAside"
+        elif word in parses:
+            state = "parses"
+        elif word in parses_with_stems:
+            state = "needsStem"
+        elif nfc(word) in gaps:
+            state = "grammarGap"
+        else:
+            state = "notJudged"
+        states[word] = state
+    return states
 
 
 def measure_held_out(pangloss, fwdata, corpus, jobs, root=ROOT, deadline=None, found=None):
-    """A measuring text's pair, or why it has none. Its failure costs no other figure.
+    """A held-out set's pair and word states, or why it has none. Its failure costs no other figure.
 
-    `found`, for `fixes` only, takes the unread fixes and the stems left out: these hold words.
+    `found`, for `to-judge` only, takes what a judge has to read: this holds words.
     """
     deadline = deadline or time.monotonic() + HELD_SECONDS
     try:
-        text = M.read(corpus, root)
-        counts, not_valid, right = text["words"], text["notValid"], text["rightFixes"]
-        valid = {w: n for w, n in counts.items() if w not in not_valid}
+        held = M.read(corpus, root)
+        counts, right = held["words"], held["rightFixes"]
+        valid = {w: n for w, n in counts.items() if nfc(w) not in held["setAside"]}
         if not valid:
-            raise M.Refused("the text has no valid word")
-        stems = load_added(pangloss, fwdata, text["document"], text["sameWord"], deadline)
-        before, first = held_row(pangloss, fwdata, valid, jobs, right, deadline)
-        after, second = held_row(pangloss, fwdata, valid, jobs, right, deadline, stems["document"])
+            raise M.Refused("the set has no valid word")
+        stems = load_added(pangloss, fwdata, held["document"], held["sameWord"], deadline)
+        before, first, parses = held_row(pangloss, fwdata, valid, jobs, right, deadline)
+        after, second, with_stems = held_row(pangloss, fwdata, valid, jobs, right, deadline, stems["document"])
     except M.Refused as why:
         return not_measured(corpus, str(why))
     except (Exception, SystemExit) as error:  # their text may quote the word being asked
         return not_measured(corpus, "the engine did not complete the measurement", type(error).__name__)
     offered = {(w, fix, kind) for single in (first, second) for w, (fix, kind) in single.items()}
+    states = word_states(counts, counts.keys() - valid.keys(), held["grammarGaps"], parses, with_stems)
+    totals = {state: {"types": 0, "tokens": 0} for state in STATES}
+    for word, state in states.items():
+        totals[state]["types"] += 1
+        totals[state]["tokens"] += counts[word]
     if found is not None:
         found["fixes"] = sorted((w, fix, kind, counts[w]) for w, fix, kind in offered
                                 if kind == "diacritic" and (nfc(w), fix) not in right)
         found["dropped"] = [(e["id"], e["stem"], "its class is not in this grammar") for e in stems["dropped"]]
+        found["notJudged"] = sorted(((w, counts[w]) for w, state in states.items() if state == "notJudged"),
+                                    key=lambda row: (-row[1], row[0]))
     return {
         "id": corpus["id"],
         "before": before,
         "after": after,
+        "states": totals,
+        "judges": held["judges"],
         "stemsAdded": stems["words"],
         "alreadyInGrammar": stems["had"],
         "droppedStems": len(stems["dropped"]),
         "staleFixes": len(right - {(nfc(w), fix) for w, fix, _ in offered}),
-        "excluded": {"types": len(not_valid), "tokens": sum(counts[w] for w in not_valid)},
-        "setAside": text["setAside"],
-        "judgedBy": text["judgedBy"],
+        "staleGaps": len(held["grammarGaps"] - {nfc(w) for w, state in states.items() if state == "grammarGap"}),
+        "numerals": held["numerals"],
     }
 
 
-def write_for_reader(lang, pangloss, out=None, root=ROOT, jobs=None):
-    """Write each measuring text's unread fixes and left-out stems to git-ignored files."""
+def not_measured(corpus, why, kind=None):
+    print(f"::warning title=Quality pair not measured::{corpus['id']}: {why}" + (f" ({kind})" if kind else ""))
+    return {"id": corpus["id"], "notMeasured": why}
+
+
+def write_to_judge(lang, pangloss, out=None, root=ROOT, jobs=None):
+    """Write what a judge of each held-out set has to read, to git-ignored files on their machine."""
     if os.environ.get("CI"):
-        raise SystemExit("`fixes` writes words of a measuring text, so it does not run in CI")
+        raise SystemExit("`to-judge` writes words of a held-out set, so it does not run in CI")
     out = (out or M.local_dir(root)).resolve()
     held = [c for c in corpora_of(lang, root) if c["group"] == HELD_OUT]
     if not held:
-        raise SystemExit(f"quality/corpora.json sets no text apart for {lang}")
-    files = {c["id"]: (out / f"{c['id']}.unread-fixes.tsv", out / f"{c['id']}.dropped-stems.tsv") for c in held}
-    for path in (p for pair in files.values() for p in pair):
+        raise SystemExit(f"quality/corpora.json registers no held-out set for {lang}")
+    kinds = (("fixes", "unread-fixes", "word\tfix\tkind\tcount"), ("dropped", "dropped-stems", "entry\tstem\treason"),
+             ("notJudged", "not-judged", "word\tcount"))
+    files = {c["id"]: {key: out / f"{c['id']}.{name}.tsv" for key, name, _ in kinds} for c in held}
+    for path in (p for paths in files.values() for p in paths.values()):
         if subprocess.run(["git", "-C", str(root), "check-ignore", "-q", str(path)],
                           capture_output=True).returncode != 0:
             raise SystemExit(f"{path} is not ignored by git, so no words are written there")
@@ -432,16 +466,11 @@ def write_for_reader(lang, pangloss, out=None, root=ROOT, jobs=None):
                                   time.monotonic() + LOCAL_SECONDS, found)
         if "notMeasured" in result:
             raise SystemExit(f"{corpus['id']}: {result['notMeasured']}")
-        for path, header, rows in zip(files[corpus["id"]], ("word\tfix\tkind\tcount", "entry\tstem\treason"),
-                                      (found["fixes"], found["dropped"])):
-            path.write_text("".join(f"{line}\n" for line in [header, *("\t".join(map(str, r)) for r in rows)]),
+        for key, _, header in kinds:
+            path = files[corpus["id"]][key]
+            path.write_text("".join(f"{line}\n" for line in [header, *("\t".join(map(str, r)) for r in found[key])]),
                             encoding="utf-8")
-            print(f"{corpus['id']}: {len(rows)} lines in {path}")
-
-
-def not_measured(corpus, why, kind=None):
-    print(f"::warning title=Quality pair not measured::{corpus['id']}: {why}" + (f" ({kind})" if kind else ""))
-    return {"id": corpus["id"], "notMeasured": why}
+            print(f"{corpus['id']}: {len(found[key])} lines in {path}")
 
 
 def measure(lang, pangloss, version, root=ROOT, jobs=None):
@@ -453,7 +482,7 @@ def measure(lang, pangloss, version, root=ROOT, jobs=None):
         raise SystemExit(f"quality/corpora.json lists no text for {lang}")
     inputs = inputs_of(lang, version, root)
     held = [c for c in corpora if c["group"] == HELD_OUT]
-    corpora = [c for c in corpora if c["group"] != HELD_OUT]  # nothing else sees a held-out text
+    corpora = [c for c in corpora if c["group"] != HELD_OUT]  # nothing else sees a held-out set
     lists = {c["id"]: read_list(list_path(c, root)) for c in corpora}
     listed = {w for counts in lists.values() for w in counts}
     made = non_words(listed)
@@ -492,11 +521,11 @@ def measure(lang, pangloss, version, root=ROOT, jobs=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("command", choices=("measure", "key", "cacheable", "fixes"))
+    parser.add_argument("command", choices=("measure", "key", "cacheable", "to-judge"))
     parser.add_argument("lang")
     parser.add_argument("--pangloss-version", help="(measure, key)")
-    parser.add_argument("--pangloss", type=Path, help="the pangloss binary (measure, fixes)")
-    parser.add_argument("--out", type=Path, help="the result JSON (measure, cacheable) or a git-ignored folder (fixes)")
+    parser.add_argument("--pangloss", type=Path, help="the pangloss binary (measure, to-judge)")
+    parser.add_argument("--out", type=Path, help="the result JSON (measure, cacheable) or a git-ignored folder (to-judge)")
     args = parser.parse_args()
     if args.command == "cacheable":
         if not args.out:
@@ -504,10 +533,10 @@ def main():
         if not cacheable(json.loads(args.out.read_text(encoding="utf-8"))):
             raise SystemExit("some words were not decided: the result is not kept")
         return
-    if args.command == "fixes":
+    if args.command == "to-judge":
         if not args.pangloss:
-            parser.error("fixes needs --pangloss")
-        write_for_reader(args.lang, args.pangloss.resolve(), args.out)
+            parser.error("to-judge needs --pangloss")
+        write_to_judge(args.lang, args.pangloss.resolve(), args.out)
         return
     if not args.pangloss_version:
         parser.error(f"{args.command} needs --pangloss-version")
@@ -531,9 +560,12 @@ def main():
                   f"{row['fixed']['tokens']} running, {row['fixed']['types']} distinct; "
                   f"{row['ambiguous']} ambiguous, {row['incomplete']} incomplete, "
                   f"{row['unread']['types']} unread accent fixes, {row['skipped']} skipped")
-        print(f"{text['id']}: {text['stemsAdded']} stems added, {text['alreadyInGrammar']} already in the "
+        states = ", ".join(f"{k} {v['types']} ({v['tokens']} running)" for k, v in text["states"].items())
+        print(f"{text['id']}: {states}")
+        print(f"{text['id']}: {text['stemsAdded']} added stems, {text['alreadyInGrammar']} already in the "
               f"grammar, {text['droppedStems']} left out for an unknown class, {text['staleFixes']} confirmed "
-              f"fixes matching nothing, {text['setAside']} set aside as numerals or symbols")
+              f"fixes and {text['staleGaps']} gaps matching nothing, {text['numerals']} numerals or symbols, "
+              f"judgements by agent {text['judges']['agent']}, by a person {text['judges']['person']}")
     print(f"non-words accepted: {result['nonWords']['accepted']}/{result['nonWords']['total']}")
 
 

@@ -22,7 +22,7 @@ def make_root(tmp_path):
     (tmp_path / "quality" / "wordlists" / "a.tsv.gz").write_bytes(gzip.compress(b"word\t1\n", mtime=0))
     (tmp_path / "tools").mkdir()
     (tmp_path / "tools" / "quality.py").write_text("script", encoding="utf-8")
-    (tmp_path / "tools" / "measuring.py").write_text("layout", encoding="utf-8")
+    (tmp_path / "tools" / "heldout.py").write_text("layout", encoding="utf-8")
     return tmp_path
 
 
@@ -38,7 +38,7 @@ def test_key_is_stable_and_ignores_the_v_of_the_version(tmp_path):
 
 @pytest.mark.parametrize("changed", [
     "grammars/xx/project/xx.fwdata", "grammars/xx/project/extra.ldml",
-    "quality/wordlists/a.tsv.gz", "tools/quality.py", "tools/measuring.py",
+    "quality/wordlists/a.tsv.gz", "tools/quality.py", "tools/heldout.py",
 ])
 def test_key_changes_with_each_input(tmp_path, changed):
     root = make_root(tmp_path)
@@ -236,9 +236,19 @@ def document(*entries, signatures=CLASSES):
 STEMS = document(entry(1, "mu", "thing"), entry(2, "wa", "thing"), entry(3, "lim", "farm", "sig_v"),
                  entry(4, "lima", "farm", "sig_v"))
 UNLOCKS = {"mu": ["held-one"], "lim": ["held-two"]}
-JUDGED = {"judgedBy": "AI", "notValid": [{"word": "held-typo", "reason": "a typing error"}],
-          "sameWord": [[eid(3), eid(4)]]}
+def judged(set_aside=("held-typo",), stems=(1, 2, 3, 4), fixes=(), gaps=(), same=((3, 4),), who="agent"):
+    return {"setAside": [{"word": w, "reason": "a typing error", "judgedBy": who} for w in set_aside],
+            "addedStems": [{"id": eid(n), "judgedBy": who} for n in stems],
+            "rightFixes": [{"word": w, "fix": f, "judgedBy": who} for w, f in fixes],
+            "grammarGaps": [{"word": w, "judgedBy": who} for w in gaps],
+            "sameWord": [[eid(n) for n in group] for group in same]}
+
+
+JUDGED = judged()
 HELD_WORDS = {"held-known": 4, "held-one": 3, "held-two": 2, "held-three": 1, "held-typo": 10, "shared": 1}
+
+
+HELD = re.compile(r"held-(one|two|three|four|known|typo|gone)")  # words of the sets these tests make
 
 
 def write_held_list(root, words, tokeniser=Q.M.TOKENISER, aside=0):
@@ -246,10 +256,13 @@ def write_held_list(root, words, tokeniser=Q.M.TOKENISER, aside=0):
     (root / "quality" / "wordlists" / "h.tsv.gz").write_bytes(gzip.compress(text.encode(), mtime=0))
 
 
-def make_held_root(tmp_path, stems=STEMS, judged=JUDGED, words=HELD_WORDS, registered=None, **listed):
+def make_held_root(tmp_path, stems=STEMS, judged="auto", words=HELD_WORDS, registered=None, **listed):
+    if judged == "auto":
+        numbers = [int(e["id"][4:-1]) for e in stems["entries"]] if isinstance(stems, dict) else []
+        judged = globals()["judged"](stems=numbers, same=((3, 4),) if {3, 4} <= set(numbers) else ())
     root = make_measured_root(tmp_path)
     corpora = json.loads((root / "quality" / "corpora.json").read_text())["corpora"]
-    corpora.append({"id": "h", "lang": "xx", "group": "heldout", "title": "T", "domain": "News",
+    corpora.append({"id": "h", "lang": "xx", "group": "heldout", "title": "T", "domain": "news",
                     "attribution": "A", "licence": "L", "licenceUrl": "u", "sourceMatch": ["x.org/h"],
                     **(registered or {})})
     (root / "quality" / "corpora.json").write_text(json.dumps({"corpora": corpora}), encoding="utf-8")
@@ -268,16 +281,30 @@ def measure_held(monkeypatch, root, **fake):
     return Q.measure("xx", "pangloss", "v1.0.0", root, jobs=2), fake
 
 
-def test_a_measuring_text_is_measured_before_and_after_its_stems(monkeypatch, tmp_path):
+def test_a_held_out_set_is_measured_before_and_after_its_stems(monkeypatch, tmp_path):
     result, _ = measure_held(monkeypatch, make_held_root(tmp_path, aside=6))
     [held] = result["heldOut"]
-    # The word judged not valid leaves both denominators, by running and by distinct words.
+    # The word set aside leaves both totals, by running and by different words.
     assert held["before"]["tokens"] == {"covered": 5, "total": 11}
     assert held["after"]["tokens"] == {"covered": 10, "total": 11}
     assert held["before"]["types"] == {"covered": 2, "total": 5}
     assert held["after"]["types"] == {"covered": 4, "total": 5}
-    assert held["excluded"] == {"types": 1, "tokens": 10}
-    assert (held["judgedBy"], held["setAside"]) == ("AI", 6)
+    assert held["numerals"] == 6
+    assert held["judges"] == {"agent": 5, "person": 0}
+
+
+def test_every_word_is_in_one_state(monkeypatch, tmp_path):
+    root = make_held_root(tmp_path, words={**HELD_WORDS, "held-four": 2},
+                          judged=judged(gaps=("held-three", "held-known", "held-absent"), who="Ann Example"))
+    held = measure_held(monkeypatch, root)[0]["heldOut"][0]
+    states = {name: (n["types"], n["tokens"]) for name, n in held["states"].items()}
+    # A gap judgement of a word that parses, or is not there, counts as stale and changes no state.
+    assert states == {"parses": (2, 5), "needsStem": (2, 5), "grammarGap": (1, 1), "setAside": (1, 10),
+                      "notJudged": (1, 2)}
+    assert sum(n for n, _ in states.values()) == 7
+    assert held["staleGaps"] == 2
+    assert held["judges"] == {"agent": 0, "person": 8}
+    assert held["before"]["tokens"]["total"] == 13  # a word not judged yet counts as a failure
 
 
 def test_each_entry_is_a_word_unless_the_judged_file_joins_them(monkeypatch, tmp_path):
@@ -303,7 +330,7 @@ def test_a_stem_with_a_root_entry_or_that_parses_is_not_counted(monkeypatch, tmp
 def test_a_stem_that_parses_in_some_casing_is_not_counted(monkeypatch, tmp_path, stem, parses):
     fake = FakePangloss(["held-known", parses])
     monkeypatch.setattr(Q.subprocess, "run", fake)
-    root = make_held_root(tmp_path, stems=document(entry(1, stem)), judged=None)
+    root = make_held_root(tmp_path, stems=document(entry(1, stem)))
     held = Q.measure("xx", "pangloss", "v1.0.0", root, jobs=2)["heldOut"][0]
     assert (held["stemsAdded"], held["alreadyInGrammar"]) == (0, 1)
 
@@ -318,18 +345,19 @@ def test_a_stem_of_an_unknown_class_is_left_out_and_the_pair_stays(monkeypatch, 
     [sent] = {json.dumps(d) for d in fake.documents}
     assert "held-gone" not in sent and "sig_x" not in sent
     said = capsys.readouterr()
-    assert "held-" not in json.dumps(result) + said.out + said.err
+    assert not HELD.search(json.dumps(result) + said.out + said.err)
 
 
 def fixes(monkeypatch, tmp_path, suggestions, judged=JUDGED, **fake):
+    given = judged
     words = {**HELD_WORDS, "guzel": 5}
-    result, used = measure_held(monkeypatch, make_held_root(tmp_path, words=words, judged=judged),
+    result, used = measure_held(monkeypatch, make_held_root(tmp_path, words=words, judged=given),
                                 suggestions=suggestions, **fake)
     return result, result["heldOut"][0]["before"], used
 
 
 GUZEL = [("g\u00fczel", "diacritic")]
-CONFIRMED = {**JUDGED, "rightFixes": [{"word": "guzel", "fix": "g\u00fczel"}]}
+CONFIRMED = judged(fixes=[("guzel", "g\u00fczel")])
 
 
 @pytest.mark.parametrize("kind", ["case", "script"])
@@ -344,17 +372,17 @@ def test_a_single_fix_of_case_or_script_counts_by_itself(monkeypatch, tmp_path, 
     assert "fixed" not in result["sources"][0]
 
 
-@pytest.mark.parametrize("judged", [None, JUDGED, {**JUDGED, "rightFixes": [{"word": "guzel", "fix": "other"}]}])
-def test_an_accent_fix_nobody_confirmed_does_not_count(monkeypatch, tmp_path, judged):
-    result, row, _ = fixes(monkeypatch, tmp_path, {"guzel": GUZEL}, judged=judged)
+@pytest.mark.parametrize("confirmed", [(), (("guzel", "other"),)])
+def test_an_accent_fix_nobody_confirmed_does_not_count(monkeypatch, tmp_path, confirmed):
+    result, row, _ = fixes(monkeypatch, tmp_path, {"guzel": GUZEL}, judged=judged(fixes=confirmed))
     assert row["fixed"] == {"types": 0, "tokens": 0}
     assert row["unread"] == {"types": 1, "tokens": 5}
-    assert result["heldOut"][0]["staleFixes"] == (1 if judged and "rightFixes" in judged else 0)
+    assert result["heldOut"][0]["staleFixes"] == len(confirmed)
 
 
 def test_a_confirmed_accent_fix_counts_and_an_unmatched_one_is_counted(monkeypatch, tmp_path):
-    judged = {**CONFIRMED, "rightFixes": [*CONFIRMED["rightFixes"], {"word": "held-absent", "fix": "x"}]}
-    result, row, _ = fixes(monkeypatch, tmp_path, {"guzel": GUZEL}, judged=judged)
+    both = judged(fixes=[("guzel", "g\u00fczel"), ("held-absent", "x")])
+    result, row, _ = fixes(monkeypatch, tmp_path, {"guzel": GUZEL}, judged=both)
     assert (row["fixed"]["tokens"], row["unread"]["tokens"]) == (5, 0)
     assert result["heldOut"][0]["staleFixes"] == 1
 
@@ -393,16 +421,17 @@ def reader(monkeypatch, tmp_path, ignored=True):
     monkeypatch.delenv("CI", raising=False)
     gone = {"id": "sig_x", "pos": {"id": "pos-n", "label": "n"}, "mpr": []}
     stems = document(entry(9, "held-gone", signature="sig_x"), signatures=[gone])
-    return make_held_root(tmp_path, stems=stems, judged=None, words={**HELD_WORDS, "guzel": 5})
+    return make_held_root(tmp_path, stems=stems, words={**HELD_WORDS, "guzel": 5})
 
 
 def test_fixes_writes_the_unread_fixes_and_left_out_stems_and_prints_counts(monkeypatch, capsys, tmp_path):
     root = reader(monkeypatch, tmp_path)
-    Q.write_for_reader("xx", "pangloss", root=root, jobs=2)
+    Q.write_to_judge("xx", "pangloss", root=root, jobs=2)
     written = root / "quality" / "local"
     assert (written / "h.unread-fixes.tsv").read_text(encoding="utf-8") == (
         "word\tfix\tkind\tcount\nguzel\tg\u00fczel\tdiacritic\t5\n")
     assert f"{eid(9)}\theld-gone\t" in (written / "h.dropped-stems.tsv").read_text(encoding="utf-8")
+    assert "held-one\t3\n" in (written / "h.not-judged.tsv").read_text(encoding="utf-8")
     said = capsys.readouterr()
     assert "guzel" not in said.out + said.err and "held-" not in said.out + said.err
 
@@ -413,7 +442,7 @@ def test_fixes_writes_nothing_in_ci_or_where_git_would_see_it(monkeypatch, tmp_p
     if ci:
         monkeypatch.setenv("CI", ci)
     with pytest.raises(SystemExit, match=why):
-        Q.write_for_reader("xx", "pangloss", root=root, jobs=2)
+        Q.write_to_judge("xx", "pangloss", root=root, jobs=2)
     assert not (root / "quality" / "local").exists()
 
 
@@ -431,16 +460,16 @@ def test_an_unexpected_error_is_named_by_its_type_only(monkeypatch, capsys, tmp_
     result, _ = measure_held(monkeypatch, make_held_root(tmp_path))
     said = capsys.readouterr()
     assert "(ValueError)" in said.out
-    assert "held-" not in json.dumps(result) + said.out + said.err
+    assert not HELD.search(json.dumps(result) + said.out + said.err)
 
 
-def test_the_time_for_measuring_texts_fits_in_the_quality_job(monkeypatch, tmp_path):
+def test_the_time_for_held_out_sets_fits_in_the_quality_job(monkeypatch, tmp_path):
     workflow = (Path(__file__).resolve().parent.parent / ".github/workflows/pages.yml").read_text(encoding="utf-8")
     [minutes] = re.findall(r"timeout-minutes: (\d+)", workflow)
     assert Q.HELD_SECONDS <= int(minutes) * 60 / 2
     monkeypatch.setattr(Q, "HELD_SECONDS", 0)
     result, _ = measure_held(monkeypatch, make_held_root(tmp_path))
-    assert result["heldOut"] == [{"id": "h", "notMeasured": "the time allowed for measuring texts ran out"}]
+    assert result["heldOut"] == [{"id": "h", "notMeasured": "the time allowed for held-out sets ran out"}]
     assert result["groups"]["nt"]["tokens"]["total"] == 6
 
 
@@ -453,14 +482,15 @@ def test_the_check_refuses_a_text_the_grammar_lists_as_a_source(tmp_path, use):
     assert f"SOURCES.yaml lists the same text as {use}" in problem
 
 
-def test_a_text_needs_a_domain_from_the_list(monkeypatch, tmp_path):
-    none = make_held_root(tmp_path / "none", registered={"domain": ""})
-    assert any("domain" in p for p in Q.M.problems(Q.corpora_of("xx", none), none))
-    result, _ = measure_held(monkeypatch, make_held_root(tmp_path / "other"))
-    assert "notMeasured" not in result["heldOut"][0]
-    monkeypatch.setattr(Q.M, "DOMAINS", ("Health",))
-    result, _ = measure_held(monkeypatch, make_held_root(tmp_path / "listed"))
-    assert "domain" in result["heldOut"][0]["notMeasured"]
+@pytest.mark.parametrize("domain", ["", "News", "health", "scripture"])
+def test_a_set_needs_one_domain_of_the_list(monkeypatch, tmp_path, domain):
+    root = make_held_root(tmp_path, registered={"domain": domain})
+    assert any("domain" in p for p in Q.M.problems(Q.corpora_of("xx", root), root))
+    assert "domain" in measure_held(monkeypatch, root)[0]["heldOut"][0]["notMeasured"]
+
+
+def test_the_domains_are_the_six_chosen():
+    assert Q.M.DOMAINS == ("Scripture", "news", "encyclopedia", "conversation", "fiction", "official")
 
 
 @pytest.mark.parametrize("word, status", [
@@ -479,7 +509,7 @@ def test_a_word_the_engine_passes_over_stays_in_the_total(monkeypatch, tmp_path,
         assert row["skipped"] == 1
 
 
-def test_added_stems_and_measuring_words_reach_no_other_figure(monkeypatch, tmp_path):
+def test_added_stems_and_held_out_words_reach_no_other_figure(monkeypatch, tmp_path):
     unlocks = {"mu": ["held-one", "first", "apart"]}
     suggestions = {"first": [("firs\u0163", "diacritic")]}
     with_held, fake = measure_held(monkeypatch, make_held_root(tmp_path / "with"), unlocks=unlocks,
@@ -501,19 +531,20 @@ BAD = {
     "missing": ({"stems": None}, {}, "the list of added stems is missing"),
     "not json": ({"stems": "held-one {"}, {}, "cannot be read as JSON"),
     "unmapped": ({"stems": document(entry(1, "held-one", signature="sig_x"))}, {}, "entry 1 of"),
-    "unsigned": ({"judged": {"notValid": JUDGED["notValid"]}}, {}, "judgedBy"),
-    "bad word": ({"judged": {"judgedBy": "AI", "notValid": [{"word": "held-absent", "reason": "x"}]}}, {},
-                 "notValid item 1"),
-    "bad fix": ({"judged": {"judgedBy": "AI", "rightFixes": [{"word": "held-one"}]}}, {}, "rightFixes item 1"),
-    "bad group": ({"judged": {"judgedBy": "AI", "sameWord": [[eid(1), "held-one"]]}}, {}, "sameWord item 1"),
-    "typo": ({"judged": {"judgedBy": "AI", "wrongFixes": []}}, {}, "a field it may not have"),
-    "old list": ({"tokeniser": "letters-and-marks-1"}, {}, "rule for measuring texts"),
+    "unsigned": ({"judged": {"setAside": [{"word": "held-typo", "reason": "x"}]}}, {}, "setAside item 1"),
+    "ai": ({"judged": judged(who="AI")}, {}, "judgedBy is"),
+    "bad word": ({"judged": judged(set_aside=("held-absent",))}, {}, "not in the list"),
+    "bad fix": ({"judged": {"rightFixes": [{"word": "held-one", "judgedBy": "agent"}]}}, {}, "rightFixes item 1"),
+    "stem not judged": ({"judged": judged(stems=(1, 2, 3))}, {}, "addedStems must say"),
+    "bad group": ({"judged": {**judged(), "sameWord": [[eid(1), "held-one"]]}}, {}, "sameWord item 1"),
+    "typo": ({"judged": {**judged(), "wrongFixes": []}}, {}, "a field it may not have"),
+    "old list": ({"tokeniser": "letters-and-marks-1"}, {}, "rule for held-out sets"),
     "crash": ({}, {"crash_on": "held-two"}, "the engine did not complete the measurement"),
 }
 
 
 @pytest.mark.parametrize("name", BAD)
-def test_a_bad_measuring_text_loses_only_its_pair_and_names_no_word(monkeypatch, capsys, tmp_path, name):
+def test_a_bad_held_out_set_loses_only_its_pair_and_names_no_word(monkeypatch, capsys, tmp_path, name):
     files, fake, why = BAD[name]
     result, _ = measure_held(monkeypatch, make_held_root(tmp_path, **files), **fake)
     [held] = result["heldOut"]
@@ -521,17 +552,17 @@ def test_a_bad_measuring_text_loses_only_its_pair_and_names_no_word(monkeypatch,
     assert result["groups"]["nt"]["tokens"]["total"] == 6 and len(result["sources"]) == 3
     assert not Q.cacheable(result)
     said = capsys.readouterr()
-    assert "held-" not in json.dumps(result) + said.out + said.err
+    assert not HELD.search(json.dumps(result) + said.out + said.err)
 
 
-def test_no_word_of_a_measuring_text_reaches_the_result_or_the_log(monkeypatch, capsys, tmp_path):
+def test_no_word_of_a_held_out_set_reaches_the_result_or_the_log(monkeypatch, capsys, tmp_path):
     result, _ = measure_held(monkeypatch, make_held_root(tmp_path))
     said = capsys.readouterr()
-    assert "held-" not in json.dumps(result) + said.out + said.err
+    assert not HELD.search(json.dumps(result) + said.out + said.err)
 
 
 @pytest.mark.parametrize("fault", ["crash", "error reply"])
-def test_a_failing_pass_over_a_measuring_text_quotes_no_word(monkeypatch, fault):
+def test_a_failing_pass_over_a_held_out_set_quotes_no_word(monkeypatch, fault):
     def run(args, input=None, **kwargs):
         if fault == "crash":
             return subprocess.CompletedProcess(args, 1, "", "panicked at held-one")
@@ -549,7 +580,7 @@ def test_a_failing_pass_over_a_measuring_text_quotes_no_word(monkeypatch, fault)
 @pytest.mark.parametrize("changed", [
     "quality/added-stems/h.roots.json", "quality/added-stems/h.judged.json", "quality/wordlists/h.tsv.gz",
 ])
-def test_key_changes_with_each_measuring_input(tmp_path, changed):
+def test_key_changes_with_each_held_out_input(tmp_path, changed):
     root = make_held_root(tmp_path)
     before = key(root)
     (root / changed).write_bytes(b"other")
@@ -557,14 +588,14 @@ def test_key_changes_with_each_measuring_input(tmp_path, changed):
 
 
 @pytest.mark.parametrize("which", ["before", "after"])
-def test_an_undecided_measuring_word_keeps_the_result_uncached(which):
+def test_an_undecided_held_out_word_keeps_the_result_uncached(which):
     row = {"capped": 0, "timedOut": 0, "fixTimedOut": 0}
     held = {"before": dict(row), "after": dict(row)}
     held[which]["timedOut"] = 1
     assert Q.cacheable({"sources": [], "heldOut": [held]}) is False
 
 
-def test_the_committed_measuring_files_are_well_formed():
+def test_the_committed_held_out_files_are_well_formed():
     root = Path(__file__).resolve().parent.parent
     corpora = [c for lang in (root / "grammars").iterdir() for c in Q.corpora_of(lang.name)]
     found = Q.M.problems(corpora, root)
@@ -573,7 +604,7 @@ def test_the_committed_measuring_files_are_well_formed():
 
 def test_the_format_check_finds_bad_files_without_the_engine(tmp_path):
     good = make_held_root(tmp_path / "good")
-    bad = make_held_root(tmp_path / "bad", stems=document(entry(1, "two words")), judged=None)
+    bad = make_held_root(tmp_path / "bad", stems=document(entry(1, "two words")))
     assert Q.M.problems(Q.corpora_of("xx", good), good) == []
     assert Q.M.problems(Q.corpora_of("xx", bad), bad) == ["h: entry 1 of the list of added stems is not well formed"]
 
@@ -594,7 +625,7 @@ def test_the_format_check_finds_bad_files_without_the_engine(tmp_path):
     ("bir\u2026iki \u00fc\u00e7..d\u00f6rt", ["bir", "iki", "\u00fc\u00e7", "d\u00f6rt"]),
     ("1990\u20131995'te", ["1995'te"]),
 ])
-def test_a_measuring_text_is_split_only_at_the_listed_marks(text, expected):
+def test_a_held_out_set_is_split_only_at_the_listed_marks(text, expected):
     assert [t for t, is_word in Q.M.tokens(text) if is_word] == expected
 
 

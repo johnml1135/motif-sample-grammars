@@ -1,8 +1,9 @@
-"""The files of a measuring text: where they are, what they may hold, and how its words are split.
+"""The files of a held-out set: where they are, what they may hold, and how its words are split.
 
 Everything that knows the layout of these files is here, so that a new layout changes only this
 module (and the list of files in site/lib/quality.mjs that are hashed). The files hold judgements
-only; every figure is computed. Messages name counts and item numbers, never a word.
+only; every figure and every word's state is computed. Messages name counts and item numbers,
+never a word.
 """
 import gzip
 import json
@@ -10,8 +11,12 @@ import re
 import unicodedata
 
 GROUP = "heldout"  # the group in quality/corpora.json: measured apart, with and without added stems
-TOKENISER = "whitespace-dash-slash-2"  # recorded in the header of a measuring text's word list
-DOMAINS = ()  # the domains a measuring text may have; empty until the list is chosen: any name
+TOKENISER = "whitespace-dash-slash-2"  # recorded in the header of a held-out set's word list
+DOMAINS = ("Scripture", "news", "encyclopedia", "conversation", "fiction", "official")  # one per set
+AGENT = "agent"  # `judgedBy` of a judgement no person made; any other value names a person
+# Each list of the judged file, and the fields of an item besides `judgedBy`.
+JUDGEMENTS = {"setAside": ("word", "reason"), "addedStems": ("id",), "rightFixes": ("word", "fix"),
+              "grammarGaps": ("word",)}
 APOSTROPHES = "'\u2019\u02bc"
 QUOTE_OPENERS = "'\u2018\u201a"
 # Invisible marks removed wherever they are. The two joiners spell words, so they go only at an edge.
@@ -23,7 +28,7 @@ CORPUS_FIELDS = ("title", "domain", "attribution", "licence", "licenceUrl", "sou
 
 
 class Refused(Exception):
-    """Why a measuring text cannot be measured as its files are written."""
+    """Why a held-out set cannot be measured as its files are written."""
 
 
 def stems_path(corpus, root):
@@ -32,7 +37,7 @@ def stems_path(corpus, root):
 
 
 def judged_path(corpus, root):
-    """Our judgements on the text. Optional."""
+    """Our judgements on the set."""
     return root / "quality" / "added-stems" / f"{corpus['id']}.judged.json"
 
 
@@ -58,7 +63,7 @@ def _is_edge(char):
 
 
 def tokens(text):
-    """Each token of one line of a measuring text as (token, is a word).
+    """Each token of one line of a held-out set as (token, is a word).
 
     Split at white space, en and em dashes, ellipses and a slash between words; punctuation,
     symbols and invisible marks are removed from the outer edges, and zero-width spaces, soft
@@ -146,37 +151,43 @@ def _check_document(document):
 
 
 def read(corpus, root):
-    """The word list, added stems and judgements of a measuring text, or Refused."""
-    domain = corpus.get("domain")
-    if not _text(domain) or (DOMAINS and domain not in DOMAINS):
-        raise Refused("quality/corpora.json gives the text no domain, or one that is not allowed")
+    """The word list, added stems and judgements of a held-out set, or Refused."""
+    if corpus.get("domain") not in DOMAINS:
+        raise Refused(f"quality/corpora.json must give the set one domain of: {', '.join(DOMAINS)}")
     try:
-        words, tokeniser, set_aside = read_list(list_path(corpus, root))
+        words, tokeniser, numerals = read_list(list_path(corpus, root))
     except (OSError, ValueError, EOFError):
         raise Refused("the word list is missing or cannot be read") from None
     if tokeniser != TOKENISER:
-        raise Refused("the word list was not made with the rule for measuring texts")
+        raise Refused("the word list was not made with the rule for held-out sets")
     if not stems_path(corpus, root).is_file():
         raise Refused("the list of added stems is missing")
     document = _json(stems_path(corpus, root), "the list of added stems")
     ids = _check_document(document)
     judged = _json(judged_path(corpus, root), "the judged file") if judged_path(corpus, root).is_file() else {}
-    lists = ("notValid", "rightFixes", "sameWord")
-    if set(judged) - {"judgedBy", *lists} or not all(isinstance(judged.get(k, []), list) for k in lists):
+    lists = (*JUDGEMENTS, "sameWord")
+    if set(judged) - set(lists) or not all(isinstance(judged.get(k, []), list) for k in lists):
         raise Refused("the judged file has a field it may not have")
-    if judged and not _text(judged.get("judgedBy")):
-        raise Refused('judgedBy in the judged file must say "AI" or name a person')
 
-    not_valid, right = set(), set()
-    for number, item in enumerate(judged.get("notValid", []), 1):
-        word = item.get("word") if isinstance(item, dict) else None
-        if not isinstance(word, str) or word not in words or word in not_valid or not _text(item.get("reason")):
-            raise Refused(f"notValid item {number} needs a reason and a word of the list, named once")
-        not_valid.add(word)
-    for number, item in enumerate(judged.get("rightFixes", []), 1):
-        if not (isinstance(item, dict) and set(item) == {"word", "fix"} and all(map(_text, item.values()))):
-            raise Refused(f"rightFixes item {number} needs a word and a fix")
-        right.add(tuple(unicodedata.normalize("NFC", item[k]) for k in ("word", "fix")))
+    judges = {"agent": 0, "person": 0}
+    said = {}
+    for name, fields in JUDGEMENTS.items():
+        said[name] = []
+        for number, item in enumerate(judged.get(name, []), 1):
+            if not (isinstance(item, dict) and set(item) == {*fields, "judgedBy"} and all(map(_text, item.values()))):
+                raise Refused(f"{name} item {number} needs {', '.join(fields)} and judgedBy")
+            who = item["judgedBy"].strip()
+            if who != AGENT and who.casefold() in (AGENT, "ai"):
+                raise Refused(f'{name} item {number}: judgedBy is "{AGENT}" or a person\'s name')
+            judges["agent" if who == AGENT else "person"] += 1
+            said[name].append(tuple(unicodedata.normalize("NFC", item[k]) for k in fields))
+
+    set_aside = [word for word, _ in said["setAside"]]
+    if len(set(set_aside)) != len(set_aside) or not set(set_aside) <= set(words):
+        raise Refused("a setAside item names a word that is not in the list, or one named already")
+    stems = [i for (i,) in said["addedStems"]]
+    if len(set(stems)) != len(stems) or set(stems) != ids:
+        raise Refused("addedStems must say once who judged each entry of the list of added stems, and no other")
     same, grouped = [], set()
     for number, group in enumerate(judged.get("sameWord", []), 1):
         if not (isinstance(group, list) and len(group) > 1 and all(isinstance(i, str) and i in ids for i in group)
@@ -185,8 +196,9 @@ def read(corpus, root):
         grouped |= set(group)
         same.append(set(group))
     return {
-        "words": words, "setAside": set_aside, "document": document, "notValid": not_valid,
-        "judgedBy": judged["judgedBy"].strip() if judged else None, "rightFixes": right, "sameWord": same,
+        "words": words, "numerals": numerals, "document": document, "judges": judges, "setAside": set(set_aside),
+        "rightFixes": set(said["rightFixes"]), "grammarGaps": {word for (word,) in said["grammarGaps"]},
+        "sameWord": same,
     }
 
 
@@ -206,7 +218,7 @@ def listed_sources(corpus, root):
 
 
 def problems(corpora, root):
-    """What is wrong with the committed files of the measuring texts, without running the engine."""
+    """What is wrong with the committed files of the held-out sets, without running the engine."""
     found = []
     for corpus in corpora:
         if corpus["group"] != GROUP:
