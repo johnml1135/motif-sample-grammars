@@ -206,3 +206,19 @@ test('built _site (when present) has relative paths, no .fwdata, and no local ho
     assert.ok(Array.isArray(meta.sentences) && meta.sentences.length >= 2, `${lang} missing sample sentences`);
   }
 });
+
+test('built home page (when present): every relative link resolves and each grammar has a card', () => {
+  const siteDir = process.env.SITE_TEST_DIR || path.join(REPO_ROOT, '_site');
+  if (!fs.existsSync(siteDir)) return;
+
+  const html = fs.readFileSync(path.join(siteDir, 'index.html'), 'utf8');
+  for (const [, href] of html.matchAll(/(?:href|src)="([^"]*)"/g)) {
+    if (/^(https?:|mailto:)/.test(href)) continue;
+    const [file, hash] = href.split('#');
+    if (!file && hash) assert.ok(html.includes(`id="${hash}"`), href);
+    const target = path.join(siteDir, file, file === '' || file.endsWith('/') ? 'index.html' : '');
+    assert.ok(fs.existsSync(target), `${href} does not resolve`);
+  }
+  const built = fs.readdirSync(siteDir).filter((d) => fs.existsSync(path.join(siteDir, d, 'data', 'meta.json')));
+  assert.equal(html.match(/<article class="grammar-card">/g).length, built.length);
+});

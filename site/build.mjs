@@ -10,11 +10,13 @@ import { renderReadmePanel } from './lib/readme.mjs';
 import { readIssues, renderIssuesPanel } from './lib/issues.mjs';
 import { loadPanGloss, renderPanGlossMain } from './lib/pangloss.mjs';
 import { loadQuality, renderQualityCard, renderQualityPanel } from './lib/quality.mjs';
+import { renderHome } from './lib/home.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const EXAMPLES_PATH = path.join(__dirname, 'examples.json');
 const ASSETS_DIR = path.join(__dirname, 'assets');
+const HOME_PATH = path.join(__dirname, 'content', 'home.md');
 
 const LICENCE_DISPLAY = {
   'CC-BY-4.0': 'CC BY 4.0',
@@ -312,14 +314,14 @@ ${
 `;
 }
 
-function renderIndexPage(grammars, hasWasm) {
+function renderIndexPage(grammars) {
   const cardsHtml = grammars
     .map((g) => {
       const licDisplay = LICENCE_DISPLAY[g.licence] || g.licence;
       return (
         `<article class="grammar-card">` +
         `<div class="grammar-card-head">` +
-        `<h2><a href="${esc(g.code)}/">${esc(g.name)}</a><span class="lang-code">${esc(g.code)}</span></h2>` +
+        `<h3><a href="${esc(g.code)}/">${esc(g.name)}</a><span class="lang-code">${esc(g.code)}</span></h3>` +
         `<span class="badge badge-licence">${esc(licDisplay)}</span>` +
         `</div>` +
         `<div class="stat-grid">` +
@@ -347,16 +349,14 @@ function renderIndexPage(grammars, hasWasm) {
     })
     .join('\n');
 
-  const totalEntries = grammars.reduce((a, g) => a + g.summary.entries, 0);
-  const totalRules = grammars.reduce((a, g) => a + g.summary.phonRules, 0);
-  const totalSections = grammars.reduce((a, g) => a + g.guideStats.totalRecords, 0);
+  const home = renderHome(fs.readFileSync(HOME_PATH, 'utf8'), { grammarCount: grammars.length, cardsHtml });
 
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PanGloss Public Grammars</title>
+  ${home.head}
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -375,22 +375,8 @@ function renderIndexPage(grammars, hasWasm) {
   </header>
 
   <main class="container">
-    <section class="hero">
-      <h1>PanGloss Public Grammars</h1>
-      <p>Open-licensed morphological grammars built with Motif and FieldWorks for the <a href="https://github.com/sillsdev/PanGloss" target="_blank" rel="noopener noreferrer">PanGloss</a> parser. Browse each Grammar Guide, inspect phonological rules and affix templates, search the lexicon, and test real words${hasWasm ? ' live in your browser via WebAssembly' : ''}.</p>
-      <p><a href="pangloss/">About PanGloss: downloads and performance</a></p>
-      <p class="muted">${DEMO_NOTE}</p>
-      <div class="banner-sub" style="margin-top:0.9rem">
-        <span class="badge">${grammars.length} languages</span>
-        <span class="badge">${totalEntries.toLocaleString()} lexical entries</span>
-        <span class="badge">${totalRules} phonological rules</span>
-        <span class="badge">${totalSections} guide sections</span>
-      </div>
-    </section>
-
-    <section class="grammar-grid" aria-label="Available grammars">
-      ${cardsHtml}
-    </section>
+    ${home.main}
+    <p class="muted">${DEMO_NOTE}</p>
   </main>
 
   <footer class="site-footer">
@@ -616,7 +602,7 @@ async function main() {
     });
   }
 
-  fs.writeFileSync(path.join(args.out, 'index.html'), renderIndexPage(builtGrammars, hasWasm), 'utf8');
+  fs.writeFileSync(path.join(args.out, 'index.html'), renderIndexPage(builtGrammars), 'utf8');
 
   const totalSizeMb = (getDirSizeBytes(args.out) / (1024 * 1024)).toFixed(2);
   console.log(
