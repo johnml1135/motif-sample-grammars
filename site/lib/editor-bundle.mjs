@@ -16,11 +16,13 @@ function packagesIn(metafile) {
   return [...found].sort();
 }
 
-function licenceOf(dir) {
+/** A package's licence and third-party notices. A package without a licence file stops the build. */
+export function licenceOf(dir) {
   const { name, version, license } = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));
-  const file = fs.readdirSync(dir).find((f) => /^(licen[cs]e|copying)/i.test(f));
-  const text = file ? fs.readFileSync(path.join(dir, file), 'utf8').trim() : `Licence: ${license}`;
-  return `${name} ${version} (${license})\n\n${text}\n`;
+  const files = fs.readdirSync(dir).filter((f) => /^(licen[cs]e|copying|notice|third[-_]party)/i.test(f)).sort();
+  if (!files.some((f) => /^(licen[cs]e|copying)/i.test(f))) throw new Error(`${name} ${version} ships no licence file`);
+  const texts = files.map((f) => fs.readFileSync(path.join(dir, f), 'utf8').trim());
+  return `${name} ${version} (${license})\n\n${texts.join('\n\n')}\n`;
 }
 
 /** Write editor.js, editor.css and editor.LICENSE.txt into `outDir`. */
