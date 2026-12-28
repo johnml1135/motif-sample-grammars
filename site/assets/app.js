@@ -1793,6 +1793,11 @@ const initialHash = (location.hash || '').replace(/^#/, '');
 const validTabs = new Set(tabButtons.map((b) => b.dataset.tab));
 if (showSection(initialHash)) {
   // A shared link to one section.
+} else if (initialHash.startsWith('obj-')) {
+  // A link from the Rules tab, opened on its own: that tab, with the object in the drawer.
+  activateTab('rules');
+  history.replaceState(null, '', `#${initialHash}`);
+  openObject(initialHash.slice('obj-'.length));
 } else if (validTabs.has(initialHash)) {
   activateTab(initialHash);
 } else if (HAS_PACK && HAS_WASM) {
