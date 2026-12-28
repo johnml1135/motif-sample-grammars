@@ -1330,3 +1330,23 @@ code, pre { font-family: var(--font-mono); }
 .closed-issues > summary { cursor: pointer; font-weight: 600; margin: 0.75rem 0; }
 .guide-content .closed-issues > .guide-section { margin-top: 1rem; }
 details.prose > summary { cursor: pointer; font-weight: 600; }
+
+/* Quality figures */
+.card-quality { margin: 0.75rem 0; font-size: 0.9rem; }
+.card-quality > a { font-weight: 600; }
+.quality-figures { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.quality-figure { flex: 1 1 16rem; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.75rem 1rem; }
+.quality-figure h3 { margin: 0 0 0.35rem; }
+.quality-main strong { font-size: 1.8rem; margin-right: 0.4rem; }
+.quality-built { display: inline-block; font-size: 0.85rem; color: var(--warn); background: var(--warn-soft); border-radius: var(--radius-sm); padding: 0.05rem 0.4rem; }
+.grade { display: inline-block; font-weight: 700; border-radius: var(--radius-sm); padding: 0.05rem 0.5rem; background: var(--badge-bg); }
+.grade-a, .grade-b { color: var(--ok); background: var(--ok-soft); }
+.grade-c, .grade-d { color: var(--warn); background: var(--warn-soft); }
+.grade-unusable { color: var(--danger); background: var(--danger-soft); }
+@media (max-width: 600px) {
+  .quality-table thead { display: none; }
+  .quality-table tr, .quality-table td { display: block; }
+  .quality-table td { border-bottom: 0; }
+  .quality-table tr { border-bottom: 1px solid var(--border); }
+  .quality-table td[data-label]::before { content: attr(data-label) ": "; color: var(--text-muted); }
+}
