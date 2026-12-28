@@ -58,16 +58,32 @@ const AFFIX_MORPH_TYPES = new Set([
   'circumfix',
   'simulfix',
   'suprafix',
+  'prefixing interfix',
+  'suffixing interfix',
+  'infixing interfix',
+]);
+
+// These are not affixes, but each still gets its own detail card.
+const OTHER_CARD_MORPH_TYPES = new Set([
   'proclitic',
   'enclitic',
   'bound stem',
   'bound root',
-  'prefixing interfix',
-  'suffixing interfix',
-  'infixing interfix',
   'discontiguous phrase',
   'phrase',
 ]);
+
+export function isAffixEntry(morphType, lexemeFormClass) {
+  return (
+    AFFIX_MORPH_TYPES.has((morphType || '').toLowerCase()) ||
+    lexemeFormClass === 'MoAffixAllomorph' ||
+    lexemeFormClass === 'MoAffixProcess'
+  );
+}
+
+export function hasOwnCard(morphType, lexemeFormClass) {
+  return isAffixEntry(morphType, lexemeFormClass) || OTHER_CARD_MORPH_TYPES.has((morphType || '').toLowerCase());
+}
 
 function decodeXml(str) {
   if (!str) return '';
@@ -718,7 +734,8 @@ export async function extractFwdata(filePath, options = {}) {
       pos,
       posAbbr,
       morphType: morphType || 'stem',
-      isAffix: AFFIX_MORPH_TYPES.has((morphType || '').toLowerCase()) || lexForm?.cls === 'MoAffixAllomorph' || lexForm?.cls === 'MoAffixProcess',
+      isAffix: isAffixEntry(morphType, lexForm?.cls),
+      ownCard: hasOwnCard(morphType, lexForm?.cls),
     };
   };
 
@@ -1140,10 +1157,10 @@ export async function extractFwdata(filePath, options = {}) {
     });
   };
 
-  // Add all affix entries + any Guide-referenced entries
+  // Add affixes, clitics, bound stems and phrases + any Guide-referenced entries
   for (const e of entries.values()) {
     const sum = formatEntrySummary(e.guid);
-    if ((sum && sum.isAffix) || referencedGuids.has(e.guid)) {
+    if ((sum && sum.ownCard) || referencedGuids.has(e.guid)) {
       addEntryCard(e.guid);
     }
   }
