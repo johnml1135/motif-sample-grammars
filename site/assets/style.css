@@ -1047,6 +1047,10 @@ code, pre { font-family: var(--font-mono); }
   margin-bottom: 0.5rem;
   font-size: 0.88rem;
 }
+.sp-sugg-note { font-size: 0.8rem; color: var(--text-muted); }
+
+.sp-sugg-further { font-style: italic; }
+
 .sp-sugg-list {
   display: flex;
   flex-wrap: wrap;

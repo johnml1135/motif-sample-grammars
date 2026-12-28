@@ -1,9 +1,12 @@
+import { replaceWord, suggestionsToAppend } from './suggest-core.js';
+
 const root = document.getElementById('explorer-root');
 if (!root) throw new Error('Missing #explorer-root');
 
 const LANG = root.dataset.lang;
 const HAS_PACK = root.dataset.hasPack === 'true';
 const HAS_WASM = root.dataset.hasWasm === 'true';
+const SUGGESTION_LIMIT = 8;
 
 const cache = {
   objects: null,
@@ -17,19 +20,23 @@ let worker = null;
 let workerReady = false;
 let workerLoading = false;
 let engineError = '';
+let engineNotice = ''; // shown in place of parser output once the engine has failed
 let parseSeq = 0;
 let currentTrace = null;
 let lexState = { query: '', pos: '', page: 0, pageSize: 100 };
 
 // Scratchpad state
 let spSeq = 0;
-let spSuggSeq = 0;
+let spSuggSeq = 0; // bumping it drops every suggestion answer still on its way
+let spSugg = null; // the search behind the open popover
 let spBatchSeq = 0;
 let spDebounce = null;
 let spMode = 'spell'; // 'spell' | 'interlinear'
 let spIlDisplay = 'both'; // 'glosses' | 'morphemes' | 'both'
 let spWords = [];
 let spResults = [];
+let spSentText = ''; // the text of the check in flight
+let spCheckedText = ''; // the text spWords and spResults describe
 let spSelectedIdx = -1; // selected word occurrence index
 let spPendingRun = false;
 const spParseCache = new Map(); // unique word -> parse response
@@ -288,7 +295,8 @@ function initWorker() {
     } else if (msg.type === 'init-error') {
       workerLoading = false;
       workerReady = false;
-      showEngineError(`Could not load WASM engine: ${msg.error}`);
+      if (msg.engineRejected) showGrammarRejected(msg.error);
+      else showEngineError(`Could not load WASM engine: ${msg.error}`);
     } else if (msg.type === 'parse-result') {
       if (msg.reqId !== parseSeq) return;
       if (parseBtn) parseBtn.disabled = false;
@@ -302,7 +310,7 @@ function initWorker() {
       await handleScratchpadCheckResult(msg);
     } else if (msg.type === 'suggest-result') {
       if (msg.reqId !== spSuggSeq) return;
-      renderSuggestPopoverResult(msg);
+      handleSuggestResult(msg);
     } else if (msg.type === 'parse-batch-result') {
       if (msg.reqId !== spBatchSeq) return;
       await handleScratchpadBatchResult(msg);
@@ -318,14 +326,31 @@ function initWorker() {
 let pendingWord = null;
 
 // The engine does not retry, so nothing may be left saying it is still loading.
-function showEngineError(message) {
+function showEngineError(message, notice = '') {
   engineError = message;
+  engineNotice = notice;
+  closeSuggestPopover();
   pendingWord = null;
   spPendingRun = false;
   setStatus('error', message);
   updateSpEngineStatus('error', message);
-  if (parseOutput) parseOutput.innerHTML = '';
-  if (spStatusBar) spStatusBar.textContent = 'Live checking is not available for this grammar. The other tabs still work.';
+  if (parseOutput) parseOutput.innerHTML = engineNotice;
+  if (spStatusBar) {
+    if (engineNotice) spStatusBar.innerHTML = engineNotice;
+    else spStatusBar.textContent = 'Live checking is not available for this grammar. The other tabs still work.';
+  }
+}
+
+function showGrammarRejected(raw) {
+  // The one cause with an open report; any other refusal gets no link.
+  const tracked = /exceeds limit of \d+ byte/.test(raw)
+    ? ' The problem is tracked in <a href="https://github.com/sillsdev/PanGloss/issues/1822" target="_blank" rel="noopener noreferrer">PanGloss issue #1822</a>.'
+    : '';
+  showEngineError(
+    'The live parser does not work for this grammar yet.',
+    `<div class="notice"><p>The live parser does not work for this grammar yet. The other tabs still work.${tracked}</p>` +
+      `<details><summary>Error from the engine</summary><pre class="trace-json">${esc(raw)}</pre></details></div>`,
+  );
 }
 
 function sendWordToTry(word) {
@@ -338,7 +363,7 @@ function runParse(rawWord) {
   const word = String(rawWord ?? wordInput?.value ?? '').trim();
   if (!word) return;
   if (engineError) {
-    parseOutput.innerHTML = `<div class="notice">The live parser is not available for this grammar. The other tabs still work.</div>`;
+    parseOutput.innerHTML = engineNotice || `<div class="notice">The live parser is not available for this grammar. The other tabs still work.</div>`;
     return;
   }
   if (!HAS_PACK || !HAS_WASM) {
@@ -774,10 +799,16 @@ function setScratchpadMode(mode) {
   }
   if (spSpellView) spSpellView.style.display = spMode === 'spell' ? 'block' : 'none';
   if (spIlView) spIlView.style.display = spMode === 'interlinear' ? 'block' : 'none';
-  if (spPopover) spPopover.style.display = 'none';
+  closeSuggestPopover();
   if (spIlPanel) spIlPanel.style.display = 'none';
   spSelectedIdx = -1;
   scheduleScratchpadRun(true);
+}
+
+function closeSuggestPopover() {
+  spSuggSeq++;
+  spSugg = null;
+  if (spPopover) spPopover.style.display = 'none';
 }
 
 function scheduleScratchpadRun(immediate = false) {
@@ -806,25 +837,29 @@ function runScratchpad() {
     return;
   }
   if (!text.trim()) {
+    spSeq++; // an answer still on its way belongs to text that is gone
     spWords = [];
     spResults = [];
+    spCheckedText = text;
     if (spStatusBar) spStatusBar.textContent = 'Type or pick a sample sentence above.';
     if (spPreview) spPreview.innerHTML = '';
     if (spIlSurface) spIlSurface.innerHTML = '';
-    if (spPopover) spPopover.style.display = 'none';
+    closeSuggestPopover();
     if (spIlPanel) spIlPanel.style.display = 'none';
     return;
   }
   const reqId = ++spSeq;
   if (spStatusBar) spStatusBar.textContent = spMode === 'spell' ? 'Checking spelling…' : 'Analyzing words…';
+  spSentText = text;
   worker.postMessage({ type: 'scratchpad-check', reqId, text });
 }
 
-function replaceOccurrenceInScratchpad(start, end, replacement) {
+function replaceOccurrenceInScratchpad(word, replacement) {
   if (!spTextarea) return;
-  const text = spTextarea.value;
-  spTextarea.value = text.slice(0, start) + replacement + text.slice(end);
-  if (spPopover) spPopover.style.display = 'none';
+  const replaced = replaceWord(spTextarea.value, spCheckedText, word, replacement);
+  // A refusal changes nothing; the check below brings the preview back in step.
+  if (replaced !== null) spTextarea.value = replaced;
+  closeSuggestPopover();
   spSelectedIdx = -1;
   scheduleScratchpadRun(true);
 }
@@ -900,9 +935,10 @@ function renderSpellCheckPreview(text) {
 function openSuggestPopover(idx) {
   const w = spWords[idx];
   const r = spResults[idx];
-  if (!w || !r || !spPopover) return;
+  // The preview lags the textarea until the next check answers; its offsets are no use until then.
+  if (!w || !r || !spPopover || spTextarea.value !== spCheckedText) return;
   spSelectedIdx = idx;
-  renderSpellCheckPreview(spTextarea.value);
+  renderSpellCheckPreview(spCheckedText);
 
   const fixWord = r.fix?.word;
   const headerHtml =
@@ -926,61 +962,102 @@ function openSuggestPopover(idx) {
   spPopover.innerHTML = `${headerHtml}${infoHtml}${quickFixHtml}<div id="sp-sugg-area" style="font-size:0.86rem;color:var(--text-muted)">Loading suggestions…</div>`;
   spPopover.style.display = 'block';
   document.getElementById('sp-pop-close')?.addEventListener('click', () => {
-    spPopover.style.display = 'none';
+    closeSuggestPopover();
     spSelectedIdx = -1;
-    renderSpellCheckPreview(spTextarea.value);
+    renderSpellCheckPreview(spCheckedText);
   });
   for (const btn of spPopover.querySelectorAll('[data-replace]')) {
-    btn.addEventListener('click', () => replaceOccurrenceInScratchpad(w.start, w.end, btn.dataset.replace));
+    btn.addEventListener('click', () => replaceOccurrenceInScratchpad(w, btn.dataset.replace));
   }
 
-  const reqId = ++spSuggSeq;
+  spSugg = { reqId: ++spSuggSeq, word: w, shown: new Set(), elapsedMs: 0 };
+  requestSuggestions(1);
+}
+
+// One edit is searched first. Two edits can take the whole time limit and cannot be cancelled,
+// so that search runs only when asked for.
+function requestSuggestions(maxEdits) {
   worker.postMessage({
     type: 'suggest',
-    reqId,
-    word: w.text,
-    maxSuggestions: 8,
-    maxEdits: 2,
+    reqId: spSugg.reqId,
+    word: spSugg.word.text,
+    maxSuggestions: SUGGESTION_LIMIT,
+    maxEdits,
     timeoutMs: 5000,
   });
 }
 
-function renderSuggestPopoverResult(msg) {
+function handleSuggestResult(msg) {
   const area = document.getElementById('sp-sugg-area');
-  if (!area || spSelectedIdx < 0) return;
-  const w = spWords[spSelectedIdx];
-  if (!w) return;
-  if (msg.error) {
-    area.innerHTML = `<span>Could not fetch suggestions: ${esc(msg.error)}</span>`;
+  if (!area || !spSugg) return;
+  const first = msg.maxEdits === 1;
+  const error = msg.error || (msg.response?.type === 'error' ? msg.response.message || 'unknown error' : '');
+  if (error) {
+    if (first) area.textContent = `Could not fetch suggestions: ${error}`;
+    else renderSuggestStatus(area, `The wider search failed: ${error}`);
     return;
   }
-  if (msg.response?.type === 'error') {
-    area.innerHTML = `<span>${esc(msg.response.message || 'Could not fetch suggestions.')}</span>`;
-    return;
+  const group = msg.response?.results?.[0];
+  if (first) {
+    area.innerHTML = '<div class="sp-sugg-note" role="status"></div><div class="sp-sugg-list"></div>';
   }
-  const suggs = msg.response?.results?.[0]?.suggestions || [];
-  const edits = msg.response?.maxEditsApplied ?? msg.response?.results?.[0]?.maxEditsApplied;
-  const timedOut = (msg.response?.results?.[0]?.stopReason ?? msg.response?.stopReason) === 'deadline';
-  if (suggs.length === 0) {
-    area.innerHTML = timedOut
-      ? `<span>No suggestions found before the time limit. The search did not finish.</span>`
-      : `<span>No suggestions found${edits ? ` (within ${edits} edit${edits === 1 ? '' : 's'})` : ''}.</span>`;
-    return;
+  const list = area.querySelector('.sp-sugg-list');
+  const { word } = spSugg;
+  // Only append: a chip already on screen must not move under the pointer.
+  for (const s of suggestionsToAppend(spSugg.shown, group?.suggestions || [], SUGGESTION_LIMIT)) {
+    spSugg.shown.add(s.word);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sp-sugg-chip';
+    btn.dataset.sugg = s.word;
+    btn.innerHTML = `${esc(s.word)}${s.edits ? `<span class="sp-sugg-meta">d=${s.edits}</span>` : ''}`;
+    btn.addEventListener('click', () => replaceOccurrenceInScratchpad(word, s.word));
+    list.append(btn);
   }
-  area.innerHTML =
-    `<div style="font-size:0.8rem;color:var(--text-muted)">Suggestions${Number.isFinite(msg.elapsedMs) ? ` (${msg.elapsedMs} ms)` : ''} — click to replace:${timedOut ? ' (the search reached its time limit, so the list may be incomplete)' : ''}</div>` +
-    `<div class="sp-sugg-list">` +
-    suggs
-      .map((s) => {
-        const sw = typeof s === 'string' ? s : s.word;
-        const ed = typeof s === 'object' && Number.isFinite(s.edits) ? s.edits : null;
-        return `<button type="button" class="sp-sugg-chip" data-sugg="${esc(sw)}">${esc(sw)}${ed ? `<span class="sp-sugg-meta">d=${ed}</span>` : ''}</button>`;
-      })
-      .join('') +
-    `</div>`;
-  for (const btn of area.querySelectorAll('[data-sugg]')) {
-    btn.addEventListener('click', () => replaceOccurrenceInScratchpad(w.start, w.end, btn.dataset.sugg));
+  spSugg.elapsedMs += msg.elapsedMs || 0;
+  spSugg.maxEdits = group?.maxEditsApplied ?? msg.response?.maxEditsApplied;
+  spSugg.timedOut = group?.stopReason === 'deadline';
+  const screen = msg.response?.screen;
+  // Without its screen the engine searches no further than one edit.
+  const canSearchFurther = !screen || screen === 'used' || screen === 'building' || group?.complete === false;
+  renderSuggestStatus(area);
+  if (first && group?.status !== 'accepted' && spSugg.shown.size < SUGGESTION_LIMIT && canSearchFurther) {
+    const further = document.createElement('button');
+    further.type = 'button';
+    further.className = 'btn btn-sm sp-look-further';
+    further.textContent = 'Look further';
+    const hint = document.createElement('span');
+    hint.className = 'sp-sugg-note';
+    hint.textContent = ' Searches two edits away; this can take a few seconds.';
+    const row = document.createElement('div');
+    row.append(further, hint);
+    area.append(row);
+    further.addEventListener('click', () => {
+      row.remove();
+      renderSuggestStatus(area, '', true);
+      requestSuggestions(2);
+    });
   }
+}
+
+function renderSuggestStatus(area, problem = '', searching = false) {
+  const { shown, elapsedMs, maxEdits, timedOut } = spSugg;
+  const note = area.querySelector('.sp-sugg-note');
+  const further = searching ? ' <span class="sp-sugg-further">Looking further…</span>' : '';
+  let text;
+  if (shown.size) {
+    text = `Suggestions (${elapsedMs} ms) — click to replace:`;
+    if (!searching && timedOut) text += ' (the search reached its time limit, so the list may be incomplete)';
+  } else if (searching) {
+    text = 'No suggestions yet.';
+  } else if (timedOut) {
+    text = 'No suggestions found before the time limit. The search did not finish.';
+  } else if (problem) {
+    text = 'No suggestions found.';
+  } else {
+    text = `No suggestions found${maxEdits ? ` (within ${maxEdits} edit${maxEdits === 1 ? '' : 's'})` : ''}.`;
+  }
+  note.innerHTML = `${esc(problem ? `${text} ${problem}` : text)}${further}`;
 }
 
 async function handleScratchpadCheckResult(msg) {
@@ -988,6 +1065,9 @@ async function handleScratchpadCheckResult(msg) {
     if (spStatusBar) spStatusBar.textContent = `Check failed: ${msg.error}`;
     return;
   }
+  // Typed since this check was sent: the debounced check that follows is the one to show.
+  if (spTextarea.value !== spSentText) return;
+  spCheckedText = spSentText;
   spWords = msg.words || [];
   spResults = msg.results || [];
 
@@ -1005,7 +1085,7 @@ async function handleScratchpadCheckResult(msg) {
   if (spStatusBar) spStatusBar.textContent = parts.join(' · ');
 
   if (spMode === 'spell') {
-    renderSpellCheckPreview(spTextarea.value);
+    renderSpellCheckPreview(spCheckedText);
     return;
   }
 
@@ -1016,10 +1096,10 @@ async function handleScratchpadCheckResult(msg) {
   ]);
   const missing = [...new Set(spWords.map((w) => w.text))].filter((w) => !spParseCache.has(w));
   if (missing.length === 0) {
-    renderInterlinearView(spTextarea.value);
+    renderInterlinearView(spCheckedText);
     return;
   }
-  renderInterlinearView(spTextarea.value); // immediate skeleton with cached words
+  renderInterlinearView(spCheckedText); // immediate skeleton with cached words
   const reqId = ++spBatchSeq;
   worker.postMessage({ type: 'parse-batch', reqId, words: missing });
 }
@@ -1033,7 +1113,7 @@ async function handleScratchpadBatchResult(msg) {
     spParseCache.set(w, res);
   }
   if (spMode === 'interlinear') {
-    renderInterlinearView(spTextarea.value);
+    renderInterlinearView(spCheckedText);
   }
 }
 
@@ -1110,7 +1190,7 @@ function renderInterlinearView(text) {
       const w = spWords[idx];
       const count = spParseCache.get(w?.text)?.analyses?.length || 1;
       spReadingChoice.set(idx, ((spReadingChoice.get(idx) || 0) + 1) % count);
-      renderInterlinearView(spTextarea.value);
+      renderInterlinearView(spCheckedText);
       if (spSelectedIdx === idx) renderAnalysisPanel(idx);
     });
   }
@@ -1127,7 +1207,7 @@ function renderInterlinearView(text) {
         return;
       }
       spSelectedIdx = idx;
-      renderInterlinearView(spTextarea.value);
+      renderInterlinearView(spCheckedText);
       renderAnalysisPanel(idx);
     };
     card.addEventListener('click', open);
@@ -1205,7 +1285,7 @@ function renderAnalysisPanel(idx) {
   document.getElementById('il-panel-close')?.addEventListener('click', () => {
     spIlPanel.style.display = 'none';
     spSelectedIdx = -1;
-    renderInterlinearView(spTextarea.value);
+    renderInterlinearView(spCheckedText);
   });
   for (const btn of spIlPanel.querySelectorAll('.flex-cell-btn[data-guid]')) {
     btn.addEventListener('click', () => openObject(btn.dataset.guid));
@@ -1213,7 +1293,7 @@ function renderAnalysisPanel(idx) {
 }
 
 spTextarea?.addEventListener('input', () => {
-  if (spPopover) spPopover.style.display = 'none';
+  closeSuggestPopover();
   if (spIlPanel) spIlPanel.style.display = 'none';
   spSelectedIdx = -1;
   scheduleScratchpadRun(false);
@@ -1227,7 +1307,7 @@ for (const btn of document.querySelectorAll('.il-display-btn')) {
     for (const b of document.querySelectorAll('.il-display-btn')) {
       b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
     }
-    if (spMode === 'interlinear') renderInterlinearView(spTextarea?.value || '');
+    if (spMode === 'interlinear') renderInterlinearView(spCheckedText);
   });
 }
 for (const btn of document.querySelectorAll('.sp-sample-btn')) {
@@ -1236,7 +1316,7 @@ for (const btn of document.querySelectorAll('.sp-sample-btn')) {
     spTextarea.value = btn.dataset.text || '';
     spSelectedIdx = -1;
     spReadingChoice.clear();
-    if (spPopover) spPopover.style.display = 'none';
+    closeSuggestPopover();
     if (spIlPanel) spIlPanel.style.display = 'none';
     scheduleScratchpadRun(true);
   });
@@ -1246,6 +1326,7 @@ document.getElementById('sp-clear-btn')?.addEventListener('click', () => {
   spTextarea.value = '';
   spSelectedIdx = -1;
   spReadingChoice.clear();
+  closeSuggestPopover();
   scheduleScratchpadRun(true);
 });
 
