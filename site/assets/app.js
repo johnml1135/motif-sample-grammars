@@ -1,3 +1,4 @@
+import { sizeToConfirm } from './pack-size.js';
 import { replaceWord, suggestionsToAppend } from './suggest-core.js';
 
 const root = document.getElementById('explorer-root');
@@ -19,6 +20,7 @@ const cache = {
 let worker = null;
 let workerReady = false;
 let workerLoading = false;
+let packSizeToConfirm = sizeToConfirm(Number(root.dataset.packBytes)); // '' once agreed, or when small
 let engineError = '';
 let engineNotice = ''; // shown in place of parser output once the engine has failed
 let parseSeq = 0;
@@ -270,8 +272,37 @@ function setStatus(kind, message) {
   engineStatus.innerHTML = `<span class="status-dot"></span><span>${esc(message)}</span>`;
 }
 
+// Shown instead of loading, until the visitor agrees to a large download.
+function askBeforeLoading() {
+  const message = `The live parser for this grammar is not loaded yet (${packSizeToConfirm}).`;
+  setStatus('', message);
+  updateSpEngineStatus('', message);
+  const notice =
+    `<div class="notice"><p>This is a large grammar. Its live parser is a ${packSizeToConfirm} download and needs several hundred megabytes of memory, ` +
+    `so it may not run on a phone. The other tabs work without it.</p>` +
+    `<button type="button" class="btn btn-primary" data-load-engine>Load the parser (${packSizeToConfirm})</button></div>`;
+  for (const place of [parseOutput, spStatusBar]) {
+    if (!place) continue;
+    place.innerHTML = notice;
+    place.querySelector('[data-load-engine]').addEventListener('click', () => {
+      const waiting = 'Loading the parser. This can take a while…';
+      packSizeToConfirm = '';
+      if (parseOutput) parseOutput.innerHTML = `<div class="parse-meta">${waiting}</div>`;
+      if (spStatusBar) spStatusBar.textContent = waiting;
+      updateSpEngineStatus('', waiting);
+      initWorker();
+      // The button is gone; keep the keyboard where the visitor was working.
+      (place === parseOutput ? wordInput : spTextarea)?.focus({ preventScroll: true });
+    });
+  }
+}
+
 function initWorker() {
   if (worker || !HAS_PACK || !HAS_WASM) return;
+  if (packSizeToConfirm) {
+    askBeforeLoading();
+    return;
+  }
   workerLoading = true;
   setStatus('', 'Initializing PanGloss WASM worker…');
   const workerUrl = new URL('../assets/pangloss-worker.js', location.href).href;
@@ -295,6 +326,8 @@ function initWorker() {
         const w = pendingWord;
         pendingWord = null;
         runParse(w);
+      } else if (parseOutput?.querySelector('.parse-meta')) {
+        parseOutput.innerHTML = '';
       }
       if (spPendingRun) {
         spPendingRun = false;
@@ -350,13 +383,9 @@ function showEngineError(message, notice = '') {
 }
 
 function showGrammarRejected(raw) {
-  // The one cause with an open report; any other refusal gets no link.
-  const tracked = /exceeds limit of \d+ byte/.test(raw)
-    ? ' The problem is tracked in <a href="https://github.com/sillsdev/PanGloss/issues/1822" target="_blank" rel="noopener noreferrer">PanGloss issue #1822</a>.'
-    : '';
   showEngineError(
     'The live parser does not work for this grammar yet.',
-    `<div class="notice"><p>The live parser does not work for this grammar yet. The other tabs still work.${tracked}</p>` +
+    `<div class="notice"><p>The live parser does not work for this grammar yet. The other tabs still work.</p>` +
       `<details><summary>Error from the engine</summary><pre class="trace-json">${esc(raw)}</pre></details></div>`,
   );
 }
@@ -383,6 +412,7 @@ function runParse(rawWord) {
   if (!workerReady) {
     pendingWord = word;
     if (!workerLoading) initWorker();
+    if (packSizeToConfirm) return;
     parseOutput.innerHTML = `<div class="parse-meta">Waiting for grammar pack to finish loading…</div>`;
     return;
   }
@@ -807,6 +837,7 @@ function runScratchpad() {
   if (!workerReady) {
     spPendingRun = true;
     if (!workerLoading) initWorker();
+    if (packSizeToConfirm) return;
     if (spStatusBar) spStatusBar.textContent = 'Waiting for grammar pack to finish loading…';
     return;
   }
