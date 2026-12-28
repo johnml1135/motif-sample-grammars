@@ -35,7 +35,8 @@ sources:
   - name: World English Bible (eBible engwebp), aligned parallel verses used to write some English glosses and to check glosses and senses
     url: https://ebible.org/engwebp/copyright.htm
     licence: LicenseRef-PublicDomain
-    use: consulted
+    use: copied
+    copied: 'short English glosses of some entries, mainly among the 722 eBible Icelandic entries, written from the aligned verses. Which glosses were written this way is not recorded entry by entry, and they carry no tag for this source. No full Scripture text copied'
   - name: OPUS Tatoeba (en-is, v2026-07-08), parallel reference sentences
     url: https://object.pouta.csc.fi/OPUS-Tatoeba/v2026-07-08/moses/en-is.txt.zip
     licence: CC-BY-2.0
