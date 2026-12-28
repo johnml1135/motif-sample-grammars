@@ -762,10 +762,6 @@
    "judgedBy": "agent"
   },
   {
-   "id": "pgl_C4meOj36-ntcgc5w1guRAQ",
-   "judgedBy": "agent"
-  },
-  {
    "id": "pgl_SWjsRSQQnLrWE5dzJlej3w",
    "judgedBy": "agent"
   },
@@ -783,46 +779,6 @@
   },
   {
    "id": "pgl_HStNy__nqtU5fqfhkzQiIw",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_IhIdkGCYDgvxKSDuZl9eNA",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_t-9Vz-VoKkuxcBA4pbSCkQ",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_kLcbS8b7b-eSgh2g09qPow",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_6r7FrjhgnxOofFn1N5cbCg",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_MiiFYaS9Dfu_Dgh6_ISs-g",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_RBRlDdZ6xfOqOkPXaw8RYQ",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_NQ4w0VhsKK_ZtQEb2RzKVQ",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_PNPqbEzik2et-KVrdYCmyw",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_QrNiNErSsjADTjWp8ypTtA",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_D5WF4aMksIYg6rRNje4TvA",
    "judgedBy": "agent"
   },
   {
@@ -1066,19 +1022,7 @@
    "judgedBy": "agent"
   },
   {
-   "id": "pgl_ZwnL-ClxuFmXjpbskjTY3w",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_yAqA__7VwLiUSTdiwRHCMg",
-   "judgedBy": "agent"
-  },
-  {
    "id": "pgl_ckQ2B1fbS3WD54g8DNCv0Q",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_1J8i_QYX0c1l2fqlSA9BKQ",
    "judgedBy": "agent"
   },
   {
@@ -1134,23 +1078,11 @@
    "judgedBy": "agent"
   },
   {
-   "id": "pgl_dUO61RqGkvVwXS-2YLLcng",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_Ceux-RsoptwOWMMxEnfLEQ",
-   "judgedBy": "agent"
-  },
-  {
    "id": "pgl_JxzIPRU_F3q0agT2y_3big",
    "judgedBy": "agent"
   },
   {
    "id": "pgl_iUh0lwKS8FEbiormeGs-7g",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_bgm1QMOlLzhGAeal0FV7Lw",
    "judgedBy": "agent"
   },
   {
@@ -1162,7 +1094,11 @@
    "judgedBy": "agent"
   },
   {
-   "id": "pgl_0mSAmlUpxoyMeCuoSxN2-g",
+   "id": "pgl_G4R2dX5bAhvqP3Vm66mpvw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_NVqrxl3BUEwa-l-MCuIXpw",
    "judgedBy": "agent"
   },
   {
@@ -1170,91 +1106,11 @@
    "judgedBy": "agent"
   },
   {
-   "id": "pgl_4cZ8FvZvp4CXRKXtvxSWxw",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_be1gZCAYOwUSEw1uQHnwdA",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_xlRlnGO2bHFqQ_fMtnVnow",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_B0cbuRcJnuKhe__8CsGeZw",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_uBUp1qHkrB3Yuixmh2FdiQ",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_GSezPV1_vLyepnNmFwV_tQ",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_UoDydZrV1aKjxLRDbT9e0Q",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_02I3ZXMIOunpQf6MJrfq4g",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_xPlvZgy1UEKcvZG4YRIX5Q",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_DBw8RrvMj3M-VELQ2ka-_Q",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_vULL12ueXNXuk-PBWKSPlQ",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_dxRe9FMNvL1yIY-U-APffg",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_hLBKJhRj9EgE-GKjQo0ttg",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_T2adbJHyZpB6vUi2TkO2iw",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_fBZOdOVo-HibLCgS49LL1g",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_vPoAW-4QaJm9nQdI3Yddbg",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_FvCL0nS5AjHmTNABQqtN4A",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_HEoepnbNFKkGAXYQpRbgHg",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_HJubm8rl_z8rGXa9jUF31w",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_c831_Mdjjf4Z_CwCfzBgxA",
-   "judgedBy": "agent"
-  },
-  {
-   "id": "pgl_aY5d3xousan0F2dUyUWwIA",
-   "judgedBy": "agent"
-  },
-  {
    "id": "pgl_oHAxBBoc2DTIqMJb2gk23Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Jue_Ih8Ugun547vCBg7VgA",
    "judgedBy": "agent"
   }
  ],
@@ -1278,6 +1134,14 @@
   },
   {
    "word": "ABD'ye",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Adliyesi’nde",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Emirlikleri’ne",
    "judgedBy": "agent"
   },
   {
@@ -1310,6 +1174,10 @@
   },
   {
    "word": "AB’ye",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Adliyesi’nden",
    "judgedBy": "agent"
   },
   {
@@ -1481,7 +1349,35 @@
    "judgedBy": "agent"
   },
   {
+   "word": "Amerikalılar’ın",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Anlaşması’nın",
+   "judgedBy": "agent"
+  },
+  {
    "word": "Babiš",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Birliği'nde",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Birliği'ne",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Birliği'nin",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Birliği’nin",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Büyükelçiliği'nin",
    "judgedBy": "agent"
   },
   {
@@ -1489,7 +1385,19 @@
    "judgedBy": "agent"
   },
   {
+   "word": "DİJİTALLEŞME",
+   "judgedBy": "agent"
+  },
+  {
    "word": "Eşbaşkanı",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Haber’den",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Haber’in",
    "judgedBy": "agent"
   },
   {
@@ -1497,7 +1405,15 @@
    "judgedBy": "agent"
   },
   {
+   "word": "Kanunu’nun",
+   "judgedBy": "agent"
+  },
+  {
    "word": "Kocaelispor-Amedspor",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Külliyesi’nde",
    "judgedBy": "agent"
   },
   {
@@ -1525,11 +1441,27 @@
    "judgedBy": "agent"
   },
   {
+   "word": "Parti’sinin",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Programı’nda",
+   "judgedBy": "agent"
+  },
+  {
    "word": "Rusya-Ukrayna",
    "judgedBy": "agent"
   },
   {
    "word": "S-400'lerden",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "baltalayacağını",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "bağımsızlaşmasının",
    "judgedBy": "agent"
   },
   {
@@ -1541,7 +1473,39 @@
    "judgedBy": "agent"
   },
   {
+   "word": "dalgalanma",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "dijitalleşmenin",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "düğümlendiği",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "edici",
+   "judgedBy": "agent"
+  },
+  {
    "word": "gazeteci-editör",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "görüntülemek",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "görüntüleyen",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "güçleşmesinin",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "harmanlanması",
    "judgedBy": "agent"
   },
   {
@@ -1549,7 +1513,71 @@
    "judgedBy": "agent"
   },
   {
+   "word": "kişiselleştirilmiş",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "konumlanan",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "kutuplaşmanın",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "makineleştirmek",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "netleşmiş",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "normalleşme",
+   "judgedBy": "agent"
+  },
+  {
    "word": "olduğunca",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "otoparkında",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "sahiplenip",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "sahiplenmesini",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "seslenildi",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "taçlandırıyor",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "tıklamaların",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "uygulayıcılarından",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "uzmanlaşma",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "uzmanlaşmasının",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "vergilendirme",
    "judgedBy": "agent"
   },
   {
@@ -1561,11 +1589,23 @@
    "judgedBy": "agent"
   },
   {
+   "word": "zorlaştırdığını",
+   "judgedBy": "agent"
+  },
+  {
    "word": "çağdışı",
    "judgedBy": "agent"
   },
   {
    "word": "çıkarılışını",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "ötekileştirici",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "şekilleniyor",
    "judgedBy": "agent"
   }
  ],
