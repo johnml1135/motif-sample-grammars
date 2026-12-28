@@ -1,7 +1,9 @@
 """Check every grammar under grammars/ (or those named): schema, licence rule,
-README up to date, LICENSE present.  Usage: check.py [--write] [lang ...]
+README up to date, LICENSE present, FieldWorks set to HermitCrab.  Usage: check.py [--write] [lang ...]
 --write regenerates README.md instead of failing on a stale one."""
+import html
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -20,7 +22,32 @@ FULL_TEXT = {  # distinctive lines of the canonical licence texts
 MIN_LICENCE_CHARS = 5000
 EXAMPLE_MARKER = ".example"  # exempts a placeholder from content checks; release refuses it
 
+# Published before this check. FieldWorks opens them with XAmple; each leaves the list at its next release.
+NO_PARSER_SET = {"ceb", "isl", "swh", "tam", "tur"}
+
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def names_hermitcrab(fwdata):
+    """Whether a FieldWorks project selects HermitCrab. Without a choice FieldWorks uses XAmple."""
+    text = fwdata.read_text(encoding="utf-8")
+    params = re.search(r"<ParserParameters>\s*<Uni>(.*?)</Uni>", text, re.S)
+    return bool(params and re.search(r"<ActiveParser>HC</ActiveParser>", html.unescape(params.group(1))))
+
+
+def check_parser(gdir):
+    """Return an error string for each project whose parser choice is not as expected."""
+    known = gdir.name in NO_PARSER_SET
+    errs = []
+    for fwdata in sorted((gdir / "project").glob("*.fwdata")):
+        if names_hermitcrab(fwdata):
+            if known:
+                errs.append(f"{gdir.name}: {fwdata.name} now names HermitCrab: "
+                            "remove it from NO_PARSER_SET in tools/check.py")
+        elif not known:
+            errs.append(f"{gdir.name}: {fwdata.name} does not name HermitCrab, so FieldWorks opens it with "
+                        "XAmple (ParserParameters needs <ActiveParser>HC</ActiveParser>)")
+    return errs
 
 
 def check_grammar(gdir, write=False):
@@ -49,6 +76,7 @@ def check_grammar(gdir, write=False):
             d = gdir / sub
             if not d.is_dir() or not any(p.is_file() for p in d.rglob("*")):
                 errs.append(f"{gdir.name}: {sub}/ missing or empty")
+        errs += check_parser(gdir)
         lic = gdir / "LICENSE"
         text = lic.read_text(encoding="utf-8") if lic.is_file() else ""
         if len(text) < MIN_LICENCE_CHARS or not all(m in text for m in FULL_TEXT[required]):
