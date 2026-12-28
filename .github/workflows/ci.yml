@@ -18,3 +18,11 @@ jobs:
         run: python tools/check.py
       - name: Tests
         run: python -m pytest -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Site tests
+        working-directory: site
+        run: |
+          npm ci
+          npm test
