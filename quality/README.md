@@ -15,8 +15,9 @@ the grammar gives it at least one analysis, which may be wrong.
 The grade is based on running words (`GRADE_BASIS` in `../site/lib/quality.mjs`); the site shows
 distinct words too. `notes` in `corpora.json` holds known limits of one language's figures.
 
-How a text stands to a grammar (built from it, consulted, held out, or not listed) is read from
-the grammar's `SOURCES.yaml`. Text the grammar was built from gets no grade.
+How a text stands to a grammar (built from it, consulted, or not listed) is read from the grammar's
+`SOURCES.yaml`; that a text is held out comes from its registration in `corpora.json`. Text the
+grammar was built from gets no grade.
 
 ## Held-out sets and added stems
 
@@ -63,7 +64,8 @@ Every different word of a set is in exactly one state:
 | not judged yet | it fails with the added stems and nothing is stored; it counts as a failure |
 
 Names and loanwords are valid words. A word the engine skips or ignores is valid and fails unless a
-spelling fix applies.
+spelling fix applies. A word stopped by a limit is not judged, never a grammar gap, whatever
+`grammarGaps` says, and the page counts such words.
 
 ### Judgements
 
@@ -118,6 +120,9 @@ is judged by itself. The grade follows the first figure, fixes included.
 - A stem is a real stem, never a whole inflected form. The grammar's rules must do the rest.
 - A compound or derived word whose parts are all in the grammar does not go in the list. It stays
   a failure, because the rules should have built it.
+- A known stem plus a productive ending that the grammar lacks is a grammar gap, not an added stem.
+- A Turkish word with a Cyrillic look-alike letter stays not judged until
+  [sillsdev/PanGloss#1850](https://github.com/sillsdev/PanGloss/issues/1850) is fixed.
 - Write a stem as the grammar spells it, without the affixes the rules add. PanGloss refuses a
   capital letter unless the grammar has it, so write names in lowercase.
 - An added stem has one form. An irregular word can need two or three entries; join them in
@@ -129,7 +134,12 @@ is judged by itself. The grade follows the first figure, fixes included.
   has is left out, both figures stay, and the page says how many.
 
 A list PanGloss refuses, a bad judgement or a measurement that takes too long costs only that set's
-figures: the page says why, with counts and codes and no words. `python -m pytest tests` checks the
+figures: the page says why, with counts and codes and no words.
+
+The Pages workflow measures held-out sets in their own job, only for a grammar that has one. The job
+has 60 minutes; a set that does not fit reads "not measured", never a partial figure. The result is
+kept until an input changes, also when a set did not fit or words timed out. The site is built after
+this job ends. `python -m pytest tests` checks the
 form of the committed files, without measuring.
 
 ### Complete example

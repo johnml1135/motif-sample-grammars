@@ -31,6 +31,8 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     timeout-minutes: 20
+    outputs:
+      held: ${{ steps.held.outputs.langs }}
     steps:
       - name: Checkout pangloss-public-grammars
         uses: actions/checkout@v4
@@ -38,6 +40,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      # The same list from every grammar; empty until a held-out set is registered.
+      - name: List the grammars with a held-out set
+        id: held
+        run: echo "langs=$(python tools/quality.py held-langs)" >> "$GITHUB_OUTPUT"
 
       - name: Key the inputs
         id: key
@@ -86,8 +93,75 @@ jobs:
         if: failure() || cancelled()
         run: echo "::warning title=Quality not measured::${{ matrix.lang }} was not measured; its pages will say so."
 
-  build:
+  # Held-out sets take far longer than the other figures, so they have their own job. It runs only
+  # for a grammar that has one, and its failure blocks nothing. A set that does not fit its time is
+  # recorded as not measured, and that result is kept like any other.
+  held-out:
     needs: quality
+    if: ${{ !cancelled() && needs.quality.outputs.held != '' && needs.quality.outputs.held != '[]' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lang: ${{ fromJSON(needs.quality.outputs.held) }}
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 60
+    steps:
+      - name: Checkout pangloss-public-grammars
+        uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Key the inputs
+        id: key
+        run: |
+          key="$(python tools/quality.py key "${{ matrix.lang }}" --pangloss-version "$PANGLOSS_VERSION")"
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+
+      - name: Reuse the result made from the same inputs
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: quality-out/quality-heldout-${{ matrix.lang }}.json
+          key: quality-heldout-${{ matrix.lang }}-${{ steps.key.outputs.key }}-${{ env.PANGLOSS_CLI_SHA256 }}
+
+      - name: Measure the held-out sets
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p .bin
+          curl -fSL "https://github.com/sillsdev/PanGloss/releases/download/${PANGLOSS_VERSION}/pangloss-linux-x64" -o .bin/pangloss
+          echo "${PANGLOSS_CLI_SHA256}  .bin/pangloss" | sha256sum --check --strict -
+          chmod +x .bin/pangloss
+          python tools/quality.py held-out "${{ matrix.lang }}" --pangloss .bin/pangloss \
+            --pangloss-version "$PANGLOSS_VERSION" --out "quality-out/quality-heldout-${{ matrix.lang }}.json"
+
+      - name: See whether the result may be kept
+        id: keep
+        if: steps.cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: python tools/quality.py cacheable "${{ matrix.lang }}" --out "quality-out/quality-heldout-${{ matrix.lang }}.json"
+
+      - name: Keep the result
+        if: steps.cache.outputs.cache-hit != 'true' && steps.keep.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: quality-out/quality-heldout-${{ matrix.lang }}.json
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quality-heldout-${{ matrix.lang }}
+          path: quality-out/quality-heldout-${{ matrix.lang }}.json
+
+      - name: Warn that the held-out sets were not measured
+        if: failure() || cancelled()
+        run: echo "::warning title=Held-out sets not measured::${{ matrix.lang }}; its pages will say so."
+
+  build:
+    needs: [quality, held-out]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:

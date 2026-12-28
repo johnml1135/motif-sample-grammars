@@ -109,6 +109,8 @@ const isHeldRow = (row) =>
   (isPass(row?.before) &&
     isPass(row?.after) &&
     STATES.every(([state]) => isCount(row.states?.[state]?.types) && isCount(row.states[state].tokens)) &&
+    isCount(row.limited?.types) &&
+    isCount(row.limited.tokens) &&
     [
       row.judges?.agent,
       row.judges?.person,
@@ -119,6 +121,29 @@ const isHeldRow = (row) =>
       row.staleGaps,
       row.numerals,
     ].every(isCount));
+
+// The held-out sets' figures come from their own job; without a current, complete file each set
+// reads as not measured and nothing else changes.
+export function readHeld(file, lang, expected, held) {
+  if (!fs.existsSync(file)) return [];
+  let data;
+  try {
+    data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch {
+    return [];
+  }
+  const current =
+    data?.schema === 1 &&
+    data.language === lang &&
+    Object.keys(expected).every((k) => data.inputs?.[k] === expected[k]) &&
+    typeof data.date === 'string' &&
+    Array.isArray(data.heldOut);
+  if (!current) return [];
+  return held.map((c) => {
+    const row = data.heldOut.find((r) => r?.id === c.id);
+    return row && isHeldRow(row) ? { ...row, date: data.date } : null;
+  });
+}
 
 // Returns { data } when the file is a complete result for these inputs, else { reason }.
 export function readResult(file, lang, expected, corpora) {
@@ -134,13 +159,8 @@ export function readResult(file, lang, expected, corpora) {
   if (stale.length) return { reason: `made from other inputs (${stale.join(', ')})` };
   const ids = (list) => list.map((c) => c.id).sort().join();
   const listed = corpora.filter((c) => !isHeldOut(c));
-  const held = corpora.filter(isHeldOut);
-  const heldRows = data.heldOut || [];
   const groups = [...new Set(listed.map((c) => c.group))];
   const complete =
-    Array.isArray(heldRows) &&
-    ids(heldRows) === ids(held) &&
-    heldRows.every(isHeldRow) &&
     Array.isArray(data.sources) &&
     ids(data.sources) === ids(listed) &&
     data.sources.every(isRow) &&
@@ -172,7 +192,8 @@ export function loadQuality({ root, grammarsDir, lang, sources, version, results
   const corpora = loadCorpora(root).filter((c) => c.lang === lang);
   if (!corpora.length || !version) return { data: null, reason: 'no word lists or no PanGloss version', rows: [], notes: [] };
   const file = path.join(resultsDir, `quality-${lang}.json`);
-  const { data = null, reason } = readResult(file, lang, inputsOf(root, lang, version, grammarsDir), corpora);
+  const expected = inputsOf(root, lang, version, grammarsDir);
+  const { data = null, reason } = readResult(file, lang, expected, corpora);
   const all = loadCorpora(root);
   const withResult = (c, results) => ({
     ...c,
@@ -180,7 +201,9 @@ export function loadQuality({ root, grammarsDir, lang, sources, version, results
     result: results?.find((s) => s.id === c.id) || null,
   });
   const rows = corpora.filter((c) => !isHeldOut(c)).map((c) => withResult(c, data?.sources));
-  const heldOut = corpora.filter(isHeldOut).map((c) => withResult(c, data?.heldOut));
+  const sets = corpora.filter(isHeldOut);
+  const measured = readHeld(path.join(resultsDir, `quality-heldout-${lang}.json`), lang, expected, sets);
+  const heldOut = sets.map((c) => withResult(c, measured.filter(Boolean)));
   return { data, reason, rows, heldOut, notes: loadNotes(root, lang) };
 }
 
@@ -261,14 +284,17 @@ const stateTable = ({ states, before }) =>
   }).join('') +
   '</tbody></table>';
 
-function heldOutParts(set, data) {
+function heldOutParts(set) {
   const { result } = set;
   const credit = `${extLink(set.licenceUrl, set.title)}, ${esc(`${set.attribution} ${set.licence}.`)}`;
   const relation = esc(`Relation to the grammar: ${RELATION_LABEL[set.relation]}.`);
-  if (result.notMeasured) return { reason: esc(`${NOT_MEASURED}: ${result.notMeasured}.`), credit, relation };
-  const { stemsAdded, alreadyInGrammar, droppedStems, staleFixes, staleGaps, numerals, judges } = result;
+  if (!result || result.notMeasured) {
+    const why = result ? `: ${result.notMeasured}` : '';
+    return { reason: esc(`${NOT_MEASURED}${why}.`), credit, relation };
+  }
+  const { stemsAdded, alreadyInGrammar, droppedStems, staleFixes, staleGaps, numerals, judges, limited } = result;
   const facts = [
-    `Measured ${data.date}.`,
+    `Measured ${result.date}.`,
     `${counted(stemsAdded, 'added stem', 'added stems')}.`,
     ...(alreadyInGrammar
       ? [`${counted(alreadyInGrammar, 'listed stem was', 'listed stems were')} already in the grammar and not counted.`]
@@ -277,6 +303,12 @@ function heldOutParts(set, data) {
       ? [`${counted(droppedStems, 'listed stem', 'listed stems')} left out: the class is not in this grammar.`]
       : []),
     judgesNote(judges),
+    ...(limited.types
+      ? [
+          `${counted(limited.types, 'different word', 'different words')} (${number(limited.tokens)} running) stopped ` +
+            'by a limit, counted as not judged.',
+        ]
+      : []),
     unreadNote(result),
     ...(staleFixes
       ? [`${counted(staleFixes, 'confirmed fix no longer matches', 'confirmed fixes no longer match')} anything.`]
@@ -302,7 +334,7 @@ function heldOutParts(set, data) {
 const heldOutCard = (quality) =>
   quality.heldOut
     .map((set) => {
-      const p = heldOutParts(set, quality.data);
+      const p = heldOutParts(set);
       const figure = p.reason
         ? `${PAIR_LABEL}: ${p.reason}`
         : `${PAIR_LABEL}: <strong>${pair(set.result, HELD_OUT_LEAD)}</strong> ${under(set.result, HELD_OUT_LEAD)} ` +
@@ -317,7 +349,7 @@ const heldOutCard = (quality) =>
 const heldOutPanel = (quality) =>
   quality.heldOut
     .map((set) => {
-      const p = heldOutParts(set, quality.data);
+      const p = heldOutParts(set);
       const body = p.reason
         ? `<p>${p.reason}</p>`
         : `<div class="quality-main"><strong>${pair(set.result, HELD_OUT_LEAD)}</strong> ${p.mark}</div>` +

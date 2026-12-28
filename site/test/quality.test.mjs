@@ -107,6 +107,7 @@ function fixture(t) {
       notJudged: { types: 1, tokens: 170 },
     },
     judges: { agent: 12, person: 3 },
+    limited: { types: 2, tokens: 9 },
     staleGaps: 2,
     stemsAdded: 23,
     alreadyInGrammar: 5,
@@ -137,7 +138,14 @@ function fixture(t) {
       version: 'v1.2.3',
       resultsDir: path.join(root, 'results'),
     });
-  const save = (data) => write('results/quality-xx.json', typeof data === 'string' ? data : JSON.stringify(data));
+  // As the two jobs write it: the held-out sets' figures are a file of their own.
+  const save = (data) => {
+    if (typeof data === 'string') return write('results/quality-xx.json', data);
+    const { heldOut, ...main } = data;
+    write('results/quality-xx.json', JSON.stringify(main));
+    fs.rmSync(path.join(root, 'results/quality-heldout-xx.json'), { force: true });
+    if (heldOut) write('results/quality-heldout-xx.json', JSON.stringify({ ...main, sources: undefined, heldOut }));
+  };
   return { root, write, result, load, save, edit, addHeldOut, addUnbuiltNt, addSecondOther };
 }
 
@@ -316,6 +324,7 @@ test('the Quality tab counts the words of each state and names the kind of judge
   assert.match(panel, /3 confirmed fixes no longer match anything/);
   assert.match(panel, /2 grammar gaps no longer match a failing word/);
   assert.match(panel, /Also set aside by rule: 17 numerals or symbols/);
+  assert.match(panel, /2 different words \(9 running\) stopped by a limit, counted as not judged/);
   assert.match(panel, /2000-01-02/);
 });
 
@@ -373,14 +382,20 @@ test('a held-out set changes no other figure, and without one nothing is said of
   assert.doesNotMatch(panel, /<td><a [^>]*>Text h/);
 });
 
-test('a result that lacks its held-out figures shows nothing', (t) => {
+test('a set without figures of its own reads not measured and costs no other figure', (t) => {
   const f = fixture(t);
   f.addHeldOut();
   const { heldOut, ...rest } = f.result();
-  f.save(rest);
-  assertNotMeasured(f.load());
-  f.save({ ...rest, heldOut: [{ ...heldOut[0], states: null }] });
-  assertNotMeasured(f.load());
+  for (const held of [undefined, [{ ...heldOut[0], states: null }], []]) {
+    f.save({ ...rest, ...(held ? { heldOut: held } : {}) });
+    const [panel, card] = views(f.load());
+    for (const html of [panel, card]) {
+      const part = html.slice(html.indexOf('quality-heldout'));
+      assert.match(part, /Not measured for this build\./);
+      assert.doesNotMatch(part.split('Coverage, not accuracy. The grade')[0], /<strong>\d/);
+    }
+    assert.match(card, /New Testament: <strong>90\.0%<\/strong>/);
+  }
 });
 
 test('the Pages workflow measures every grammar', () => {
@@ -396,7 +411,8 @@ test('a failed measurement warns and never blocks the deploy', () => {
   const { jobs } = yaml.load(fs.readFileSync(path.join(REPO_ROOT, '.github/workflows/pages.yml'), 'utf8'));
   assert.equal(jobs.quality['continue-on-error'], true);
   assert.equal(jobs.quality.strategy['fail-fast'], false);
-  assert.equal(jobs.build.needs, 'quality');
+  assert.equal(jobs['held-out']['continue-on-error'], true);
+  assert.deepEqual(jobs.build.needs, ['quality', 'held-out']);
   assert.equal(jobs.build.if, '${{ !cancelled() }}');
   assert.equal(jobs.deploy.if, "${{ !cancelled() && needs.build.result == 'success' }}");
   const download = jobs.build.steps.find((s) => s.uses?.startsWith('actions/download-artifact'));

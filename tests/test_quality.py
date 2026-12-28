@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import quality as Q  # noqa: E402
@@ -280,7 +281,9 @@ def make_held_root(tmp_path, stems=STEMS, judged="auto", words=HELD_WORDS, regis
 def measure_held(monkeypatch, root, **fake):
     fake = FakePangloss(["held-known", "shared"], **{"unlocks": UNLOCKS, **fake})
     monkeypatch.setattr(Q.subprocess, "run", fake)
-    return Q.measure("xx", "pangloss", "v1.0.0", root, jobs=2), fake
+    result = Q.measure("xx", "pangloss", "v1.0.0", root, jobs=2)
+    result["heldOut"] = Q.measure_held_sets("xx", "pangloss", "v1.0.0", root, jobs=2)["heldOut"]
+    return result, fake
 
 
 def test_a_held_out_set_is_measured_before_and_after_its_stems(monkeypatch, tmp_path):
@@ -333,7 +336,7 @@ def test_a_stem_that_parses_in_some_casing_is_not_counted(monkeypatch, tmp_path,
     fake = FakePangloss(["held-known", parses])
     monkeypatch.setattr(Q.subprocess, "run", fake)
     root = make_held_root(tmp_path, stems=document(entry(1, stem)))
-    held = Q.measure("xx", "pangloss", "v1.0.0", root, jobs=2)["heldOut"][0]
+    held = Q.measure_held_sets("xx", "pangloss", "v1.0.0", root, jobs=2)["heldOut"][0]
     assert (held["stemsAdded"], held["alreadyInGrammar"]) == (0, 1)
 
 
@@ -389,26 +392,26 @@ def test_a_confirmed_accent_fix_counts_and_an_unmatched_one_is_counted(monkeypat
     assert result["heldOut"][0]["staleFixes"] == 1
 
 
-@pytest.mark.parametrize("answer, ambiguous, incomplete, cached", [
-    ([("olmu\u015f", "diacritic"), ("\u00f6lm\u00fc\u015f", "diacritic")], 1, 0, True),
-    ({"complete": False, "stopReason": "deadline", "suggestions": [{"word": "x", "kind": "case"}]}, 0, 1, False),
-    ({"complete": True, "limits": ["diacritic_variants_capped"], "suggestions": []}, 0, 1, True),
-    ([("x", "edit")], 0, 0, True),
-    ([], 0, 0, True),
+@pytest.mark.parametrize("answer, ambiguous, incomplete", [
+    ([("olmu\u015f", "diacritic"), ("\u00f6lm\u00fc\u015f", "diacritic")], 1, 0),
+    ({"complete": False, "stopReason": "deadline", "suggestions": [{"word": "x", "kind": "case"}]}, 0, 1),
+    ({"complete": True, "limits": ["diacritic_variants_capped"], "suggestions": []}, 0, 1),
+    ([("x", "edit")], 0, 0),
+    ([], 0, 0),
 ])
-def test_only_a_single_complete_fix_counts(monkeypatch, tmp_path, answer, ambiguous, incomplete, cached):
+def test_only_a_single_complete_fix_counts(monkeypatch, tmp_path, answer, ambiguous, incomplete):
     result, row, _ = fixes(monkeypatch, tmp_path, {"guzel": answer})
     assert row["tokens"]["covered"] == 5 and row["fixed"] == {"types": 0, "tokens": 0}
     assert (row["ambiguous"], row["incomplete"]) == (ambiguous, incomplete)
-    assert Q.cacheable(result) is cached
+    assert result["heldOut"][0]["limited"]["types"] == incomplete
 
 
-def test_with_stems_a_fix_can_become_ambiguous(monkeypatch, tmp_path):
+def test_a_fix_that_counted_stays_when_stems_make_it_ambiguous(monkeypatch, tmp_path):
     two = GUZEL + [("x", "diacritic")]
     result, _, _ = fixes(monkeypatch, tmp_path, {("guzel", False): GUZEL, ("guzel", True): two}, judged=CONFIRMED)
     held = result["heldOut"][0]
-    assert (held["before"]["fixed"]["types"], held["after"]["fixed"]["types"]) == (1, 0)
-    assert (held["after"]["ambiguous"], held["staleFixes"]) == (1, 0)
+    assert (held["before"]["fixed"]["types"], held["after"]["fixed"]["types"]) == (1, 1)
+    assert (held["after"]["ambiguous"], held["staleFixes"]) == (0, 0)
 
 
 def reader(monkeypatch, tmp_path, ignored=True):
@@ -465,14 +468,39 @@ def test_an_unexpected_error_is_named_by_its_type_only(monkeypatch, capsys, tmp_
     assert not HELD.search(json.dumps(result) + said.out + said.err)
 
 
-def test_the_time_for_held_out_sets_fits_in_the_quality_job(monkeypatch, tmp_path):
-    workflow = (Path(__file__).resolve().parent.parent / ".github/workflows/pages.yml").read_text(encoding="utf-8")
-    [minutes] = re.findall(r"timeout-minutes: (\d+)", workflow)
-    assert Q.HELD_SECONDS <= (int(minutes) - 5) * 60
+def workflow():
+    return yaml.safe_load((Path(__file__).resolve().parent.parent / ".github/workflows/pages.yml").read_text("utf-8"))
+
+
+def test_held_out_sets_have_their_own_job_that_blocks_nothing():
+    jobs = workflow()["jobs"]
+    job = jobs["held-out"]
+    assert Q.HELD_SECONDS <= (job["timeout-minutes"] - 10) * 60
+    assert job["continue-on-error"] is True
+    assert "!= '[]'" in job["if"] and "held" in job["strategy"]["matrix"]["lang"]
+    assert jobs["build"]["needs"] == ["quality", "held-out"] and "!cancelled()" in jobs["build"]["if"]
+
+
+def test_only_a_registered_set_asks_for_the_job(tmp_path):
+    assert Q.held_langs(make_held_root(tmp_path / "with")) == ["xx"]
+    assert Q.held_langs(make_measured_root(tmp_path / "without")) == []
+
+
+def test_time_that_runs_out_is_named_and_leaves_the_other_figures(monkeypatch, tmp_path):
     monkeypatch.setattr(Q, "HELD_SECONDS", 0)
     result, _ = measure_held(monkeypatch, make_held_root(tmp_path))
-    assert result["heldOut"] == [{"id": "h", "notMeasured": "the time allowed for held-out sets ran out"}]
+    assert result["heldOut"] == [{"id": "h", "notMeasured": Q.TIME_RAN_OUT}]
     assert result["groups"]["nt"]["tokens"]["total"] == 6
+
+
+def test_time_that_runs_out_inside_an_engine_call_is_named(monkeypatch, tmp_path):
+    def slow(*args, **kwargs):
+        raise subprocess.TimeoutExpired("pangloss", 1)
+
+    monkeypatch.setattr(Q, "load_added", slow)
+    result, _ = measure_held(monkeypatch, make_held_root(tmp_path))
+    assert result["heldOut"] == [{"id": "h", "notMeasured": Q.TIME_RAN_OUT}]
+    assert Q.cacheable({"heldOut": result["heldOut"]})
 
 
 @pytest.mark.parametrize("use", ["copied", "consulted"])
@@ -552,7 +580,7 @@ def test_a_bad_held_out_set_loses_only_its_pair_and_names_no_word(monkeypatch, c
     [held] = result["heldOut"]
     assert set(held) == {"id", "notMeasured"} and why in held["notMeasured"]
     assert result["groups"]["nt"]["tokens"]["total"] == 6 and len(result["sources"]) == 3
-    assert not Q.cacheable(result)
+    assert Q.cacheable({"heldOut": result["heldOut"]}) is (held["notMeasured"] != Q.ENGINE_FAILED)
     said = capsys.readouterr()
     assert not HELD.search(json.dumps(result) + said.out + said.err)
 
@@ -589,12 +617,10 @@ def test_key_changes_with_each_held_out_input(tmp_path, changed):
     assert key(root) != before
 
 
-@pytest.mark.parametrize("which", ["before", "after"])
-def test_an_undecided_held_out_word_keeps_the_result_uncached(which):
-    row = {"capped": 0, "timedOut": 0, "fixTimedOut": 0}
-    held = {"before": dict(row), "after": dict(row)}
-    held[which]["timedOut"] = 1
-    assert Q.cacheable({"sources": [], "heldOut": [held]}) is False
+def test_held_out_results_are_kept_unless_the_engine_failed():
+    kept = [{"before": {"timedOut": 1}}, {"notMeasured": Q.TIME_RAN_OUT}, {"notMeasured": "a list was refused"}]
+    assert Q.cacheable({"heldOut": kept}) is True
+    assert Q.cacheable({"heldOut": [*kept, {"notMeasured": Q.ENGINE_FAILED}]}) is False
 
 
 def test_the_committed_held_out_files_are_well_formed():

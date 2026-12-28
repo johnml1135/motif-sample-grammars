@@ -8,6 +8,10 @@ nothing.
 A parse result is `(outcome, fix)`. `outcome` is "accepted", "rejected", "capped", "timedOut" or
 "skipped". `fix` is None, "ambiguous", "incomplete", "deadline", or the one spelling fix offered as
 `(fixed word, kind)`. Words and judgements are compared in NFC.
+
+A word that counts without added stems counts with them, so the second figure is always the words
+that parse plus the words that need a stem. A word stopped by a limit is not judged, never a
+grammar gap, and is also counted as limited.
 """
 import unicodedata
 
@@ -57,6 +61,24 @@ def one_pass(counts, results, right_fixes):
     return row, fixed | {w for w, o in outcomes.items() if o == "accepted"}, single
 
 
+def stopped(result):
+    """Whether a limit ended the search for this word's parse or for its fix."""
+    outcome, fix = result
+    return outcome in ("capped", "timedOut") or (outcome != "accepted" and fix in ("incomplete", "deadline"))
+
+
+def with_added(parses, without, with_stems):
+    """A word's result in the figure with added stems.
+
+    It keeps the result without them if it counted there, or if a limit leaves it unknown whether an
+    added stem is what makes it parse: its `check` was stopped, or only its fix search was and it
+    still does not parse as written.
+    """
+    if parses or without[0] in ("capped", "timedOut") or (stopped(without) and with_stems[0] != "accepted"):
+        return without
+    return with_stems
+
+
 def count(counts, without, with_stems, set_aside, right_fixes, grammar_gaps):
     """Everything counted for one set.
 
@@ -66,7 +88,10 @@ def count(counts, without, with_stems, set_aside, right_fixes, grammar_gaps):
     """
     valid = {w: n for w, n in counts.items() if nfc(w) not in set_aside}
     before, parses, first = one_pass(valid, {w: without[w] for w in valid}, right_fixes)
-    after, parses_with_stems, second = one_pass(valid, {w: with_stems[w] for w in valid}, right_fixes)
+    merged = {w: with_added(w in parses, without[w], with_stems[w]) for w in valid}
+    after, parses_with_stems, _ = one_pass(valid, merged, right_fixes)
+    second = one_pass(valid, {w: with_stems[w] for w in valid}, right_fixes)[2]  # every fix offered
+    limited = [w for w in valid if w not in parses_with_stems and (stopped(without[w]) or stopped(with_stems[w]))]
 
     def state(word):
         if word not in valid:
@@ -75,7 +100,7 @@ def count(counts, without, with_stems, set_aside, right_fixes, grammar_gaps):
             return "parses"
         if word in parses_with_stems:
             return "needsStem"
-        return "grammarGap" if nfc(word) in grammar_gaps else "notJudged"
+        return "grammarGap" if nfc(word) in grammar_gaps and word not in limited else "notJudged"
 
     words = {w: state(w) for w in counts}
     offered = {(w, fix, kind) for single in (first, second) for w, (fix, kind) in single.items()}
@@ -84,7 +109,8 @@ def count(counts, without, with_stems, set_aside, right_fixes, grammar_gaps):
         "after": after,
         "states": {s: _share(counts, [w for w in counts if words[w] == s]) for s in STATES},
         "staleFixes": len(right_fixes - {(nfc(w), fix) for w, fix, _ in offered}),
-        "staleGaps": len(grammar_gaps - {nfc(w) for w, s in words.items() if s == "grammarGap"}),
+        "staleGaps": len(grammar_gaps - {nfc(w) for w, s in words.items() if s == "grammarGap" or w in limited}),
+        "limited": _share(counts, limited),
         "words": words,
         "unread": sorted((w, fix, kind, counts[w]) for w, fix, kind in offered
                          if kind == "diacritic" and (nfc(w), fix) not in right_fixes),
