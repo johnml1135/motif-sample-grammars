@@ -167,7 +167,7 @@ function getDateVal(xml, tag) {
  * Stream through a FieldWorks `.fwdata` XML file and invoke `onRecord(cls, guid, ownerGuid, xml)`
  * without loading the whole file into RAM.
  */
-async function streamFwdata(filePath, wantedClasses, extraGuids, onRecord) {
+export async function streamFwdata(filePath, wantedClasses, extraGuids, onRecord) {
   const stream = fs.createReadStream(filePath, { encoding: 'utf8', highWaterMark: 1024 * 1024 });
   let buffer = '';
 

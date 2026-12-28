@@ -1304,3 +1304,25 @@ code, pre { font-family: var(--font-mono); }
     color-mix(in srgb, var(--warn) 18%, transparent) 4px 5px
   );
 }
+
+/* About PanGloss and Issues */
+.muted { color: var(--text-muted); font-size: 0.9rem; }
+.prose { margin-bottom: 1.25rem; overflow-wrap: anywhere; }
+.prose h2 { margin-top: 0; }
+.prose pre {
+  overflow-x: auto;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem;
+  font-size: 0.82rem;
+  overflow-wrap: normal;
+}
+.prose .data-table { overflow-wrap: normal; }
+.prose .data-table th, .prose .data-table td { min-width: 6rem; }
+.page-toc ul { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; list-style: none; padding: 0; }
+.guide-section, .prose h2 { scroll-margin-top: 5rem; }
+.card-meta-links { flex-wrap: wrap; }
+.closed-issues > summary { cursor: pointer; font-weight: 600; margin: 0.75rem 0; }
+.guide-content .closed-issues > .guide-section { margin-top: 1rem; }
+details.prose > summary { cursor: pointer; font-weight: 600; }

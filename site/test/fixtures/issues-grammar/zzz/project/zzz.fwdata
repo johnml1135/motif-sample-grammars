@@ -1,0 +1,856 @@
+<?xml version="1.0" encoding="utf-8"?>
+<languageproject version="7000072">
+<AdditionalFields>
+<CustomField class="RnGenericRec" name="MotifIssueNumber" type="String" wsSelector="-1" />
+<CustomField class="RnGenericRec" name="MotifIssueStatus" type="String" wsSelector="-1" />
+<CustomField class="RnGenericRec" name="MotifIssueParent" type="String" wsSelector="-1" />
+<CustomField class="RnGenericRec" name="MotifIssuePos" type="String" wsSelector="-1" />
+<CustomField class="RnGenericRec" name="MotifIssueData" type="String" wsSelector="-1" />
+</AdditionalFields>
+<rt class="LangProject" guid="00000000-0000-4000-8000-000000000050">
+<CurAnalysisWss>
+<Uni>en</Uni>
+</CurAnalysisWss>
+<CurVernWss>
+<Uni>swh</Uni>
+</CurVernWss>
+<VernWss>
+<Uni>swh</Uni>
+</VernWss>
+</rt>
+<rt class="RnResearchNbk" guid="00000000-0000-4000-8000-000000000001" ownerguid="00000000-0000-4000-8000-000000000050">
+<Records>
+<objsur guid="00000000-0000-4000-8000-000000000010" t="o" />
+<objsur guid="00000000-0000-4000-8000-000000000011" t="o" />
+<objsur guid="00000000-0000-4000-8000-000000000012" t="o" />
+<objsur guid="00000000-0000-4000-8000-000000000013" t="o" />
+<objsur guid="00000000-0000-4000-8000-000000000014" t="o" />
+<objsur guid="00000000-0000-4000-8000-000000000015" t="o" />
+<objsur guid="00000000-0000-4000-8000-000000000016" t="o" />
+<objsur guid="00000000-0000-4000-8000-000000000017" t="o" />
+<objsur guid="00000000-0000-4000-8000-000000000019" t="o" />
+</Records>
+</rt>
+<rt class="PartOfSpeech" guid="00000000-0000-4000-8000-000000000002" ownerguid="00000000-0000-4000-8000-000000000050">
+<Name>
+<AUni ws="en">Verb</AUni>
+</Name>
+</rt>
+<rt class="PartOfSpeech" guid="00000000-0000-4000-8000-000000000003" ownerguid="00000000-0000-4000-8000-000000000050">
+<Name>
+<AUni ws="en">Fixture affix class</AUni>
+</Name>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000101" ownerguid="00000000-0000-4000-8000-000000000100">
+<Contents>
+<Str>
+<Run ws="en">SENTINEL-DISCUSSION</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000100" ownerguid="00000000-0000-4000-8000-000000000010">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000101" t="o" />
+</Paragraphs>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000103" ownerguid="00000000-0000-4000-8000-000000000102">
+<Contents>
+<Str>
+<Run ws="en">SENTINEL-QUESTION</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000102" ownerguid="00000000-0000-4000-8000-000000000010">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000103" t="o" />
+</Paragraphs>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000105" ownerguid="00000000-0000-4000-8000-000000000104">
+<Contents>
+<Str>
+<Run ws="en">The epic for verbs.</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000104" ownerguid="00000000-0000-4000-8000-000000000010">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000105" t="o" />
+</Paragraphs>
+</rt>
+<rt class="RnGenericRec" guid="00000000-0000-4000-8000-000000000010" ownerguid="00000000-0000-4000-8000-000000000001">
+<Title>
+<Str>
+<Run ws="en">Finish the verb morphology</Run>
+</Str>
+</Title>
+<Discussion>
+<objsur guid="00000000-0000-4000-8000-000000000100" t="o" />
+</Discussion>
+<FurtherQuestions>
+<objsur guid="00000000-0000-4000-8000-000000000102" t="o" />
+</FurtherQuestions>
+<Description>
+<objsur guid="00000000-0000-4000-8000-000000000104" t="o" />
+</Description>
+<Custom name="MotifIssueNumber">
+<Str>
+<Run ws="en">1</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueStatus">
+<Str>
+<Run ws="en">open</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssuePos">
+<Str>
+<Run ws="en">100</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueData">
+<Str>
+<Run ws="en">by: SENTINEL-DATA-author words: SENTINEL-DATA-word labels: SENTINEL-DATA-label</Run>
+</Str>
+</Custom>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000107" ownerguid="00000000-0000-4000-8000-000000000106">
+<Contents>
+<Str>
+<Run ws="en">SENTINEL-DISCUSSION</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000106" ownerguid="00000000-0000-4000-8000-000000000011">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000107" t="o" />
+</Paragraphs>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000109" ownerguid="00000000-0000-4000-8000-000000000108">
+<Contents>
+<Str>
+<Run ws="en">SENTINEL-QUESTION</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000108" ownerguid="00000000-0000-4000-8000-000000000011">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000109" t="o" />
+</Paragraphs>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000111" ownerguid="00000000-0000-4000-8000-000000000110">
+<Contents>
+<Str>
+<Run ws="en">Added.</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000112" ownerguid="00000000-0000-4000-8000-000000000110">
+<Contents>
+<Str>
+<Run ws="en">Closure (done): the prefix parses.</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000110" ownerguid="00000000-0000-4000-8000-000000000011">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000111" t="o" />
+<objsur guid="00000000-0000-4000-8000-000000000112" t="o" />
+</Paragraphs>
+</rt>
+<rt class="RnGenericRec" guid="00000000-0000-4000-8000-000000000011" ownerguid="00000000-0000-4000-8000-000000000001">
+<Title>
+<Str>
+<Run ws="en">Add the past prefix</Run>
+</Str>
+</Title>
+<Discussion>
+<objsur guid="00000000-0000-4000-8000-000000000106" t="o" />
+</Discussion>
+<FurtherQuestions>
+<objsur guid="00000000-0000-4000-8000-000000000108" t="o" />
+</FurtherQuestions>
+<Description>
+<objsur guid="00000000-0000-4000-8000-000000000110" t="o" />
+</Description>
+<Custom name="MotifIssueNumber">
+<Str>
+<Run ws="en">2</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueStatus">
+<Str>
+<Run ws="en">done</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueParent">
+<Str>
+<Run ws="en">{00000000-0000-4000-8000-000000000010}</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssuePos">
+<Str>
+<Run ws="en">100</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueData">
+<Str>
+<Run ws="en">by: SENTINEL-DATA-author words: SENTINEL-DATA-word labels: SENTINEL-DATA-label</Run>
+</Str>
+</Custom>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000114" ownerguid="00000000-0000-4000-8000-000000000113">
+<Contents>
+<Str>
+<Run ws="en">SENTINEL-DISCUSSION</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000113" ownerguid="00000000-0000-4000-8000-000000000012">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000114" t="o" />
+</Paragraphs>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000116" ownerguid="00000000-0000-4000-8000-000000000115">
+<Contents>
+<Str>
+<Run ws="en">SENTINEL-QUESTION</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000115" ownerguid="00000000-0000-4000-8000-000000000012">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000116" t="o" />
+</Paragraphs>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000118" ownerguid="00000000-0000-4000-8000-000000000117">
+<Contents>
+<Str>
+<Run ws="en">What is left</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Heading 2"></Prop>
+</StyleRules>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000119" ownerguid="00000000-0000-4000-8000-000000000117">
+<Contents>
+<Str>
+<Run ws="en">The form </Run><Run ws="swh">ninasoma</Run><Run ws="en"> fails; see </Run><Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d00000000-0000-4000-8000-000000000003%26tag%3d" namedStyle="Hyperlink" ws="en">the affix</Run><Run ws="en"> and </Run><Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d00000000-0000-4000-8000-000000000010%26tag%3d" namedStyle="Hyperlink" ws="en">the epic</Run><Run ws="en">. </Run><Run bold="on" ws="en">Bold point</Run><Run ws="en"> </Run><Run namedStyle="Code" ws="en">CV-</Run><Run ws="en"> &lt;script&gt;alert(1)&lt;/script&gt; </Run><Run externalLink="javascript:alert(1)" ws="en">bad link</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000120" ownerguid="00000000-0000-4000-8000-000000000117">
+<Contents>
+<Str>
+<Run ws="en">first item</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Bulleted List"></Prop>
+</StyleRules>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000121" ownerguid="00000000-0000-4000-8000-000000000117">
+<Contents>
+<Str>
+<Run ws="en">second item</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Bulleted List"></Prop>
+</StyleRules>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000122" ownerguid="00000000-0000-4000-8000-000000000117">
+<Contents>
+<Str>
+<Run ws="en">step one</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Numbered List"></Prop>
+</StyleRules>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000123" ownerguid="00000000-0000-4000-8000-000000000117">
+<Contents>
+<Str>
+<Run ws="en">Word	Result</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Table Header"></Prop>
+</StyleRules>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000124" ownerguid="00000000-0000-4000-8000-000000000117">
+<Contents>
+<Str>
+<Run ws="swh">soma</Run><Run ws="en">	parses</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Table Row"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000117" ownerguid="00000000-0000-4000-8000-000000000012">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000118" t="o" />
+<objsur guid="00000000-0000-4000-8000-000000000119" t="o" />
+<objsur guid="00000000-0000-4000-8000-000000000120" t="o" />
+<objsur guid="00000000-0000-4000-8000-000000000121" t="o" />
+<objsur guid="00000000-0000-4000-8000-000000000122" t="o" />
+<objsur guid="00000000-0000-4000-8000-000000000123" t="o" />
+<objsur guid="00000000-0000-4000-8000-000000000124" t="o" />
+</Paragraphs>
+</rt>
+<rt class="RnGenericRec" guid="00000000-0000-4000-8000-000000000012" ownerguid="00000000-0000-4000-8000-000000000001">
+<Title>
+<Str>
+<Run ws="en">Model reduplication &amp; &lt;clitics&gt;</Run>
+</Str>
+</Title>
+<Discussion>
+<objsur guid="00000000-0000-4000-8000-000000000113" t="o" />
+</Discussion>
+<FurtherQuestions>
+<objsur guid="00000000-0000-4000-8000-000000000115" t="o" />
+</FurtherQuestions>
+<Description>
+<objsur guid="00000000-0000-4000-8000-000000000117" t="o" />
+</Description>
+<Custom name="MotifIssueNumber">
+<Str>
+<Run ws="en">3</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueStatus">
+<Str>
+<Run ws="en">open</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueParent">
+<Str>
+<Run ws="en">00000000000040008000000000000010</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssuePos">
+<Str>
+<Run ws="en">200</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueData">
+<Str>
+<Run ws="en">by: SENTINEL-DATA-author words: SENTINEL-DATA-word labels: SENTINEL-DATA-label</Run>
+</Str>
+</Custom>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000126" ownerguid="00000000-0000-4000-8000-000000000125">
+<Contents>
+<Str>
+<Run ws="en">SENTINEL-DISCUSSION</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000125" ownerguid="00000000-0000-4000-8000-000000000013">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000126" t="o" />
+</Paragraphs>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000128" ownerguid="00000000-0000-4000-8000-000000000127">
+<Contents>
+<Str>
+<Run ws="en">SENTINEL-QUESTION</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000127" ownerguid="00000000-0000-4000-8000-000000000013">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000128" t="o" />
+</Paragraphs>
+</rt>
+<rt class="RnGenericRec" guid="00000000-0000-4000-8000-000000000013" ownerguid="00000000-0000-4000-8000-000000000001">
+<Title>
+<Str>
+<Run ws="en">Loop member A</Run>
+</Str>
+</Title>
+<Discussion>
+<objsur guid="00000000-0000-4000-8000-000000000125" t="o" />
+</Discussion>
+<FurtherQuestions>
+<objsur guid="00000000-0000-4000-8000-000000000127" t="o" />
+</FurtherQuestions>
+<Custom name="MotifIssueNumber">
+<Str>
+<Run ws="en">4</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueStatus">
+<Str>
+<Run ws="en">open</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueParent">
+<Str>
+<Run ws="en">00000000-0000-4000-8000-000000000014</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssuePos">
+<Str>
+<Run ws="en">1</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueData">
+<Str>
+<Run ws="en">by: SENTINEL-DATA-author words: SENTINEL-DATA-word labels: SENTINEL-DATA-label</Run>
+</Str>
+</Custom>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000130" ownerguid="00000000-0000-4000-8000-000000000129">
+<Contents>
+<Str>
+<Run ws="en">SENTINEL-DISCUSSION</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000129" ownerguid="00000000-0000-4000-8000-000000000014">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000130" t="o" />
+</Paragraphs>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000132" ownerguid="00000000-0000-4000-8000-000000000131">
+<Contents>
+<Str>
+<Run ws="en">SENTINEL-QUESTION</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000131" ownerguid="00000000-0000-4000-8000-000000000014">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000132" t="o" />
+</Paragraphs>
+</rt>
+<rt class="RnGenericRec" guid="00000000-0000-4000-8000-000000000014" ownerguid="00000000-0000-4000-8000-000000000001">
+<Title>
+<Str>
+<Run ws="en">Loop member B</Run>
+</Str>
+</Title>
+<Discussion>
+<objsur guid="00000000-0000-4000-8000-000000000129" t="o" />
+</Discussion>
+<FurtherQuestions>
+<objsur guid="00000000-0000-4000-8000-000000000131" t="o" />
+</FurtherQuestions>
+<Custom name="MotifIssueNumber">
+<Str>
+<Run ws="en">5</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueStatus">
+<Str>
+<Run ws="en">open</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueParent">
+<Str>
+<Run ws="en">00000000-0000-4000-8000-000000000013</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssuePos">
+<Str>
+<Run ws="en">1</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueData">
+<Str>
+<Run ws="en">by: SENTINEL-DATA-author words: SENTINEL-DATA-word labels: SENTINEL-DATA-label</Run>
+</Str>
+</Custom>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000134" ownerguid="00000000-0000-4000-8000-000000000133">
+<Contents>
+<Str>
+<Run ws="en">SENTINEL-DISCUSSION</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000133" ownerguid="00000000-0000-4000-8000-000000000015">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000134" t="o" />
+</Paragraphs>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000136" ownerguid="00000000-0000-4000-8000-000000000135">
+<Contents>
+<Str>
+<Run ws="en">SENTINEL-QUESTION</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000135" ownerguid="00000000-0000-4000-8000-000000000015">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000136" t="o" />
+</Paragraphs>
+</rt>
+<rt class="RnGenericRec" guid="00000000-0000-4000-8000-000000000015" ownerguid="00000000-0000-4000-8000-000000000001">
+<Title>
+<Str>
+<Run ws="en">Parent is missing</Run>
+</Str>
+</Title>
+<Discussion>
+<objsur guid="00000000-0000-4000-8000-000000000133" t="o" />
+</Discussion>
+<FurtherQuestions>
+<objsur guid="00000000-0000-4000-8000-000000000135" t="o" />
+</FurtherQuestions>
+<Custom name="MotifIssueNumber">
+<Str>
+<Run ws="en">6</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueStatus">
+<Str>
+<Run ws="en">open</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueParent">
+<Str>
+<Run ws="en">00000000-0000-4000-8000-000000000999</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssuePos">
+<Str>
+<Run ws="en">300</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueData">
+<Str>
+<Run ws="en">by: SENTINEL-DATA-author words: SENTINEL-DATA-word labels: SENTINEL-DATA-label</Run>
+</Str>
+</Custom>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000138" ownerguid="00000000-0000-4000-8000-000000000137">
+<Contents>
+<Str>
+<Run ws="en">SENTINEL-DISCUSSION</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000137" ownerguid="00000000-0000-4000-8000-000000000016">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000138" t="o" />
+</Paragraphs>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000140" ownerguid="00000000-0000-4000-8000-000000000139">
+<Contents>
+<Str>
+<Run ws="en">SENTINEL-QUESTION</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000139" ownerguid="00000000-0000-4000-8000-000000000016">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000140" t="o" />
+</Paragraphs>
+</rt>
+<rt class="RnGenericRec" guid="00000000-0000-4000-8000-000000000016" ownerguid="00000000-0000-4000-8000-000000000001">
+<Title>
+<Str>
+<Run ws="en">Position is not a number</Run>
+</Str>
+</Title>
+<Discussion>
+<objsur guid="00000000-0000-4000-8000-000000000137" t="o" />
+</Discussion>
+<FurtherQuestions>
+<objsur guid="00000000-0000-4000-8000-000000000139" t="o" />
+</FurtherQuestions>
+<Custom name="MotifIssueNumber">
+<Str>
+<Run ws="en">7</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueStatus">
+<Str>
+<Run ws="en">open</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueParent">
+<Str>
+<Run ws="en">00000000-0000-4000-8000-000000000010</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssuePos">
+<Str>
+<Run ws="en">second</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueData">
+<Str>
+<Run ws="en">by: SENTINEL-DATA-author words: SENTINEL-DATA-word labels: SENTINEL-DATA-label</Run>
+</Str>
+</Custom>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000142" ownerguid="00000000-0000-4000-8000-000000000141">
+<Contents>
+<Str>
+<Run ws="en">SENTINEL-DISCUSSION</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000141" ownerguid="00000000-0000-4000-8000-000000000017">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000142" t="o" />
+</Paragraphs>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000144" ownerguid="00000000-0000-4000-8000-000000000143">
+<Contents>
+<Str>
+<Run ws="en">SENTINEL-QUESTION</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000143" ownerguid="00000000-0000-4000-8000-000000000017">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000144" t="o" />
+</Paragraphs>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000146" ownerguid="00000000-0000-4000-8000-000000000145">
+<Contents>
+<Str>
+<Run ws="en">Closure (dropped): not needed.</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000145" ownerguid="00000000-0000-4000-8000-000000000017">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000146" t="o" />
+</Paragraphs>
+</rt>
+<rt class="RnGenericRec" guid="00000000-0000-4000-8000-000000000017" ownerguid="00000000-0000-4000-8000-000000000001">
+<Title>
+<Str>
+<Run ws="en">An abandoned idea</Run>
+</Str>
+</Title>
+<Discussion>
+<objsur guid="00000000-0000-4000-8000-000000000141" t="o" />
+</Discussion>
+<FurtherQuestions>
+<objsur guid="00000000-0000-4000-8000-000000000143" t="o" />
+</FurtherQuestions>
+<Description>
+<objsur guid="00000000-0000-4000-8000-000000000145" t="o" />
+</Description>
+<Custom name="MotifIssueNumber">
+<Str>
+<Run ws="en">8</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueStatus">
+<Str>
+<Run ws="en">dropped</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssuePos">
+<Str>
+<Run ws="en">400</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueData">
+<Str>
+<Run ws="en">by: SENTINEL-DATA-author words: SENTINEL-DATA-word labels: SENTINEL-DATA-label</Run>
+</Str>
+</Custom>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000148" ownerguid="00000000-0000-4000-8000-000000000147">
+<Contents>
+<Str>
+<Run ws="en">SENTINEL-DISCUSSION</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000147" ownerguid="00000000-0000-4000-8000-000000000018">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000148" t="o" />
+</Paragraphs>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000150" ownerguid="00000000-0000-4000-8000-000000000149">
+<Contents>
+<Str>
+<Run ws="en">SENTINEL-QUESTION</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000149" ownerguid="00000000-0000-4000-8000-000000000018">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000150" t="o" />
+</Paragraphs>
+</rt>
+<rt class="RnGenericRec" guid="00000000-0000-4000-8000-000000000018" ownerguid="00000000-0000-4000-8000-000000000001">
+<Title>
+<Str>
+<Run ws="en">A sub-record that is not listed in the Notebook</Run>
+</Str>
+</Title>
+<Discussion>
+<objsur guid="00000000-0000-4000-8000-000000000147" t="o" />
+</Discussion>
+<FurtherQuestions>
+<objsur guid="00000000-0000-4000-8000-000000000149" t="o" />
+</FurtherQuestions>
+<Custom name="MotifIssueNumber">
+<Str>
+<Run ws="en">9</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueStatus">
+<Str>
+<Run ws="en">open</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueData">
+<Str>
+<Run ws="en">by: SENTINEL-DATA-author words: SENTINEL-DATA-word labels: SENTINEL-DATA-label</Run>
+</Str>
+</Custom>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000152" ownerguid="00000000-0000-4000-8000-000000000151">
+<Contents>
+<Str>
+<Run ws="en">SENTINEL-DISCUSSION</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000151" ownerguid="00000000-0000-4000-8000-000000000019">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000152" t="o" />
+</Paragraphs>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000154" ownerguid="00000000-0000-4000-8000-000000000153">
+<Contents>
+<Str>
+<Run ws="en">SENTINEL-QUESTION</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000153" ownerguid="00000000-0000-4000-8000-000000000019">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000154" t="o" />
+</Paragraphs>
+</rt>
+<rt class="StTxtPara" guid="00000000-0000-4000-8000-000000000156" ownerguid="00000000-0000-4000-8000-000000000155">
+<Contents>
+<Str>
+<Run ws="en">SENTINEL-NOTE</Run>
+</Str>
+</Contents>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
+</rt>
+<rt class="StText" guid="00000000-0000-4000-8000-000000000155" ownerguid="00000000-0000-4000-8000-000000000019">
+<Paragraphs>
+<objsur guid="00000000-0000-4000-8000-000000000156" t="o" />
+</Paragraphs>
+</rt>
+<rt class="RnGenericRec" guid="00000000-0000-4000-8000-000000000019" ownerguid="00000000-0000-4000-8000-000000000001">
+<Title>
+<Str>
+<Run ws="en">A change note, not an issue</Run>
+</Str>
+</Title>
+<Discussion>
+<objsur guid="00000000-0000-4000-8000-000000000151" t="o" />
+</Discussion>
+<FurtherQuestions>
+<objsur guid="00000000-0000-4000-8000-000000000153" t="o" />
+</FurtherQuestions>
+<Description>
+<objsur guid="00000000-0000-4000-8000-000000000155" t="o" />
+</Description>
+<Custom name="MotifIssueStatus">
+<Str>
+<Run ws="en">open</Run>
+</Str>
+</Custom>
+<Custom name="MotifIssueData">
+<Str>
+<Run ws="en">by: SENTINEL-DATA-author words: SENTINEL-DATA-word labels: SENTINEL-DATA-label</Run>
+</Str>
+</Custom>
+</rt>
+</languageproject>

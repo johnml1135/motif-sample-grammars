@@ -7,14 +7,13 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 env:
+  # The one place the PanGloss release is chosen: the packs, the WASM engine and the About page use it.
   PANGLOSS_VERSION: v0.55.0
   # Must match wasm-bindgen version in sillsdev/PanGloss rust/Cargo.lock at v0.55.0
   WASM_BINDGEN_VERSION: 0.2.126
@@ -82,6 +81,9 @@ jobs:
 
       - name: Build static site
         working-directory: site
+        env:
+          # Read-only in this job; used only for api.github.com, to avoid the anonymous rate limit.
+          GITHUB_TOKEN: ${{ github.token }}
         run: node build.mjs --out ../_site --packs packs --wasm wasm
 
       - name: Run site tests
@@ -95,6 +97,9 @@ jobs:
 
   deploy:
     needs: build
+    permissions:
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages
