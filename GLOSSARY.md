@@ -74,3 +74,11 @@ _Avoid_: coverage
 **Not recognised**:
 Said of a word for which a **Grammar** gives no analysis. The word may still be correct.
 _Avoid_: misspelled, wrong
+
+**Non-word**:
+A string made for testing that is not a word of the language. The share of non-words a **Grammar** accepts is reported beside its **Coverage**, because accepting everything would also give high coverage.
+_Avoid_: garbage, typo
+
+**Grade**:
+A letter for a measured share: A from 99%, B from 95%, C from 90%, D from 80%, and Unusable below that. It is always shown with the figure it stands for.
+_Avoid_: score, rating
