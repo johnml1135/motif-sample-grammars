@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { syncBuiltinESMExports } from 'node:module';
-import { buildPhonology, classMembers, loadPhonology, notation, readSnapshot } from '../lib/phonology.mjs';
+import { buildPhonology, classMembers, loadPhonology, notation, phonemeRoles, readSnapshot } from '../lib/phonology.mjs';
 import { phonologyCards, renderPhonologyPanel } from '../lib/phonology-html.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -139,6 +139,86 @@ test('rules are written in order in ordinary notation', () => {
   assert.deepEqual(model.rules[0].lines[0].only, ['only with loanword']);
   assert.equal(notation(model.rules[1].lines[0], spell), '[ncList] \u2192 \u2205');
   assert.deepEqual(model.rules.map((r) => r.order), [1, 2]);
+});
+
+/** The fixture with its rules replaced, each given as [input, structural change, left, right]. */
+function withRules(rules) {
+  const snapshot = fixture();
+  snapshot.phonology.rules = rules.map((rule, i) => ({ guid: `x${i}`, name: `x${i}`, direction: 'leftToRight', ...rule }));
+  return buildPhonology(snapshot);
+}
+const regular = (input, change, left, right, variables = []) => ({
+  kind: 'regular',
+  featureConstraintVariables: variables,
+  structuralDescription: input,
+  rightHandSides: [{ structuralChange: change, leftContext: left, rightContext: right }],
+});
+const repeat = (member, min, max) => ({ kind: 'iteration', member, min, max });
+const written = (model) =>
+  model.rules.map((r) => notation(r.lines[0], (t) => t.ph || `[${t.cls}${t.vars ? ` ${t.vars}` : ''}]`));
+const legendOf = (model) => renderPhonologyPanel(model).match(/<p class="muted ph-legend">(.*?)<\/p>/)[1];
+
+test('an optional part is in parentheses', () => {
+  const model = withRules([regular([segment('p')], [segment('b')], repeat(segment('t'), 0, 1))]);
+  assert.deepEqual(written(model), ['p \u2192 b / (t) _']);
+  assert.match(legendOf(model), /may be absent/);
+  assert.doesNotMatch(legendOf(model), /zero or more|or more of|word edge|boundary|Greek|natural class/);
+});
+
+test('zero-or-more, one-or-more and a morpheme boundary all look different', () => {
+  const boundary = { kind: 'boundary', marker: 'bm' };
+  const model = withRules([
+    regular([segment('p')], [segment('b')], repeat(segment('t'), 0, -1), boundary),
+    regular([segment('p')], [segment('b')], repeat(segment('t'), 1, -1), repeat(segment('t'), 2, 4)),
+  ]);
+  assert.deepEqual(written(model), ['p \u2192 b / t* _ +', 'p \u2192 b / t{1,} _ t{2,4}']);
+  const legend = legendOf(model);
+  for (const part of [/\* means zero or more/, /\{n,\} means n or more/, /\{n,m\}/, /\+ is a morpheme boundary/]) {
+    assert.match(legend, part);
+  }
+});
+
+test('metathesis swaps the two parts it names, and says when it names none', () => {
+  const swap = (leftSwitchIndex, rightSwitchIndex) => ({
+    kind: 'metathesis',
+    structuralDescription: [segment('p'), segment('t')],
+    leftSwitchIndex,
+    rightSwitchIndex,
+  });
+  const model = withRules([swap(0, 1), swap(0, -1), swap(undefined, undefined)]);
+  assert.deepEqual(written(model), ['p t \u2192 t p', 'p t \u2192 p t', 'p t \u2192 p t']);
+  assert.deepEqual(model.rules.map((r) => r.lines[0].only.length), [0, 1, 1]);
+});
+
+test('a variable that must disagree is written with a minus', () => {
+  const input = natural('ncList', { plus_variables: ['alpha'] });
+  const output = natural('ncList', { minus_variables: ['alpha'] });
+  const model = withRules([regular([input], [output], undefined, undefined, ['alpha'])]);
+  assert.deepEqual(written(model), ['[ncList \u03b1voice] \u2192 [ncList \u2212\u03b1voice]']);
+  assert.match(legendOf(model), /\u2212\u03b1 is the opposite/);
+});
+
+test('input, environment and output roles are kept apart, and output values are not a class', () => {
+  const model = withRules([
+    regular([segment('p')], [natural('ncVoiceless')]),
+    regular([natural('ncList')], [segment('b')], segment('t')),
+  ]);
+  const voiceless = model.classes.find((c) => c.id === 'ncVoiceless');
+  assert.equal(voiceless.outputOnly, true);
+  assert.deepEqual(phonemeRoles(model, 't'), { classes: [{ id: 'ncList', unset: false }], input: ['x1'], env: ['x1'], output: [] });
+  assert.deepEqual(phonemeRoles(model, 'b'), { classes: [{ id: 'ncList', unset: false }], input: ['x1'], env: [], output: ['x1'] });
+  assert.match(phonologyCards(model).ncVoiceless.fields.at(-1)[1], /not a set of sounds/);
+  assert.doesNotMatch(renderPhonologyPanel(model), /data-col="ncVoiceless"|data-pick="ncVoiceless"/);
+});
+
+test('members that match only through an unset feature are marked in the card and the panel data', () => {
+  const model = buildPhonology(fixture());
+  const [title, members] = phonologyCards(model).ncVoiceless.fields.at(-1);
+  assert.match(title, /\u25CB/);
+  assert.equal(members, 'p t\u25CB');
+  const data = JSON.parse(renderPhonologyPanel(model).match(/id="phonology-data">(.*?)<\/script>/)[1]);
+  assert.deepEqual(data.classes.find((c) => c.id === 'ncVoiceless').unset, ['t']);
+  assert.deepEqual(data.phonemes.find((p) => p.id === 't').roles.classes.find((c) => c.id === 'ncVoiceless'), { id: 'ncVoiceless', unset: true });
 });
 
 test('every link in the tab and every drawer card has a target', () => {

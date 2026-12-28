@@ -38,11 +38,13 @@ if (panel && source) {
     for (const cell of panel.querySelectorAll('[data-col]')) cell.classList.toggle('ph-col-hit', cell.dataset.col === column);
   }
 
-  function say(label, ids) {
+  function say(label, ids, unset = []) {
     const forms = [...panel.querySelector('.ph-view').querySelectorAll('tr[data-ph]')]
       .filter((row) => ids.has(row.dataset.ph))
-      .map((row) => phonemes.get(row.dataset.ph).form);
-    status.textContent = `${label}: ${forms.length} of ${data.phonemes.length} phonemes${forms.length ? `: ${forms.join(' ')}` : ''}`;
+      .map((row) => phonemes.get(row.dataset.ph));
+    const spelled = forms.map((p) => `${p.form}${unset.includes(p.id) ? '\u25CB' : ''}`);
+    const note = unset.length ? ' \u25CB belongs only because it leaves a required feature unset.' : '';
+    status.textContent = `${label}: ${forms.length} of ${data.phonemes.length} phonemes${forms.length ? `: ${spelled.join(' ')}.${note}` : ''}`;
   }
 
   function clear() {
@@ -71,6 +73,13 @@ if (panel && source) {
     if (valueSelect) valueSelect.value = '';
     if (classSelect) classSelect.value = id;
     const cls = classes.get(id);
+    if (cls?.outputOnly) {
+      if (classSelect) classSelect.value = '';
+      mark(new Set(), null);
+      document.getElementById(`ph-${id}`)?.classList.add('ph-current');
+      status.textContent = `[${cls.label}] is used only as a rule's output, so no phoneme is highlighted.`;
+      return;
+    }
     if (!cls) {
       status.textContent = 'Nothing is highlighted.';
       return;
@@ -78,10 +87,10 @@ if (panel && source) {
     const ids = new Set(cls.members);
     mark(ids, id);
     document.getElementById(`ph-${id}`)?.classList.add('ph-current');
-    say(`Class [${cls.label}]`, ids);
+    say(`Class [${cls.label}]`, ids, cls.unset);
   }
 
-  function links(title, items) {
+  function links(title, items, note) {
     const wrap = el('div');
     wrap.append(el('h5', `${title} (${items.length})`));
     const list = el('ul');
@@ -92,6 +101,7 @@ if (panel && source) {
     }
     if (!items.length) list.append(el('li', 'none'));
     wrap.append(list);
+    if (note) wrap.append(el('p', note, { class: 'muted' }));
     return wrap;
   }
 
@@ -101,10 +111,10 @@ if (panel && source) {
     if (classSelect) classSelect.value = '';
     const p = phonemes.get(id);
     mark(new Set([id]), null);
-    const own = data.classes.filter((c) => c.members.includes(id));
-    const direct = data.rules.filter((r) => r.phonemes.includes(id));
-    const byClass = data.rules.filter((r) => !r.phonemes.includes(id) && r.classes.some((c) => own.some((o) => o.id === c)));
-    const ruleItem = (r) => [r.id, `#${r.order} ${r.name}`];
+    const rules = byId(data.rules);
+    const ruleItems = (ids) => ids.map((rule) => [rule, `#${rules.get(rule).order} ${rules.get(rule).name}`]);
+    const own = p.roles.classes.map((c) => [c.id, `[${classes.get(c.id).label}]${c.unset ? ' \u25CB' : ''}`]);
+    const note = p.roles.classes.some((c) => c.unset) ? '\u25CB belongs only because this phoneme leaves a required feature unset.' : '';
 
     const head = el('div', '', { class: 'ph-detail-head' });
     head.append(el('h4', p.name && p.name !== p.form ? `${p.form} (${p.name})` : p.form));
@@ -130,9 +140,10 @@ if (panel && source) {
       grid.append(wrap);
     }
     grid.append(
-      links('Natural classes', own.map((c) => [c.id, `[${c.label}]`])),
-      links('Rules that name it', direct.map(ruleItem)),
-      links('Rules that name a class it is in', byClass.map(ruleItem)),
+      links('Natural classes', own, note),
+      links('Rules whose input it matches', ruleItems(p.roles.input)),
+      links('Rules whose environment names it or its class', ruleItems(p.roles.env)),
+      links('Rules whose output names it', ruleItems(p.roles.output)),
     );
     detail.replaceChildren(head, grid);
     detail.hidden = false;

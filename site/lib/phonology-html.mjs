@@ -1,8 +1,10 @@
 // The Phonology tab as static HTML: plain tables and lists that assets/phonology.js then makes interactive.
 import { esc } from './html.mjs';
-import { matrix, notation } from './phonology.mjs';
+import { matrix, notation, phonemeRoles } from './phonology.mjs';
 
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+const OUTPUT_ONLY = 'Used only as a rule\u2019s output: these are the values the rule sets, not a set of sounds.';
 
 function index(model) {
   return {
@@ -101,7 +103,11 @@ function featureView(model) {
 }
 
 function classView(model, withIds) {
-  const columns = model.classes;
+  const columns = model.classes.filter((c) => !c.outputOnly);
+  const outputs = model.classes.length - columns.length;
+  const outputNote = outputs
+    ? ` ${count(outputs, 'class', 'classes')} used only as a rule's output ${outputs === 1 ? 'has' : 'have'} no column: see the list of classes.`
+    : '';
   const empty = columns.filter((c) => !c.members.length).length;
   const toggle = empty
     ? `<label class="ph-toggle js-only" hidden><input type="checkbox" data-show-aside> Show ${count(empty, 'class', 'classes')} with no member</label>`
@@ -123,7 +129,7 @@ function classView(model, withIds) {
   const open = columns.some((c) => c.members.some((m) => m.unset));
   return (
     `<div class="ph-view" data-view="classes"><h3>Phonemes by natural class</h3>` +
-    `<p class="muted">\u25CF marks a member.${open ? ' \u25CB marks a phoneme that belongs only because it leaves a required feature unset.' : ''}</p>${toggle}` +
+    `<p class="muted">\u25CF marks a member.${open ? ' \u25CB marks a phoneme that belongs only because it leaves a required feature unset.' : ''}${esc(outputNote)}</p>${toggle}` +
     table('Phonemes by natural class', head, body) +
     `</div>`
   );
@@ -139,16 +145,48 @@ function classList(model, ix) {
           : '';
       const how = c.kind === 'features' ? 'Members, worked out from the features' : 'Listed members';
       const links = c.members.map((m) => `${spell({ ph: m.ph })}${m.unset ? '<span title="belongs because a feature is unset">\u25CB</span>' : ''}`).join(' ');
+      const name = c.outputOnly
+        ? `[${esc(c.label)}]`
+        : `<button type="button" class="ph-pick" data-pick="${esc(c.id)}">[${esc(c.label)}]</button>`;
+      const members = c.outputOnly
+        ? `<p class="ph-members muted">${OUTPUT_ONLY}</p>`
+        : `<p class="ph-members"><span class="muted">${how} (${c.members.length}):</span> ${links || 'none'}</p>`;
       return (
         `<li class="ph-card" id="ph-${esc(c.id)}" data-class="${esc(c.id)}">` +
-        `<h4><button type="button" class="ph-pick" data-pick="${esc(c.id)}">[${esc(c.label)}]</button>` +
+        `<h4>${name}` +
         (c.fullName ? ` <span class="ph-full">${esc(c.fullName)}</span>` : '') +
-        `</h4>${definition}` +
-        `<p class="ph-members"><span class="muted">${how} (${c.members.length}):</span> ${links || 'none'}</p></li>`
+        `</h4>${definition}${members}</li>`
       );
     })
     .join('');
   return `<section aria-labelledby="ph-classes-title"><h3 id="ph-classes-title">Natural classes (${model.classes.length})</h3><ul class="ph-cards">${items || '<li class="muted">This grammar lists no natural class.</li>'}</ul></section>`;
+}
+
+/** One sentence for each symbol the rules on this page really use. */
+function legend(model) {
+  const lines = model.rules.flatMap((r) => r.lines);
+  const tokens = lines.flatMap((l) => [...l.input, ...l.output, ...l.left, ...l.right]);
+  const has = (sym) => tokens.some((t) => t.sym === sym);
+  const classTokens = tokens.filter((t) => t.cls);
+  const labels = classTokens.map((t) => model.classes.find((c) => c.id === t.cls)?.label || '');
+  const vars = classTokens.map((t) => t.vars).filter(Boolean);
+  const boundaries = [...new Set(tokens.filter((t) => t.sym === 'boundary').map((t) => t.text))];
+  return [
+    classTokens.length && '[ ] is a natural class.',
+    labels.some((l) => /(^|, )[+\u2212]/.test(l)) && '+ or \u2212 before a feature name is that value of the feature.',
+    has('optional') && '( ) around something means it may be absent.',
+    has('group') && '( ) before a count groups what is counted.',
+    has('star') && '* means zero or more of what comes before.',
+    has('atLeast') && '{n,} means n or more of what comes before.',
+    has('range') && '{n,m} means from n to m of what comes before.',
+    has('any') && 'X is any stretch of sounds.',
+    vars.length && 'A Greek letter before a feature name stands for one value, the same wherever the letter repeats.',
+    vars.some((v) => v.includes('\u2212')) && '\u2212\u03b1 is the opposite of the value of \u03b1.',
+    has('edge') && '# is a word edge.',
+    ...boundaries.map((b) => `${b} is ${b === '+' ? 'a morpheme boundary' : 'a boundary marker'}.`),
+    lines.some((l) => !l.input.length || !l.output.length) && '\u2205 is nothing.',
+    has('unknown') && '? is a part this page cannot show.',
+  ].filter(Boolean);
 }
 
 function ruleList(model, ix) {
@@ -174,7 +212,7 @@ function ruleList(model, ix) {
   return (
     `<section aria-labelledby="ph-rules-title"><h3 id="ph-rules-title">Phonological rules (${model.rules.length})</h3>` +
     (model.rules.length
-      ? `<p class="muted">In the order they apply. Read A \u2192 B / C _ D as: A becomes B between C and D. # is a word edge, + a morpheme boundary, \u2205 nothing.</p><ol class="ph-cards">${items}</ol>`
+      ? `<p class="muted ph-legend">${esc(['In the order they apply. Read A \u2192 B / C _ D as: A becomes B between C and D.', ...legend(model)].join(' '))}</p><ol class="ph-cards">${items}</ol>`
       : '<p class="muted">This grammar has no phonological rule.</p>') +
     `</section>`
   );
@@ -203,6 +241,7 @@ function controls(model) {
     )
     .join('');
   const classOptions = model.classes
+    .filter((c) => !c.outputOnly)
     .map((c) => `<option value="${esc(c.id)}">${esc(c.label)}${c.fullName ? ` (${esc(c.fullName)})` : ''}</option>`)
     .join('');
   const views = model.features.length
@@ -221,9 +260,15 @@ function controls(model) {
 function script(model, ix) {
   const data = {
     features: model.features.map((f) => ({ id: f.id, label: f.label, values: f.values.map((v) => ({ id: v.id, label: v.label })) })),
-    phonemes: model.phonemes.map((p) => ({ id: p.id, form: formOf(p), name: p.name, values: [...p.values] })),
-    classes: model.classes.map((c) => ({ id: c.id, label: c.label, members: c.members.map((m) => m.ph) })),
-    rules: model.rules.map((r) => ({ id: r.id, order: r.order, name: r.name, phonemes: [...r.phonemes], classes: [...r.classes] })),
+    phonemes: model.phonemes.map((p) => ({ id: p.id, form: formOf(p), name: p.name, values: [...p.values], roles: phonemeRoles(model, p.id) })),
+    classes: model.classes.map((c) => ({
+      id: c.id,
+      label: c.label,
+      outputOnly: c.outputOnly,
+      members: c.members.map((m) => m.ph),
+      unset: c.members.filter((m) => m.unset).map((m) => m.ph),
+    })),
+    rules: model.rules.map((r) => ({ id: r.id, order: r.order, name: r.name })),
   };
   return `<script type="application/json" id="phonology-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 }
@@ -274,13 +319,16 @@ export function phonologyCards(model) {
     });
   }
   for (const c of model.classes) {
+    const open = c.members.some((m) => m.unset);
+    const members = c.members.map((m) => `${formOf(ix.phonemeById.get(m.ph))}${m.unset ? '\u25CB' : ''}`).join(' ');
+    const membersTitle = c.kind === 'features' ? `Members (worked out${open ? '; \u25CB leaves a required feature unset' : ''})` : 'Members';
     add(c.id, {
       kind: 'Natural Class',
       name: c.label,
       subtitle: c.fullName,
       fields: [
         ...(c.kind === 'features' ? [['Features', matrix(c.spec, ix.featureById)]] : []),
-        [c.kind === 'features' ? 'Members (worked out)' : 'Members', c.members.map((m) => formOf(ix.phonemeById.get(m.ph))).join(' ')],
+        c.outputOnly ? ['Use', OUTPUT_ONLY] : [membersTitle, members],
       ],
     });
   }

@@ -183,21 +183,24 @@ function buildRules(snapshot, features) {
           return [{ cls: context.natural_class, vars: vars.join(' ') }];
         }
         case 'boundary':
-          return [{ text: boundaries.get(context.marker) || '+' }];
+          return [{ text: boundaries.get(context.marker) || '+', sym: 'boundary' }];
         case 'wordBoundary':
-          return [{ text: '#' }];
+          return [{ text: '#', sym: 'edge' }];
         case 'iteration': {
           const inner = tokens(context.member);
           const { min, max } = context;
-          if (min === 0 && max === 1) return [{ text: '(' }, ...inner, { text: ')' }];
-          const mark = max < 0 ? (min === 0 ? '*' : min === 1 ? '+' : `{${min},}`) : `{${min},${max}}`;
-          const group = inner.length > 1 ? [{ text: '(' }, ...inner, { text: ')' }] : inner;
-          return [...group, { text: mark, tight: true }];
+          const wrap = (sym) => [{ text: '(', sym }, ...inner, { text: ')' }];
+          if (min === 0 && max === 1) return wrap('optional');
+          // One-or-more is `{1,}`: a `+` would read as the morpheme boundary.
+          const star = min === 0 && max < 0;
+          const mark = star ? '*' : `{${min},${max < 0 ? '' : max}}`;
+          const group = inner.length > 1 ? wrap('group') : inner;
+          return [...group, { text: mark, sym: star ? 'star' : max < 0 ? 'atLeast' : 'range', tight: true }];
         }
         case 'variable':
-          return [{ text: 'X' }];
+          return [{ text: 'X', sym: 'any' }];
         default:
-          return [{ text: '?' }];
+          return [{ text: '?', sym: 'unknown' }];
       }
     };
 
@@ -214,9 +217,11 @@ function buildRules(snapshot, features) {
     if (rule.kind === 'metathesis') {
       const order = input.map((_, i) => i);
       const { leftSwitchIndex: a, rightSwitchIndex: b } = rule;
-      [order[a], order[b]] = [order[b], order[a]];
+      const swaps = a !== b && order.includes(a) && order.includes(b);
+      if (swaps) [order[a], order[b]] = [order[b], order[a]];
       const parts = input.map(tokens);
-      return { ...base, lines: [{ input: parts.flat(), output: order.flatMap((i) => parts[i] || []), left: [], right: [], only: [] }] };
+      const only = swaps ? [] : ['no two parts are set to change places, so PanGloss skips this rule'];
+      return { ...base, lines: [{ input: parts.flat(), output: order.flatMap((i) => parts[i]), left: [], right: [], only }] };
     }
     const from = input.flatMap(tokens);
     const lines = (rule.rightHandSides || []).map((rhs) => {
@@ -235,6 +240,53 @@ function buildRules(snapshot, features) {
     });
     return { ...base, lines: lines.length ? lines : [{ input: from, output: [], left: [], right: [], only: [] }] };
   });
+}
+
+const named = (tokens) => ({
+  phonemes: new Set(tokens.filter((t) => t.ph).map((t) => t.ph)),
+  classes: new Set(tokens.filter((t) => t.cls).map((t) => t.cls)),
+});
+
+/** What a rule names in each place: its input, its environment and its output. */
+function ruleSides(rule) {
+  return {
+    input: named(rule.lines.flatMap((l) => l.input)),
+    env: named(rule.lines.flatMap((l) => [...l.left, ...l.right])),
+    // Metathesis only moves what it matched; it writes nothing new.
+    output: named(rule.kind === 'metathesis' ? [] : rule.lines.flatMap((l) => l.output)),
+  };
+}
+
+/**
+ * A feature class that rules only write is the values they set, not a set of sounds,
+ * so no phoneme counts as being in it.
+ */
+function markOutputOnly(classes, rules) {
+  const sides = rules.map(ruleSides);
+  for (const c of classes) {
+    c.outputOnly =
+      c.kind === 'features' &&
+      sides.some((s) => s.output.classes.has(c.id)) &&
+      !sides.some((s) => s.input.classes.has(c.id) || s.env.classes.has(c.id));
+    if (c.outputOnly) c.members = [];
+  }
+}
+
+/**
+ * The classes a phoneme is in, and the rules whose input matches it, whose environment names it
+ * or its class, and whose output names it.
+ */
+export function phonemeRoles(model, id) {
+  const classes = model.classes.filter((c) => c.members.some((m) => m.ph === id));
+  const sides = model.rules.map((rule) => ({ rule, ...ruleSides(rule) }));
+  const touches = (side) => side.phonemes.has(id) || classes.some((c) => side.classes.has(c.id));
+  const ids = (test) => sides.filter(test).map((s) => s.rule.id);
+  return {
+    classes: classes.map((c) => ({ id: c.id, unset: c.members.find((m) => m.ph === id).unset })),
+    input: ids((s) => touches(s.input)),
+    env: ids((s) => touches(s.env)),
+    output: ids((s) => s.output.phonemes.has(id)),
+  };
 }
 
 /** `A → B / C _ D`, with `spell` turning a phoneme or class token into text or markup. */
@@ -314,10 +366,11 @@ export function buildPhonology(snapshot) {
   }));
   const features = buildFeatures(snapshot, phonemes);
   const classes = buildClasses(snapshot, phonemes, features);
-  // Named lists first, then feature classes, then generated ones, then those with no member.
-  const rank = (c) => (!c.members.length ? 3 : c.generated ? 2 : c.kind === 'features' ? 1 : 0);
-  classes.sort((a, b) => rank(a) - rank(b));
   const rules = buildRules(snapshot, features);
+  markOutputOnly(classes, rules);
+  // Named lists first, then feature classes, generated ones, those with no member, then output values.
+  const rank = (c) => (c.outputOnly ? 4 : !c.members.length ? 3 : c.generated ? 2 : c.kind === 'features' ? 1 : 0);
+  classes.sort((a, b) => rank(a) - rank(b));
   const locale = snapshot.project?.vernacularWritingSystems?.[0];
   return {
     features,
