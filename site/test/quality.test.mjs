@@ -39,10 +39,13 @@ test('relation comes from the use SOURCES.yaml records', () => {
   ];
   const sources = (...list) => ({ sources: list });
   const copied = { url: 'https://example.org/old/x', use: 'copied' };
-  const heldOut = { url: 'https://example.org/new/x', use: 'consulted', name: 'A text, held-out evaluation only' };
+  const heldOut = { url: 'https://example.org/new/x', use: 'held-out', name: 'A text' };
+  const consulted = { url: 'https://example.org/new/x', use: 'consulted', name: 'A text, held-out evaluation only' };
   assert.equal(relationOf(corpora[0], sources(copied), corpora), 'built');
   assert.equal(relationOf(corpora[1], sources(copied, heldOut), corpora), 'built-revision');
   assert.equal(relationOf(corpora[1], sources(heldOut), corpora), 'independent');
+  assert.equal(relationOf(corpora[1], sources(consulted), corpora), 'consulted');
+  assert.equal(relationOf(corpora[1], sources(heldOut, consulted), corpora), 'consulted');
   assert.equal(relationOf(corpora[0], sources({ ...copied, use: 'consulted' }), corpora), 'consulted');
   assert.equal(relationOf(corpora[0], sources(), corpora), 'unknown');
 });
