@@ -616,7 +616,7 @@ code, pre { font-family: var(--font-mono); }
   font-family: var(--font-book);
   font-size: 1.08rem;
   line-height: 1.68;
-  max-width: 68ch;
+  min-width: 0;
   overflow-wrap: break-word;
   text-wrap: pretty;
 }
@@ -626,6 +626,12 @@ code, pre { font-family: var(--font-mono); }
 .guide-body h4 { font-size: 1.08rem; margin: 1.3rem 0 0.4rem; }
 .guide-body h5, .guide-body h6 { font-size: 1rem; margin: 1.1rem 0 0.3rem; font-style: italic; }
 .guide-body > :first-child { margin-top: 0; }
+/* Running text keeps to a book's line (70 to 80 characters); tables and examples may use the box. */
+.guide-body :is(p, ul, ol, blockquote, h1, h3, h4, h5, h6) { max-width: 33em; }
+.guide-body :is(td, th, li, blockquote, .interlinear) :is(p, ul, ol) { max-width: none; }
+.guide-body li :is(ul, ol) { max-width: none; }
+.guide-body pre { max-width: 100%; overflow-x: auto; }
+.guide-body img { max-width: 100%; height: auto; }
 .guide-body p { margin: 0.7rem 0; }
 .guide-body ul, .guide-body ol { margin: 0.7rem 0; padding-inline-start: 1.5rem; }
 .guide-body li { margin: 0.3rem 0; }
@@ -697,6 +703,7 @@ code, pre { font-family: var(--font-mono); }
 .guide-body .example, .guide-body .fwmd-gloss { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.25rem 0.75rem; }
 .guide-body .example-number, .guide-body .example-letter, .guide-body .fwmd-gloss-number { color: var(--text-muted); }
 .guide-body .interlinear { display: flex; gap: 0.8rem; align-items: baseline; counter-increment: example; }
+.guide-body .interlinear > :is(table, p) { min-width: 0; }
 .guide-body .interlinear::before { content: "(" counter(example) ")"; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .guide-body .interlinear > p { margin: 0; white-space: pre-line; }
 .guide-body table.il-example, .guide-body table.gloss { border: none; margin: 0; }
@@ -706,13 +713,8 @@ code, pre { font-family: var(--font-mono); }
 .guide-body .il-translation td, .guide-body table.gloss tr.ft td { padding-top: 0.25rem; }
 
 @media (max-width: 600px) {
-  .guide-section { padding: 1rem 0.9rem; }
-  .guide-section.depth-1, .guide-section.depth-2 { margin-left: 0.3rem; }
   .guide-body { font-size: 1.03rem; }
   .guide-body .il-example th { padding-right: 0.5rem; }
-}
-@media (max-width: 880px) {
-  .guide-sidebar { position: static; max-height: 40vh; }
 }
 @media print {
   .site-header, .site-footer, .tabs, .grammar-banner, .guide-sidebar, .lw-legend, .gw-tip, .gw-card, .drawer, .drawer-backdrop { display: none !important; }
