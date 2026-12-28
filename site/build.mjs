@@ -4,7 +4,6 @@ import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 import { loadGuideFile } from './lib/fwmd-guide.mjs';
 import { buildGrammar } from './lib/grammar.mjs';
-import { parserNote } from './lib/parser-note.mjs';
 import { readEntries, readSnapshot } from './lib/snapshot.mjs';
 import { readListRecords } from './lib/fwdata-guide-records.mjs';
 import { esc, extLink, newIssueUrl } from './lib/html.mjs';
@@ -104,7 +103,7 @@ const DEMO_NOTE = 'This is a demo. Everything runs on your device, and nothing y
 
 const readText = (file) => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '');
 
-function renderGrammarPage({ code, name, sources, guide, extracted, examples, sentences, hasPack, hasWasm, packBytes, readme, guideReadme, issues, quality, phonology, fieldworksNote }) {
+function renderGrammarPage({ code, name, sources, guide, extracted, examples, sentences, hasPack, hasWasm, packBytes, readme, guideReadme, issues, quality, phonology }) {
   const sum = extracted.summary;
   const outLic = sources.outgoing_licence;
   const licDisplay = LICENCE_DISPLAY[outLic] || outLic;
@@ -294,7 +293,6 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
     </section>
 
     <section class="tab-panel" data-tab-panel="sources" role="tabpanel">
-      ${fieldworksNote}
       ${renderReadmePanel({ code, readme, guideReadme })}
     </section>
 ${
@@ -617,7 +615,6 @@ async function main() {
       issues,
       quality,
       phonology,
-      fieldworksNote: parserNote(snapshot, name),
     });
     fs.writeFileSync(path.join(langOut, 'index.html'), html, 'utf8');
 
