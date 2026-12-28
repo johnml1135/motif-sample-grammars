@@ -806,6 +806,7 @@ async function renderLexiconTab() {
 const spTextarea = document.getElementById('sp-textarea');
 const spEngineStatus = document.getElementById('sp-engine-status');
 const spStatusBar = document.getElementById('sp-statusbar');
+const spAnnounce = document.getElementById('sp-announce');
 const spSpellView = document.getElementById('sp-spell-view');
 const spPreview = document.getElementById('sp-preview');
 const spPopover = document.getElementById('sp-popover');
@@ -820,6 +821,7 @@ const spUndoBtn = document.getElementById('sp-undo-btn');
 let spEditor = null; // the rich text editor, once loaded; the plain text box stands in until then
 let spEditorLoading = null;
 let spByTouch = false;
+let spAnnounceTimer = null;
 let spUndo = null; // { before, after } of the last replacement
 
 const getScratchText = () => (spEditor ? spEditor.getText() : spTextarea?.value ?? '');
@@ -875,7 +877,18 @@ function loadEditor() {
   return spEditorLoading;
 }
 
+// Results are read out once, after the visitor pauses; underlines say nothing to a screen reader.
+function announce(message) {
+  clearTimeout(spAnnounceTimer);
+  if (!spAnnounce) return;
+  if (!message) spAnnounce.textContent = '';
+  else if (message !== spAnnounce.textContent) {
+    spAnnounceTimer = setTimeout(() => { spAnnounce.textContent = message; }, 1000);
+  }
+}
+
 function scratchTextChanged(text) {
+  clearTimeout(spAnnounceTimer);
   if (spUndoBtn && spUndo?.after !== text) spUndoBtn.hidden = true;
   const selected = spSelectedIdx >= 0;
   closeSuggestPopover();
@@ -973,6 +986,7 @@ function lookUpNextUnknown() {
   const flagged = spWords.map((w, i) => i).filter((i) => isFlaggedSpellStatus(spResults[i]?.status));
   if (!flagged.length) {
     if (spStatusBar) spStatusBar.textContent = 'Every checked word is recognised.';
+    announce('All words recognised.');
     return;
   }
   const from = spSelectedIdx >= 0 ? spSelectedIdx : -1;
@@ -1090,6 +1104,7 @@ function runScratchpad() {
     spWords = [];
     spResults = [];
     spCheckedText = text;
+    announce('');
     if (spStatusBar) spStatusBar.textContent = 'Type or pick a sample sentence above.';
     if (spPreview) spPreview.innerHTML = '';
     if (spIlSurface) spIlSurface.innerHTML = '';
@@ -1344,6 +1359,7 @@ function renderSuggestStatus(area, problem = '', searching = false) {
 async function handleScratchpadCheckResult(msg) {
   if (msg.error) {
     if (spStatusBar) spStatusBar.textContent = `Check failed: ${msg.error}`;
+    announce('The check failed.');
     return;
   }
   // Typed since this check was sent: the debounced check that follows is the one to show.
@@ -1368,6 +1384,10 @@ async function handleScratchpadCheckResult(msg) {
   if (msg.pending) parts.push(`checking ${msg.pending} more`);
   else if (Number.isFinite(msg.elapsedMs)) parts.push(`${msg.elapsedMs} ms`);
   if (spStatusBar) spStatusBar.textContent = parts.join(' · ');
+  if (spMode === 'spell' && !msg.pending) {
+    const flagged = spResults.filter((r) => isFlaggedSpellStatus(r?.status)).length;
+    announce(flagged ? `${flagged} word${flagged === 1 ? '' : 's'} not recognised.` : 'All words recognised.');
+  }
 
   if (spMode === 'spell') {
     paintSpelling();

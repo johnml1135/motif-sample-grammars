@@ -247,9 +247,10 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
         <p class="muted">A word this grammar cannot parse is not proof of a misspelling. The grammar or its lexicon may be incomplete.</p>
         <p class="muted">${DEMO_NOTE}</p>
         <div class="sp-statusbar" id="sp-statusbar">Type or pick a sample sentence above.</div>
+        <p class="sr-only" id="sp-announce" role="status"></p>
 
         <div id="sp-spell-view">
-          <div class="sp-preview" id="sp-preview" aria-live="polite"></div>
+          <div class="sp-preview" id="sp-preview"></div>
           <div class="sp-popover" id="sp-popover" style="display:none"></div>
         </div>
 
