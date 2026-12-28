@@ -71,7 +71,7 @@ function fixture(t) {
   write('grammars/xx/project/xx.fwdata', 'grammar');
   write('grammars/xx/project/Store/xx.ldml', 'ldml');
   fs.mkdirSync(path.join(root, 'tools'));
-  for (const name of ['quality.py', 'heldout.py']) {
+  for (const name of ['quality.py', 'heldout.py', 'wordstates.py']) {
     fs.copyFileSync(path.join(REPO_ROOT, 'tools', name), path.join(root, 'tools', name));
   }
   const edit = (change) => {
@@ -176,6 +176,7 @@ for (const [what, file] of [
   ['word list', 'quality/wordlists/a.tsv.gz'],
   ['script', 'tools/quality.py'],
   ['file layout', 'tools/heldout.py'],
+  ['grouping', 'tools/wordstates.py'],
   ['list of added stems', 'quality/added-stems/h.roots.json'],
   ['list of words judged not valid', 'quality/added-stems/h.judged.json'],
 ]) {

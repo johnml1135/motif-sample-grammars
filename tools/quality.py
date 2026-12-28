@@ -29,6 +29,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import heldout as M  # noqa: E402
+import wordstates as G  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = 1
@@ -39,7 +40,6 @@ SEED = 20261228
 GROUPS = ("nt", "other")
 HELD_OUT = M.GROUP
 BATCH = 500
-STATES = ("parses", "needsStem", "grammarGap", "setAside", "notJudged")  # of a word of a held-out set
 FIX_KINDS = ("script", "case", "diacritic")  # a `suggest` answer that changes no letter
 FIX_TIMEOUT_MS = 10000
 # For all held-out sets of one grammar together. The quality job has 20 minutes; this leaves 5 for
@@ -82,7 +82,7 @@ def inputs_of(lang, version, root=ROOT):
         "wordlistsSha256": hashlib.sha256(lists.encode()).hexdigest(),
         "addedStemsSha256": hashlib.sha256(added.encode()).hexdigest(),
         "scriptSha256": hashlib.sha256(
-            "".join(file_sha256(root / "tools" / n) for n in ("quality.py", "heldout.py")).encode()).hexdigest(),
+            "".join(file_sha256(root / "tools" / n) for n in ("quality.py", "heldout.py", "wordstates.py")).encode()).hexdigest(),
     }
 
 
@@ -233,17 +233,6 @@ def check_words(pangloss, fwdata, words, jobs, document=None, held_out=False, ti
     return {w: outcome(r, held_out) for share, results in zip(shares, answers) for w, r in zip(share, results)}
 
 
-def tally(counts, outcomes):
-    hit = [w for w in counts if outcomes[w] == "accepted"]
-    row = {
-        "types": {"covered": len(hit), "total": len(counts)},
-        "tokens": {"covered": sum(counts[w] for w in hit), "total": sum(counts.values())},
-    }
-    for name in ("capped", "timedOut", "skipped"):
-        row[name] = sum(1 for w in counts if outcomes[w] == name)
-    return row
-
-
 def cacheable(result):
     """Whether every word was decided: a search that hit a limit or timed out may end elsewhere next time."""
     held = result.get("heldOut", [])
@@ -253,22 +242,18 @@ def cacheable(result):
     return all(row["capped"] == 0 and row["timedOut"] == 0 and row.get("fixTimedOut", 0) == 0 for row in rows)
 
 
-def nfc(text):
-    return unicodedata.normalize("NFC", text)
-
-
 def casings(stem):
     """The stem as written, in lower case and capitalised, also with the Turkic dotted capital."""
-    stem = nfc(stem)
+    stem = G.nfc(stem)
     low = stem.lower()
     return {stem, low, low[:1].upper() + low[1:]} | ({"\u0130" + low[1:]} if low.startswith("i") else set())
 
 
 def has_entry(stem, rows):
     """Whether a `lexiconSearch` reply has a root entry of this form, ignoring case."""
-    wanted = nfc(stem).casefold()
+    wanted = G.nfc(stem).casefold()
     return any(
-        row.get("kind") == "root" and isinstance(form, str) and nfc(form).casefold() == wanted
+        row.get("kind") == "root" and isinstance(form, str) and G.nfc(form).casefold() == wanted
         for row in rows for form in [row.get("form"), row.get("lexemeForm"), *row.get("allomorphs", [])])
 
 
@@ -333,7 +318,7 @@ def fix_of(group):
 
 def suggest_fixes(pangloss, fwdata, words, jobs, document=None, deadline=None):
     """`fix_of` for each word, asked without edits. A word over the engine's 64 letters is not asked."""
-    words = [w for w in words if len(nfc(w)) <= 64]
+    words = [w for w in words if len(G.nfc(w)) <= 64]
     timeout = left(deadline) if deadline else HELD_SECONDS
 
     def ask_share(share):
@@ -350,47 +335,11 @@ def suggest_fixes(pangloss, fwdata, words, jobs, document=None, deadline=None):
     return fixes
 
 
-def held_row(pangloss, fwdata, counts, jobs, right_fixes, deadline, document=None):
-    """The figures of one pass over a held-out set, its single fixes by word, and the words that parse.
-
-    A word counts as parsed as written, or after its single fix of case or script, or after its
-    single fix of accents if `right_fixes` confirms that one.
-    """
-    words = sorted(counts)
+def parse_results(pangloss, fwdata, words, jobs, deadline, document=None):
+    """One pass: each word's `check` outcome and, if not accepted, its `suggest` answer (tools/wordstates.py)."""
     outcomes = check_words(pangloss, fwdata, words, jobs, document, held_out=True, timeout=left(deadline))
     said = suggest_fixes(pangloss, fwdata, [w for w in words if outcomes[w] != "accepted"], jobs, document, deadline)
-    single = {w: (nfc(f["word"]), f["kind"]) for w, f in said.items() if isinstance(f, dict)}
-    unread = [w for w, (fix, kind) in single.items() if kind == "diacritic" and (nfc(w), fix) not in right_fixes]
-    fixed = [w for w in single if w not in set(unread)]
-    row = tally(counts, outcomes)
-    row["types"]["covered"] += len(fixed)
-    row["tokens"]["covered"] += sum(counts[w] for w in fixed)
-    row["skipped"] -= sum(1 for w in fixed if outcomes[w] == "skipped")
-    row["fixed"] = {"types": len(fixed), "tokens": sum(counts[w] for w in fixed)}
-    row["unread"] = {"types": len(unread), "tokens": sum(counts[w] for w in unread)}
-    answers = list(said.values())
-    row["ambiguous"] = answers.count("ambiguous")
-    row["incomplete"] = answers.count("incomplete") + answers.count("deadline")
-    row["fixTimedOut"] = answers.count("deadline")
-    return row, single, {w for w in words if outcomes[w] == "accepted"} | set(fixed)
-
-
-def word_states(counts, set_aside, gaps, parses, parses_with_stems):
-    """Each different word of a set in its one state. Computed on every run; only judgements are stored."""
-    states = {}
-    for word in counts:
-        if word in set_aside:
-            state = "setAside"
-        elif word in parses:
-            state = "parses"
-        elif word in parses_with_stems:
-            state = "needsStem"
-        elif nfc(word) in gaps:
-            state = "grammarGap"
-        else:
-            state = "notJudged"
-        states[word] = state
-    return states
+    return {w: (outcomes[w], (f["word"], f["kind"]) if isinstance(f := said.get(w), dict) else f) for w in words}
 
 
 def measure_held_out(pangloss, fwdata, corpus, jobs, root=ROOT, deadline=None, found=None):
@@ -401,40 +350,31 @@ def measure_held_out(pangloss, fwdata, corpus, jobs, root=ROOT, deadline=None, f
     deadline = deadline or time.monotonic() + HELD_SECONDS
     try:
         held = M.read(corpus, root)
-        counts, right = held["words"], held["rightFixes"]
-        valid = {w: n for w, n in counts.items() if nfc(w) not in held["setAside"]}
+        counts = held["words"]
+        valid = sorted(w for w in counts if G.nfc(w) not in held["setAside"])
         if not valid:
             raise M.Refused("the set has no valid word")
         stems = load_added(pangloss, fwdata, held["document"], held["sameWord"], deadline)
-        before, first, parses = held_row(pangloss, fwdata, valid, jobs, right, deadline)
-        after, second, with_stems = held_row(pangloss, fwdata, valid, jobs, right, deadline, stems["document"])
+        without = parse_results(pangloss, fwdata, valid, jobs, deadline)
+        with_stems = parse_results(pangloss, fwdata, valid, jobs, deadline, stems["document"])
+        counted = G.count(counts, without, with_stems, held["setAside"], held["rightFixes"], held["grammarGaps"])
     except M.Refused as why:
         return not_measured(corpus, str(why))
     except (Exception, SystemExit) as error:  # their text may quote the word being asked
         return not_measured(corpus, "the engine did not complete the measurement", type(error).__name__)
-    offered = {(w, fix, kind) for single in (first, second) for w, (fix, kind) in single.items()}
-    states = word_states(counts, counts.keys() - valid.keys(), held["grammarGaps"], parses, with_stems)
-    totals = {state: {"types": 0, "tokens": 0} for state in STATES}
-    for word, state in states.items():
-        totals[state]["types"] += 1
-        totals[state]["tokens"] += counts[word]
+    words, unread = counted.pop("words"), counted.pop("unread")  # these hold words
     if found is not None:
-        found["fixes"] = sorted((w, fix, kind, counts[w]) for w, fix, kind in offered
-                                if kind == "diacritic" and (nfc(w), fix) not in right)
+        found["fixes"] = unread
         found["dropped"] = [(e["id"], e["stem"], "its class is not in this grammar") for e in stems["dropped"]]
-        found["notJudged"] = sorted(((w, counts[w]) for w, state in states.items() if state == "notJudged"),
+        found["notJudged"] = sorted(((w, counts[w]) for w, state in words.items() if state == "notJudged"),
                                     key=lambda row: (-row[1], row[0]))
     return {
         "id": corpus["id"],
-        "before": before,
-        "after": after,
-        "states": totals,
+        **counted,
         "judges": held["judges"],
         "stemsAdded": stems["words"],
         "alreadyInGrammar": stems["had"],
         "droppedStems": len(stems["dropped"]),
-        "staleFixes": len(right - {(nfc(w), fix) for w, fix, _ in offered}),
-        "staleGaps": len(held["grammarGaps"] - {nfc(w) for w, state in states.items() if state == "grammarGap"}),
         "numerals": held["numerals"],
     }
 
@@ -499,7 +439,7 @@ def measure(lang, pangloss, version, root=ROOT, jobs=None):
                 for word, n in lists[c["id"]].items():
                     total[word] = total.get(word, 0) + n
         if total:
-            groups[group] = tally(total, outcomes)
+            groups[group] = G.tally(total, outcomes)
     deadline = time.monotonic() + HELD_SECONDS
     held_out = [measure_held_out(pangloss, fwdata, c, jobs, root, deadline) for c in held]
     return {
@@ -509,7 +449,7 @@ def measure(lang, pangloss, version, root=ROOT, jobs=None):
         "inputs": inputs,
         "casePolicy": CASE_POLICY,
         "wordTimeoutMs": WORD_TIMEOUT_MS,
-        "sources": [{"id": c["id"], "group": c["group"], **tally(lists[c["id"]], outcomes)} for c in corpora],
+        "sources": [{"id": c["id"], "group": c["group"], **G.tally(lists[c["id"]], outcomes)} for c in corpora],
         "groups": groups,
         **({"heldOut": held_out} if held_out else {}),
         "nonWords": {

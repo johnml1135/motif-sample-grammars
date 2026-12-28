@@ -34,7 +34,8 @@ added stems loaded, by running words and by different words. **They show only th
 not that the reading is right.** The added stems are chosen after seeing the set's unparsed words,
 so the second figure estimates what the rules could reach with a fuller dictionary. Each set is
 shown by itself; figures are never averaged or summed over domains. A grammar with no held-out set
-shows none of this. Which of the two counts leads is `HELD_OUT_LEAD` in `../site/lib/quality.mjs`.
+shows none of this. Running words lead; different words are shown beside them. The grouping and
+counting of a set's words is `../tools/wordstates.py`.
 
 Registering a set says it was not used to build the grammar. The check fails if the grammar's
 `SOURCES.yaml` also lists the text (by `sourceMatch`) as `copied` or `consulted`.

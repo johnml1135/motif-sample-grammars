@@ -7,7 +7,7 @@ import { esc, extLink } from './html.mjs';
 
 // Which share the letter is given for: 'types' (distinct words) or 'tokens' (running words).
 export const GRADE_BASIS = 'tokens';
-// Which of a held-out set's two figures, running or different words, is shown first and graded.
+// A held-out set's running words lead and are graded; its different words are shown beside them.
 export const HELD_OUT_LEAD = 'tokens';
 
 const GRADES = [[99, 'A'], [95, 'B'], [90, 'C'], [80, 'D']];
@@ -86,7 +86,7 @@ export function inputsOf(root, lang, version, grammarsDir = path.join(root, 'gra
     pangloss: version.replace(/^v/, ''),
     wordlistsSha256: sha256(lists),
     addedStemsSha256: sha256(added),
-    scriptSha256: sha256(['quality.py', 'heldout.py'].map((n) => fileSha256(path.join(root, 'tools', n))).join('')),
+    scriptSha256: sha256(['quality.py', 'heldout.py', 'wordstates.py'].map((n) => fileSha256(path.join(root, 'tools', n))).join('')),
   };
 }
 

@@ -11,6 +11,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import quality as Q  # noqa: E402
 import wordlists as W  # noqa: E402
+import wordstates as G  # noqa: E402
 
 
 def make_root(tmp_path):
@@ -23,6 +24,7 @@ def make_root(tmp_path):
     (tmp_path / "tools").mkdir()
     (tmp_path / "tools" / "quality.py").write_text("script", encoding="utf-8")
     (tmp_path / "tools" / "heldout.py").write_text("layout", encoding="utf-8")
+    (tmp_path / "tools" / "wordstates.py").write_text("grouping", encoding="utf-8")
     return tmp_path
 
 
@@ -38,7 +40,7 @@ def test_key_is_stable_and_ignores_the_v_of_the_version(tmp_path):
 
 @pytest.mark.parametrize("changed", [
     "grammars/xx/project/xx.fwdata", "grammars/xx/project/extra.ldml",
-    "quality/wordlists/a.tsv.gz", "tools/quality.py", "tools/heldout.py",
+    "quality/wordlists/a.tsv.gz", "tools/quality.py", "tools/heldout.py", "tools/wordstates.py",
 ])
 def test_key_changes_with_each_input(tmp_path, changed):
     root = make_root(tmp_path)
@@ -76,7 +78,7 @@ def test_an_unjudged_word_fails_the_measurement():
 
 
 def test_tally_counts_distinct_and_running_words():
-    row = Q.tally({"a": 3, "b": 1, "c": 1}, {"a": "accepted", "b": "rejected", "c": "capped"})
+    row = Q.G.tally({"a": 3, "b": 1, "c": 1}, {"a": "accepted", "b": "rejected", "c": "capped"})
     assert row["types"] == {"covered": 1, "total": 3}
     assert row["tokens"] == {"covered": 3, "total": 5}
     assert (row["capped"], row["timedOut"], row["skipped"]) == (1, 0, 0)
