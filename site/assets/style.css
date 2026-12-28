@@ -999,6 +999,7 @@ code, pre { font-family: var(--font-mono); }
   min-height: 64px;
 }
 
+.sp-word[data-sp-word] { cursor: help; }
 .sp-word {
   display: inline;
   border-radius: 3px;
@@ -1052,32 +1053,157 @@ code, pre { font-family: var(--font-mono); }
 .sp-sugg-further { font-style: italic; }
 
 .sp-sugg-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-top: 0.35rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr));
+  gap: 0.55rem;
+  margin-top: 0.45rem;
 }
-.sp-sugg-chip {
-  border: 1px solid var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-  border-radius: 999px;
-  padding: 0.25rem 0.75rem;
+
+/* ---- Suggestion tiles and word cards ---- */
+.wc-tile {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+}
+.wc-tile:hover, .wc-tile:focus-within { border-color: var(--accent); }
+.wc-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.1rem;
+  width: 100%;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  padding: 0.45rem 0.65rem;
+  cursor: pointer;
+  font: inherit;
+}
+.wc-pick:hover { background: var(--accent-soft); }
+.wc-word {
   font-family: var(--font-serif);
-  font-size: 0.96rem;
+  font-size: 1.1rem;
   font-weight: 600;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+/* Changed letters are underlined and boxed, so colour is not the only sign. */
+.wc-changed {
+  color: inherit;
+  background: var(--warn-soft);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+  font-weight: 800;
+  border-radius: 2px;
+}
+.wc-removed::after {
+  content: "‸";
+  font-weight: 800;
+  color: var(--warn);
+}
+/* Three fixed lines: glosses arriving must not move a tile. */
+.wc-gloss {
+  display: flex;
+  flex-direction: column;
+  height: 3.9rem;
+  overflow: hidden;
+  line-height: 1.3rem;
+}
+.wc-gloss > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 1.3rem; }
+.wc-gloss > .wc-none { white-space: normal; }
+.wc-root { font-size: 0.98rem; font-weight: 700; color: var(--text); }
+.wc-line { font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-mono); }
+.wc-count { font-size: 0.76rem; color: var(--text-muted); }
+.wc-wait { font-weight: 400; font-style: italic; color: var(--text-muted); }
+.wc-none { font-size: 0.8rem; color: var(--text-muted); font-style: italic; }
+.wc-typed { margin-bottom: 0.4rem; }
+.wc-details {
+  border: none;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+  min-height: 2.4rem;
   cursor: pointer;
 }
-.sp-sugg-chip:hover {
-  background: var(--accent);
-  color: #ffffff;
+/* A mouse or pen opens the card by hovering. */
+@media (hover: hover) and (pointer: fine) {
+  .wc-details { display: none; }
 }
-.sp-sugg-meta {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  opacity: 0.75;
-  margin-left: 0.3rem;
+.sp-fix { display: flex; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.45rem; font-size: 0.86rem; }
+.sp-fix .wc-tile { flex: 0 1 15rem; }
+
+.wc-card {
+  position: fixed;
+  z-index: 40;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(34rem, calc(100vw - 16px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  padding: 0.7rem 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+  cursor: auto;
 }
+.wc-card p { margin: 0.35rem 0; }
+.wc-card-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.wc-card-head strong { font-family: var(--font-serif); font-size: 1.2rem; overflow-wrap: anywhere; }
+.wc-close {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
+}
+.wc-reading { margin-top: 0.55rem; }
+.wc-reading h4 { margin: 0 0 0.2rem; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+.wc-scroll { overflow-x: auto; }
+.wc-card table { border-collapse: collapse; }
+.wc-card th, .wc-card td { text-align: left; vertical-align: top; padding: 0.12rem 0.7rem 0.12rem 0; }
+.wc-card th { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+.wc-card .wc-r-form td { font-family: var(--font-serif); font-size: 1.05rem; }
+.wc-card .wc-r-gloss td { font-weight: 600; }
+.wc-card .wc-r-gloss td.wc-is-root { font-size: 1rem; font-weight: 800; }
+.wc-card .wc-r-cat td, .wc-card .wc-r-slot td, .wc-card .wc-r-feat td { font-size: 0.8rem; }
+.wc-card td.wc-is-root { max-width: 14rem; }
+.wc-card .wc-r-gloss td { min-width: 2.5rem; }
+/* A narrow card scrolls its table sideways and does not break names apart. */
+.wc-card .wc-r-feat td, .wc-card .wc-r-slot td { white-space: nowrap; }
+.wc-link {
+  text-align: left;
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.wc-change { border-top: 1px solid var(--border); margin-top: 0.6rem; }
+.wc-change dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.15rem 0.7rem; margin: 0.3rem 0; }
+.wc-change dt { color: var(--text-muted); }
+.wc-change dd { margin: 0; }
+.wc-small { display: block; font-size: 0.76rem; color: var(--text-muted); }
 
 /* Interlinear View (inspired by Vern's InterlinearView.css) */
 .il-toolbar {

@@ -1,4 +1,9 @@
 // Web Worker hosting a PanGloss WASM session so parsing and checking never block the UI thread.
+import { msaIdsOf, readingsFromParse, slotsByMsa } from './card-core.js';
+
+// One word's parse must not hold up the next request for long.
+const GLOSS_TIMEOUT_MS = 2000;
+let slots = null; // affix slots and features by MSA id, read once per grammar
 let session = null;
 let loadedLang = null;
 let reqSeq = 0;
@@ -18,6 +23,7 @@ async function loadGrammar({ wasmUrl, packUrl, lang }) {
     try { session.free?.(); } catch { /* ignore */ }
     session = null;
     loadedLang = null;
+    slots = null;
   }
 
   self.postMessage({ type: 'status', message: 'Loading PanGloss WASM engine…' });
@@ -71,6 +77,11 @@ function invoke(payload) {
   const id = String(++reqSeq);
   const raw = session.call(JSON.stringify({ ...payload, id }));
   return JSON.parse(raw);
+}
+
+function checked(response) {
+  if (response?.type === 'error') throw new Error(response.message || response.code || 'request refused');
+  return response;
 }
 
 self.addEventListener('message', async (ev) => {
@@ -157,6 +168,30 @@ self.addEventListener('message', async (ev) => {
         reqId: msg.reqId,
         error: err?.message || String(err),
       });
+    }
+    return;
+  }
+
+  if (msg.type === 'gloss') {
+    try {
+      const parsed = checked(invoke({
+        op: 'parse',
+        word: msg.word,
+        analyses: true,
+        casePolicy: 'written-then-lower',
+        wordTimeoutMs: GLOSS_TIMEOUT_MS,
+      }));
+      const msaIds = msaIdsOf(parsed);
+      const found = msaIds.length ? checked(invoke({ op: 'lexiconEntry', msaIds })) : null;
+      slots ||= slotsByMsa(invoke({ op: 'templates' }));
+      self.postMessage({
+        type: 'gloss-result',
+        word: msg.word,
+        status: parsed.status || 'ok',
+        readings: readingsFromParse(parsed, found?.entries, loadedLang, slots),
+      });
+    } catch (err) {
+      self.postMessage({ type: 'gloss-result', word: msg.word, error: errorText(err) });
     }
     return;
   }
