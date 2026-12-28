@@ -72,19 +72,38 @@ const byPosThenName = (a, b) => a.pos.localeCompare(b.pos) || a.name.localeCompa
 // Shown as the headword when PanGloss read no lexeme form, so that no alternate passes for it.
 const NO_LEXEME_FORM = '(no lexeme form)';
 
+/**
+ * A process affix in words: what it matches and what it makes of it, as in "X → X-X". Sounds in
+ * [ ] are a natural class and X is any stretch of sounds.
+ */
+function describeProcess({ input = [], output = [] }, { classes, phonemes }) {
+  const label = (part) => {
+    if (part?.kind === 'naturalClass') return `[${classes.get(part.natural_class) || '?'}]`;
+    if (part?.kind === 'segment') return phonemes.get(part.phoneme) || '?';
+    return part?.kind === 'variable' ? 'X' : '?';
+  };
+  const made = output.map((o) => {
+    if (o.kind === 'insertSegments') return o.text;
+    return o.kind === 'copyFromInput' ? label(input[o.part - 1]) : '?';
+  });
+  return `${input.map(label).join('') || '∅'} → ${made.join('') || '∅'}`;
+}
+
 /** Keep of one entry only what the site shows. */
-function slimEntry(raw, vernWs, analWs) {
+function slimEntry(raw, vernWs, analWs, sounds) {
   const allomorphs = (raw.allomorphs || []).map((a) => ({
     guid: a.guid,
     form: pick(a.forms, vernWs),
     morphType: MORPH_TYPES[a.morphType] || a.morphType || 'stem',
-    process: Boolean(a.process),
+    process: a.process ? describeProcess(a.process, sounds) : '',
     environments: a.environments || [],
   }));
   return {
     guid: raw.guid,
     allomorphs,
     msas: (raw.msas || []).map((m) => ({ guid: m.guid, kind: m.kind, pos: m.part_of_speech || '', slots: m.slots || [] })),
+    senses: (raw.senses || []).map((s) => s.guid),
+    variantOf: (raw.entryRefs || []).filter((r) => r.kind === 'variant').flatMap((r) => r.component_lexemes || []),
     // Subsenses are listed among the senses and often repeat a gloss: each is shown once.
     glosses: [...new Set((raw.senses || []).map((s) => pick(s.gloss, analWs)).filter(Boolean))],
   };
@@ -123,13 +142,20 @@ export async function buildGrammar(snapshot, rawEntries, referencedGuids = [], l
   const analWs = snapshot.project?.analysisWritingSystems || [];
   const preferAnal = [...analWs, 'en'];
   const morphology = snapshot.morphology || {};
+  const descriptions = morphology.descriptions || {};
 
+  const sounds = {
+    classes: new Map((snapshot.phonology?.naturalClasses || []).map((c) => [c.guid, c.name || c.display_name])),
+    phonemes: new Map((snapshot.phonology?.phonemes || []).map((p) => [p.guid, pick(p.representations, vernWs) || p.name])),
+  };
   const entries = new Map();
+  const senseOwners = new Map();
   const allomorphs = new Map();
   const msas = new Map();
   for await (const raw of rawEntries) {
-    const e = slimEntry(raw, vernWs, preferAnal);
+    const e = slimEntry(raw, vernWs, preferAnal, sounds);
     entries.set(e.guid, e);
+    for (const sense of e.senses) senseOwners.set(sense, e.guid);
     for (const a of e.allomorphs) allomorphs.set(a.guid, { ...a, entry: e.guid });
     for (const m of e.msas) msas.set(m.guid, { ...m, entry: e.guid });
   }
@@ -163,13 +189,29 @@ export async function buildGrammar(snapshot, rawEntries, referencedGuids = [], l
   const noLexemeForm = (e) => Boolean(lexicon.missingLexemeForms?.has(e.guid));
   const alternatesOf = (e) => (noLexemeForm(e) ? e.allomorphs : e.allomorphs.slice(0, -1));
 
+  const formOf = (e) => {
+    if (noLexemeForm(e)) return NO_LEXEME_FORM;
+    const lexeme = e.allomorphs.at(-1);
+    if (lexeme?.form) return lexeme.form;
+    return lexeme?.process ? `process: ${lexeme.process}` : '(unnamed)';
+  };
+  // The entries a variant with no gloss of its own stands for; a component may be a sense.
+  const mainEntries = (e) =>
+    e.glosses.length
+      ? []
+      : [...new Set(e.variantOf.map((id) => (entries.has(id) ? id : senseOwners.get(id))).filter(Boolean))].map(
+          (id) => entries.get(id),
+        );
+
   const summarize = (e) => {
     const posIds = [...new Set(e.msas.map((m) => m.pos).filter(Boolean))];
     // Without a lexeme form this is an alternate's type, which is also what PanGloss takes.
     const morphType = e.allomorphs.at(-1)?.morphType || 'stem';
+    const mains = mainEntries(e);
     return {
-      form: noLexemeForm(e) ? NO_LEXEME_FORM : e.allomorphs.at(-1)?.form || '(unnamed)',
-      gloss: e.glosses[0] || '',
+      form: formOf(e),
+      gloss: e.glosses[0] || (mains.length ? `variant of ${mains.map(formOf).join(', ')}` : ''),
+      mains,
       allGlosses: e.glosses,
       pos: posIds.map(posLabel).filter(Boolean).join(', '),
       posAbbr: posIds.map(posAbbr).filter(Boolean).join(', '),
@@ -207,8 +249,9 @@ export async function buildGrammar(snapshot, rawEntries, referencedGuids = [], l
       guid: c.guid,
       name: c.name || c.abbreviation || 'Class',
       abbreviation: c.abbreviation || '',
-      description: '',
+      description: descriptions[c.guid] || '',
       pos: posLabel(c.posGuid),
+      posGuid: c.posGuid,
     }))
     .sort(byPosThenName);
 
@@ -289,22 +332,37 @@ export async function buildGrammar(snapshot, rawEntries, referencedGuids = [], l
     objects[guid] = { guid, kind, name, subtitle, description: '', ...extra, fields };
   };
 
+  const posLinks = (guid) => (posById.has(guid) ? { links: [['About the part of speech', [[posLabel(guid), guid]]]] } : {});
+
   for (const t of templates) {
     const slotText = (list) => list.map((s) => `${s.name}${s.optional ? '?' : ''}`).join(' + ') || 'none';
     add(t.guid, 'Affix Template', t.name, [t.pos, t.final ? 'final' : 'non-final', t.disabled ? 'disabled' : ''].filter(Boolean).join(' · '), [
       ...(t.pos ? [['Part of speech', t.pos]] : []),
       ['Prefix slots', slotText(t.prefixSlots)],
       ['Suffix slots', slotText(t.suffixSlots)],
-    ]);
+    ], posLinks(t.posGuid));
+  }
+  const slotAffixes = new Map();
+  for (const e of entries.values()) {
+    const slotted = new Set(e.msas.flatMap((m) => m.slots));
+    for (const id of slotted) {
+      if (!slotAffixes.has(id)) slotAffixes.set(id, []);
+      const sum = summarize(e);
+      slotAffixes.get(id).push([sum.gloss ? `${sum.form} (${sum.gloss})` : sum.form, e.guid]);
+    }
   }
   for (const s of slots.values()) {
-    add(s.guid, 'Affix Slot', s.name || 'Slot', s.optional ? 'optional' : 'obligatory', [['Optional', s.optional ? 'Yes' : 'No']]);
+    const affixes = (slotAffixes.get(s.guid) || []).sort((a, b) => a[0].localeCompare(b[0]));
+    add(s.guid, 'Affix Slot', s.name || 'Slot', s.optional ? 'optional' : 'obligatory', [
+      ['Optional', s.optional ? 'Yes' : 'No'],
+      ['Affixes', String(affixes.length)],
+    ], affixes.length ? { links: [['Affixes in this slot', affixes]] } : {});
   }
   for (const c of inflClasses) {
     add(c.guid, 'Inflection Class', c.name, [c.abbreviation, c.pos].filter(Boolean).join(' · '), [
       ...(c.pos ? [['Part of speech', c.pos]] : []),
       ...(c.abbreviation ? [['Abbreviation', c.abbreviation]] : []),
-    ]);
+    ], posLinks(c.posGuid));
   }
   for (const p of parts) {
     add(p.guid, 'Part of Speech', p.name || 'POS', p.abbreviation || '', [
@@ -344,7 +402,8 @@ export async function buildGrammar(snapshot, rawEntries, referencedGuids = [], l
 
   for (const e of entries.values()) {
     const sum = summarize(e);
-    if (!sum.ownCard && !referenced.has(e.guid) && !noLexemeForm(e)) continue;
+    if (!sum.ownCard && !referenced.has(e.guid) && !noLexemeForm(e) && !sum.mains.length) continue;
+    const processes = [...new Set(e.allomorphs.map((a) => a.process).filter(Boolean))];
     const alternates = alternatesOf(e)
       .map((a) => {
         const env = envPatterns(a.environments);
@@ -365,7 +424,17 @@ export async function buildGrammar(snapshot, rawEntries, referencedGuids = [], l
         ...(alternates.length ? [['Allomorphs', alternates.join(', ')]] : []),
         ...(slotNames.length ? [['Slots', slotNames.join(', ')]] : []),
       ],
-      { description: sum.allGlosses.join('; ') },
+      {
+        description: sum.allGlosses.join('; '),
+        // One line for each of the entry's processes.
+        ...(processes.length ? { notation: processes.join('\n') } : {}),
+        ...(sum.mains.length
+          ? {
+              links: [['Variant of', sum.mains.map((m) => [formOf(m), m.guid])]],
+              ...(sum.isAffix || sum.form.startsWith('(') ? {} : { tryWord: sum.form }),
+            }
+          : {}),
+      },
     );
   }
 
@@ -395,6 +464,9 @@ export async function buildGrammar(snapshot, rawEntries, referencedGuids = [], l
       add(guid, 'Reference / Feature', x.name || x.abbreviation || guid.slice(0, 8), x.abbreviation || '', []);
     }
   }
+
+  // The grammar's own descriptions, of whatever it describes.
+  for (const card of Object.values(objects)) card.description ||= descriptions[card.guid] || '';
 
   return {
     summary: {

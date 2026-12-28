@@ -153,8 +153,25 @@ if (panel && source) {
   valueSelect?.addEventListener('change', () => chooseValue(valueSelect.value));
   classSelect?.addEventListener('change', () => chooseClass(classSelect.value));
   for (const button of viewButtons) button.addEventListener('click', () => showView(button.dataset.showView));
+  // The value list offers the same features as the table shows.
+  const asideGroups = valueSelect ? [...valueSelect.querySelectorAll('optgroup[data-aside]')] : [];
+  function listAside(show) {
+    const chosen = valueSelect.selectedOptions[0]?.parentElement;
+    for (const group of asideGroups) {
+      if (show) valueSelect.append(group);
+      else group.remove();
+    }
+    if (!show && asideGroups.includes(chosen)) {
+      valueSelect.value = '';
+      chooseValue('');
+    }
+  }
+  if (asideGroups.length) listAside(false);
   for (const box of panel.querySelectorAll('[data-show-aside]')) {
-    box.addEventListener('change', () => box.closest('.ph-view').classList.toggle('ph-show-aside', box.checked));
+    box.addEventListener('change', () => {
+      box.closest('.ph-view').classList.toggle('ph-show-aside', box.checked);
+      if (valueSelect && box.closest('[data-view="features"]')) listAside(box.checked);
+    });
   }
 
   panel.addEventListener('click', (event) => {

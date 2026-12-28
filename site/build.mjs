@@ -9,7 +9,9 @@ import { readListRecords } from './lib/fwdata-guide-records.mjs';
 import { esc, extLink, newIssueUrl } from './lib/html.mjs';
 import { createRemote, warn } from './lib/remote.mjs';
 import { renderReadmePanel } from './lib/readme.mjs';
-import { readIssues, renderIssuesPanel } from './lib/issues.mjs';
+import { readIssues } from './lib/issues.mjs';
+import { renderIssuesSection } from './lib/issues-section.mjs';
+import { readReleases, renderDownloads } from './lib/download.mjs';
 import { loadPanGloss, renderPanGlossMain } from './lib/pangloss.mjs';
 import { loadQuality, renderQualityCard, renderQualityPanel } from './lib/quality.mjs';
 import { renderHome } from './lib/home.mjs';
@@ -103,7 +105,7 @@ const DEMO_NOTE = 'This is a demo. Everything runs on your device, and nothing y
 
 const readText = (file) => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '');
 
-function renderGrammarPage({ code, name, sources, guide, extracted, examples, sentences, hasPack, hasWasm, packBytes, readme, guideReadme, issues, quality, phonology }) {
+function renderGrammarPage({ code, name, sources, guide, extracted, examples, sentences, hasPack, hasWasm, packBytes, readme, guideReadme, issues, quality, phonology, downloads }) {
   const sum = extracted.summary;
   const outLic = sources.outgoing_licence;
   const licDisplay = LICENCE_DISPLAY[outLic] || outLic;
@@ -182,6 +184,7 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
         ${hasPack ? `<a class="btn btn-sm" href="../packs/${esc(code)}.pgpack" download>Download .pgpack${esc(packLabel)}</a>` : ''}
         <a class="btn btn-sm" href="https://github.com/johnml1135/pangloss-public-grammars/tree/main/grammars/${esc(code)}" target="_blank" rel="noopener noreferrer">Source files</a>
         ${extLink(newIssueUrl(code, name), 'Report a problem with this grammar', 'btn btn-sm')}
+        ${downloads}
       </div>
     </section>
 
@@ -194,7 +197,7 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="phonology">Phonology</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="lexicon">Lexicon</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sources">README &amp; Licence</button>
-      ${issues.issues.length ? '<button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="issues">Issues</button>' : ''}
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="issues">Issues</button>
     </div>
 
     <section class="tab-panel active" data-tab-panel="try" role="tabpanel">
@@ -295,11 +298,11 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
     <section class="tab-panel" data-tab-panel="sources" role="tabpanel">
       ${renderReadmePanel({ code, readme, guideReadme })}
     </section>
-${
-  issues.issues.length
-    ? `\n    <section class="tab-panel" data-tab-panel="issues" role="tabpanel">\n      ${renderIssuesPanel(issues)}\n    </section>\n`
-    : ''
-}  </main>
+
+    <section class="tab-panel" data-tab-panel="issues" role="tabpanel">
+      ${renderIssuesSection(issues, guide)}
+    </section>
+  </main>
 
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
   <aside class="drawer" id="obj-drawer" aria-hidden="true" aria-label="Object inspector">
@@ -321,6 +324,7 @@ ${
 
   <script type="module" src="../assets/phonology.js"></script>
   <script type="module" src="../assets/app.js"></script>
+  <script type="module" src="../assets/card-links.js"></script>
 </body>
 </html>
 `;
@@ -492,6 +496,7 @@ async function main() {
     'utf8',
   );
 
+  const releases = await readReleases(remote);
   const builtGrammars = [];
   for (const code of langDirs) {
     const t0 = Date.now();
@@ -615,6 +620,7 @@ async function main() {
       issues,
       quality,
       phonology,
+      downloads: renderDownloads(code, fwdataPath, releases),
     });
     fs.writeFileSync(path.join(langOut, 'index.html'), html, 'utf8');
 
