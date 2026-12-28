@@ -75,6 +75,22 @@ _Avoid_: coverage
 Said of a word for which a **Grammar** gives no analysis. The word may still be correct.
 _Avoid_: misspelled, wrong
 
+**Held-out set**:
+A text of one domain that was not used to build a **Grammar** and that whoever builds it does not read. It is measured as the grammar is and again with **Added stems**.
+_Avoid_: test set, measuring text, blind text
+
+**Added stem**:
+A dictionary stem that a **Grammar** lacks, listed for one **Held-out set** and loaded only to measure it a second time. It shows how much of the gap is missing dictionary entries. It is not part of the grammar.
+_Avoid_: guessed root, new entry
+
+**Spelling fix**:
+The one change of capital letters, look-alike letters or accents that turns a word into one a **Grammar** parses; a change of accents is one only once a judge confirms it. It counts only in the figures of a **Held-out set**.
+_Avoid_: correction, suggestion
+
+**Grammar gap**:
+A word of a **Held-out set** that a judge says fails because of the **Grammar**'s rules, not for want of a stem.
+_Avoid_: bug, miss
+
 **Non-word**:
 A string made for testing by altering a real word, and not found in our word lists. A few may still be real words that nobody has checked. The share of non-words a **Grammar** accepts is reported beside its **Coverage**, because accepting everything would also give high coverage.
 _Avoid_: garbage, typo

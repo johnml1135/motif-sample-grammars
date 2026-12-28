@@ -1,0 +1,3789 @@
+{
+ "setAside": [
+  {
+   "word": "TRT",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "III",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "cm",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "ABD",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "II",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "m",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "NZEF",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "CEV",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "A1",
+   "reason": "bare code or designation",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Anacan",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "E",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Gedən",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "I",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "IV",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "VII",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "XX",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "d",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "eyləmişəm",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "gəlmədi",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "mən",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "nəğməsi",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "qoyun",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "A",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "AIF",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "B",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "D",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Koroğlu",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "S",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "U17",
+   "reason": "bare code or designation",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "U20",
+   "reason": "bare code or designation",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "V",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "VI",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "VIII",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "X",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "gəlin",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "gəlir",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "no",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "nə",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Şum",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Biçinçi",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "C",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "CAF",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Dr",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "E-28",
+   "reason": "bare code or designation",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "E-29",
+   "reason": "bare code or designation",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "F",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "FIPAV",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "G",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Gözlərimi",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Günəşi",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "HHP",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "K-1",
+   "reason": "bare code or designation",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "KCMG",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Kos-kosa",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "L",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Nənəm",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Otaqlar",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Pendiri",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Piyada",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Qalanın",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Qatığı",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Qırqovul",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "SSCB",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Səməni",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "THM",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "TSM",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "U23",
+   "reason": "bare code or designation",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Vəsfi-hal",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "XIX",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "XXII",
+   "reason": "bare abbreviation, initial or roman numeral",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Xanlarla",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Xoş",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Xıdır",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "a",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "atdım",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "avazı",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "batdım",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "cavan",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "dolacaq",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "düzündə",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "dəvət",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "eşqi",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "genişdən",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "giryan",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "gəldin",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "kəsmə-kəsmə",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "mübarək",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "məişət",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "mərasim",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "nazlı",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "olacaq",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "olasan",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "qalmadı",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "qan",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "qan-tərə",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "qapıları",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "qaynana",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "qaynata",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "qurban",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "sevinclə",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "tarixi",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "tüfəngi",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "vuruşda",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "xalq",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "yatdım",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "yıxıldım",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "üzlü",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "əmək",
+   "reason": "Azerbaijani word in a quoted title, lyric or parenthetical term",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Оскория",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Оскоріа",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Татары",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "إبراهيم",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "اوصكریه",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "تحريريّة",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "تحقيق",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "تدقيق",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "جابر",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "كرم",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "محمد",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "و",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "ალანძია",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "აწყვიტა",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "ბნელა",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "გელსუნდა",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "ივერია",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "ნარიმანი",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "ნოზაძე",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "ოსკერია",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "ოსკორია",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "რამაზ",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "როკეთ",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "ტოლოში",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "ქუნცა",
+   "reason": "word in another script (Cyrillic, Arabic or Georgian), quoted",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Fallen",
+   "reason": "English film title",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Angels",
+   "reason": "English film title",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Drevnetyurkskiy",
+   "reason": "Russian book title in transliteration",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Slovar",
+   "reason": "Russian book title in transliteration",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Menâḳıbü’l-ʿârifîn",
+   "reason": "Arabic/Persian book title in scholarly transliteration",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "raioni",
+   "reason": "Georgian word, glossed in parentheses",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "yılıdan",
+   "reason": "typing error; meant yılından",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "kazasıda",
+   "reason": "typing error; meant kazasında",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Göl‟e",
+   "reason": "typing error; meant Göl'e",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1881‟de",
+   "reason": "typing error; meant 1881'de",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1821,Merkezefendi",
+   "reason": "typing error; meant 1821, Merkezefendi",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Messerchmidt",
+   "reason": "typing error; meant Messerschmidt",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "138,5x43,5x25",
+   "reason": "measurement, numerals only",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "195x50x15",
+   "reason": "measurement, numerals only",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "nota.trt.net.tr",
+   "reason": "web address",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "trtkulliyat.com",
+   "reason": "web address",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Nota-Kutuphanesi",
+   "reason": "web address",
+   "judgedBy": "agent"
+  }
+ ],
+ "addedStems": [
+  {
+   "id": "pgl_GQnex8-agbOcFuhlahLnIA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_bE2Hy7RGz99g1TTegMExyw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_k59M7lPlS0v2iEas60flUw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_iBfCbrlIs4piov5-WvRKlg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Ud7Jv2Xd8ahEU_RlTRN54Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_dcQysS39SxuaqmaRctQ9bw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_H2UUg9gFFvM3cxr4s_G0mA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Dy9gryaBEUtsnhh2ZXkGnw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_bDhkBSvzdTIpQAjwoyfpOQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_lyiD8Q_lbI7ByL5wLavmEQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_l9Z00d3msD6RL9FA4oBGnQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_AQ5yVeDnLhz0XNAu6-NtDA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_AFc-bE3wHysl-0_SpDB7Dg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_OCI6GV_cIN6meUdrBnLY7g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_LPNPpRJOIvdxACCJsassOg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_6TOq80PwHrrewDWSxhU-yA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ZkODEfopriit9MN0hphMlA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_QpWC9m63bDzS-j_WZs8PHg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ZEK_yBAWTZrAThPY3e8w0w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_zoPeY76yt2Nje88TjFynvA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ytmxwuOzcw_vwmvL3NptMA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_94S9v5fh5aEdtZymC47Zxw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_bJXCdlIE8LnjhptZwy6MUg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_yuL0e4KtognVdzxdVL9KHA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_UwCYyuTvDYiJTwuLkLZz3A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_uj6hABeYp9iDRbSyRCCUVw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ZrRMeprGgBklv2AQlGLxHQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_rLHHdEev0UhdOkZ160ptKA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_uDXxCl0NfvNCUf8LSxr85g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_hT1yt2fAwx1XZm7cggDUPQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Q8FFnX4Llz5S5StEO4h42A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_bqDXH7ZgENFGFrl23C6ZCA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_PHvpKaQIgaCaRu_cviNTPg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_vdzt-1lLEXbMfrRF56q5pg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_GUMYDeWPetj_V1fy7EiXFQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_-R7XKDvQxlywuNwBYoBp6Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_K3ixJzT25zW2UkcBLf85Iw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_yiexATqcQH-t7omkV74Uaw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_JRglDtiO0GB6yI5UAhzhBA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_F5W5GWmchXweHzsWxkL7Ng",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Cuefm2UCXOMeKZTJiBjUfw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_4w_WsOoGZ_TJcProQNlzJA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_DyLA2-VFe72yWZpXZ0sujQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_rOb2tNthd0UloGcda0sPpg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_DcOqFVhP8FdLRAnYqocx_Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_UHRaGTYQKikIQuRZwitT8A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_pZmefAzxUn16XAnI1ESUwg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_TPFqPcB6QEQb53MjnZXUPg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_qWh9jxdwEgkadre4yhZfpg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_76NfAdgJqXY9ZV7loQrrjw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_qUB7BesmxIXlGZNn7aUM3w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ewk2DnAuogY7E1Ojkx_4WQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_5an_Xv3FQ_Eutn13n1AoEA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_FCD1usghPWW5Ob2L2R3-TA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_AGv9C36MbZ7w1JtPLQM4xA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_veiMFeGR38t6GIamtuAxxA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_PToJQTb16cM74RFscmm-uw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_YLw9dHboATzWNFQwM2fmiA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_cSG7_f6QjVcxPU_69Poxyw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_tLDKb18pBpRoDqnc7uLiYg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_mkvr5fQBWN79kRZUyrB_MQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_K1bvp4wuc_6FT3aUUv3FCg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_0TwLCW9DayEgNgUdqvLAuA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_DcB4T-CIU7MYTntDfLUXAA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_TfkQzIcxR2PnV1Due6B1Gg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Jvh7b3TSnhiRvZKDVUgp0w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_yt7hvLBtPp8zsKzLCKSWrg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_pCW4XqwtbzBxRzYE5blujQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_nyvVvgLm3jafULVBxdEckg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_OsuRsrWMmfvvGbmPUR0GbQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Fls1vMYIDFc4Ll5AGmZo6g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Zw9xDH0xoG-ZUt9clKAqUA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_yZWIwLtmXAkgmJqdlpIGwA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_5k5IiLVZRhVpz8NOEcnKLw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ct1wzQEFCCwJgZA-3uFysw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_8qwfai-ZZeui7lWdNIuZpQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_8z15RC-p7m4iafdIsMBUQA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_fq_fnqCq94_ElgUYU8Welg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_FCAADGedMoxpys94QGJiEg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_xQFcbbVUQDEaDqI-3lrWWw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_HK1U3zpFuK2hYeg5YL97zQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_8hlGPOHVwz6kssHTL6WdIw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_u0B6hkPGajLK71KDH4jalw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_rhaOV-lBNA59FmKzKKcbag",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ER1OQFgux_B5UZGSYEUVig",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_-AiqTUdPc4lWs9Wu6957NA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_AMSmbhP0-OG3iufgayL2Aw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_FZFv8THD8SFGhvQG6QC3pA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_MM5f7414QgFdV0q2e7yZCA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_UqFks5BO0Vc087GQE0K2Lw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_mKHipVoHpKG9UTPEiEJCgA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_XXHbnJe39GgX2O1NcQv7xQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_AMyE9q5cO-74wiyWNFPdWQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_fYVf2OZsArxqt-QwEWe07Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_hvPMmI-a8MsRJ7h4lrcfjA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_oeoFF3GQ10Xdi1V0cjdYLA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Jq69vqVB2vbh42CKApNx_w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ZpMEsMYtmrGM_MRdXOqJ8w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_a_1CpjW9cm9Xs_8-j00cKg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_rXYUGZWAVTzrNob2qaI81Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_tif1bHsMYXixhO5OrQgyRw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_KzsBRK9ExyjYHYdBlmiIJA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_IblyhIu9aPWTTcG9MvL7rg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Y4ftGwCKrZf9Sz1APwDp5A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_TPvBKDZbV_BE9T0IsTBuhw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_2G6rOmg_m_eO_o5GklPBqw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_wS6fDldSLHMBdtarA9bCEw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_KLmCGYh7iQYX3ozYECb3dQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_HimM1t7GNtytUNsUdspPew",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_CuTCgN2JIm-jadhMiEtB4w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_J0KiKmjIyHPtQ7BvjsUhHw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_pP-WOk1yLnu_64khMCBRjg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_2O2YE_oKY3bHNJeybSyo3Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_haSrgU-OpRQfkQD6Eo1jdQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ZQ5yuMI5AKEuXO38H3ZGlQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_bP8kAEZN_SBaLT8iHiZcgQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_kiUhV3NtUDW2s_Gp6jjbIw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_7yRA8ks8V0MuyJpf9SL9_Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Xyakl2Z_dfd0oYPuYMEESA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ltFOMJK3zVP_O_TTMiQ9EQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_BHpidXIWU3kbcsfMmYe7Pw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_pXVC1DWzQA5jKywosf2aDA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_AbTipcldEaOcckQ71H7-QA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_nvXONtfNJ3AlUKIoT6FOKA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_hy6eewL5_QDJE9ssNpMrxw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_tCmkG8ijy8dxg8n3jpFygg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_iHcYnoD2CEIBDU6Tl1mMmQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_UIHu_IuW6YHf-zOF31aRHw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_8dzhQSYJREOT2Uc1iY9RFQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_x7C6NMBMQB_7bGg5dQ-2Ng",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_3Ewr0QRluxiw7618M1h52A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_nhFEPwwnxheenhLTw7wytQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_2q3KJzQvUumX5I9h8p_GDw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_5MqOjkKh9w70u_1A0cSwxw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_7RCSHchIfDLsrKiC9wzIfw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_3VuFXCzEwgQ8GdrDAr0OdA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_PKEJcvVxB12dqNw5dsH2rQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_a7ayoRVPY2dAiZ4ezNaWOw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_aWHvvx0T7fDTpjmPkP3IjA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_0PYQcoTxJRmj-2eQ3Vk6rw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_YAUHtkuFjQll0gSHf1NKhQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_9z9zEDY9wRGdlIOPQb2lgQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_MfBTWAHcmiuKMPbrYKYnSg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_SRlkcCNTIMeHC79BhOSL5g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_UKn0MJDT8u5aGbHRxFmlqQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_oOrsoLOov5LhawRF1XwV7Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_LnBDLJctFlPiVe0XFIuQjw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_a94I1UJysJ0xLNJk7bJ2Rw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_p2t6aAUt_UV5b358vKG4ZA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Qltx_Y9K744NDK-f4pWk8g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ZP8IgvLydDEJgHmGg7s02w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_p5Z_UPxDzyu0OgJsezWKsw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_DbwtnW8NXgy12ThNH6cK-A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_3baMXVbkpmjoq-PtAyoJxQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Ed1wrGR7PjoFN5ccbb1mKQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_uKVYIieErbHzSMwiZIZ8lg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_RGyeG11bd7pJZ5iO_M18Og",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_KcN-j2DFqv5oYciSokayrg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_fhJaVd5eELSFafMsERGwfA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_cTRrWg7RGhZI3j6JUebIQg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_HuRxVtPgRArccpQignQ_kw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_7nd7MHOZx3k-rOqM10aq9Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_zcrCJSK_Z0nPaCakDYoqZQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_1qWNEDfEuGUuU0PEImN98A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_d2D2jLC0odVCAEZyiT5TwA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_K4_B9s55_909QPoWaOJ7XQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_1ra8UM6YDC1-dVKANqduCA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_1fa8sYYf0E-f6CWqLglmUA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_gfeHpLyreN7wV2lTWrL4kw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ytZ2rmJunk1SI1C3tg_cqQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_8wirH515SUCx2yV8ElPGvQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_BRzdOrNW_ZJMVnHyGnSpjw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_0p-UyzHCI2GuYeOHHrmGIg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_YcN-a9SlGi8mlILknoshHg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_LLyhwUMvIFKbbmKKQGEOaw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_EH0WWr8y69Fgk9J_A6GDYQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_JrYTwuciTu4PPODMWkd7vQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl__QOdPff-DMTUtVBfirV6iQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_AwsuK9vZFPk8dg0M8So71w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_MaoJ88FCt3HQTlkKTTmIUg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Ge1SNdhHh0pOwuJzxlve9Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_MXAbPCQ3bAz1uBaA1FuN3w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_FXByMO18wKSywpimVLAJdQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_qMNl5ml4N7S-SKp04PUFtA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_yzzf_8Bpg_ET6vKtyQJBPA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ov30tB32l86PaeuqE-bsNg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_QTdI6HsdEB335J9P4Kecog",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_AeKPv277DIwGMGDiAXZelw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Jas1vo1A1SLgRR3zESah_A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_LwOyDT43JYgWslO4p3c3Ag",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_uAM0TuaAvX6Kb6OTi_Nhqw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_YFugr23U3nbXf8fnN4JDBw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_8r5qBam9sJYlNrykF4qXnA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_1M71LaeHvHqvXYj8GDz0nA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_6MpPKyGLN9dGl8M5M-1CmA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_FUDGDPXj0Yrx7pq1DjMLYg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_kLYo71_xlP9xv9Z7XNiuDg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_sqWy0mp7fIO5_C5nsw4pCQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_JEbEXSgkWGS-5MBAC-wGjQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_yrSbKroqzWYEqPcQNiREng",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_s-PLSh7n-Ur3yJFZG6NpHQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_0tVUqdFPBxLVQATf7hBzlQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_yFJg9bphWtZutbaammZimA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_IM5SEevcjaSDK0PNumzzoA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ZLjDXqsHr5c7J6Gv5D3snw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_c-yk-qmX2A2PTv9N_pl2xg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_9BtTt6GLl09sH3D0DPTYNg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_4QZ7IucAnyk9cbNEky0ASA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_SfbgoZagTRi3A7Y-s_HyKA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_hnv5XcKMbt4kR9SK6M7wuQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_V07yRjcoTlZjNDSf5G25NQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_8dtJR0iyJhznnaRdnx6D3w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_5mRfDbbrYsUHEnOnxhEcHQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_wYqdiicOJ6NGPvtVhxg25g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_BD2HxQ9ePBEe4vguF0gtJw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_0YQuMBBjHPqFT8BWBk5j6w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_N6sTb5lTUfWxf9TaR5b9JQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_4ZrnApEP-Vdsczc7ZH4jQg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_H0wRFeCpEXoejnjdITUDxw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Z2YyoePdniC-HUbMF0s9LA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_HKhogVSg8yX1L6Eptj5yAA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl__PXdMJGTByZpg4p6IOUQ8g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_KBORLAMuQWYuX_Ok0rH3Iw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_sfsTnHDqxPpU74HZPzuL3g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_KURK8t46BlxZ5E87HQGwRQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_FMiTZWJtCknxnAV-pTPBzw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_vIw8rSyOxawBoZIwcLCJ9w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_9Yg4MZ9-kbg8_ch65mIpFQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_KoTisIfnCP1WKwj5LG0R4g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_VKHvZRFHK_6wecWLF5XOUQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_FGQlhHoEqt92Z-9ndvllTA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_G0B4sFhLtHKR9NiUm21Oyw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_BX0Wp0tFfh_nTGykGjcMnw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_4M8klxcLggByxFikGV48AQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_cS1Mw0AbpmM_jKXUb53Bjw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_F6ihkuEJiWc0PQA_jOUrQQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_bfreqEHThJGsFoHoyD0TSQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_uBRTQwDWRp9kYW-O3ElyLQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_lVRbItYTE4THEnYCvO9JJA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_92xzimMQdIhQcqKQmzi4Gw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_27Kw3SqjmWxyXQQmdx6zlQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Qv07C3V85QEMP-FlMFR-PQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_AGqPcw_ajl5Jku-BY980pQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_VOXT_5srQepoxhbeHuRoWA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_p3fXxtbwqAorckIYxLd0lw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_d02UnowwfljaaK5yuDoetA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_0hzsQl95ErcD4tbsoyPd7g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_7YCVs7H37fvuAC7L9DJZOw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_sOMEnVEpXR7XIZTDcWOXwQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_l2ZnyXdZr8TBB5KSXtnJRg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_WWgldagLGrAxsmdnlJN1IA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_AZHv886H_tPwgUjtanDjQw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_gQOpPCKKf3uyA5N4z2Y1-w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_7UaBWlOHxftf9VXrSaagAg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_jK0FjhmG_NJv-Wx-aHvdeA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_BL0kMApjDl6JsDTVHNgonw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl__SmldadhmA1h6teDxizscw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_D1njJq6RYRhAgLj5e2Zmuw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_WvpEse8AwNmZa_XgvoQNYw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_bwME2EPntD2-y-sOwvE06w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Zas6jgyQ34oS90KrMFMbCA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_KUPjpX1gd2Q5OHq_s_z4LQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_gNmoHOwp6hb6DxqOAEt95Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ZXSycG42jACYOrjcTk_RlQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_5c_nbRRxzxI9GrpNW2whmA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_AZPdSXyZ5sf6vGyO4P7oIQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_gotOa6brxqLb7MenMHdeJw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ufGVxmiBD_6QUlIwA5sbSQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Ny3Y6KhQ8ph8K6io8ms0_A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_dvsz123P0DHvIuZ1J_gs0Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_w0r3EzUf6QearwdO-AoITQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_fRdKe6_lZ8WBhim5oKPINQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_6bBMWVkODUKjUQvAtllIPA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_BDxMwE90RRV9tUSdpLrYJQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_qkBN521NhRugq3o8ksTsfA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_LJ4S-WLnx7uiZK-E0VGUPg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_mTzCZpWg_ZCTfTtTqGqEtA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_WyXIKAjas8XKMe8yxODK1Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_mB5UZcRTFQOYhFj8qDtncw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_F-UZHSUox88_CchM-aa8VQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_bnBAApv1R0WW5v9Dky4NoA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_m4GXC78g-qAWfHe-IGNGdg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_71Jzn0DkXHOcmkqmGci3hg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_oZKXb2fpHKovuaASudeg1w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_OGD6ImjRy9yA2yPP1-NQeg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_81TC8fjiYI2MXw-pcZp5Bg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_cRLT9Ex6DqNWtucJ3QLy7A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_5h-VHxGLlEAukzs4aPnxlg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_0X71XnAAt582SmMiD8641A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_9KM4R-oCt-zC-yVw5dPdIg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_CTLgLz5OZ_22f-oJ5FDGGQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_MRc6-a6gklEzVDdyo7lM9w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_VH-Y_9MJzCZoAW8SO9iuZQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_JzpYWkX3FNH44NOeN84dJA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Q7i0-iSZKVB1bDZVXjI5VQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_DnnU15RipypvCZaaBR1YHQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_w_QJJtcBl-WL9-SKDDjkGg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_zMwVEHl9ldO1GMnakbeZYA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_IR2df3_Xzbv6mPy71xSzdA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl__s97qVl0NPYtZxlrI73Ndw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_KG2TNtXUQRK4azrpFWLKqg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_UeZqWgoZJxtcH2UBfm1iww",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_xSR1fBeDKncFNfE3Y4Zn1w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_YCyCg8TSTRy69ucQT23HYg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_guemE7fYqu-LIXMWGb8byw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_9oJ2C8HA44KK0XVAA-OJTg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_CEwu6c1vCITBPdJBIMQU0g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_X8sMBIXmeac1Lrsgi-oC-A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_0MomnhipH04cn1t_DPsbJA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_IujTtj69er3r3b8o1g3GWQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_1T6pmoC0aUiR-Y7Rf9jvgw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Q5CrbcbkqlQ1eXxd_NWT7A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_1l28A5tmd5Yeg6V2IHADxw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_fQDoINocj7Vj0-e6rDPthQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_zSPastUDjzD8gItR6eQ64Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_gAK4Cxi9WZ_qtEUa31l3ZQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_QoGK5_oLmKQ71zwVSMgQ3w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ShwT6ZZ1uav5Z6gNxfoVXw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_viYSroVQ6vrnMg_AssCvWA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_7AqeTmbKicFzrAFIDgpo7Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Sw950oTXVpVneD3MWhaLNw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ogQvByEJA7y1F5_hDPKabQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_qupBdODWn4it49tyt1I8Fg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_2S_BIokz4hCbXi0L0j5ApQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl__2YNT2jhrIgq4gwZCx4T5w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_m_9AeqzJSU7uH7azk3o-Mw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_M4zH9u2NQerBWejQE2T7Ww",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_fYIuXPlecuWDqP3m0nCvZA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_iNQo1ChZAwzBAlaywtQPaw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_dqW3aiL9My0GAlKoxGSGjQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_yG-LSqsi16hzlDHnNjvIpg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_KkaiDHc6qnBznKBcHKY6ew",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_e5zn3U4HOOnZJ9_WtQ5pug",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_mZFKtIi8IA6Tf5ksL1UcHA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl__5IDQ9veNgZXEjsZ50bWUQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_DDqacfETaB3Xj4vOydyLFw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_c_2Rth0_UEc-tEshm1SHjA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_V7jX_Hw10g1H78R1hXTuQw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_b8NLkE36_qnEDMaH-LgiZg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_hwURNmoWxCPci9b7UaQ2tA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Y0tTzXoUmKUrLHqHaL6dhQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_UBbBjWa288QzR2fj8jotPA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_peT7XKT73FGvyZ6As72qAA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_1t_EXpEkUHrsQX3jJioKFw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_PV90WsHLprTDm-TeubvLuA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_zbgalKyEAfx6UIwGPQIr6g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_u4BKHl2g4ylTaq_sr2T9TA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_JNJbWE-hItmkHpibow7XWg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_FWJzDyjNC-wxpwMvIInoTA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ZZcOhMzIDCLdWWZT3kUJew",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_OhTL6gGh_fNN0FWeMrfk8w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_7eclt57arqOG-R9DiUr6fQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_BuHc35dVu-k4LYQFo8eZNA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_qnm318fxxyLmg3RbEt-e8A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_4MEIpwTqRYTfy2f_Ul5jYQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_37BVPQ2lznH8AdzzLL3EdA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_X9Ts1K1Pz0Ci52Y9hIMfqw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_rYDmc7IVaC-O0DcJJaxs2w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_04xaGH-yIe78Rn9Irw3vIA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_DWIYFq4TgsxCBg60YCM7Bg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_wAaPh_OKvtoMXSG44roN3w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_0ZLmX5k1BEtmo2yhQqMNag",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_H9Pg1B6wYYu44PI02d65yw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_509a-Twrbj6t4QbI_2_Oww",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ZIAjmkCSywZnNDdQ8CsOwg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_haSdZgACBOpFOSrh44m0dA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_diBsFyMCsPxsTE2B2FMirw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_HKbmV-awUWLG67YbFgJ3mQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_1nVpl2ol7ApNKZz2q-iPXg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_4OjAP7g5pYFKFvKV-VeXCg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_0GrtiDsCgf7PzUQRy0Q5oQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_dyk7dRlfu7KHWyaspXOAbQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_lazjejGaHbGiwuwiIlRS-A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_EZsxJUylPcJ_4TwTE6fb5Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_-io_5A_knKBkjR3t3M-9cg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_jey2NpPNvzEntr9x6Hp6ow",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_BufL1k0nIwjctprbK1dFBA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_YQyogN9CalG6Oc_45aqfiQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl__WLtabsD5ajLGK2w6WwB-g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_YXIFCacpM4n_sV9BW68Z_w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_4-_nHcSmXrJMgLoFqMRNQw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_XS3_avtg3s-5cVoTgu_SiQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_PWLoYgc08v-4d3QRHG8tUQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_IhT8oLflg6QQJbocAU14pQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_A4QNozZ9t341HKUC5h1mUQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_uGEFwC6d0tSniLELNefhJw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_OU0S98fcQgK_ix42IJXrQA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Rv241DexAICQnTMIedlDDg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_kdg3YWQkvgo0Irm5OReN9g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_PCZAPNNuid8hANQtpI-p_A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_47bgWZ4lbIKZ6Rb0mekmVg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Q-RipX9QFp2_WKdppDgsaw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_2VqjPqIFBkQ6nvAPuHrSwA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_oR069-c_k--wxxIuDG-ZyA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_LOcka7hFOW_mD74SOA12bg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_pK5HWvB8n5fpYokF8PdAKQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_FAQgpIscEKY6cxwPUeVLtg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_4-yAcRxmGp-RYpxbzfdCVw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_giSg9vVQwS9uIZlWehJnGg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_D7aBTZj75rlfz03-0VEqPw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl__f3rJ5uVBNY2QOgMXKtZLQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_kYIaNvieQrrOm3xkK2Rxww",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_CM1Pizvq3VKwmjNLSIWMGw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_0j6MpWupfpdXZH0LzNdpLw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_zzqPnPtkdeRYOiVLkAJs9Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_B6WhIkS5BVV5QTS9tv8SDQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_EQ3h5HwHGdLmDYjsqV8oEQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_X8Gvlsie6X4LJpvTxposCA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_4diHEX8AydqbTLniXZR-wg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_UkhNdNgqLL1C6tRgF_v68Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_rC86YEh2mSnUqc7WEtq1xQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_6LVXs-iR8KNtuKMy-_Z17A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_B8hw5McfrZVFU11oWUmiKQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_xKToYbhKAi7YYNantZSbXw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_pc96ao5QBjNh-7s-XFfamA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_vBgWIIOw1trRaq3XPzuiag",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Wk1LHmNqv749T3wPNwr9Gw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_edmIyn56Lx9vTPa6haA2_w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_HJigb8UF3x3xSrZO6eGuyQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_kF57pEzsydRhhqnyE2gAwQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_lub1kJYbsMA-2i-6rrbucA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Rfrd6Df6RWQ3B4Geo0i4wQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_CzlS8X5AaQOc5uRMP-4dAQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_UgUzZ0fSxOgl_nTAWxFVjg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_NQWvsVD_NC8HDaJ3aaQlQg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Le21IMbmS28RY7r8MWYf0Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_OXqulFJ9AfDLTBffJ9xdiw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_4h0CyA9l5iIainoF5eNv2A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_KrKloLM4oXY_P4z16JaXDQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Jim9cBMgI6ctxPdLop3VoA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_zjkwAQsNRQ9ZtN2hMENbmw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_gR80f0nD_YRibk0lJEmR9g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_cMBx06pkPVDMQH45zygpZQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_8W_X-g5Z5GvCad1GzCp2Yw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_mi67DdmMEJcetDXhGkkcgA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_nZYUyYe8PYWG98nu4WJXbg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_WdSqcEuetIKojZYDcFXK-w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_K8HesKBidzvTlAJ2iZniew",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_fv0f9W5fr36O_TMPEWwfIw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ndvp5YuOUbv-vmaTH9Ftbg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_q3mbONGopRMH5N0NRVjJQA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_LNGuMcn-Ndz8u3XfTZyfqQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl__K3hxjDoYZOdpNFsFllqLw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_H7ADOG_QzFaQAMA8FtXnSQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_lFuG8RnVCGaX4trgw7bkqw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_h_EKpyhHH2UREtKG9seRng",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_73hVstx0ZvzUUQ_M8y8X_Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_IeGN-ILu7Z9O6Xbj1hRiKg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Kt9HgQ-PFcFrlUYkDqj31Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_bt45fYhKivVUIR__dkOyQw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_YP0kQjNV9Qla7EcOlmOPNg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_x7qtJIRuufokzWQFyxGNxA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_HcfUPdSkMAZNc54EXgSuHQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_QrSXfEWTUu3OpS4wyhY9lQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_eUMQ5dYlilU7WapNEtKbQA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_6glnPGMbWFSxBd217OFjyQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_kSiAMUlXTT9GJTYb46Nh6A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_WA8gqPc6zbexhuyL-f-3Sg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_3SXqGvUvmFYvn4wjd207dQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_VZczwzL0X_6Lvss6tYJd3A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_q_N53gh5nboJBeDELzqh7w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_dwr8Gz0xr4l3Epm3DH2U0w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_09--z4OzVTGhUdZpLfTXfg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_V-0Y-kyODvbo4KkZkQrZTw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_16GLc3EZqJtEOjKimXThMQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_wiPRHk1djaWPJBRaoh4Bcw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_pgaVpyf367DLEtlhZ2vFwg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_KjDhDmWpcL79hmgqCtEYcQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_eaHqf9_Y-VRtsvX28C9D7A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_tUwyFJxOIQuVOARMA8PQfg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_T0R5gEFNJRQ1NNgP2TawVQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Edphejn375mhk54n4dmDrw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ZcYaqv38FqR5GFIK6JIlAg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_EqQlqUKh0nyNewIP4I7vWA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_0fipnUhoSI7GGoCdzkPuEw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_HP-gRDe3VmRFDigH6rCYTg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_TWX5kAJr6RmdWqtbsy0U8g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_A8gLh9T4BoSDyzi6EJNKFA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Gax-i31BvkEOGV8N-xZ3wg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_TchRssoAkrRnxuQIFKaPGA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ayUwRpgKF0_BpjRuNF9xYA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_A3D2jsEygezuIejEvG9CaA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_RN4Y57WVzCqVhEE154mc3g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_owS0gmCpAa1RLDgC9-Xa8Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_F8u2RvHotfL5PP2KMl7wLQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_0QxQzfSE9ibFYJS0UZBbPw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_PPTzC68Wmv_6yqhOAG-Q-A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_UcJUxnynHWuQKRyJqcuYKg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_X_eMSfU55FrYS9fAW5CWAw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_BOXy9d8YsEke0PgnvDTcRw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_2jJF7cKbmM1Jf0egRGaBIA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_dJYtU8YxR-9iVhV6PWylyQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_cVW9IeFvuhl50ni79QcxWw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_eIPmnAJ3Eps58w-TVxhaXA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_nerPRebzLXaWhZgIBXU_-A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_pRXYw188xEkop7cNADyIVQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_VQxW6NrhDUQzNZ_vPrSE8g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_EpHwzInQ7g9iHPa0OuxcSg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_YUr-QgxC9TZv4k-7CYJ_ig",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_b2ZxLMHC6Nbtfe_qkl9S6A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_PUaOvOMGcH_PJfR3Wydeqg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_j9YwoMWGG5ihF3zFkk_P8g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Ochzw0bVHICEkTV5OFcocA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_sdQrjmikK7J_OO8M037xgA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_vrUHtJPJ3aUrBD9UvZqKUw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_UDTqWgbHKULo6IqDdtoHbw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_MGhJUBaQwYInbyWHluStFA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_lNwkFwl5euaPaOFweYgPSw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_j57JV_6isd51SZixNgQ3rw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Qiwz6uQu3loF6TbmXMEH6A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_hesdGD8EPmP4kLo-XL4uvQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_w7-fHECiBat4TwVky29C4Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_6q4oGtm0cIgmLFyxOTxC7A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_pykLAXnB4CtjfdZHo9-ORw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Q5aYvs_quYktHUDwEFDkhA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_H68iQvgl-jQFjsLW0-lNow",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ERmjm_rNBkXEev2p7iQrGg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_insSewtFMRkiQF7eUZV9EQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_cW6Rvv6lIVybYdLiMiKl2w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_QKFDAmuRssMRIDjQC6HJuA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_cUz9lCsYjcZl1O4vR7_xqg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_k_mfs2InWe3ImWdIKnYZdg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Sc0q3Glq7-VNq9DLRzItNg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_b2wwxVxw55rrNTvD3qA4tA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_K7XIOvmMXpq-2yiBWvYc1w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_y6x1oxTALNbV8EGlzNoRwQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Ea6XRtp-l6CTy35TD2Mpig",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_UtlrN-SQD0i_fJVjopAIGg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_fE6rhc7Hzuadci9XTymPVw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ka6mXdSto6irQO1Ore9XnA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl__Vk3wCZn4CTTWC_F34G6Xw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_DlBhYKLXderRBDJW7xJqCg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_WBdT1Pr62w8pIZBRbQjoxA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_oZDUcEA7BiuhSLUioIgyKw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_VfnWEkzGb5AGBiCNuXcJ-w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_660-dHoO88LDwD4zyiH97g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_BdS3CYu5zBs-xPl_CP6j5A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_1Jg41uJQ5hecAHhPANcr4g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_YrCs-neeypS3HoqsrYM5WA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_bq2ARJS4GIjAZqrvRI_8wQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_BhZVmGzEA-5FTxUiIY1QtQ",
+   "judgedBy": "agent"
+  }
+ ],
+ "rightFixes": [
+  {
+   "word": "hâle",
+   "fix": "hale",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "hâlinde",
+   "fix": "halinde",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "hâline",
+   "fix": "haline",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "hâlini",
+   "fix": "halini",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "âyinlerin",
+   "fix": "ayinlerin",
+   "judgedBy": "agent"
+  }
+ ],
+ "grammarGaps": [
+  {
+   "word": "Oyunları'nda",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Godley'nin",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Kolordusu'nun",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Medinex",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Məşədi",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Wong",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "qopuz",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1964'te",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Fowler",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "William",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "cm'dir",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "kumtaşından",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1886'da",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "2015'te",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "A2'de",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Alexander",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Altın-Köl",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "College'a",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Créteil",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Cəmil",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Məmməd",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "NZEF'nin",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Nəbi",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Qaçaq",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Qolça",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Qurban",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Rəşid",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Samtshe-Cavaheti",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Taburu'nda",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Wong'un",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Xhosa",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "dijitalleştirme",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "gelindiğinde",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "mevsimsel",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "onurlandırıldı",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "play-off",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "tarihlendirir",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "web",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "İmparatorluğu'nun",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Əmirov",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1-1'lik",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1-2'lik",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1721'de",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1721’de",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1847'de",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1867'de",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1885'te",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1888'de",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1889'da",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1896'da",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1898'de",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1905'te",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1906'da",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1910'a",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1910'da",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1914'e",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1917'de",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1921'de",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1930’larda",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1952'de",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1969'da",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1990'larda",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1990'ların",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1994'te",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1995'te",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1996'da",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1996-97'de",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1997'deki",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "2-2'lik",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "2000'de",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "2001'de",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "2002'de",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "2023'te",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "3-1'lik",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "31'i",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "33'ü",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "52'si",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "55'i",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "A1'de",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "ABD'nin",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Adıgözəlov",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Allen'a",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Almería",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Azerbaycanca",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Baden-Powell'ın",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Bakıxanov",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Bird'ün",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Birdwood",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Burwick'i",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "C'de",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Caffè",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Castrén",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Cephesi'nde",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Cephesi'ndeki",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Cowans'tan",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Cseperkáló'yu",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Dil-dâr",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Dil-âvîz",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "El-Nasr",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "El-Obour",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "El-Olympi",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Ežerskis'i",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Fowler'ın",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Fərzəliyev",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Fərzəliyev'in",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Ginesi'nin",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Godley'yi",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Gül-ruh",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Hacıbəyli'nin",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Hardy'yi",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Hisar-Kürdî",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Hurskyy'yi",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Janikowski'yi",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Jax",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Kampı'na",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Kar-wai",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Kar-wai'nin",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Kitchener'ın",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Kolordu'nun",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Kolordusu'nu",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Komutanlığı'nın",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Lisle'a",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Mulhouse'daki",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Mélonin",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Məcid",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Məmmədov",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Newark",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Nykøbing",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Oqanezashvili'nin",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Osmanlı-Rus",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Oyunları'ndaki",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Pasquale",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Plumer'ın",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Poreč",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Péter",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Qaryağdıoğlu",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Qasımov",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Qaval",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Qopuzun",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Rûh-efzâ",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Samoası'nı",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Samoası'nın",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Società",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Stüdyosu'nda",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Swazi",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Sırbistan-Karadağ'ın",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Səkinə",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "TRT'nin",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Taburu'ndaki",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Taş'ın",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Tênis",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Valiliği'ne",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Wacław",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Web",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Wellington'dan",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Xan",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Xanlarova",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Yaroslaw",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Yazıtları'nın",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Zeynəb",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Ziółkowski",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "anlamlandırma",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "anlamlandırılması",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "bekleyiş",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "binici",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "biçimsel",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "cilalanmamış",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "dümbək",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "edici",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "ekim-biçim",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "esnetmiştir",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "kataloglanması",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "komedi-drama",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "kıvrılan",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "kıvrılmaktadır",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "morumsu",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "neo-noir",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "numaralandırma",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "oxşama",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "oxşamalar",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "pembe-gri",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "play-off'ta",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "qarmon",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "qolça",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "qopuzun",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "qıl",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "ser-nâyîlik",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "seslenme",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "simgelemesinin",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "tütək",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "yabancılaşmalarını",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "yorumlanabilir",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "yorumlanması",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "yuvarlaklaşarak",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "yöresel",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Čaa-tas",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Čalγïs",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "İmparatorluğu'nu",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "İngiltere-Arjantin",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Şirketi'nin",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "şiirsel",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Švec'e",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Žugaj'ı",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Əhməd",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Əliyev",
+   "judgedBy": "agent"
+  }
+ ],
+ "sameWord": [
+  [
+   "pgl_KjDhDmWpcL79hmgqCtEYcQ",
+   "pgl_tUwyFJxOIQuVOARMA8PQfg",
+   "pgl_eaHqf9_Y-VRtsvX28C9D7A"
+  ],
+  [
+   "pgl_q3mbONGopRMH5N0NRVjJQA",
+   "pgl_LNGuMcn-Ndz8u3XfTZyfqQ",
+   "pgl__K3hxjDoYZOdpNFsFllqLw"
+  ],
+  [
+   "pgl_6glnPGMbWFSxBd217OFjyQ",
+   "pgl_kSiAMUlXTT9GJTYb46Nh6A"
+  ],
+  [
+   "pgl_2VqjPqIFBkQ6nvAPuHrSwA",
+   "pgl_oR069-c_k--wxxIuDG-ZyA"
+  ]
+ ]
+}

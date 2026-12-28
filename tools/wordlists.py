@@ -13,11 +13,15 @@ import hashlib
 import io
 import json
 import re
+import sys
 import tarfile
 import unicodedata
 import urllib.request
 import zipfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import heldout as M  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 QUALITY = ROOT / "quality"
@@ -94,8 +98,22 @@ def list_path(corpus):
     return QUALITY / "wordlists" / f"{corpus['id']}.tsv.gz"
 
 
-def write_list(corpus, counts):
-    header = f"# {corpus['id']}\ttokeniser={TOKENISER}\tlicence={corpus['licence']}\n"
+def count_words(corpus, lines):
+    """(words and counts, tokeniser, the header's extra field) for one text's lines."""
+    if corpus.get("group") != M.GROUP:
+        return collections.Counter(w for line in lines for w in tokens(line)), TOKENISER, ""
+    counts, aside = collections.Counter(), 0
+    for line in lines:
+        for token, is_word in M.tokens(line):
+            if is_word:
+                counts[token] += 1
+            else:
+                aside += 1
+    return counts, M.TOKENISER, f"\tsetAside={aside}"
+
+
+def write_list(corpus, counts, tokeniser=TOKENISER, extra=""):
+    header = f"# {corpus['id']}\ttokeniser={tokeniser}\tlicence={corpus['licence']}{extra}\n"
     body = "".join(f"{w}\t{n}\n" for w, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])))
     path = list_path(corpus)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -113,8 +131,8 @@ def main():
     for corpus in corpora:
         if args.ids and corpus["id"] not in args.ids:
             continue
-        counts = collections.Counter(w for line in lines_of(corpus, args.cache) for w in tokens(line))
-        write_list(corpus, counts)
+        counts, tokeniser, extra = count_words(corpus, lines_of(corpus, args.cache))
+        write_list(corpus, counts, tokeniser, extra)
         print(f"{corpus['id']}: {len(counts)} distinct words, {sum(counts.values())} running words")
 
 
