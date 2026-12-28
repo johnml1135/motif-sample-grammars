@@ -76,12 +76,20 @@ Said of a word for which a **Grammar** gives no analysis. The word may still be 
 _Avoid_: misspelled, wrong
 
 **Held-out text**:
-A text kept away from the people who build a **Grammar**, so that its **Coverage** shows how the grammar does on text it was not built from. Once a builder reads the text or its list of **Added stems**, it is no longer held out.
+A text kept away from the people who build a **Grammar**, so that its **Coverage** shows how the grammar does on text it was not built from. Once a builder reads it, it is no longer held out.
 _Avoid_: test set, blind text
 
+**Measuring text**:
+A text set apart to measure a **Grammar** as it is and again with **Added stems**. The stems are chosen after seeing its unparsed words, so it is not a **Held-out text** for the second figure and not a final test.
+_Avoid_: held-out text (unless it is one)
+
 **Added stem**:
-A dictionary stem that a **Grammar** lacks, listed for one **Held-out text** and loaded only to measure it a second time. It shows how much of the gap is missing dictionary entries. It is not part of the grammar.
+A dictionary stem that a **Grammar** lacks, listed for one **Measuring text** and loaded only to measure it a second time. It shows how much of the gap is missing dictionary entries. It is not part of the grammar.
 _Avoid_: guessed root, new entry
+
+**Spelling fix**:
+The one change of accents, capital letters or look-alike letters that turns a word into one a **Grammar** parses. It counts only in the figures of a **Measuring text**, and only when there is just one.
+_Avoid_: correction, suggestion
 
 **Non-word**:
 A string made for testing by altering a real word, and not found in our word lists. A few may still be real words that nobody has checked. The share of non-words a **Grammar** accepts is reported beside its **Coverage**, because accepting everything would also give high coverage.

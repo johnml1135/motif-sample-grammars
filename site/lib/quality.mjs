@@ -65,26 +65,26 @@ export function inputsOf(root, lang, version, grammarsDir = path.join(root, 'gra
     .sort()
     .map((name) => `${name}\t${fileSha256(path.join(project, name))}\n`)
     .join('');
-  const lists = loadCorpora(root)
-    .filter((c) => c.lang === lang)
-    .sort(byId)
-    .map((c) => `${c.id}\t${c.group}\t${fileSha256(path.join(root, 'quality', 'wordlists', `${c.id}.tsv.gz`))}\n`)
-    .join('');
-  const stemFile = (name) => {
-    const file = path.join(root, 'quality', 'added-stems', name);
+  const shaOrDash = (...parts) => {
+    const file = path.join(root, 'quality', ...parts);
     return fs.existsSync(file) ? fileSha256(file) : '-';
   };
-  const added = loadCorpora(root)
-    .filter((c) => c.lang === lang && isHeldOut(c))
-    .sort(byId)
-    .map((c) => `${c.id}\t${stemFile(`${c.id}.roots.json`)}\t${stemFile(`${c.id}.judged.json`)}\n`)
+  const ordered = loadCorpora(root)
+    .filter((c) => c.lang === lang)
+    .sort(byId);
+  // The files tools/measuring.py reads for a measuring text.
+  const measuringFiles = (id) => [`${id}.roots.json`, `${id}.judged.json`];
+  const lists = ordered.map((c) => `${c.id}\t${c.group}\t${shaOrDash('wordlists', `${c.id}.tsv.gz`)}\n`).join('');
+  const added = ordered
+    .filter(isHeldOut)
+    .map((c) => `${[c.id, ...measuringFiles(c.id).map((n) => shaOrDash('added-stems', n))].join('\t')}\n`)
     .join('');
   return {
     grammarSha256: sha256(grammar),
     pangloss: version.replace(/^v/, ''),
     wordlistsSha256: sha256(lists),
     addedStemsSha256: sha256(added),
-    scriptSha256: fileSha256(path.join(root, 'tools', 'quality.py')),
+    scriptSha256: sha256(['quality.py', 'measuring.py'].map((n) => fileSha256(path.join(root, 'tools', n))).join('')),
   };
 }
 
@@ -93,11 +93,14 @@ const isShare = (s) => isCount(s?.covered) && isCount(s?.total) && s.total > 0 &
 const isRow = (row) =>
   isShare(row?.types) && isShare(row?.tokens) && ['capped', 'timedOut', 'skipped'].every((k) => isCount(row[k]));
 
+const isPass = (row) =>
+  isRow(row) && isShare({ covered: row.fixed?.types, total: row.types.total }) && isCount(row.fixed?.tokens);
 const isHeldRow = (row) =>
-  isRow(row?.before) &&
-  isRow(row?.after) &&
-  [row.stemsAdded, row.excluded?.types, row.excluded?.tokens].every(isCount) &&
-  (row.excluded.types === 0 || typeof row.judgedBy === 'string');
+  typeof row?.notMeasured === 'string' ||
+  (isPass(row?.before) &&
+    isPass(row?.after) &&
+    [row.stemsAdded, row.alreadyInGrammar, row.setAside, row.excluded?.types, row.excluded?.tokens].every(isCount) &&
+    (row.excluded.types === 0 || typeof row.judgedBy === 'string'));
 
 // Returns { data } when the file is a complete result for these inputs, else { reason }.
 export function readResult(file, lang, expected, corpora) {
@@ -192,54 +195,81 @@ function gradeMark(result, built, note) {
 }
 
 const PAIR_LABEL = 'Parses / parses with added stems';
-const PAIR_EXPLANATION =
-  'The first figure is the grammar as it is. The second adds stems that are missing from its dictionary, ' +
-  'which shows how well the rules work.';
+const FIX_EXPLANATION =
+  'A spelling fix is the one change of accents, capital letters or look-alike letters that makes a word parse; ' +
+  'a word with more than one such change to choose from does not count.';
+const pairExplanation = (stems) =>
+  `The first figure is the grammar as it is. The second also loads ${counted(stems, 'dictionary stem', 'dictionary stems')} ` +
+  'chosen after seeing this text’s unparsed words, so it estimates what the rules could reach with a fuller ' +
+  'dictionary. This text is used for measuring during development; it is not the final test. ' +
+  'This is coverage, not accuracy.';
 
 // Whole numbers, rounded down like the other shares.
 const whole = ({ covered, total }) => `${Math.floor((covered * 100) / total)}%`;
 const pair = ({ before, after }, basis) => `${whole(before[basis])} / ${whole(after[basis])}`;
 const counted = (n, one, many) => `${n.toLocaleString('en')} ${n === 1 ? one : many}`;
+// The words a figure is of, and how many of those parsed needed a spelling fix.
+const under = ({ before, after }, basis) =>
+  `of ${before[basis].total.toLocaleString('en')} ${BASIS_LABEL[basis]}, of which ` +
+  `${before.fixed[basis].toLocaleString('en')} / ${after.fixed[basis].toLocaleString('en')} after a spelling fix`;
 
 function heldOutParts(text, data) {
   const { result } = text;
-  const { excluded, stemsAdded, judgedBy } = result;
-  const left = excluded.types
+  const credit = `${extLink(text.licenceUrl, text.title)}, ${esc(`${text.attribution} ${text.licence}.`)}`;
+  const relation = esc(`Relation to the grammar: ${RELATION_LABEL[text.relation]}.`);
+  if (result.notMeasured) return { reason: esc(`${NOT_MEASURED}: ${result.notMeasured}.`), credit, relation };
+  const { excluded, stemsAdded, alreadyInGrammar, setAside, judgedBy } = result;
+  const judged = excluded.types
     ? `${counted(excluded.tokens, 'running word', 'running words')} (${excluded.types.toLocaleString('en')} distinct) ` +
       `left out as not valid words, judged by ${judgedBy}.`
-    : 'No words were left out.';
+    : judgedBy
+      ? `No words were left out; judged by ${judgedBy}.`
+      : 'Nobody has judged the words, so none were left out.';
+  const facts = [
+    `Measured ${data.date}.`,
+    `${counted(stemsAdded, 'stem', 'stems')} added.`,
+    ...(alreadyInGrammar
+      ? [`${counted(alreadyInGrammar, 'listed stem was', 'listed stems were')} already in the grammar and not counted.`]
+      : []),
+    judged,
+    ...(setAside ? [`Set aside: ${counted(setAside, 'numeral or symbol', 'numerals or symbols')}.`] : []),
+  ];
   return {
     mark: gradeMark(result.before, isBuilt(text.relation), RELATION_LABEL[text.relation]),
-    facts:
-      `${extLink(text.licenceUrl, text.title)}, measured ${esc(data.date)}. ` +
-      `${counted(stemsAdded, 'stem', 'stems')} added. ${esc(left)}`,
-    credit: esc(`${text.attribution} ${text.licence}.`),
+    explanation: esc(`${pairExplanation(stemsAdded)} ${FIX_EXPLANATION}`),
+    gradeNote: 'The grade is for the first figure, spelling fixes included.',
+    facts: esc(facts.join(' ')),
+    credit,
+    relation,
   };
 }
 
 const heldOutCard = (quality) =>
   quality.heldOut
     .map((text) => {
-      const { mark, facts, credit } = heldOutParts(text, quality.data);
-      return (
-        `<div class="quality-heldout">${PAIR_LABEL}: <strong>${pair(text.result, GRADE_BASIS)}</strong> ` +
-        `of ${BASIS_LABEL[GRADE_BASIS]} ${mark} <span class="muted">(${pair(text.result, otherBasis)} of ${BASIS_LABEL[otherBasis]})</span>` +
-        `<div class="muted">${PAIR_EXPLANATION} ${facts} ${credit}</div></div>`
-      );
+      const p = heldOutParts(text, quality.data);
+      const figure = p.reason
+        ? `${PAIR_LABEL}: ${p.reason}`
+        : `${PAIR_LABEL}: <strong>${pair(text.result, GRADE_BASIS)}</strong> ${under(text.result, GRADE_BASIS)} ${p.mark}` +
+          `<div>${pair(text.result, otherBasis)} ${under(text.result, otherBasis)}</div>`;
+      const detail = p.reason ? [p.relation, p.credit] : [p.explanation, p.gradeNote, p.relation, p.facts, p.credit];
+      return `<div class="quality-heldout">Measuring text. ${figure}<div class="muted">${detail.join(' ')}</div></div>`;
     })
     .join('');
 
 const heldOutPanel = (quality) =>
   quality.heldOut
     .map((text) => {
-      const { mark, facts, credit } = heldOutParts(text, quality.data);
+      const p = heldOutParts(text, quality.data);
+      const body = p.reason
+        ? `<p>${p.reason}</p>`
+        : `<div class="quality-main"><strong>${pair(text.result, GRADE_BASIS)}</strong> ${p.mark}</div>` +
+          `<div>${under(text.result, GRADE_BASIS)}</div>` +
+          `<div>${pair(text.result, otherBasis)} ${under(text.result, otherBasis)}</div>` +
+          `<p>${p.explanation} ${p.gradeNote}</p><div class="muted">${p.facts}</div>`;
       return (
-        `<div class="quality-figure quality-heldout"><h3>Held-out text</h3><div>${PAIR_LABEL}</div>` +
-        `<div class="quality-main"><strong>${pair(text.result, GRADE_BASIS)}</strong> ${mark}</div>` +
-        `<div>of ${text.result.before[GRADE_BASIS].total.toLocaleString('en')} ${BASIS_LABEL[GRADE_BASIS]}; ` +
-        `the grade is for the first figure</div>` +
-        `<div>${pair(text.result, otherBasis)} of ${text.result.before[otherBasis].total.toLocaleString('en')} ${BASIS_LABEL[otherBasis]}</div>` +
-        `<p>${PAIR_EXPLANATION}</p><div class="muted">${facts}</div><div class="muted">${credit}</div></div>`
+        `<div class="quality-figure quality-heldout"><h3>Measuring text</h3><div>${PAIR_LABEL}</div>${body}` +
+        `<div class="muted">${p.relation} ${p.credit}</div></div>`
       );
     })
     .join('');

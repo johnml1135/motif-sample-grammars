@@ -9,8 +9,8 @@ the grammar gives it at least one analysis, which may be wrong.
 - `wordlists/`: each text's words and their counts. No running text is stored.
 - `../tools/wordlists.py`: made the lists. Run it only when a source or its pin changes.
 - `../tools/quality.py`: measures one grammar. The Pages workflow runs it and keeps the result
-  until the grammar, the PanGloss version, the word lists, the added stems and judged words, or the
-  script change.
+  until the grammar, the PanGloss version, the word lists, the added stems, the judgements or the
+  scripts change.
 
 The grade is based on running words (`GRADE_BASIS` in `../site/lib/quality.mjs`); the site shows
 distinct words too. `notes` in `corpora.json` holds known limits of one language's figures.
@@ -18,48 +18,91 @@ distinct words too. `notes` in `corpora.json` holds known limits of one language
 How a text stands to a grammar (built from it, consulted, held out, or not listed) is read from
 the grammar's `SOURCES.yaml`. Text the grammar was built from gets no grade.
 
-## Held-out texts and added stems
+## Measuring texts and added stems
 
-A held-out text is one that the people building the grammar have not read. For it the site shows a
-pair, **parses / parses with added stems**: the share of words the grammar parses as it is, then
-with a list of stems missing from its dictionary loaded. The first figure is graded; the second
-shows how well the rules work when the dictionary is not the limit. A grammar with no held-out
-text shows neither.
+The layout of these files is provisional. Only `../tools/measuring.py` knows it (and the list of
+files that `../site/lib/quality.mjs` hashes). The files hold judgements only; every figure is
+computed. The complete example at the end of this section can be copied.
 
-The people building a grammar may not read its held-out text or its list. If they do, the text is
-no longer held out. Failing words are never printed or published, only counted.
+A measuring text is a text set apart for one pair of figures, **parses / parses with added
+stems**: the share of words the grammar parses as it is, then with a list of stems missing from its
+dictionary loaded. The stems are chosen after seeing the text's unparsed words, so the pair is a
+measure during development, not a final test, and it is coverage, not accuracy. The site states
+how the text stands to the grammar, from `SOURCES.yaml`. A grammar with no measuring text shows
+neither figure.
 
-The word list is used as it is, not cleaned, so it holds words with hyphens and foreign letters.
-**Every word is in the total of both figures unless `<id>.judged.json` lists it as not valid, with a
-reason.** A word the engine skips or ignores (letters the grammar cannot spell, a wrong or another
-script) is valid and not parsed. The result counts these words as `skipped`; no word is dropped.
+Each measuring text has:
 
-Each held-out text has:
+1. An entry in `corpora.json` with `"group": "heldout"`. It is left out of every other figure.
+2. `wordlists/<id>.tsv.gz`, made with `python tools/wordlists.py --cache DIR <id>`.
+3. `added-stems/<id>.roots.json`: the stems, as a PanGloss LexiconDocument (`schemaVersion` 2,
+   the file `pangloss batch --lexicon` loads; see
+   [PanGloss's format](https://github.com/sillsdev/PanGloss/blob/v0.56.0/docs/formats/serve-protocol.md#op-lexicon-replace-the-sessions-added-stems)).
+4. `added-stems/<id>.judged.json`, optional: our judgements.
 
-1. An entry in `corpora.json` with `"group": "heldout"` and its word list in `wordlists/`, made
-   like any other. It is left out of every other figure.
-2. `added-stems/<id>.roots.json`: the stems, as a PanGloss LexiconDocument (`schemaVersion` 2,
-   the file `pangloss batch --lexicon` loads). See
-   [PanGloss's format](https://github.com/sillsdev/PanGloss/blob/v0.56.0/docs/formats/serve-protocol.md#op-lexicon-replace-the-sessions-added-stems).
-3. `added-stems/<id>.judged.json`, only if some words are judged not valid: who judged (`"AI"` or
-   a named person) and, for each word, why. These words leave the denominator of both figures.
+These files are public. The measurement never prints a word of the text, and the site shows only
+counts, but anyone can read the committed files.
 
-```json
-{"judgedBy": "AI", "notValid": [{"word": "mtooto", "reason": "typing error for mtoto"}]}
-```
+### Words of a measuring text
 
-### What goes in the list
+The text is split at white space, en and em dashes, ellipses (`…` or two or more dots) and a
+slash between words. Punctuation at the outer edges is removed. A hyphen, apostrophe or digit
+never splits: `1990'larda` and `sosyo-ekonomik` are one word each. A token with no letter (`1990`,
+`12:30`, `50%`) is set aside as a numeral or symbol and counted. Other word lists are made by the
+rule under "Words" below.
+
+**Every word is in the total of both figures unless `judged.json` lists it as not valid, with a
+reason.** A word the engine skips or ignores is valid and not parsed unless a spelling fix applies.
+
+### Spelling fixes
+
+In both figures of the pair, and nowhere else, a word that does not parse as it stands counts as
+parsed when PanGloss's `suggest`, with no edits, finishes and offers exactly one fix of accents,
+capital letters or look-alike letters. Several fixes, or an unfinished answer, do not count. Each
+pass, with and without the stems, is judged by itself. The grade follows the first figure, fixes
+included.
+
+### Judgements
+
+`judged.json` holds `judgedBy` (`"AI"` or a named person; required) and any of:
+
+- `notValid`: words that leave both totals, each `{"word", "reason"}`.
+- `wrongFixes`: a single fix that must not count, each `{"word", "fix", "reason"}`. The word stays
+  valid and not parsed.
+- `sameWord`: lists of entry ids that are forms of one word. Every other entry counts as one word
+  in "stems added".
+
+A word is written exactly as in the word list.
+
+### Stems
 
 - A stem is a real stem, never a whole inflected form. The grammar's rules must do the rest.
 - A compound or derived word whose parts are all in the grammar does not go in the list. It stays
   a failure, because the rules should have built it.
 - Write a stem as the grammar spells it, without the affixes the rules add. PanGloss refuses a
-  capital letter unless the grammar has it, so write names in lowercase: words are tried as
-  written and then in lowercase.
-- An added stem has one form. An irregular word can need two or three entries.
+  capital letter unless the grammar has it, so write names in lowercase.
+- An added stem has one form. An irregular word can need two or three entries; join them in
+  `sameWord`.
 - A name is a stem whose class has the grammar's part of speech for proper nouns, if it has one.
+- A stem the grammar already has with that part of speech and class is not counted as added; the
+  site says how many there were.
 
-### Writing the list
+A list PanGloss refuses, a class the grammar no longer has or a bad judgement costs only the pair:
+the page says why, with counts and codes and no words. `python -m pytest tests` checks the form of
+the committed files, without measuring.
+
+### Complete example
+
+`corpora.json` entry:
+
+```json
+{"id": "sample-xx", "lang": "xx", "group": "heldout", "title": "Sample news", "format": "lines",
+ "url": "https://example.org/news.txt", "pin": "what fixes the version", "sha256": "<of the file>",
+ "licence": "CC-BY-SA-4.0", "licenceUrl": "https://example.org/licence",
+ "attribution": "Who wrote it.", "sourceMatch": ["example.org/news"]}
+```
+
+`added-stems/sample-xx.roots.json`:
 
 ```json
 {
@@ -67,14 +110,23 @@ Each held-out text has:
  "grammarName": "<grammarName from inventory>",
  "sourceGrammarFingerprint": "",
  "glossLanguage": "en",
- "signatures": [<rows of stemClasses, without "info" and "properNoun">],
+ "signatures": [<rows of stemClasses, each without "info" and "properNoun">],
  "entries": [
   {"id": "pgl_BwcHBwcHBwcHBwcHBwcHBw", "stem": "pani", "gloss": "water",
-   "signatures": ["<id of the row in signatures>"],
+   "signatures": ["<id of one of those rows>"],
    "dateCreated": "2026-12-28 09:00:00.000", "dateModified": "2026-12-28 09:00:00.000",
    "authority": "supplied", "state": "active"}
  ]
 }
+```
+
+`added-stems/sample-xx.judged.json`:
+
+```json
+{"judgedBy": "AI",
+ "notValid": [{"word": "mtooto", "reason": "typing error for mtoto"}],
+ "wrongFixes": [{"word": "olmus", "fix": "ölmüş", "reason": "the text means olmuş"}],
+ "sameWord": []}
 ```
 
 To get `grammarName` and the classes a stem can be stored in, ask PanGloss:
@@ -92,14 +144,7 @@ python3 -c 'import base64,os; print("pgl_" + base64.urlsafe_b64encode(os.urandom
 ```
 
 `sourceGrammarFingerprint` may be any string: PanGloss checks each entry against the grammar as it
-is now. A class id stays while the grammar keeps that part of speech, class and features.
-Measuring fails, and names the entries, when PanGloss cannot use one (a letter the grammar lacks,
-a class it no longer has) or when a row's part of speech differs from the grammar's.
-
-**Stems added counts words, not entries.** Entries with the same gloss and part of speech are the
-forms of one word, so give every form of a word the same gloss, and give different words different
-glosses ("bank (river)", "bank (money)"). An entry with an empty gloss counts alone. The format
-has no field for the list's author.
+is now.
 
 ## Words
 

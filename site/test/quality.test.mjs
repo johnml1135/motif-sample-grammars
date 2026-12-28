@@ -71,7 +71,9 @@ function fixture(t) {
   write('grammars/xx/project/xx.fwdata', 'grammar');
   write('grammars/xx/project/Store/xx.ldml', 'ldml');
   fs.mkdirSync(path.join(root, 'tools'));
-  fs.copyFileSync(path.join(REPO_ROOT, 'tools', 'quality.py'), path.join(root, 'tools', 'quality.py'));
+  for (const name of ['quality.py', 'measuring.py']) {
+    fs.copyFileSync(path.join(REPO_ROOT, 'tools', name), path.join(root, 'tools', name));
+  }
   const edit = (change) => {
     const file = JSON.parse(fs.readFileSync(path.join(root, 'quality/corpora.json'), 'utf8'));
     change(file);
@@ -91,10 +93,11 @@ function fixture(t) {
   const listed = () => JSON.parse(fs.readFileSync(path.join(root, 'quality/corpora.json'), 'utf8')).corpora;
   const heldRow = () => ({
     id: 'h',
-    before: { ...row(7), tokens: share(729, 1000) },
-    after: { ...row(8), tokens: share(819, 1000) },
+    before: { ...row(7), tokens: share(729, 1000), fixed: { types: 2, tokens: 31 } },
+    after: { ...row(8), tokens: share(819, 1000), fixed: { types: 3, tokens: 47 } },
     stemsAdded: 23,
-    entries: 25,
+    alreadyInGrammar: 5,
+    setAside: 17,
     excluded: { types: 4, tokens: 56 },
     judgedBy: 'Ann Example',
   });
@@ -159,6 +162,7 @@ for (const [what, file] of [
   ['grammar', 'grammars/xx/project/xx.fwdata'],
   ['word list', 'quality/wordlists/a.tsv.gz'],
   ['script', 'tools/quality.py'],
+  ['file layout', 'tools/measuring.py'],
   ['list of added stems', 'quality/added-stems/h.roots.json'],
   ['list of words judged not valid', 'quality/added-stems/h.judged.json'],
 ]) {
@@ -256,40 +260,76 @@ test('a language note comes from the data file and only on that language', (t) =
 
 const views = (quality) => [renderQualityPanel(quality), renderQualityCard(quality, 'xx/')];
 
-test('a held-out text shows both figures in order, graded on the first', (t) => {
+test('a measuring text shows both figures in order, graded on the first', (t) => {
   const f = fixture(t);
   f.addHeldOut();
   f.save(f.result());
   for (const html of views(f.load())) {
     const held = html.slice(html.indexOf('quality-heldout'));
+    assert.match(held, /Measuring text/);
+    assert.doesNotMatch(held, /held[- ]out/i);
     assert.match(held, /Parses \/ parses with added stems/);
     assert.match(held, /<strong>72% \/ 81%<\/strong>/);
-    assert.match(held, /70% \/ 80%.{0,40}distinct words/);
+    assert.match(held, /of 1,000 running words, of which 31 \/ 47 after a spelling fix/);
+    assert.match(held, /70% \/ 80% of 10 distinct words, of which 2 \/ 3 after a spelling fix/);
     assert.match(held, /class="grade grade-unusable">Unusable</);
-    assert.doesNotMatch(held.split('Coverage, not accuracy')[0], /grade-d/);
+    assert.match(held, /grade is for the first figure, spelling fixes included/);
     assert.match(held, /23 stems added/);
+    assert.match(held, /5 listed stems were already in the grammar and not counted/);
     assert.match(held, /56 running words \(4 distinct\) left out as not valid words, judged by Ann Example\./);
+    assert.match(held, /Set aside: 17 numerals or symbols/);
     assert.match(held, /2000-01-02/);
     assert.match(held, /Text h/);
-    assert.match(held, /shows how well the rules work/);
+    assert.match(held, /chosen after seeing this text’s unparsed words/);
+    assert.match(held, /it is not the final test/);
+    assert.match(held, /coverage, not accuracy/);
+    assert.match(held, /A spelling fix is/);
   }
 });
 
-test('a held-out text changes no other figure, and without one nothing is said of it', (t) => {
+test('a measuring text states its real relation to the grammar', (t) => {
+  const f = fixture(t);
+  f.addHeldOut();
+  f.save(f.result());
+  for (const html of views(f.load([{ url: 'https://example.org/h/', use: 'consulted' }]))) {
+    const held = html.slice(html.indexOf('quality-heldout'));
+    assert.match(held, /Relation to the grammar: consulted while building the grammar\./);
+    assert.doesNotMatch(held, /held[- ]out/i);
+  }
+});
+
+test('a measuring text that could not be measured says why and costs no other figure', (t) => {
   const f = fixture(t);
   f.save(f.result());
   const plain = views(f.load());
-  for (const html of plain) assert.doesNotMatch(html, /held-out text|added stems|quality-heldout/i);
+  f.addHeldOut();
+  f.save({ ...f.result(), heldOut: [{ id: 'h', notMeasured: 'PanGloss cannot use 2 added stems (invalidShape 2)' }] });
+  const [panel, card] = views(f.load());
+  for (const html of [panel, card]) {
+    const held = html.slice(html.indexOf('quality-heldout'));
+    assert.match(held, /Not measured for this build: PanGloss cannot use 2 added stems \(invalidShape 2\)\./);
+    assert.doesNotMatch(held.split('Coverage, not accuracy. The grade')[0], /<strong>\d/);
+  }
+  assert.ok(panel.includes(plain[0].split('class="quality-figure"')[1].split('</div></div>')[0]));
+  assert.match(card, /New Testament: <strong>90\.0%<\/strong>/);
+});
+
+test('a measuring text changes no other figure, and without one nothing is said of it', (t) => {
+  const f = fixture(t);
+  f.save(f.result());
+  const plain = views(f.load());
+  for (const html of plain) assert.doesNotMatch(html, /measuring text|added stems|quality-heldout/i);
   f.addHeldOut();
   f.save(f.result());
   const [panel, card] = views(f.load());
   const figures = (html) => html.split('<div class="quality-figure">').slice(1, 3).map((x) => x.split('</div></div>')[0]);
   assert.deepEqual(figures(panel), figures(plain[0]));
-  assert.equal(card.replace(/<div class="quality-heldout">.*?<\/div><\/div>/, ''), plain[1]);
+  assert.ok(card.startsWith(plain[1].split('<div class="muted">Coverage')[0]));
+  assert.ok(card.endsWith('<div class="muted">Coverage' + plain[1].split('<div class="muted">Coverage')[1]));
   assert.doesNotMatch(panel, /<td>.*Text h/);
 });
 
-test('a result that lacks its held-out figures shows nothing', (t) => {
+test('a result that lacks its measuring figures shows nothing', (t) => {
   const f = fixture(t);
   f.addHeldOut();
   const { heldOut, ...rest } = f.result();
