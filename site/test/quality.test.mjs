@@ -487,7 +487,7 @@ test('a failed measurement warns and never blocks the deploy', () => {
   assert.equal(jobs.quality.strategy['fail-fast'], false);
   assert.equal(jobs.build.needs, 'quality');
   assert.equal(jobs.build.if, '${{ !cancelled() }}');
-  assert.equal(jobs.deploy.if, "${{ !cancelled() && needs.build.result == 'success' }}");
+  assert.equal(jobs.deploy.if, "${{ !cancelled() && needs.build.result == 'success' && needs.walkthroughs.result == 'success' }}");
   const download = jobs.build.steps.find((s) => s.uses?.startsWith('actions/download-artifact'));
   assert.equal(download['continue-on-error'], true);
   const warning = jobs.quality.steps.find((s) => s.run?.includes('::warning'));

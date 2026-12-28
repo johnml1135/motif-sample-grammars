@@ -1,5 +1,5 @@
 name: Build and check the site
-description: Build the grammar site into _site with the chosen PanGloss release, then run its tests and walkthroughs.
+description: Build the grammar site into _site with the chosen PanGloss release, then run its tests. The built site is kept as the artifact "site".
 
 inputs:
   github-token:
@@ -11,7 +11,9 @@ runs:
   steps:
     - name: Choose the PanGloss release
       shell: bash
-      run: grep '^PANGLOSS_' .github/pangloss.env >> "$GITHUB_ENV"
+      # pages.yml's env is the one place the release is named; other workflows read it from there.
+      run: |
+        grep -E '^  PANGLOSS_[A-Z0-9_]+: ' .github/workflows/pages.yml | sed 's/^  //; s/: /=/' >> "$GITHUB_ENV"
 
     - name: Download PanGloss CLI, then build .pgpack files and import snapshots
       shell: bash
@@ -67,7 +69,7 @@ runs:
       working-directory: site
       env:
         GITHUB_TOKEN: ${{ inputs.github-token }}
-      run: node build.mjs --out ../_site --packs packs --wasm wasm --quality quality-results --snapshots snapshots
+      run: node build.mjs --out ../_site --packs packs --wasm wasm --quality quality-results --snapshots snapshots --pangloss ../.bin/pangloss
 
     - name: Run site tests
       shell: bash
@@ -77,34 +79,9 @@ runs:
         SITE_TEST_DIR: ${{ github.workspace }}/_site
       run: npm test
 
-    - name: Find the Playwright version
-      id: playwright
-      shell: bash
-      working-directory: site
-      run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
-
-    - name: Keep the browsers between runs
-      uses: actions/cache@v4
-      with:
-        path: ~/.cache/ms-playwright
-        key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
-
-    - name: Install browsers and their system libraries
-      shell: bash
-      working-directory: site
-      run: npx playwright install --with-deps chromium firefox webkit
-
-    - name: Walk through the built site
-      shell: bash
-      working-directory: site
-      env:
-        SITE_TEST_DIR: ${{ github.workspace }}/_site
-      run: npm run walkthroughs
-
-    - name: Keep the traces and screenshots of a failure
-      if: failure()
+    - name: Keep the built site for the walkthroughs
       uses: actions/upload-artifact@v4
       with:
-        name: walkthrough-results
-        path: site/walkthroughs/results/
-        retention-days: 7
+        name: site
+        path: _site
+        retention-days: 1

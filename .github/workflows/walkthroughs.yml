@@ -1,0 +1,59 @@
+name: walkthroughs
+# Walk through the artifact "site" of the calling run in headless browsers, in parallel parts.
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  walk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install site dependencies
+        working-directory: site
+        run: npm ci --no-audit --no-fund
+
+      - name: Fetch the built site
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+
+      - name: Find the Playwright version
+        id: playwright
+        working-directory: site
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the browsers between runs
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+
+      - name: Install browsers and their system libraries
+        working-directory: site
+        run: npx playwright install --with-deps chromium firefox webkit
+
+      - name: Walk through the built site
+        working-directory: site
+        env:
+          SITE_TEST_DIR: ${{ github.workspace }}/_site
+        run: npm run walkthroughs -- --shard=${{ matrix.part }}/4
+
+      - name: Keep the traces and screenshots of a failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: walkthrough-results-${{ matrix.part }}
+          path: site/walkthroughs/results/
+          retention-days: 7
