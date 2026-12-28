@@ -76,7 +76,7 @@ Said of a word for which a **Grammar** gives no analysis. The word may still be 
 _Avoid_: misspelled, wrong
 
 **Non-word**:
-A string made for testing that is not a word of the language. The share of non-words a **Grammar** accepts is reported beside its **Coverage**, because accepting everything would also give high coverage.
+A string made for testing by altering a real word, and not found in our word lists. A few may still be real words that nobody has checked. The share of non-words a **Grammar** accepts is reported beside its **Coverage**, because accepting everything would also give high coverage.
 _Avoid_: garbage, typo
 
 **Grade**:
