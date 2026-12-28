@@ -1,5 +1,6 @@
 // Web Worker hosting a PanGloss WASM session so parsing and checking never block the UI thread.
 import { msaIdsOf, readingsFromParse, slotsByMsa } from './card-core.js';
+import { createSpellChecker } from './spell-check.js';
 
 // One word's parse must not hold up the next request for long.
 const GLOSS_TIMEOUT_MS = 2000;
@@ -7,6 +8,18 @@ let slots = null; // affix slots and features by MSA id, read once per grammar
 let session = null;
 let loadedLang = null;
 let reqSeq = 0;
+
+const spelling = createSpellChecker({
+  segment(text) {
+    const seg = checked(invoke({ op: 'segment', mode: 'words', text }));
+    return Array.isArray(seg?.words) ? seg.words : [];
+  },
+  check(words) {
+    const answer = checked(invoke({ op: 'check', checks: words.map((word) => ({ word })), casePolicy: 'written-then-lower' }));
+    return Array.isArray(answer?.results) ? answer.results : [];
+  },
+  pause: () => new Promise((resolve) => setTimeout(resolve)),
+});
 
 function formatBytes(bytes) {
   if (!Number.isFinite(bytes) || bytes <= 0) return '';
@@ -24,6 +37,7 @@ async function loadGrammar({ wasmUrl, packUrl, lang }) {
     session = null;
     loadedLang = null;
     slots = null;
+    spelling.clear();
   }
 
   self.postMessage({ type: 'status', message: 'Loading PanGloss WASM engine…' });
@@ -145,29 +159,16 @@ self.addEventListener('message', async (ev) => {
   if (msg.type === 'scratchpad-check') {
     try {
       const t0 = performance.now();
-      const seg = invoke({ op: 'segment', mode: 'words', text: msg.text });
-      const words = Array.isArray(seg?.words) ? seg.words : [];
-      let check = { results: [] };
-      if (words.length > 0) {
-        check = invoke({
-          op: 'check',
-          checks: words.map((w) => ({ word: w.text })),
-          casePolicy: 'written-then-lower',
+      await spelling.run(msg.text, (progress) => {
+        self.postMessage({
+          type: 'scratchpad-check-result',
+          reqId: msg.reqId,
+          ...progress,
+          elapsedMs: Math.round(performance.now() - t0),
         });
-      }
-      self.postMessage({
-        type: 'scratchpad-check-result',
-        reqId: msg.reqId,
-        words,
-        results: Array.isArray(check?.results) ? check.results : [],
-        elapsedMs: Math.round(performance.now() - t0),
       });
     } catch (err) {
-      self.postMessage({
-        type: 'scratchpad-check-result',
-        reqId: msg.reqId,
-        error: err?.message || String(err),
-      });
+      self.postMessage({ type: 'scratchpad-check-result', reqId: msg.reqId, error: errorText(err) });
     }
     return;
   }

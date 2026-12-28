@@ -31,11 +31,16 @@ export function readingsFromParse(parse, entries, vernacular, slots = new Map())
       const allomorph = entry?.allomorphs?.find((a) => a.id === m.form);
       const sense = entry?.senses?.find((s) => s.msaId === m.msa) || entry?.senses?.[0];
       const morphType = firstText(entry?.morphType, 'en');
+      const written = m.guessedString || firstText(allomorph?.form, vernacular) || firstText(entry?.headword, vernacular);
+      // A process has no letters of its own; its sense says when the process is a copying one.
+      const reduplication =
+        !written && [firstText(sense?.gloss, 'en'), firstText(sense?.definition, 'en')].some((text) => /\bredup/i.test(text));
       return {
         formId: m.form || '',
         msaId: m.msa || '',
         entryId: entry?.id || '',
-        form: m.guessedString || firstText(allomorph?.form, vernacular) || firstText(entry?.headword, vernacular) || '?',
+        form: written || (reduplication ? 'reduplication' : '?'),
+        reduplication,
         gloss: firstText(sense?.gloss, 'en'),
         category: firstText(sense?.posName, 'en') || firstText(sense?.posAbbr, 'en'),
         isRoot: found ? found.msa.kind === 'stem' : Boolean(m.guessedString),

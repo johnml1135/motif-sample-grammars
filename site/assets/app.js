@@ -1,6 +1,7 @@
 import { sizeToConfirm } from './pack-size.js';
 import { replaceWord, suggestionsToAppend } from './suggest-core.js';
 import { createWordCards } from './word-cards.js';
+import { shiftWords, wordIndexAt } from './scratch-text.js';
 
 const root = document.getElementById('explorer-root');
 if (!root) throw new Error('Missing #explorer-root');
@@ -120,6 +121,7 @@ function activateTab(tabId) {
     initWorker();
   }
   if (tabId === 'scratchpad') {
+    loadEditor();
     scheduleScratchpadRun(true);
   }
   try {
@@ -309,7 +311,8 @@ function askBeforeLoading() {
       updateSpEngineStatus('', waiting);
       initWorker();
       // The button is gone; keep the keyboard where the visitor was working.
-      (place === parseOutput ? wordInput : spTextarea)?.focus({ preventScroll: true });
+      if (place === parseOutput) wordInput?.focus({ preventScroll: true });
+      else focusScratchText();
     });
   }
 }
@@ -803,12 +806,269 @@ async function renderLexiconTab() {
 const spTextarea = document.getElementById('sp-textarea');
 const spEngineStatus = document.getElementById('sp-engine-status');
 const spStatusBar = document.getElementById('sp-statusbar');
+const spAnnounce = document.getElementById('sp-announce');
 const spSpellView = document.getElementById('sp-spell-view');
 const spPreview = document.getElementById('sp-preview');
 const spPopover = document.getElementById('sp-popover');
 const spIlView = document.getElementById('sp-interlinear-view');
 const spIlSurface = document.getElementById('sp-il-surface');
 const spIlPanel = document.getElementById('sp-il-panel');
+const spEditorBox = document.getElementById('sp-editor');
+const spCardHost = document.getElementById('sp-card-host');
+const spNextBtn = document.getElementById('sp-next-btn');
+const spUndoBtn = document.getElementById('sp-undo-btn');
+
+let spEditor = null; // the rich text editor, once loaded; the plain text box stands in until then
+let spEditorLoading = null;
+let spByTouch = false;
+let spComposing = false; // an input method is composing in the plain text box
+let spAnnounceTimer = null;
+let spUndo = null; // { before, after } of the last replacement
+
+const getScratchText = () => (spEditor ? spEditor.getText() : spTextarea?.value ?? '');
+
+function setScratchText(text) {
+  if (spEditor) spEditor.setText(text);
+  else if (spTextarea) {
+    spTextarea.value = text;
+    scratchTextChanged(text);
+  }
+}
+
+function focusScratchText() {
+  if (spEditor) spEditor.focus();
+  else spTextarea?.focus({ preventScroll: true });
+}
+
+function loadStyle(href) {
+  return new Promise((resolve, reject) => {
+    const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href, onload: resolve, onerror: reject });
+    // Before the site's sheet, whose rules then win.
+    const own = document.querySelector('link[rel="stylesheet"]');
+    if (own) own.before(link);
+    else document.head.append(link);
+  });
+}
+
+// The editor is fetched only once someone opens the Scratchpad.
+function loadEditor() {
+  if (!spEditorBox || !spTextarea) return null;
+  spEditorLoading ||= Promise.all([import('./editor.js'), loadStyle(new URL('./editor.css', import.meta.url).href)])
+    .then(async ([{ createTextEditor }]) => {
+      // Taking the text box away in the middle of a composition would lose what is being composed.
+      while (spComposing) {
+        await new Promise((resolve) => spTextarea.addEventListener('compositionend', () => setTimeout(resolve), { once: true }));
+      }
+      replaceTextBox(createTextEditor);
+    })
+    .catch((error) => {
+      spEditorBox.hidden = true;
+      console.warn('The text editor did not load; the plain text box stays.', error);
+    });
+  return spEditorLoading;
+}
+
+// Scrolls `element` to a share of its height, once it is tall enough to scroll: the editor draws its text later.
+function scrollWhenDrawn(element, share) {
+  const observer = new ResizeObserver(() => {
+    if (element.scrollHeight <= element.clientHeight) return;
+    element.scrollTop = share * element.scrollHeight;
+    observer.disconnect();
+  });
+  observer.observe(element);
+}
+
+// The visitor may be typing: the text, caret, selection, scroll and focus all move to the editor.
+function replaceTextBox(createTextEditor) {
+  const hadFocus = document.activeElement === spTextarea;
+  const { selectionStart, selectionEnd } = spTextarea;
+  // The editor's lines are not the box's height, so the scroll is carried as a share of the text.
+  const scrolled = spTextarea.scrollTop / (spTextarea.scrollHeight || 1);
+  spEditorBox.hidden = false;
+  spEditor = createTextEditor(spEditorBox, spTextarea.value, {
+    label: 'Scratchpad text',
+    placeholder: spTextarea.placeholder,
+    onChange: scratchTextChanged,
+    onLookup: lookUpAtCaret,
+  });
+  spTextarea.hidden = true;
+  document.querySelector('label[for="sp-textarea"]')?.setAttribute('hidden', '');
+  if (spPreview) spPreview.hidden = true;
+  if (spNextBtn) spNextBtn.hidden = false;
+  wireEditor();
+  // Someone typing is taken to the caret; someone reading stays at the same place in the text.
+  if (hadFocus) spEditor.select(selectionStart, selectionEnd);
+  else if (scrolled) scrollWhenDrawn(spEditor.element, scrolled);
+  // A card opened from the preview has lost its word.
+  wordCards.reset();
+  paintSpelling();
+}
+
+// Results are read out once, after the visitor pauses; underlines say nothing to a screen reader.
+function announce(message) {
+  clearTimeout(spAnnounceTimer);
+  if (!spAnnounce) return;
+  if (!message) spAnnounce.textContent = '';
+  else if (message !== spAnnounce.textContent) {
+    spAnnounceTimer = setTimeout(() => { spAnnounce.textContent = message; }, 1000);
+  }
+}
+
+function scratchTextChanged(text) {
+  clearTimeout(spAnnounceTimer);
+  if (spUndoBtn && spUndo?.after !== text) spUndoBtn.hidden = true;
+  const selected = spSelectedIdx >= 0;
+  closeSuggestPopover();
+  if (spIlPanel) spIlPanel.style.display = 'none';
+  spSelectedIdx = -1;
+  if (spMode === 'spell' && workerReady) {
+    // Marks away from the edit stay; those the edit reached wait for their new check.
+    const flagged = spResults.filter((r) => isFlaggedSpellStatus(r?.status)).length;
+    const kept = shiftWords(spWords, spResults, spCheckedText, text);
+    spWords = kept.words;
+    spResults = kept.results;
+    spCheckedText = text;
+    // No underlined word was reached: the editor has already moved the marks.
+    if (spEditor && !selected && kept.results.filter((r) => isFlaggedSpellStatus(r?.status)).length === flagged) {
+      spEditor.marksMoved(spellMarks());
+    } else {
+      paintSpelling();
+    }
+  }
+  scheduleScratchpadRun(false);
+}
+
+/** Show the check on the text itself, or in the preview while there is no editor. */
+function paintSpelling() {
+  if (!spEditor) {
+    if (spMode === 'spell') renderSpellCheckPreview(spCheckedText);
+    return;
+  }
+  if (spMode !== 'spell' || spEditor.getText() !== spCheckedText) {
+    spEditor.setMarks([]);
+    return;
+  }
+  spEditor.setMarks(spellMarks(), spWords[spSelectedIdx] || null);
+}
+
+function spellMarks() {
+  return spWords.flatMap((w, i) => {
+    const status = spResults[i]?.status;
+    if (!isFlaggedSpellStatus(status)) return [];
+    return [{ start: w.start, end: w.end, color: status === 'misspelled' ? '#d9453b' : '#c07a10' }];
+  });
+}
+
+/** The editor word under a screen point: its index, or -1. */
+function editorWordAt(x, y) {
+  if (spMode !== 'spell' || spEditor.getText() !== spCheckedText) return -1;
+  const idx = wordIndexAt(spWords, spEditor.offsetAtPoint(x, y));
+  if (idx < 0 || !spResults[idx]) return -1;
+  // A point beyond the end of a line still has a nearest letter.
+  const rects = [...(spEditor.rangeOf(spWords[idx].start, spWords[idx].end)?.getClientRects() || [])];
+  return rects.some((r) => x >= r.left - 2 && x <= r.right + 2 && y >= r.top - 3 && y <= r.bottom + 3) ? idx : -1;
+}
+
+function cardTarget(idx) {
+  const { start, end, text } = spWords[idx];
+  // Found again on each call: the editor redraws its text nodes.
+  const anchor = {
+    getClientRects: () => {
+      const rects = [...(spEditor.rangeOf(start, end)?.getClientRects() || [])];
+      const box = spEditor.element.getBoundingClientRect();
+      return rects.filter((r) => r.bottom > box.top && r.top < box.bottom);
+    },
+    getBoundingClientRect: () => new DOMRect(),
+  };
+  return { key: start, word: text, anchor, host: spCardHost, returnFocus: () => spByTouch || focusScratchText() };
+}
+
+/** Suggestions for a word not recognised, the card for an accepted one. */
+function lookUpWord(idx, { keyboard = false } = {}) {
+  const status = spResults[idx]?.status;
+  if (isFlaggedSpellStatus(status)) {
+    openSuggestPopover(idx);
+    if (keyboard) spPopover?.focus({ preventScroll: true });
+    showPopover();
+  } else if (status === 'accepted') {
+    wordCards.openWord({ ...cardTarget(idx), focus: keyboard });
+  }
+}
+
+// A popover taller than the screen is shown from its top, under the word it is about.
+function showPopover() {
+  if (!spPopover) return;
+  const tall = spPopover.getBoundingClientRect().height > window.innerHeight * 0.65;
+  spPopover.scrollIntoView({ block: tall ? 'start' : 'nearest' });
+}
+
+function lookUpAtCaret() {
+  if (spMode !== 'spell' || spEditor.getText() !== spCheckedText) return;
+  const idx = wordIndexAt(spWords, spEditor.caretOffset());
+  if (idx >= 0) lookUpWord(idx, { keyboard: true });
+}
+
+function lookUpNextUnknown() {
+  if (!spEditor || spEditor.getText() !== spCheckedText) return;
+  const flagged = spWords.map((w, i) => i).filter((i) => isFlaggedSpellStatus(spResults[i]?.status));
+  if (!flagged.length) {
+    if (spStatusBar) spStatusBar.textContent = 'Every checked word is recognised.';
+    announce('All words recognised.');
+    return;
+  }
+  const from = spSelectedIdx >= 0 ? spSelectedIdx : -1;
+  const caret = spEditor.caretOffset() ?? 0;
+  const idx = flagged.find((i) => (from >= 0 ? i > from : spWords[i].end >= caret)) ?? flagged[0];
+  spEditor.setCaret(spWords[idx].start);
+  lookUpWord(idx, { keyboard: true });
+}
+
+function wireEditor() {
+  const el = spEditor.element;
+  el.addEventListener('pointerdown', (e) => {
+    spByTouch = e.pointerType === 'touch';
+    const idx = spByTouch ? editorWordAt(e.clientX, e.clientY) : -1;
+    // A first tap on an underlined word shows its suggestions without the keyboard; a second tap types.
+    const quiet = idx >= 0 && idx !== spSelectedIdx && isFlaggedSpellStatus(spResults[idx].status);
+    if (quiet) el.setAttribute('inputmode', 'none');
+    else el.removeAttribute('inputmode');
+  });
+  el.addEventListener('click', (e) => {
+    if (!window.getSelection().isCollapsed) return;
+    const idx = editorWordAt(e.clientX, e.clientY);
+    if (idx < 0) return;
+    const quiet = el.getAttribute('inputmode') === 'none';
+    lookUpWord(idx);
+    if (quiet) setTimeout(() => el.blur(), 0);
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    const idx = e.buttons ? -1 : editorWordAt(e.clientX, e.clientY);
+    wordCards.hoverWord(idx >= 0 && spResults[idx].status === 'accepted' ? cardTarget(idx) : null);
+  });
+  el.addEventListener('pointerleave', () => wordCards.hoverWord(null));
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && spSugg) dismissPopover();
+  });
+}
+
+function dismissPopover() {
+  closeSuggestPopover();
+  spSelectedIdx = -1;
+  paintSpelling();
+}
+
+spPopover?.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  dismissPopover();
+  focusScratchText();
+});
+spNextBtn?.addEventListener('click', lookUpNextUnknown);
+spUndoBtn?.addEventListener('click', () => {
+  spUndoBtn.hidden = true;
+  if (spUndo && getScratchText() === spUndo.after) setScratchText(spUndo.before);
+  spUndo = null;
+});
 
 function updateSpEngineStatus(kind, message) {
   if (!spEngineStatus) return;
@@ -828,6 +1088,8 @@ function setScratchpadMode(mode) {
   closeSuggestPopover();
   if (spIlPanel) spIlPanel.style.display = 'none';
   spSelectedIdx = -1;
+  if (spNextBtn) spNextBtn.hidden = !spEditor || spMode !== 'spell';
+  if (spEditor) paintSpelling();
   scheduleScratchpadRun(true);
 }
 
@@ -849,7 +1111,7 @@ function scheduleScratchpadRun(immediate = false) {
 
 function runScratchpad() {
   if (!spTextarea) return;
-  const text = spTextarea.value;
+  const text = getScratchText();
   if (!HAS_PACK || !HAS_WASM) {
     if (spStatusBar) spStatusBar.textContent = 'Static preview mode — live spell check & interlinear analysis require the grammar .pgpack and pg_wasm.js.';
     if (spPreview) spPreview.textContent = text;
@@ -869,10 +1131,12 @@ function runScratchpad() {
     spWords = [];
     spResults = [];
     spCheckedText = text;
+    announce('');
     if (spStatusBar) spStatusBar.textContent = 'Type or pick a sample sentence above.';
     if (spPreview) spPreview.innerHTML = '';
     if (spIlSurface) spIlSurface.innerHTML = '';
     closeSuggestPopover();
+    paintSpelling();
     if (spIlPanel) spIlPanel.style.display = 'none';
     return;
   }
@@ -883,12 +1147,21 @@ function runScratchpad() {
 }
 
 function replaceOccurrenceInScratchpad(word, replacement) {
-  if (!spTextarea) return;
-  const replaced = replaceWord(spTextarea.value, spCheckedText, word, replacement);
-  // A refusal changes nothing; the check below brings the preview back in step.
-  if (replaced !== null) spTextarea.value = replaced;
+  const before = getScratchText();
+  const replaced = replaceWord(before, spCheckedText, word, replacement);
   closeSuggestPopover();
   spSelectedIdx = -1;
+  // A refusal changes nothing; the check below brings the marks back in step.
+  if (replaced !== null) {
+    spUndo = { before, after: replaced };
+    if (spEditor) {
+      spEditor.replace(word.start, word.end, replacement);
+      if (!spByTouch) spEditor.focus();
+    } else {
+      setScratchText(replaced);
+    }
+    if (spUndoBtn) spUndoBtn.hidden = false;
+  }
   scheduleScratchpadRun(true);
 }
 
@@ -925,7 +1198,7 @@ function renderSpellCheckPreview(text) {
     const start = Math.max(cursor, w.start);
     const end = Math.max(start, w.end);
     if (start > cursor) html += esc(text.slice(cursor, start));
-    const r = spResults[idx] || { status: 'accepted' };
+    const r = spResults[idx] || { status: 'unchecked' };
     const status = r.status || 'accepted';
     const sel = idx === spSelectedIdx ? ' sp-word-selected' : '';
     const foreignText = formatForeignLetters(r.foreignLetters);
@@ -973,10 +1246,10 @@ function openSuggestPopover(idx) {
   const w = spWords[idx];
   const r = spResults[idx];
   // The preview lags the textarea until the next check answers; its offsets are no use until then.
-  if (!w || !r || !spPopover || spTextarea.value !== spCheckedText) return;
+  if (!w || !r || !spPopover || getScratchText() !== spCheckedText) return;
   spSelectedIdx = idx;
   wordCards.reset();
-  renderSpellCheckPreview(spCheckedText);
+  paintSpelling();
 
   const fixWord = r.fix?.word;
   const headerHtml =
@@ -1003,9 +1276,8 @@ function openSuggestPopover(idx) {
   spPopover.innerHTML = `${headerHtml}${noGlossHtml}${infoHtml}${quickFixHtml}<div id="sp-sugg-area" style="font-size:0.86rem;color:var(--text-muted)">Loading suggestions…</div>`;
   spPopover.style.display = 'block';
   document.getElementById('sp-pop-close')?.addEventListener('click', () => {
-    closeSuggestPopover();
-    spSelectedIdx = -1;
-    renderSpellCheckPreview(spCheckedText);
+    dismissPopover();
+    if (!spByTouch) focusScratchText();
   });
   if (fixWord) {
     spPopover.querySelector('.sp-fix').append(
@@ -1070,6 +1342,8 @@ function handleSuggestResult(msg) {
   // Without its screen the engine searches no further than one edit.
   const canSearchFurther = !screen || screen === 'used' || screen === 'building' || group?.complete === false;
   renderSuggestStatus(area);
+  // The tiles make the popover taller than it was when the word was chosen.
+  if (first && spEditor) showPopover();
   if (first && group?.status !== 'accepted' && spSugg.shown.size < SUGGESTION_LIMIT && canSearchFurther) {
     const further = document.createElement('button');
     further.type = 'button';
@@ -1112,16 +1386,20 @@ function renderSuggestStatus(area, problem = '', searching = false) {
 async function handleScratchpadCheckResult(msg) {
   if (msg.error) {
     if (spStatusBar) spStatusBar.textContent = `Check failed: ${msg.error}`;
+    announce('The check failed.');
     return;
   }
   // Typed since this check was sent: the debounced check that follows is the one to show.
-  if (spTextarea.value !== spSentText) return;
+  if (getScratchText() !== spSentText) return;
+  const selected = spCheckedText === spSentText ? spWords[spSelectedIdx]?.start : undefined;
   spCheckedText = spSentText;
   spWords = msg.words || [];
   spResults = msg.results || [];
+  spSelectedIdx = selected === undefined ? -1 : spWords.findIndex((w) => w.start === selected);
 
   const counts = { accepted: 0, misspelled: 0, 'wrong-script': 0, incomplete: 0 };
   for (const r of spResults) {
+    if (!r) continue;
     const k = r?.status || 'accepted';
     counts[k] = (counts[k] || 0) + 1;
   }
@@ -1130,13 +1408,19 @@ async function handleScratchpadCheckResult(msg) {
   if (counts['wrong-script']) parts.push(`${counts['wrong-script']} wrong script`);
   if (counts['other-script']) parts.push(`${counts['other-script']} other script`);
   if (counts.incomplete) parts.push(`${counts.incomplete} incomplete`);
-  if (Number.isFinite(msg.elapsedMs)) parts.push(`${msg.elapsedMs} ms`);
+  if (msg.pending) parts.push(`checking ${msg.pending} more`);
+  else if (Number.isFinite(msg.elapsedMs)) parts.push(`${msg.elapsedMs} ms`);
   if (spStatusBar) spStatusBar.textContent = parts.join(' · ');
+  if (spMode === 'spell' && !msg.pending) {
+    const flagged = spResults.filter((r) => isFlaggedSpellStatus(r?.status)).length;
+    announce(flagged ? `${flagged} word${flagged === 1 ? '' : 's'} not recognised.` : 'All words recognised.');
+  }
 
   if (spMode === 'spell') {
-    renderSpellCheckPreview(spCheckedText);
+    paintSpelling();
     return;
   }
+  if (msg.pending) return;
 
   // Interlinear mode: deduplicate unique words and parse uncached ones in batch
   await Promise.all([
@@ -1341,12 +1625,9 @@ function renderAnalysisPanel(idx) {
   }
 }
 
-spTextarea?.addEventListener('input', () => {
-  closeSuggestPopover();
-  if (spIlPanel) spIlPanel.style.display = 'none';
-  spSelectedIdx = -1;
-  scheduleScratchpadRun(false);
-});
+spTextarea?.addEventListener('input', () => scratchTextChanged(spTextarea.value));
+spTextarea?.addEventListener('compositionstart', () => { spComposing = true; });
+spTextarea?.addEventListener('compositionend', () => { spComposing = false; });
 for (const btn of document.querySelectorAll('.sp-mode-btn')) {
   btn.addEventListener('click', () => setScratchpadMode(btn.dataset.spMode));
 }
@@ -1361,21 +1642,14 @@ for (const btn of document.querySelectorAll('.il-display-btn')) {
 }
 for (const btn of document.querySelectorAll('.sp-sample-btn')) {
   btn.addEventListener('click', () => {
-    if (!spTextarea) return;
-    spTextarea.value = btn.dataset.text || '';
-    spSelectedIdx = -1;
     spReadingChoice.clear();
-    closeSuggestPopover();
-    if (spIlPanel) spIlPanel.style.display = 'none';
+    setScratchText(btn.dataset.text || '');
     scheduleScratchpadRun(true);
   });
 }
 document.getElementById('sp-clear-btn')?.addEventListener('click', () => {
-  if (!spTextarea) return;
-  spTextarea.value = '';
-  spSelectedIdx = -1;
   spReadingChoice.clear();
-  closeSuggestPopover();
+  setScratchText('');
   scheduleScratchpadRun(true);
 });
 
