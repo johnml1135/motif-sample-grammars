@@ -1581,3 +1581,4 @@ details.prose > summary { cursor: pointer; font-weight: 600; }
 .card-links li { margin: 0.2rem 0; overflow-wrap: anywhere; }
 /* One line for each line of a notation, as a process affix has many */
 .drawer-body .rule-notation { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+.download-note { flex-basis: 100%; margin: 0; font-size: 0.82rem; }

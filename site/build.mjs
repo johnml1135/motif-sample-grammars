@@ -11,7 +11,7 @@ import { createRemote, warn } from './lib/remote.mjs';
 import { renderReadmePanel } from './lib/readme.mjs';
 import { readIssues } from './lib/issues.mjs';
 import { renderIssuesSection } from './lib/issues-section.mjs';
-import { readReleases, renderDownloads } from './lib/download.mjs';
+import { makeProjectZip, readChanged, readReleases, renderDownloads } from './lib/download.mjs';
 import { loadPanGloss, renderPanGlossMain } from './lib/pangloss.mjs';
 import { loadQuality, renderQualityCard, renderQualityPanel } from './lib/quality.mjs';
 import { renderHome } from './lib/home.mjs';
@@ -396,7 +396,7 @@ function renderIndexPage(grammars) {
 
   <footer class="site-footer">
     <span>Each grammar retains the licence stated in its <code>SOURCES.yaml</code> and <code>LICENSE</code> file.</span>
-    <span>No raw <code>.fwdata</code> binaries are served on GitHub Pages — compact data extracts are generated at build time.</span>
+    <span>Each grammar’s page offers its FieldWorks project as a zip made from this repository.</span>
   </footer>
 </body>
 </html>
@@ -619,7 +619,7 @@ async function main() {
       issues,
       quality,
       phonology,
-      downloads: renderDownloads(code, fwdataPath, releases),
+      downloads: renderDownloads({ code, zip: makeProjectZip(gDir, langOut, code), changed: await readChanged(remote, code), releases }),
     });
     fs.writeFileSync(path.join(langOut, 'index.html'), html, 'utf8');
 

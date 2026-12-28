@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { readReleases, renderDownloads } from '../lib/download.mjs';
+import { makeProjectZip, readChanged, readReleases, renderDownloads } from '../lib/download.mjs';
 import { buildGrammar } from '../lib/grammar.mjs';
 import { renderIssuesSection } from '../lib/issues-section.mjs';
 import { renderPhonologyPanel } from '../lib/phonology-html.mjs';
@@ -113,16 +113,38 @@ test('a project whose recorded issues are all closed does not say that nothing i
   assert.doesNotMatch(html, /no open issues/i);
 });
 
-test("the project and the grammar's own releases are linked on GitHub", async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-download-'));
-  const file = path.join(dir, 'xx.fwdata');
-  fs.writeFileSync(file, 'x');
-  const release = (tag_name, draft = false) => ({ tag_name, draft, html_url: `https://github.com/o/r/releases/tag/${tag_name}` });
-  const releases = await readReleases({ api: async () => [release('xx-v1.0.0'), release('yy-v1.0.0'), release('xx-v2.0.0', true)] });
-  const html = renderDownloads('xx', file, releases);
-  assert.match(html, /\/raw\/main\/grammars\/xx\/project\/xx\.fwdata"/);
-  assert.deepEqual([...html.matchAll(/>Release ([^<]+)</g)].map((m) => m[1]), ['xx-v1.0.0']);
-  assert.doesNotMatch(renderDownloads('zz', file, releases), /Release /);
-  assert.match(renderDownloads('xx', file, await readReleases({ api: async () => null })), /\/releases"[^>]*>Releases</);
+const release = (tag_name, published_at, draft = false) => ({
+  tag_name,
+  published_at,
+  draft,
+  html_url: `https://github.com/o/r/releases/tag/${tag_name}`,
+});
+const api = (answer) => ({ api: async () => answer });
+
+test('the zip is offered with its size and date, beside only the latest release', async () => {
+  const releases = await readReleases(
+    api([release('xx-v1.0.0', '2001-01-01'), release('xx-v1.1.0', '2002-01-01'), release('yy-v1.0.0', '2003-01-01'), release('xx-v2.0.0', '2004-01-01', true)]),
+  );
+  const zip = { name: 'xx-fieldworks.zip', size: 3 * 1024 * 1024 };
+  const changed = await readChanged(api([{ commit: { committer: { date: '2005-06-07T08:09:10Z' } } }]), 'xx');
+  const html = renderDownloads({ code: 'xx', zip, changed, releases });
+  assert.match(html, /href="xx-fieldworks\.zip" download>Download the FieldWorks project \(zip, 3\.0 MB, 2005-06-07\)</);
+  assert.deepEqual([...html.matchAll(/>Latest release \(([^)]+)\)</g)].map((m) => m[1]), ['xx-v1.1.0']);
+  assert.match(html, /FieldWorks Projects folder/);
+  assert.doesNotMatch(renderDownloads({ code: 'zz', zip, changed, releases }), /release/i);
+  const offline = renderDownloads({ code: 'xx', zip, changed: await readChanged(api(null), 'xx'), releases: await readReleases(api(null)) });
+  assert.match(offline, /\(zip, 3\.0 MB\)/);
+  assert.match(offline, /\/releases"[^>]*>Releases</);
+});
+
+test('the build writes the zip, and goes on without a download when there is no Python', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-zip-'));
+  const grammar = path.join(dir, 'xx');
+  fs.mkdirSync(path.join(grammar, 'project'), { recursive: true });
+  fs.writeFileSync(path.join(grammar, 'project', 'xx.fwdata'), 'x');
+  const zip = makeProjectZip(grammar, dir, 'xx');
+  assert.equal(zip.size, fs.statSync(path.join(dir, 'xx-fieldworks.zip')).size);
+  assert.equal(makeProjectZip(grammar, dir, 'xx', ['no-such-python']), null);
+  assert.doesNotMatch(renderDownloads({ code: 'xx', zip: null, changed: '', releases: [] }), /Download/);
   fs.rmSync(dir, { recursive: true });
 });
