@@ -466,7 +466,7 @@ def test_an_unexpected_error_is_named_by_its_type_only(monkeypatch, capsys, tmp_
 def test_the_time_for_held_out_sets_fits_in_the_quality_job(monkeypatch, tmp_path):
     workflow = (Path(__file__).resolve().parent.parent / ".github/workflows/pages.yml").read_text(encoding="utf-8")
     [minutes] = re.findall(r"timeout-minutes: (\d+)", workflow)
-    assert Q.HELD_SECONDS <= int(minutes) * 60 / 2
+    assert Q.HELD_SECONDS <= (int(minutes) - 5) * 60
     monkeypatch.setattr(Q, "HELD_SECONDS", 0)
     result, _ = measure_held(monkeypatch, make_held_root(tmp_path))
     assert result["heldOut"] == [{"id": "h", "notMeasured": "the time allowed for held-out sets ran out"}]

@@ -42,9 +42,10 @@ BATCH = 500
 STATES = ("parses", "needsStem", "grammarGap", "setAside", "notJudged")  # of a word of a held-out set
 FIX_KINDS = ("script", "case", "diacritic")  # a `suggest` answer that changes no letter
 FIX_TIMEOUT_MS = 10000
-# For all held-out sets of one grammar together: half the quality job's 20 minutes, so a slow
-# pair loses only itself.
-HELD_SECONDS = 600
+# For all held-out sets of one grammar together. The quality job has 20 minutes; this leaves 5 for
+# the rest, so a slow set loses only its own figures. With added stems loaded `suggest` has no
+# screen and is several times slower.
+HELD_SECONDS = 900
 LOCAL_SECONDS = 3600  # `to-judge`, on a reader's own machine
 
 
