@@ -17,6 +17,7 @@ import {
   splitMark,
 } from '../lib/guide-words.mjs';
 import { parseAndRenderGuide } from '../lib/fwmd-guide.mjs';
+import { renderIssuesPanel } from '../lib/issues.mjs';
 import { createGuideWords } from '../assets/guide-words.js';
 
 const langs = new Set(['qq']);
@@ -343,4 +344,22 @@ test('the stylesheet shows the source’s bold and italic after the rules that w
   };
   assert.ok(at('.guide-content [data-bold="on"] {') > at('.guide-body .fw-obj-link {'));
   assert.ok(at('.guide-content [data-italic="on"], .guide-content .lv[data-italic="on"]') > at('.lv:lang(tam) { font-style: normal'));
+});
+
+test('words the issues mark with the project’s writing system are live too', () => {
+  const run = (text, ws) => ({ text, attrs: { ws } });
+  const issue = { guid: 'i1', number: 1, status: 'open', title: 'One', children: [], parent: null, paragraphs: [{ style: '', runs: [run('see ', 'en'), run('tak', 'qx')] }] };
+  const html = `<main><section class="tab-panel" data-tab-panel="issues">${renderIssuesPanel({ issues: [issue], analysisWs: 'en' })}</section></main>`;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-issue-words-'));
+  const pack = path.join(dir, 'p');
+  fs.writeFileSync(pack, '');
+  const live = liveWords(html, {
+    code: 'qq',
+    extracted: { ...extracted, summary: { vernacularWs: ['qx'] } },
+    pangloss: fakePangloss(dir, 'ok'),
+    pack,
+  });
+  fs.rmSync(dir, { recursive: true, force: true });
+  assert.match(live.html, /<span class="lv" lang="qx" dir="auto"><span class="lw lw-(reads|affix)">tak<\/span><\/span>/);
+  assert.match(live.html, /lw-legend/);
 });
