@@ -1,0 +1,11 @@
+{
+  "schema": "pangloss.snapshot",
+  "schemaVersion": 4,
+  "project": {},
+  "featureSystems": {},
+  "phonology": {
+    "phonemes": [],
+    "naturalClasses": [],
+    "rules": []
+  }
+}

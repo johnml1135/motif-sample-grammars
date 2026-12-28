@@ -143,16 +143,18 @@ test('extractFwdata extracts tur grammar accurately and resolves Guide links', a
   const inFile = (classes) => (raw.match(new RegExp(`<rt [^>]*class="(?:${classes})"`, 'g')) || []).length;
   assert.ok(data.summary.entries > 0, 'no entries extracted');
   assert.equal(data.summary.entries, inFile('LexEntry'));
-  assert.equal(data.summary.phonRules, inFile('PhRegularRule|PhMetathesisRule'));
   assert.equal(data.summary.templates, inFile('MoInflAffixTemplate'));
   assert.deepEqual(data.lexicon.cols, ['g', 'f', 'gl', 'p', 't']);
   assert.equal(data.lexicon.rows.length, data.summary.entries);
 
-  const resolved = guide.referencedGuids.filter((g) => Boolean(data.objects[g])).length;
-  assert.ok(
-    resolved / guide.referencedGuids.length >= 0.95,
-    `expected >=95% Guide link resolution, got ${resolved}/${guide.referencedGuids.length}`,
+  // Phonological rules get their cards from the PanGloss snapshot (test/phonology.test.mjs), not from here.
+  const fromSnapshot = new Set(
+    [...raw.matchAll(/<rt class="(?:PhRegularRule|PhMetathesisRule)" guid="([^"]+)"/g)].map((m) => m[1].toLowerCase()),
   );
+  const wanted = guide.referencedGuids.filter((g) => !fromSnapshot.has(g));
+  assert.ok(wanted.length < guide.referencedGuids.length, 'the Turkish Guide links to phonological rules');
+  const resolved = wanted.filter((g) => Boolean(data.objects[g])).length;
+  assert.ok(resolved / wanted.length >= 0.95, `expected >=95% Guide link resolution, got ${resolved}/${wanted.length}`);
 });
 
 test('built _site (when present) has relative paths, no .fwdata, and no local home paths', () => {
@@ -194,6 +196,11 @@ test('built _site (when present) has relative paths, no .fwdata, and no local ho
     assert.match(html, /href="\.\.\/assets\/style\.css"/);
     assert.match(html, /src="\.\.\/assets\/app\.js"/);
     assert.match(html, /data-tab="scratchpad"/);
+    assert.match(html, /data-tab="phonology"/);
+    const objects = JSON.parse(fs.readFileSync(path.join(siteDir, lang, 'data', 'objects.json'), 'utf8'));
+    for (const card of Object.values(objects)) {
+      if (card.anchor) assert.ok(html.includes(` id="${card.anchor}"`), `${lang} has no target for #${card.anchor}`);
+    }
     assert.match(html, /data-sp-mode="spell"/);
     assert.match(html, /data-sp-mode="interlinear"/);
     assert.match(html, /data-il-display="glosses"/);

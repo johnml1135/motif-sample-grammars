@@ -11,6 +11,8 @@ import { readIssues, renderIssuesPanel } from './lib/issues.mjs';
 import { loadPanGloss, renderPanGlossMain } from './lib/pangloss.mjs';
 import { loadQuality, renderQualityCard, renderQualityPanel } from './lib/quality.mjs';
 import { renderHome } from './lib/home.mjs';
+import { loadPhonology } from './lib/phonology.mjs';
+import { phonologyCards, renderPhonologyPanel } from './lib/phonology-html.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -31,6 +33,7 @@ function parseArgs(argv) {
     packs: path.join(__dirname, 'packs'),
     wasm: path.join(__dirname, 'wasm'),
     quality: path.join(__dirname, 'quality-results'),
+    snapshots: path.join(__dirname, 'snapshots'),
     langs: null,
   };
   for (let i = 0; i < argv.length; i++) {
@@ -40,9 +43,10 @@ function parseArgs(argv) {
     else if (a === '--packs' && argv[i + 1]) args.packs = path.resolve(argv[++i]);
     else if (a === '--wasm' && argv[i + 1]) args.wasm = path.resolve(argv[++i]);
     else if (a === '--quality' && argv[i + 1]) args.quality = path.resolve(argv[++i]);
+    else if (a === '--snapshots' && argv[i + 1]) args.snapshots = path.resolve(argv[++i]);
     else if (a === '--langs' && argv[i + 1]) args.langs = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--help' || a === '-h') {
-      console.log('Usage: node build.mjs [--out DIR] [--grammars DIR] [--packs DIR] [--wasm DIR] [--quality DIR] [--langs a,b,...]');
+      console.log('Usage: node build.mjs [--out DIR] [--grammars DIR] [--packs DIR] [--wasm DIR] [--quality DIR] [--snapshots DIR] [--langs a,b,...]');
       process.exit(0);
     }
   }
@@ -97,7 +101,7 @@ const DEMO_NOTE = 'This is a demo. Everything runs on your device, and nothing y
 
 const readText = (file) => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '');
 
-function renderGrammarPage({ code, name, sources, guide, extracted, examples, sentences, hasPack, hasWasm, packBytes, readme, guideReadme, issues, quality }) {
+function renderGrammarPage({ code, name, sources, guide, extracted, examples, sentences, hasPack, hasWasm, packBytes, readme, guideReadme, issues, quality, phonology }) {
   const sum = extracted.summary;
   const outLic = sources.outgoing_licence;
   const licDisplay = LICENCE_DISPLAY[outLic] || outLic;
@@ -185,6 +189,7 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="quality">Quality</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="guide">Grammar Guide</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="rules">Rules &amp; Morphology</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="phonology">Phonology</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="lexicon">Lexicon</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sources">README &amp; Licence</button>
       ${issues.issues.length ? '<button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="issues">Issues</button>' : ''}
@@ -275,6 +280,10 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
       </div>
     </section>
 
+    <section class="tab-panel" data-tab-panel="phonology" role="tabpanel">
+      ${renderPhonologyPanel(phonology)}
+    </section>
+
     <section class="tab-panel" data-tab-panel="lexicon" role="tabpanel">
       <div class="panel" id="lexicon-container">
         <p style="color:var(--text-muted)">Open this tab to load the searchable lexicon.</p>
@@ -308,6 +317,7 @@ ${
     <span><a href="../">All grammars</a> · <a href="LICENSE.txt">${esc(licDisplay)}</a></span>
   </footer>
 
+  <script type="module" src="../assets/phonology.js"></script>
   <script type="module" src="../assets/app.js"></script>
 </body>
 </html>
@@ -499,9 +509,22 @@ async function main() {
       ? loadGuideFile(guidePath, { vernacular: code, analysis: 'en' })
       : { records: [], tree: [], referencedGuids: [], stats: { totalRecords: 0, rootSections: 0, objectLinks: 0 } };
 
+    const snapshotPath = path.join(args.snapshots, `${code}.json`);
+    if (!fs.existsSync(snapshotPath)) {
+      throw new Error(`${code}: no PanGloss snapshot. Run: pangloss import <project>.fwdata --out ${snapshotPath}`);
+    }
+    const phonology = await loadPhonology(snapshotPath);
+
     const issues = await readIssues(fwdataPath);
     const extracted = await extractFwdata(fwdataPath, {
       referencedGuids: [...guideRaw.referencedGuids, ...issues.referencedGuids],
+    });
+
+    Object.assign(extracted.objects, phonologyCards(phonology));
+    Object.assign(extracted.summary, {
+      phonRules: phonology.counts.rules,
+      naturalClasses: phonology.counts.naturalClasses,
+      phonemes: phonology.counts.phonemes,
     });
 
     // Compute exact Guide /objects/<guid> resolution rate
@@ -582,12 +605,14 @@ async function main() {
       guideReadme: readText(path.join(gDir, 'guide', `README-guide-${code}.md`)),
       issues,
       quality,
+      phonology,
     });
     fs.writeFileSync(path.join(langOut, 'index.html'), html, 'utf8');
 
     const ms = Date.now() - t0;
     console.log(
       `BUILT ${code}: ${extracted.summary.entries} entries, ${extracted.summary.phonRules} phonRules, ` +
+      `${phonology.counts.phonemes} phonemes, ${phonology.counts.naturalClasses} natural classes, ` +
       `${guideRaw.stats.totalRecords} guide secs, objLinks ${resolvedLinks}/${totalLinks} (${rate}%) in ${ms}ms`,
     );
 

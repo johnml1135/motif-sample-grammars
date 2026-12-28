@@ -94,9 +94,9 @@ jobs:
       - name: Checkout pangloss-public-grammars
         uses: actions/checkout@v4
 
-      - name: Download PanGloss CLI and build .pgpack files
+      - name: Download PanGloss CLI, then build .pgpack files and import snapshots
         run: |
-          mkdir -p .bin site/packs
+          mkdir -p .bin site/packs site/snapshots
           curl -fSL "https://github.com/sillsdev/PanGloss/releases/download/${PANGLOSS_VERSION}/pangloss-linux-x64" -o .bin/pangloss
           echo "${PANGLOSS_CLI_SHA256}  .bin/pangloss" | sha256sum --check --strict -
           chmod +x .bin/pangloss
@@ -105,6 +105,11 @@ jobs:
             lang="$(basename "$gdir")"
             fwdata="$(ls "${gdir}project/"*.fwdata 2>/dev/null | head -n 1 || true)"
             [ -z "$fwdata" ] && continue
+            echo "Importing ${lang} from ${fwdata}..."
+            if ! .bin/pangloss import "$fwdata" --out "site/snapshots/${lang}.json"; then
+              echo "::error title=PanGloss import failed::${lang} could not be imported; the site is not built."
+              exit 1
+            fi
             echo "Packing ${lang} from ${fwdata}..."
             out="site/packs/${lang}.pgpack"
             .bin/pangloss pack "$fwdata" --out "$out" --compress
@@ -148,7 +153,7 @@ jobs:
         env:
           # Read-only in this job; used only for api.github.com, to avoid the anonymous rate limit.
           GITHUB_TOKEN: ${{ github.token }}
-        run: node build.mjs --out ../_site --packs packs --wasm wasm --quality quality-results
+        run: node build.mjs --out ../_site --packs packs --wasm wasm --quality quality-results --snapshots snapshots
 
       - name: Run site tests
         working-directory: site
