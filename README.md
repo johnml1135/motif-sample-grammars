@@ -14,7 +14,7 @@ Open public grammars for PanGloss, built with Motif from openly licensed sources
 | [Tamil](https://johnml1135.github.io/pangloss-public-grammars/tam/) | [Guide](https://johnml1135.github.io/pangloss-public-grammars/tam/#guide) | [Quality](https://johnml1135.github.io/pangloss-public-grammars/tam/#quality) | [README](grammars/tam/README.md) |
 | [Turkish](https://johnml1135.github.io/pangloss-public-grammars/tur/) | [Guide](https://johnml1135.github.io/pangloss-public-grammars/tur/#guide) | [Quality](https://johnml1135.github.io/pangloss-public-grammars/tur/#quality) | [README](grammars/tur/README.md) |
 
-In this repository: [how quality is measured](quality/README.md), [decisions](docs/adr/) and [terms](GLOSSARY.md).
+In this repository: [what a good grammar page shows](docs/good-page.md), [how quality is measured](quality/README.md), [decisions](docs/adr/) and [terms](GLOSSARY.md).
 
 ## Layout
 
