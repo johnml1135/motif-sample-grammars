@@ -20,7 +20,56 @@ env:
   PANGLOSS_WASM_SHA256: 9886be0ddb0c86ea8398521d76b7560d0a04a305ce34461d1c0332cdf64691c6
 
 jobs:
+  # Coverage figures for each grammar. A failure here never blocks the deploy: that grammar's
+  # pages then say it was not measured. A result is reused only while its inputs are unchanged.
+  quality:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lang: [ceb, isl, swh, tam, tur]
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 20
+    steps:
+      - name: Checkout pangloss-public-grammars
+        uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Key the inputs
+        id: key
+        run: |
+          key="$(python tools/quality.py key "${{ matrix.lang }}" --pangloss-version "$PANGLOSS_VERSION")"
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+
+      - name: Reuse the result made from the same inputs
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: quality-out/quality-${{ matrix.lang }}.json
+          key: quality-${{ matrix.lang }}-${{ steps.key.outputs.key }}
+
+      - name: Measure
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p .bin
+          curl -fSL "https://github.com/sillsdev/PanGloss/releases/download/${PANGLOSS_VERSION}/pangloss-linux-x64" -o .bin/pangloss
+          echo "${PANGLOSS_CLI_SHA256}  .bin/pangloss" | sha256sum --check --strict -
+          chmod +x .bin/pangloss
+          python tools/quality.py measure "${{ matrix.lang }}" --pangloss .bin/pangloss \
+            --pangloss-version "$PANGLOSS_VERSION" --out "quality-out/quality-${{ matrix.lang }}.json"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quality-${{ matrix.lang }}
+          path: quality-out/quality-${{ matrix.lang }}.json
+
   build:
+    needs: quality
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout pangloss-public-grammars
@@ -67,12 +116,20 @@ jobs:
         working-directory: site
         run: npm ci --no-audit --no-fund
 
+      - name: Collect the quality results
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: quality-*
+          path: site/quality-results
+          merge-multiple: true
+
       - name: Build static site
         working-directory: site
         env:
           # Read-only in this job; used only for api.github.com, to avoid the anonymous rate limit.
           GITHUB_TOKEN: ${{ github.token }}
-        run: node build.mjs --out ../_site --packs packs --wasm wasm
+        run: node build.mjs --out ../_site --packs packs --wasm wasm --quality quality-results
 
       - name: Run site tests
         working-directory: site
@@ -85,6 +142,7 @@ jobs:
 
   deploy:
     needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     permissions:
       pages: write
       id-token: write

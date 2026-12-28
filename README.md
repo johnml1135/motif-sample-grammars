@@ -38,6 +38,8 @@ python -m pytest -q
 python tools/release.py <tag> dist   # build the release assets locally
 ```
 
+The site's coverage figures come from `tools/quality.py` and the word lists in [quality/](quality/README.md).
+
 Schema: `schema/sources.schema.json`.
 
 ## Releases

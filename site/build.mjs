@@ -9,6 +9,7 @@ import { createRemote, warn } from './lib/remote.mjs';
 import { renderReadmePanel } from './lib/readme.mjs';
 import { readIssues, renderIssuesPanel } from './lib/issues.mjs';
 import { loadPanGloss, renderPanGlossMain } from './lib/pangloss.mjs';
+import { loadQuality, renderQualityCard, renderQualityPanel } from './lib/quality.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -27,6 +28,7 @@ function parseArgs(argv) {
     grammars: path.join(REPO_ROOT, 'grammars'),
     packs: path.join(__dirname, 'packs'),
     wasm: path.join(__dirname, 'wasm'),
+    quality: path.join(__dirname, 'quality-results'),
     langs: null,
   };
   for (let i = 0; i < argv.length; i++) {
@@ -35,9 +37,10 @@ function parseArgs(argv) {
     else if (a === '--grammars' && argv[i + 1]) args.grammars = path.resolve(argv[++i]);
     else if (a === '--packs' && argv[i + 1]) args.packs = path.resolve(argv[++i]);
     else if (a === '--wasm' && argv[i + 1]) args.wasm = path.resolve(argv[++i]);
+    else if (a === '--quality' && argv[i + 1]) args.quality = path.resolve(argv[++i]);
     else if (a === '--langs' && argv[i + 1]) args.langs = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--help' || a === '-h') {
-      console.log('Usage: node build.mjs [--out DIR] [--grammars DIR] [--packs DIR] [--wasm DIR] [--langs a,b,...]');
+      console.log('Usage: node build.mjs [--out DIR] [--grammars DIR] [--packs DIR] [--wasm DIR] [--quality DIR] [--langs a,b,...]');
       process.exit(0);
     }
   }
@@ -92,7 +95,7 @@ const DEMO_NOTE = 'This is a demo. Everything runs on your device, and nothing y
 
 const readText = (file) => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '');
 
-function renderGrammarPage({ code, name, sources, guide, extracted, examples, sentences, hasPack, hasWasm, packBytes, readme, guideReadme, issues }) {
+function renderGrammarPage({ code, name, sources, guide, extracted, examples, sentences, hasPack, hasWasm, packBytes, readme, guideReadme, issues, quality }) {
   const sum = extracted.summary;
   const outLic = sources.outgoing_licence;
   const licDisplay = LICENCE_DISPLAY[outLic] || outLic;
@@ -177,6 +180,7 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
     <div class="tabs" role="tablist" aria-label="Grammar explorer sections">
       <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="try">Try a Word</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="scratchpad">Scratchpad</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="quality">Quality</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="guide">Grammar Guide</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="rules">Rules &amp; Morphology</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="lexicon">Lexicon</button>
@@ -245,6 +249,10 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
           <div class="il-analysis-panel" id="sp-il-panel" style="display:none"></div>
         </div>
       </div>
+    </section>
+
+    <section class="tab-panel" data-tab-panel="quality" role="tabpanel">
+      ${renderQualityPanel(quality)}
     </section>
 
     <section class="tab-panel" data-tab-panel="guide" role="tabpanel">
@@ -322,6 +330,7 @@ function renderIndexPage(grammars, hasWasm) {
         `<div class="stat"><span class="stat-val">${g.summary.inflClasses}</span><span class="stat-lbl">Infl. classes</span></div>` +
         `<div class="stat"><span class="stat-val">${g.guideStats.totalRecords}</span><span class="stat-lbl">Guide secs</span></div>` +
         `</div>` +
+        renderQualityCard(g.quality, `${g.code}/#quality`) +
         `<div class="card-actions">` +
         `<a class="btn btn-primary btn-sm" href="${esc(g.code)}/#try">Try a word</a>` +
         `<a class="btn btn-sm" href="${esc(g.code)}/#guide">Explore grammar</a>` +
@@ -557,6 +566,21 @@ async function main() {
     fs.writeFileSync(path.join(dataOut, 'lexicon.json'), JSON.stringify(extracted.lexicon), 'utf8');
     fs.writeFileSync(path.join(dataOut, 'morph-index.json'), JSON.stringify(extracted.morphIndex), 'utf8');
 
+    const quality = loadQuality({
+      root: REPO_ROOT,
+      grammarsDir: args.grammars,
+      lang: code,
+      sources,
+      version,
+      resultsDir: args.quality,
+    });
+    if (quality.data) {
+      ensureDir(path.join(args.out, 'quality'));
+      fs.writeFileSync(path.join(args.out, 'quality', `${code}.json`), JSON.stringify(quality.data), 'utf8');
+    } else {
+      warn(`${code}: quality not measured (${quality.reason})`);
+    }
+
     const html = renderGrammarPage({
       code,
       name,
@@ -571,6 +595,7 @@ async function main() {
       readme: readText(path.join(gDir, 'README.md')),
       guideReadme: readText(path.join(gDir, 'guide', `README-guide-${code}.md`)),
       issues,
+      quality,
     });
     fs.writeFileSync(path.join(langOut, 'index.html'), html, 'utf8');
 
@@ -587,6 +612,7 @@ async function main() {
       summary: extracted.summary,
       guideStats: guideRaw.stats,
       hasPack,
+      quality,
     });
   }
 
