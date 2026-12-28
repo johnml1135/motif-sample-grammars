@@ -1,6 +1,6 @@
 # The site shows only what is already public
 
-The site is built from files in this repository and from PanGloss's public releases, and from nothing else. The grammars are developed in private folders that also hold test samples, working notes and texts we may not share. A build that cannot read those folders cannot leak them. New kinds of content, such as quality figures, are committed here first, where they can be reviewed.
+The site is built from files in this repository and from PanGloss's public releases, and from nothing else. The grammars are developed in private folders that also hold test samples, working notes and texts we may not share. A build that cannot read those folders cannot leak them. What new kinds of content are made from is committed here first, where it can be reviewed: quality figures, for example, are computed on each publish from word lists kept in this repository.
 
 Sample text in a grammar's language is loaded by the visitor's browser, on request, from an open source that permits it, and is credited there. We do not host it.
 
