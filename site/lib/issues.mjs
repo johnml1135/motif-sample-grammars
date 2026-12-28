@@ -279,7 +279,9 @@ export function renderIssuesPanel({ issues, analysisWs }) {
     (closedCount ? `<details class="closed-issues">${closedSummary}${renderToc(issues, true)}</details>` : '') +
     `</aside>` +
     `<div class="guide-content">` +
-    (closedCount === issues.length ? `<p>No open issues.</p>` : articles(false)) +
+    (closedCount === issues.length
+      ? `<p>The issues recorded in the project file are all done, answered or dropped. Work still to do is not recorded in it yet.</p>`
+      : articles(false)) +
     (closedCount ? `<details class="closed-issues">${closedSummary}${articles(true)}</details>` : '') +
     `</div></div>`
   );
