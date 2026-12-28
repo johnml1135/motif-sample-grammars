@@ -22,7 +22,7 @@ Many languages pack a whole phrase into one word. Turkish [<i lang="tr">evlerimi
 - [FieldWorks](https://software.sil.org/fieldworks/) is the official tool, and the only official graphical app, for building and viewing your grammar, along with your dictionary and texts.
 - [Motif](https://github.com/sillsdev/motif) can build grammars with AI, working on a FieldWorks project. It has no window of its own: you use it through an AI assistant or the command line. It is a very early alpha: expect changes and problems, and use it only on a copy of your project.
 - [PanGloss](pangloss/) is the engine that uses the grammar to read words, quickly enough to run in your browser on each grammar's page.
-- [Vern](https://github.com/johnml1135/vern) is an example app that checks spelling and shows word analyses as you write.
+- [Vern](https://github.com/johnml1135/vern) is an example extension for the VS Code editor that checks spelling and shows word analyses as you write.
 
 ## Why rules?
 
@@ -37,7 +37,7 @@ Many languages pack a whole phrase into one word. Turkish [<i lang="tr">evlerimi
 | --- | --- | --- |
 | Word list | Quick to make | Misses words it has never seen |
 | Neural model | Uses context, needs no grammar | Needs a lot of text; hard to see why it answered, or to correct one answer |
-| Grammar rules | Repeatable, controllable, understandable; handles new words | Takes time and knowledge to build |
+| Grammar rules | Repeatable, controllable, understandable; handles forms it has never seen of words it knows | Takes time and knowledge to build |
 
 ## See for yourself
 
@@ -48,11 +48,11 @@ Many languages pack a whole phrase into one word. Turkish [<i lang="tr">evlerimi
 ## Start with your language
 
 1. Open or create your project in [FieldWorks](https://software.sil.org/fieldworks/download/) (Windows). It has everything you need to build a grammar by hand.
-2. To try building with AI, make a copy of the project, [install Motif](https://github.com/sillsdev/motif#get-started), and connect it to your AI assistant. Work only on the copy.
+2. To try building with AI, make a copy of the project, [install Motif](https://github.com/sillsdev/motif/blob/main/src/SIL.Motif.Help/Content/en/guide/install.md), and connect it to Claude or VS Code. Work only on the copy.
 3. Ask the assistant to work on one small part of the grammar, such as plurals.
-4. Read the test results. Close the copy in FieldWorks, apply the changes you agree with, then open it again to check them. Motif has no undo, so keep a backup.
+4. Read the test results. Close the copy in FieldWorks, [apply the changes you agree with](https://github.com/sillsdev/motif/blob/main/src/SIL.Motif.Help/Content/en/guide/apply-to-fieldworks.md) yourself on the command line (the assistant cannot do this step), then open it again to check them. Motif has no undo, so keep a backup.
 
 ## Going deeper
 
 - [PanGloss, the engine](pangloss/).
-- What parses today, and known bugs: the [FieldWorks parser conformance suite](https://github.com/sillsdev/fieldworks-parser-conformance).
+- What the parsers can handle today, and known bugs: the [FieldWorks parser conformance suite](https://github.com/sillsdev/fieldworks-parser-conformance) (technical).
