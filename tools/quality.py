@@ -188,11 +188,17 @@ def ask(pangloss, fwdata, words, document=None, private=False):
     return results
 
 
-def outcome(result):
-    """accepted, rejected, or the reason the search gave no answer."""
+def outcome(result, held_out=False):
+    """accepted, rejected, or the reason the search gave no answer.
+
+    For a held-out text, a word the engine passes over (ignored, or in the wrong or another script)
+    counts as skipped: it stays in the total and is not covered.
+    """
     status = result["status"]
     if status == "accepted":
         return "accepted"
+    if held_out and status in ("ignored", "wrong-script", "other-script"):
+        return "skipped"
     if status in ("unknown-language", "skipped"):
         raise SystemExit(f"pangloss check did not judge a word: {result}")
     limits = result.get("limits", [])
@@ -205,12 +211,13 @@ def outcome(result):
     return "rejected"
 
 
-def check_words(pangloss, fwdata, words, jobs, document=None, private=False):
+def check_words(pangloss, fwdata, words, jobs, document=None, held_out=False):
+    """The outcome of every word. `held_out` also keeps the words out of failure messages."""
     shares = [words[i::jobs] for i in range(jobs)]
     with ThreadPoolExecutor(jobs) as pool:
         answers = list(pool.map(
-            lambda share: ask(pangloss, fwdata, share, document, private) if share else [], shares))
-    return {w: outcome(r) for share, results in zip(shares, answers) for w, r in zip(share, results)}
+            lambda share: ask(pangloss, fwdata, share, document, held_out) if share else [], shares))
+    return {w: outcome(r, held_out) for share, results in zip(shares, answers) for w, r in zip(share, results)}
 
 
 def tally(counts, outcomes):
@@ -298,8 +305,8 @@ def measure_held_out(pangloss, fwdata, corpus, jobs, root=ROOT):
     words = sorted(valid)
     return {
         "id": corpus["id"],
-        "before": tally(valid, check_words(pangloss, fwdata, words, jobs, private=True)),
-        "after": tally(valid, check_words(pangloss, fwdata, words, jobs, document, private=True)),
+        "before": tally(valid, check_words(pangloss, fwdata, words, jobs, held_out=True)),
+        "after": tally(valid, check_words(pangloss, fwdata, words, jobs, document, held_out=True)),
         "stemsAdded": stems,
         "entries": entries,
         "excluded": {"types": len(not_valid), "tokens": sum(counts[w] for w in not_valid)},
@@ -382,7 +389,8 @@ def main():
     for row in result.get("heldOut", []):
         before, after = row["before"]["tokens"], row["after"]["tokens"]
         print(f"{row['id']}: {before['covered']}/{before['total']} running as is, "
-              f"{after['covered']}/{after['total']} with {row['stemsAdded']} added stems")
+              f"{after['covered']}/{after['total']} with {row['stemsAdded']} added stems; "
+              f"{row['before']['skipped']} distinct words skipped as is, {row['after']['skipped']} with them")
     print(f"non-words accepted: {result['nonWords']['accepted']}/{result['nonWords']['total']}")
 
 

@@ -29,6 +29,11 @@ text shows neither.
 The people building a grammar may not read its held-out text or its list. If they do, the text is
 no longer held out. Failing words are never printed or published, only counted.
 
+The word list is used as it is, not cleaned, so it holds words with hyphens and foreign letters.
+**Every word is in the total of both figures unless `<id>.judged.json` lists it as not valid, with a
+reason.** A word the engine skips or ignores (letters the grammar cannot spell, a wrong or another
+script) is valid and not parsed. The result counts these words as `skipped`; no word is dropped.
+
 Each held-out text has:
 
 1. An entry in `corpora.json` with `"group": "heldout"` and its word list in `wordlists/`, made

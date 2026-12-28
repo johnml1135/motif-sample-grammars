@@ -98,9 +98,9 @@ class FakePangloss:
     A loaded added stem makes the words listed for it in `unlocks` accepted too, unless it is in `refuses`.
     """
 
-    def __init__(self, accepts, drop=0, returncode=0, extra=None, unlocks=None, refuses=()):
+    def __init__(self, accepts, drop=0, returncode=0, extra=None, unlocks=None, refuses=(), statuses=None):
         self.accepts, self.drop, self.returncode, self.extra = set(accepts), drop, returncode, extra
-        self.unlocks, self.refuses = unlocks or {}, set(refuses)
+        self.unlocks, self.refuses, self.statuses = unlocks or {}, set(refuses), statuses or {}
         self.commands, self.requests, self.asked = [], [], []
 
     def __call__(self, args, input=None, **kwargs):
@@ -128,7 +128,8 @@ class FakePangloss:
                 continue
             self.requests.append(request)
             self.asked.append(([c["word"] for c in request["checks"]], bool(stems)))
-            results = [{"status": "accepted" if c["word"] in accepts else "misspelled"} for c in request["checks"]]
+            results = [self.statuses.get(c["word"], {"status": "accepted" if c["word"] in accepts else "misspelled"})
+                       for c in request["checks"]]
             lines.append(json.dumps({"type": "result", "id": request["id"], "results": results[self.drop:]}))
         if self.extra and (self.extra.get("id") != "lexicon" or '"op": "lexicon"' in input):
             lines.append(json.dumps(self.extra))
@@ -295,3 +296,21 @@ def test_an_undecided_held_out_word_keeps_the_result_uncached(which):
     held = {"before": dict(row), "after": dict(row)}
     held[which]["timedOut"] = 1
     assert Q.cacheable({"sources": [], "heldOut": [held]}) is False
+
+
+@pytest.mark.parametrize("word, status", [
+    ("held-nyuma-mbele", {"status": "incomplete", "limits": ["invalid_shape"]}),
+    ("held-\u03bbugha", {"status": "other-script"}),
+    ("held-\u0430na", {"status": "wrong-script"}),
+    ("held-etc", {"status": "ignored"}),
+])
+def test_a_word_the_engine_passes_over_stays_in_the_held_out_total(monkeypatch, tmp_path, word, status):
+    root = make_held_root(tmp_path)
+    path = root / "quality" / "wordlists" / "h.tsv.gz"
+    path.write_bytes(gzip.compress(gzip.decompress(path.read_bytes()) + f"{word}\t7\n".encode(), mtime=0))
+    result, _ = measure_held(monkeypatch, root, statuses={word: status})
+    [held] = result["heldOut"]
+    for row, covered in ((held["before"], 5), (held["after"], 10)):
+        assert row["tokens"] == {"covered": covered, "total": 18}
+        assert row["types"]["total"] == 6
+        assert row["skipped"] == 1
