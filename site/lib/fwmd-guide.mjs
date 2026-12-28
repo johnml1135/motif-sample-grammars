@@ -278,6 +278,10 @@ export function postProcessRecordHtml(html, recordPrefix, referencedGuids) {
     return `<${tag}${cleaned.length ? ' ' + cleaned.join(' ') : ''}${isSelfClosing ? ' /' : ''}>`;
   });
 
+  // A path such as `eval/notes.tsv` names a file of the grammar project that the site does not
+  // publish, so its words stay and the dead link goes.
+  out = out.replace(/<a\b[^>]*\bhref="(?!#|https?:|mailto:)[^"]*"[^>]*>([\s\S]*?)<\/a>/gi, '$1');
+
   // Add rel="noopener noreferrer" to external links
   out = out.replace(/<a\b([^>]*\bhref="https?:\/\/[^"]*"[^>]*)>/gi, (m, attrs) => {
     if (/\btarget=/i.test(attrs)) return m;

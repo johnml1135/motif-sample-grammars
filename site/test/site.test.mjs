@@ -128,6 +128,15 @@ test('postProcessRecordHtml namespaces footnote IDs per record', () => {
   assert.notEqual(h1, h2);
 });
 
+test('a Guide link to a file the site does not publish keeps its words and loses the link', () => {
+  const html = postProcessRecordHtml(
+    '<a href="eval/notes.tsv">decisions</a> <a href="../x.json">controls</a> <a href="https://example.com/a">out</a> <a href="#sec-1">here</a>',
+    'aaaa1111',
+    new Set(),
+  );
+  assert.match(html, /^decisions controls <a href="https:\/\/example\.com\/a"[^>]*>out<\/a> <a href="#sec-1">here<\/a>$/);
+});
+
 const SITE_DIR = process.env.SITE_TEST_DIR || path.join(REPO_ROOT, '_site');
 const NOT_BUILT = 'NOT CHECKED: no built site. These checks of the real grammars run in pages.yml, after the build.';
 
