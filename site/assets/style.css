@@ -1464,8 +1464,9 @@ details.prose > summary { cursor: pointer; font-weight: 600; }
 .quality-figures { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .quality-figure { flex: 1 1 16rem; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.75rem 1rem; }
 .quality-figure h3 { margin: 0 0 0.35rem; }
-.quality-heldout { overflow-wrap: anywhere; }
-.quality-texts { padding-left: 1.2rem; margin: 0.35rem 0; }
+.quality-figure.quality-heldout { flex-basis: 100%; min-width: 0; }
+.quality-heldout td, .quality-heldout th { padding-right: 0.75rem; text-align: left; vertical-align: top; }
+.quality-texts { padding-left: 1.2rem; margin: 0.35rem 0; overflow-wrap: anywhere; }
 .quality-main strong { font-size: 1.8rem; margin-right: 0.4rem; }
 .quality-built { display: inline-block; font-size: 0.85rem; color: var(--warn); background: var(--warn-soft); border-radius: var(--radius-sm); padding: 0.05rem 0.4rem; }
 .grade { display: inline-block; font-weight: 700; border-radius: var(--radius-sm); padding: 0.05rem 0.5rem; background: var(--badge-bg); }

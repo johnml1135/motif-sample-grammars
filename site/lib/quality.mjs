@@ -285,8 +285,10 @@ const judgesCount = ({ agent, person }) =>
 function textList({ texts }) {
   const lines = texts
     .map((t) => {
-      const who = t.author === t.publisher ? t.author : `${t.author}, ${t.publisher}`;
-      return `<li>${extLink(t.url, t.title)}. ${esc(who)}. ${extLink(t.licenceUrl, t.licence)}.</li>`;
+      // An author named after the publisher ("Wikipedia contributors") says both.
+      const who = t.author.startsWith(t.publisher) ? t.author : `${t.author}, ${t.publisher}`;
+      const stop = /[.?!]$/.test(t.title) ? '' : '.';
+      return `<li>${extLink(t.url, t.title)}${stop} ${esc(who)}. ${extLink(t.licenceUrl, t.licence)}.</li>`;
     })
     .join('');
   const list = `<ul class="quality-texts">${lines}</ul>`;
@@ -298,7 +300,7 @@ const stateTable = ({ states, before }) =>
   `<table><thead><tr><th>State of a word</th><th>${HELD_OUT_BASIS[HELD_OUT_LEAD]}</th>` +
   `<th>${HELD_OUT_BASIS[heldOutSecond]}</th></tr></thead><tbody>` +
   STATES.map(([state, label]) => {
-    const fixed = (basis) => (state === 'parses' ? ` (of which ${number(before.fixed[basis])} after a spelling fix)` : '');
+    const fixed = (basis) => (state === 'parses' && before.fixed[basis] ? ` (of which ${number(before.fixed[basis])} after a spelling fix)` : '');
     const value = (basis) => `${number(states[state][basis])}${fixed(basis)}`;
     return `<tr><td>${label}</td><td>${value(HELD_OUT_LEAD)}</td><td>${value(heldOutSecond)}</td></tr>`;
   }).join('') +
@@ -367,7 +369,7 @@ const heldOutCard = (quality) =>
           `${p.mark}<div>${pair(set.result, heldOutSecond)} ${under(set.result, heldOutSecond)}</div>`;
       const detail = p.reason
         ? [p.relation]
-        : [p.explanation, p.gradeNote, p.relation, p.judged, p.measuredOn];
+        : [p.explanation, p.gradeNote, p.relation, p.judged];
       detail.push(
         set.texts ? 'The Quality tab shows the words by state and each text with its author and licence.' : p.credit,
       );
