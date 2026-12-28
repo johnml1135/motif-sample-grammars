@@ -115,6 +115,7 @@ const isHeldRow = (row) =>
       row.judges?.agent,
       row.judges?.person,
       row.stemsAdded,
+      row.namesAdded,
       row.alreadyInGrammar,
       row.droppedStems,
       row.staleFixes,
@@ -204,8 +205,7 @@ export function loadQuality({ root, grammarsDir, lang, sources, version, results
   const sets = corpora.filter(isHeldOut);
   const measured = readHeld(path.join(resultsDir, `quality-heldout-${lang}.json`), lang, expected, sets);
   const heldOut = sets.map((c) => withResult(c, measured.filter(Boolean)));
-  const language = sources?.language?.name || lang;
-  return { data, reason, rows, heldOut, language, notes: loadNotes(root, lang) };
+  return { data, reason, rows, heldOut, notes: loadNotes(root, lang) };
 }
 
 // Which text stands how to the grammar, naming each source when they differ.
@@ -239,7 +239,6 @@ function gradeMark(result, built, note, basis = GRADE_BASIS) {
 const PAIR_LABEL = 'Parses / parses with added stems';
 const HELD_OUT_BASIS = { types: 'different words', tokens: 'running words' };
 const heldOutSecond = HELD_OUT_LEAD === 'types' ? 'tokens' : 'types';
-const PARSE_ONLY = 'These figures show only that a word parses, not that the reading is right.';
 const FIX_EXPLANATION =
   'A spelling fix is one change of capital letters or look-alike letters that makes a word parse, or one change of ' +
   'accents that a judge has confirmed; a word with more than one change to choose from does not count.';
@@ -247,33 +246,61 @@ const STATE_EXPLANATION =
   'Each different word of the set is in one state. A word needs a stem when it parses only with the added stems. ' +
   'A grammar gap is a word judged to fail because of the grammar’s rules. A word not judged yet counts as a failure. ' +
   'Words set aside are not valid words and are in neither figure.';
-const pairExplanation = (stems) =>
-  `The first figure is the grammar as it is. The second also loads ${counted(stems, 'added stem', 'added stems')}, ` +
-  `chosen after seeing this set’s unparsed words, so it estimates what the rules could reach with a fuller ` +
-  `dictionary. ${PARSE_ONLY}`;
+// What the two figures of a set mean, in one short paragraph.
+const meaning = ({ stemsAdded, namesAdded }) =>
+  `The first figure is the grammar as published. The second adds ${counted(stemsAdded, 'dictionary stem', 'dictionary stems')}` +
+  `${namesAdded ? `, ${number(namesAdded)} of them names,` : ''} chosen after seeing this set’s unparsed words. ` +
+  'The added stems are not in the grammar or its download. “Parses” does not mean “parses correctly”.';
 
 // Whole numbers, rounded down like the other shares.
 const whole = ({ covered, total }) => `${Math.floor((covered * 100) / total)}%`;
 const pair = ({ before, after }, basis) => `${whole(before[basis])} / ${whole(after[basis])}`;
 const number = (n) => n.toLocaleString('en');
 const counted = (n, one, many) => `${number(n)} ${n === 1 ? one : many}`;
-// The words a figure is of, and how many of the parsed ones needed a spelling fix.
-const under = ({ before, after }, basis) =>
-  `of ${number(before[basis].total)} ${HELD_OUT_BASIS[basis]}; the parsed ones include ` +
-  `${number(before.fixed[basis])} / ${number(after.fixed[basis])} parsed only after a spelling fix`;
-const unreadNote = ({ before, after }) =>
-  `${number(before.unread.types)} / ${number(after.unread.types)} different words ` +
-  `(${number(before.unread.tokens)} / ${number(after.unread.tokens)} running) have an accent fix nobody has ` +
-  'confirmed, and count as not parsed.';
+// What a figure is of, for each basis.
+const amount = ({ before }, basis) => `${number(before[basis].total)} ${HELD_OUT_BASIS[basis]}`;
+const unreadNote = ({ before, after }) => {
+  const words = (u) => `${counted(u.types, 'different word', 'different words')} (${number(u.tokens)} running)`;
+  const parts = [
+    ...(before.unread.types ? [`${words(before.unread)} in the first figure`] : []),
+    ...(after.unread.types ? [`${words(after.unread)} in the second`] : []),
+  ];
+  return parts.length
+    ? [`Counted as not parsed for an accent fix nobody has confirmed: ${parts.join(', ')}.`]
+    : [];
+};
 
-// Who judged the set, from the judgements' `judgedBy` and the set's `crossCheckedBy`; both are
-// "agent" or a person's name.
-function judgedSentence({ agent, person }, checker) {
+// Who judged the set, from the judgements' `judgedBy`, and whether the set's `crossCheck` records a
+// second judge of a sample.
+function judgedSentence({ agent, person }, check) {
   if (!agent && !person) return 'Nothing in this set has been judged yet.';
   const who = [...(agent ? ['an AI agent'] : []), ...(person ? ['a named person'] : [])].join(' and ');
-  const second = checker && (checker !== 'agent' ? 'a named person' : person ? 'an AI agent' : 'a second one');
-  const noPerson = !person && (!checker || checker === 'agent');
-  return `Judged by ${who}${second ? ` and cross-checked by ${second}` : ''}${noPerson ? ', not by a person' : ''}.`;
+  const noPerson = !person && (!check || check.by === 'agent');
+  const second = !check ? '' : check.by !== 'agent' ? 'A named person' : agent ? 'A second agent' : 'An AI agent';
+  return `Judged by ${who}${noPerson ? ', not by a person' : ''}.${second ? ` ${second} checked a sample.` : ''}`;
+}
+
+// The same for the home card, in a few words.
+function judgedShort({ agent, person }, check) {
+  if (!agent && !person) return 'Not judged yet';
+  if (!agent) return 'Judged by a person';
+  if (person) return 'AI-judged, partly checked by a person';
+  return check && check.by !== 'agent' ? 'AI-judged, a sample checked by a person' : 'AI-judged, not checked by a person';
+}
+
+const list = (items) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items[0]);
+
+function crossCheckNote(check) {
+  if (!check) return [];
+  const who = check.by === 'agent' ? 'A second agent' : check.by;
+  const saw = check.blind ? 'did not see' : 'saw';
+  const agreed = check.agreed === check.sample ? `all ${number(check.sample)}` : number(check.agreed);
+  return [
+    `${who}, who ${saw} the first one’s answers, checked a sample of ${number(check.sample)} words and agreed on ${agreed}.` +
+      (check.listsRead.length ? ` It also read through the lists of ${list(check.listsRead)}.` : '') +
+      (check.corrected ? ` ${counted(check.corrected, 'word was', 'words were')} then corrected.` : '') +
+      ' Words that parse were not checked.',
+  ];
 }
 
 const judgesCount = ({ agent, person }) =>
@@ -281,9 +308,14 @@ const judgesCount = ({ agent, person }) =>
     ? `Judgements: ${number(agent)} by an agent, ${number(person)} by a named person.`
     : `Judgements: ${number(agent + person)}.`;
 
-// The articles of a set, one line each with its own licence; folded when there are several.
-function textList({ texts }) {
-  const lines = texts
+const folded = (summary, body) => `<details><summary>${esc(summary)}</summary>${body}</details>`;
+
+// Where a set's text comes from: each article with its own licence, or else the one text.
+function credits(set) {
+  if (!set.texts) {
+    return `<div class="muted">${extLink(set.licenceUrl, set.title)}, ${esc(`${set.attribution} ${set.licence}.`)}</div>`;
+  }
+  const lines = set.texts
     .map((t) => {
       // An author named after the publisher ("Wikipedia contributors") says both.
       const who = t.author.startsWith(t.publisher) ? t.author : `${t.author}, ${t.publisher}`;
@@ -291,107 +323,98 @@ function textList({ texts }) {
       return `<li>${extLink(t.url, t.title)}${stop} ${esc(who)}. ${extLink(t.licenceUrl, t.licence)}.</li>`;
     })
     .join('');
-  const list = `<ul class="quality-texts">${lines}</ul>`;
-  if (texts.length <= 3) return list;
-  return `<details><summary>${number(texts.length)} articles: title, author and licence</summary>${list}</details>`;
+  return folded(
+    `${number(set.texts.length)} ${set.texts.length === 1 ? 'article' : 'articles'}: title, author and licence`,
+    `<p>${esc(`${set.title}. ${set.attribution}`)}</p><ul class="quality-texts">${lines}</ul>`,
+  );
 }
 
 const stateTable = ({ states, before }) =>
   `<table><thead><tr><th>State of a word</th><th>${HELD_OUT_BASIS[HELD_OUT_LEAD]}</th>` +
   `<th>${HELD_OUT_BASIS[heldOutSecond]}</th></tr></thead><tbody>` +
   STATES.map(([state, label]) => {
-    const fixed = (basis) => (state === 'parses' && before.fixed[basis] ? ` (of which ${number(before.fixed[basis])} after a spelling fix)` : '');
+    const fixed = (basis) => (state === 'parses' && before.fixed[basis] ? ` (of which ${number(before.fixed[basis])} only after a spelling fix)` : '');
     const value = (basis) => `${number(states[state][basis])}${fixed(basis)}`;
     return `<tr><td>${label}</td><td>${value(HELD_OUT_LEAD)}</td><td>${value(heldOutSecond)}</td></tr>`;
   }).join('') +
   '</tbody></table>';
 
-function heldOutParts(set, language, data) {
+// The lines of "How this is counted".
+function countingNotes(set, data) {
   const { result } = set;
-  const credit = set.texts
-    ? `${esc(`${set.title}. ${set.attribution}`)}${textList(set)}`
-    : `${extLink(set.licenceUrl, set.title)}, ${esc(`${set.attribution} ${set.licence}.`)}`;
-  const relation = esc(`Relation to the grammar: ${RELATION_LABEL[set.relation]}.`);
-  if (!result) return { reason: 'These figures are being measured. A later build of the site shows them.', credit, relation };
-  if (result.notMeasured) return { reason: esc(`${NOT_MEASURED}: ${result.notMeasured}.`), credit, relation };
-  const { stemsAdded, alreadyInGrammar, droppedStems, staleFixes, staleGaps, numerals, judges, limited } = result;
-  const measuredOn =
-    `Measured on the published ${language} grammar, version ${data.inputs.grammarSha256.slice(0, 12)} ` +
-    `(a digest of its project files), with PanGloss ${data.inputs.pangloss}.`;
-  const judged = judgedSentence(judges, set.crossCheckedBy);
-  const facts = [
-    `Measured ${result.date}.`,
-    `${counted(stemsAdded, 'added stem', 'added stems')}.`,
-    ...(alreadyInGrammar
-      ? [`${counted(alreadyInGrammar, 'listed stem was', 'listed stems were')} already in the grammar and not counted.`]
-      : []),
-    ...(droppedStems
-      ? [`${counted(droppedStems, 'listed stem', 'listed stems')} left out: the class is not in this grammar.`]
-      : []),
-    judgesCount(judges),
-    ...(limited.types
-      ? [
-          `${counted(limited.types, 'different word', 'different words')} (${number(limited.tokens)} running) stopped ` +
-            'by a limit, counted as not judged.',
-        ]
-      : []),
-    unreadNote(result),
-    ...(staleFixes
-      ? [`${counted(staleFixes, 'confirmed fix no longer matches', 'confirmed fixes no longer match')} anything.`]
-      : []),
-    ...(staleGaps
-      ? [`${counted(staleGaps, 'grammar gap no longer matches', 'grammar gaps no longer match')} a failing word.`]
-      : []),
-    ...(numerals
-      ? [`Also set aside by rule: ${counted(numerals, 'numeral or symbol', 'numerals or symbols')}.`]
-      : []),
+  const { alreadyInGrammar, droppedStems, staleFixes, staleGaps, numerals, judges, limited } = result;
+  return [
+    ...crossCheckNote(set.crossCheck),
+    STATE_EXPLANATION,
+    FIX_EXPLANATION,
+    'The grade is for the first figure, spelling fixes included.',
+    [
+      `Relation to the grammar: ${RELATION_LABEL[set.relation]}.`,
+      judgesCount(judges),
+      ...(alreadyInGrammar
+        ? [`${counted(alreadyInGrammar, 'listed stem was', 'listed stems were')} already in the grammar and not counted.`]
+        : []),
+      ...(droppedStems
+        ? [`${counted(droppedStems, 'listed stem', 'listed stems')} left out: the class is not in this grammar.`]
+        : []),
+      ...(limited.types
+        ? [
+            `${counted(limited.types, 'different word', 'different words')} (${number(limited.tokens)} running) ` +
+              'stopped by a limit, counted as not judged.',
+          ]
+        : []),
+      ...unreadNote(result),
+      ...(staleFixes
+        ? [`${counted(staleFixes, 'confirmed fix no longer matches', 'confirmed fixes no longer match')} anything.`]
+        : []),
+      ...(staleGaps
+        ? [`${counted(staleGaps, 'grammar gap no longer matches', 'grammar gaps no longer match')} a failing word.`]
+        : []),
+      ...(numerals ? [`Also set aside by rule: ${counted(numerals, 'numeral or symbol', 'numerals or symbols')}.`] : []),
+    ].join(' '),
+    `Measured ${result.date} on grammar version ${data.inputs.grammarSha256.slice(0, 12)} (a digest of its project ` +
+      `files) with PanGloss ${data.inputs.pangloss}.`,
   ];
-  return {
-    measuredOn: esc(measuredOn),
-    judged: esc(judged),
-    mark: gradeMark(result.before, isBuilt(set.relation), RELATION_LABEL[set.relation], HELD_OUT_LEAD),
-    explanation: esc(pairExplanation(stemsAdded)),
-    gradeNote: 'The grade is for the first figure, spelling fixes included.',
-    details: esc(`${FIX_EXPLANATION} ${STATE_EXPLANATION}`),
-    facts: esc(facts.join(' ')),
-    credit,
-    relation,
-  };
 }
 
-const heldOutCard = (quality) =>
+// Why a set has no figures, or nothing when it has them.
+function withoutFigures({ result }) {
+  if (!result) return 'These figures are being measured. A later build of the site shows them.';
+  return result.notMeasured ? `${NOT_MEASURED}: ${result.notMeasured}.` : '';
+}
+
+const heldMark = (set) => gradeMark(set.result.before, isBuilt(set.relation), RELATION_LABEL[set.relation], HELD_OUT_LEAD);
+
+const heldOutCard = (quality, href) =>
   quality.heldOut
     .map((set) => {
-      const p = heldOutParts(set, quality.language, quality.data);
-      const figure = p.reason
-        ? `${PAIR_LABEL}: ${p.reason}`
-        : `${PAIR_LABEL}: <strong>${pair(set.result, HELD_OUT_LEAD)}</strong> ${under(set.result, HELD_OUT_LEAD)} ` +
-          `${p.mark}<div>${pair(set.result, heldOutSecond)} ${under(set.result, heldOutSecond)}</div>`;
-      const detail = p.reason
-        ? [p.relation]
-        : [p.explanation, p.gradeNote, p.relation, p.judged];
-      detail.push(
-        set.texts ? 'The Quality tab shows the words by state and each text with its author and licence.' : p.credit,
+      const why = withoutFigures(set);
+      const figure = why
+        ? esc(why)
+        : `<strong>${pair(set.result, HELD_OUT_LEAD)}</strong> ${heldMark(set)}`;
+      const judged = why ? '' : `${esc(judgedShort(set.result.judges, set.crossCheck))}. `;
+      return (
+        `<div class="quality-heldout">Held-out set (${esc(set.domain)}). ${PAIR_LABEL}: ${figure}` +
+        `<div class="muted">${judged}<a href="${esc(href)}">Quality tab</a></div></div>`
       );
-      return `<div class="quality-heldout">Held-out set (${esc(set.domain)}). ${figure}<div class="muted">${detail.join(' ')}</div></div>`;
     })
     .join('');
 
 const heldOutPanel = (quality) =>
   quality.heldOut
     .map((set) => {
-      const p = heldOutParts(set, quality.language, quality.data);
-      const body = p.reason
-        ? `<p>${p.reason}</p>`
-        : `<div class="quality-main"><strong>${pair(set.result, HELD_OUT_LEAD)}</strong> ${p.mark}</div>` +
-          `<div>${under(set.result, HELD_OUT_LEAD)}</div>` +
-          `<div>${pair(set.result, heldOutSecond)} ${under(set.result, heldOutSecond)}</div>` +
-          `<p><strong>${p.judged}</strong> ${p.measuredOn}</p>` +
-          `<p>${p.explanation} ${p.gradeNote}</p>${stateTable(set.result)}<p>${p.details}</p>` +
-          `<div class="muted">${p.facts}</div>`;
+      const why = withoutFigures(set);
+      const { result } = set;
+      const body = why
+        ? `<p>${esc(why)}</p><div class="muted">${esc(`Relation to the grammar: ${RELATION_LABEL[set.relation]}.`)}</div>`
+        : `<div class="quality-main"><strong>${pair(result, HELD_OUT_LEAD)}</strong> ${heldMark(set)}</div>` +
+          `<div>of ${amount(result, HELD_OUT_LEAD)}; ${pair(result, heldOutSecond)} of ${amount(result, heldOutSecond)}</div>` +
+          `<p><strong>${esc(judgedSentence(result.judges, set.crossCheck))}</strong></p>` +
+          `<p>${esc(meaning(result))}</p>${stateTable(result)}` +
+          folded('How this is counted', countingNotes(set, quality.data).map((n) => `<p>${esc(n)}</p>`).join(''));
       return (
         `<div class="quality-figure quality-heldout"><h3>Held-out set: ${esc(set.domain)}</h3>` +
-        `<div>${PAIR_LABEL}</div>${body}<div class="muted">${p.relation} ${p.credit}</div></div>`
+        `<div>${PAIR_LABEL}</div>${body}${credits(set)}</div>`
       );
     })
     .join('');
@@ -417,7 +440,7 @@ export function renderQualityCard(quality, href) {
       `<div class="muted">Coverage, not accuracy. ${GRADE_BASIS_SENTENCE[GRADE_BASIS]} ` +
       `Non-words accepted: ${percent(quality.data.nonWords.accepted, quality.data.nonWords.total)} ` +
       `(an upper limit on wrong acceptances).</div>` +
-      heldOutCard(quality)
+      heldOutCard(quality, href)
     : `<div class="muted">${NOT_MEASURED}</div>`;
   return `<div class="card-quality"><a href="${esc(href)}">Quality</a>${body}</div>`;
 }

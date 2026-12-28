@@ -287,7 +287,11 @@ def load_added(pangloss, fwdata, document, same_word, deadline):
     searches = [{"id": f"s{n}", "op": "lexiconSearch", "query": e["stem"], "wholeWord": True, "limit": 500}
                 for n, e in enumerate(entries)]
     first = serve(pangloss, fwdata, [{"id": "inventory", "op": "inventory"}, *searches], True, left(deadline))
-    classes = {row["id"] for row in first["inventory"].get("stemClasses", [])}
+    rows = first["inventory"].get("stemClasses", [])
+    classes = {row["id"] for row in rows}
+    # PanGloss flags proper-noun classes only where the project has catalog ids; these grammars name
+    # that part of speech `prop`.
+    naming = {row["id"] for row in rows if row.get("properNoun") or row.get("pos", {}).get("label") == "prop"}
     dropped = [e for e in entries if not set(e["signatures"]) <= classes]
     kept = [e for e in entries if set(e["signatures"]) <= classes]
     used = {i for e in kept for i in e["signatures"]}
@@ -311,8 +315,13 @@ def load_added(pangloss, fwdata, document, same_word, deadline):
     had |= {e["id"] for n, e in enumerate(entries) if e in kept and (
         any(parses[w] for w in casings(e["stem"])) or has_entry(e["stem"], first[f"s{n}"].get("rows", [])))}
     added = {e["id"] for e in kept} - had
-    count = len(added) - sum(len(group & added) - 1 for group in same_word if group & added)
-    return {"document": loadable, "words": count, "had": len(had), "dropped": dropped}
+
+    def words_among(ids):
+        return len(ids) - sum(len(group & ids) - 1 for group in same_word if group & ids)
+
+    names = {e["id"] for e in kept if set(e["signatures"]) & naming} & added
+    return {"document": loadable, "words": words_among(added), "names": words_among(names),
+            "had": len(had), "dropped": dropped}
 
 
 def fix_of(group):
@@ -386,6 +395,7 @@ def measure_held_out(pangloss, fwdata, corpus, jobs, root=ROOT, deadline=None, f
         **counted,
         "judges": held["judges"],
         "stemsAdded": stems["words"],
+        "namesAdded": stems["names"],
         "alreadyInGrammar": stems["had"],
         "droppedStems": len(stems["dropped"]),
         "numerals": held["numerals"],
@@ -425,6 +435,11 @@ def write_to_judge(lang, pangloss, out=None, root=ROOT, jobs=None):
             path.write_text("".join(f"{line}\n" for line in [header, *("\t".join(map(str, r)) for r in found[key])]),
                             encoding="utf-8")
             print(f"{corpus['id']}: {len(found[key])} lines in {path}")
+
+
+def unmeasured(result):
+    """Each held-out set of a result that has no figures, with the reason; no words."""
+    return [f"{text['id']}: {text['notMeasured']}" for text in result.get("heldOut", []) if "notMeasured" in text]
 
 
 def check_version(pangloss, version):
@@ -514,6 +529,8 @@ def main():
     parser.add_argument("--pangloss-version", help="(measure, held-out, key)")
     parser.add_argument("--pangloss", type=Path, help="the pangloss binary (measure, held-out, to-judge)")
     parser.add_argument("--out", type=Path, help="the result JSON (measure, cacheable) or a git-ignored folder (to-judge)")
+    parser.add_argument("--all-or-fail", action="store_true",
+                        help="(held-out) fail when a set was not measured, so that the result is not kept")
     args = parser.parse_args()
     if args.command == "held-langs":
         print(json.dumps(held_langs()))
@@ -564,6 +581,10 @@ def main():
               f"grammar, {text['droppedStems']} left out for an unknown class, {text['staleFixes']} confirmed "
               f"fixes and {text['staleGaps']} gaps matching nothing, {text['numerals']} numerals or symbols, "
               f"judgements by agent {text['judges']['agent']}, by a person {text['judges']['person']}")
+    for line in unmeasured(result):
+        print(f"not measured: {line}")
+    if args.all_or_fail and unmeasured(result):
+        raise SystemExit("a set was not measured, so this result is not kept and the earlier one stays")
     if "nonWords" in result:
         print(f"non-words accepted: {result['nonWords']['accepted']}/{result['nonWords']['total']}")
 

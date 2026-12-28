@@ -86,7 +86,7 @@ function fixture(t) {
   const addHeldOut = (more = {}) => {
     if (!listed().some((c) => c.id === 'h')) add('h', 'heldout');
     const file = JSON.parse(fs.readFileSync(path.join(root, 'quality/corpora.json'), 'utf8'));
-    Object.assign(file.corpora.find((c) => c.id === 'h'), { crossCheckedBy: undefined }, more);
+    Object.assign(file.corpora.find((c) => c.id === 'h'), { crossCheck: undefined }, more);
     write('quality/corpora.json', JSON.stringify(file));
     write('quality/added-stems/h.roots.json', 'stems');
     write('quality/added-stems/h.judged.json', 'judged');
@@ -113,6 +113,7 @@ function fixture(t) {
     limited: { types: 2, tokens: 9 },
     staleGaps: 2,
     stemsAdded: 23,
+    namesAdded: 7,
     alreadyInGrammar: 5,
     numerals: 17,
     droppedStems: 2,
@@ -295,24 +296,66 @@ test('a held-out set shows both figures in order, graded on the first', (t) => {
     assert.doesNotMatch(held, /measuring|test set|coverage/i);
     assert.match(held, /Parses \/ parses with added stems/);
     assert.match(held, /<strong>72% \/ 81%<\/strong>/);
-    assert.match(held, /of 1,000 running words; the parsed ones include 31 \/ 47 parsed only after a spelling fix/);
-    assert.match(held, /70% \/ 80% of 10 different words; the parsed ones include 2 \/ 3 parsed only after/);
     assert.match(held, /class="grade grade-unusable">Unusable</);
-    assert.match(held, /grade is for the first figure, spelling fixes included/);
-    assert.match(held, /23 added stems, chosen after seeing this set’s unparsed words/);
-    assert.match(held, /show only that a word parses, not that the reading is right/);
-    assert.match(held, /Text h/);
   }
 });
 
-test('the Quality tab counts the words of each state and names the kind of judge', (t) => {
+test('the home card says who judged in a few words, links to the tab and says no more', (t) => {
+  const f = fixture(t);
+  f.addHeldOut();
+  const result = f.result();
+  f.save({ ...result, heldOut: [{ ...result.heldOut[0], judges: { agent: 4, person: 0 } }] });
+  const [, card] = views(f.load());
+  const held = card.slice(card.indexOf('<div class="quality-heldout">'));
+  assert.equal(
+    held.replace(/<[^>]+>/g, '').trim(),
+    'Held-out set (news). Parses / parses with added stems: 72% / 81% UnusableAI-judged, not checked by a person. Quality tab',
+  );
+  assert.match(held, /<a href="xx\/">Quality tab<\/a>/);
+});
+
+test('the panel reads in order: figures, judge, meaning, states, then the folded detail', (t) => {
+  const f = fixture(t);
+  f.addHeldOut();
+  f.save(f.result());
+  const [panel] = views(f.load());
+  const at = [
+    '<strong>72% / 81%</strong>', 'of 1,000 running words; 70% / 80% of 10 different words', 'Judged by an AI agent',
+    'The first figure is the grammar as published.', 'The added stems are not in the grammar or its download.',
+    '<th>State of a word', '<summary>How this is counted</summary>',
+  ].map((part) => panel.indexOf(part));
+  assert.deepEqual([...at].sort((a, b) => a - b), at);
+  assert.ok(at.every((i) => i > 0));
+  assert.match(panel, /adds 23 dictionary stems, 7 of them names, chosen after seeing/);
+  assert.match(panel, /“Parses” does not mean “parses correctly”/);
+  assert.doesNotMatch(panel.slice(0, panel.indexOf('How this is counted')), /spelling fix is|digest|PanGloss \d/);
+});
+
+test('a count of zero is not mentioned', (t) => {
+  const f = fixture(t);
+  f.addHeldOut();
+  const result = f.result();
+  const [set] = result.heldOut;
+  const none = { types: 0, tokens: 0 };
+  const quiet = { ...set.before, fixed: none, unread: none };
+  f.save({
+    ...result,
+    heldOut: [{ ...set, before: quiet, after: quiet, limited: none, namesAdded: 0, alreadyInGrammar: 0,
+      droppedStems: 0, staleFixes: 0, staleGaps: 0, numerals: 0 }],
+  });
+  const [panel] = views(f.load());
+  const held = panel.slice(panel.indexOf('quality-heldout')).split('Non-words accepted')[0];
+  assert.doesNotMatch(held, /of which|of them names|stopped by a limit|nobody has confirmed|no longer match|left out/);
+});
+
+test('the Quality tab counts the words of each state and how they were counted', (t) => {
   const f = fixture(t);
   f.addHeldOut();
   f.save(f.result());
   const [panel] = views(f.load());
   const cells = [...panel.matchAll(/<tr><td>([^<]+)<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td><\/tr>/g)].map((m) => m.slice(1));
   assert.deepEqual(cells.slice(0, 5), [
-    ['Parses', '729 (of which 31 after a spelling fix)', '7 (of which 2 after a spelling fix)'],
+    ['Parses', '729 (of which 31 only after a spelling fix)', '7 (of which 2 only after a spelling fix)'],
     ['Needs a stem', '90', '1'],
     ['Grammar gap', '11', '1'],
     ['Set aside', '56', '4'],
@@ -323,33 +366,39 @@ test('the Quality tab counts the words of each state and names the kind of judge
   assert.match(panel, /A spelling fix is/);
   assert.match(panel, /5 listed stems were already in the grammar and not counted/);
   assert.match(panel, /2 listed stems left out: the class is not in this grammar/);
-  assert.match(panel, /4 \/ 6 different words \(61 \/ 71 running\) have an accent fix nobody has confirmed/);
+  assert.match(panel, /4 different words \(61 running\) in the first figure, 6 different words \(71 running\) in the second/);
   assert.match(panel, /3 confirmed fixes no longer match anything/);
   assert.match(panel, /2 grammar gaps no longer match a failing word/);
   assert.match(panel, /Also set aside by rule: 17 numerals or symbols/);
   assert.match(panel, /2 different words \(9 running\) stopped by a limit, counted as not judged/);
-  assert.match(panel, /2000-01-02/);
+  assert.match(panel, /Measured 2000-01-02 on grammar version [0-9a-f]{12} \(a digest of its project files\) with PanGloss 1\.2\.3\./);
 });
 
-test('the page says who judged and who cross-checked, from the data', (t) => {
+test('the page says who judged and what a second judge checked, from the data', (t) => {
   const f = fixture(t);
   f.addHeldOut();
   const result = f.result();
-  for (const [judges, crossCheckedBy, said] of [
-    [{ agent: 4, person: 0 }, 'agent', /Judged by an AI agent and cross-checked by a second one, not by a person\./],
-    [{ agent: 4, person: 0 }, undefined, /Judged by an AI agent, not by a person\./],
-    [{ agent: 4, person: 0 }, 'Ann', /Judged by an AI agent and cross-checked by a named person\./],
-    [{ agent: 0, person: 2 }, undefined, /Judged by a named person\./],
-    [{ agent: 12, person: 3 }, 'agent', /Judged by an AI agent and a named person and cross-checked by an AI agent\./],
-    [{ agent: 0, person: 0 }, 'agent', /Nothing in this set has been judged yet\./],
-  ]) {
-    f.addHeldOut({ crossCheckedBy });
+  const check = { by: 'agent', sample: 160, agreed: 142, blind: false, corrected: 25,
+    listsRead: ['added stems', 'set-aside words', 'grammar gaps'] };
+  const show = (judges, crossCheck) => {
+    f.addHeldOut({ crossCheck });
     f.save({ ...f.result(), heldOut: [{ ...result.heldOut[0], judges }] });
-    for (const html of views(f.load())) assert.match(html, said);
-  }
+    return views(f.load())[0];
+  };
+  const agent = { agent: 4, person: 0 };
+  let panel = show(agent, check);
+  assert.match(panel, /<strong>Judged by an AI agent, not by a person\. A second agent checked a sample\.<\/strong>/);
+  assert.match(panel, /A second agent, who saw the first one’s answers, checked a sample of 160 words and agreed on 142\. It also read through the lists of added stems, set-aside words and grammar gaps\. 25 words were then corrected\. Words that parse were not checked\./);
+  panel = show(agent, { ...check, agreed: 160, corrected: 0, listsRead: ['added stems', 'set-aside words'] });
+  assert.match(panel, /agreed on all 160\. It also read through the lists of added stems and set-aside words\. Words that parse/);
+  panel = show(agent, undefined);
+  assert.match(panel, /<strong>Judged by an AI agent, not by a person\.<\/strong>/);
+  assert.doesNotMatch(panel, /second agent|sample/);
+  assert.match(show({ agent: 0, person: 2 }, undefined), /Judged by a named person\./);
+  assert.match(show({ agent: 0, person: 0 }, undefined), /Nothing in this set has been judged yet\./);
 });
 
-test('each text of a set is listed with its author, link and own licence', (t) => {
+test('each text of a set is listed with its author, link and own licence, folded', (t) => {
   const f = fixture(t);
   const text = (n, author, licence) => ({
     title: `Article ${n}`, author, publisher: 'The Paper', url: `https://example.org/${n}`,
@@ -357,28 +406,24 @@ test('each text of a set is listed with its author, link and own licence', (t) =
   });
   f.addHeldOut({
     attribution: 'Prose extracted from the articles.',
-    texts: [text(1, 'Ada', 'CC BY-SA 4.0'), text(2, 'The Paper', 'Public domain'), text(3, 'Bo', 'CC BY-SA 4.0'),
-      text(4, 'Cy', 'CC BY-SA 4.0')],
+    texts: [text(1, 'Ada', 'CC BY-SA 4.0'), text(2, 'The Paper', 'Public domain')],
   });
   f.save(f.result());
   const [panel, card] = views(f.load());
-  assert.match(panel, /<details><summary>4 articles: title, author and licence<\/summary>/);
-  assert.equal(panel.match(/<li>/g).length, 4);
+  assert.match(panel, /<details><summary>2 articles: title, author and licence<\/summary><p>Text h\. Prose extracted/);
+  assert.equal(panel.match(/<li>/g).length, 2);
   assert.match(panel, /Article 1<\/a>\. Ada, The Paper\. <a [^>]*licence\/CC-BY-SA-4\.0[^>]*>CC BY-SA 4\.0<\/a>/);
   assert.match(panel, /Article 2<\/a>\. The Paper\. <a [^>]*>Public domain<\/a>/);
   assert.equal(panel.match(/Prose extracted/g).length, 1);
-  assert.doesNotMatch(card, /<li>|Article 1/);
-  assert.match(panel, /Measured on the published .+ grammar, version [0-9a-f]{12} \(a digest of its project files\), with PanGloss 1\.2\.3\./);
+  assert.doesNotMatch(card, /<li>|Article 1|Prose extracted/);
 });
 
 test('a held-out set states its real relation to the grammar', (t) => {
   const f = fixture(t);
   f.addHeldOut();
   f.save(f.result());
-  for (const html of views(f.load([{ url: 'https://example.org/h/', use: 'consulted' }]))) {
-    const held = html.slice(html.indexOf('quality-heldout'));
-    assert.match(held, /Relation to the grammar: consulted while building the grammar\./);
-  }
+  const [panel] = views(f.load([{ url: 'https://example.org/h/', use: 'consulted' }]));
+  assert.match(panel.slice(panel.indexOf('quality-heldout')), /Relation to the grammar: consulted while building the grammar\./);
 });
 
 test('a held-out set that could not be measured says why and costs no other figure', (t) => {

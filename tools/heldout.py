@@ -25,8 +25,8 @@ INVISIBLE = dict.fromkeys(map(ord, "\u00ad\u200b\u200e\u200f\u2060\ufeff\u202a\u
 BREAKS = re.compile(r"[\s\u2013\u2014\u2026]+|\.{2,}")
 ENTRY_ID = re.compile(r"pgl_[A-Za-z0-9_-]{21}[AQgw]")
 CORPUS_FIELDS = ("title", "domain", "attribution", "licence", "licenceUrl", "sourceMatch")
-# A set made of several texts may list each in `texts`, and may name who cross-checked its
-# judgements in `crossCheckedBy` ("agent" or a person's name).
+# A set made of several texts may list each in `texts`, and may record in `crossCheck` how a second
+# judge checked the first one's judgements.
 TEXT_FIELDS = ("title", "author", "publisher", "url", "licence", "licenceUrl")
 
 
@@ -220,6 +220,20 @@ def listed_sources(corpus, root):
     return uses
 
 
+CHECK_FIELDS = {"by": str, "sample": int, "agreed": int, "blind": bool, "corrected": int, "listsRead": list}
+
+
+def is_text(value):
+    return isinstance(value, str) and value.strip() != ""
+
+
+def is_cross_check(check):
+    """`by` is "agent" or a person's name; `blind` says the checker did not see the first answers."""
+    return (isinstance(check, dict) and all(type(check.get(k)) is t for k, t in CHECK_FIELDS.items())
+            and is_text(check["by"]) and 0 <= check["agreed"] <= check["sample"] and check["corrected"] >= 0
+            and all(map(is_text, check["listsRead"])))
+
+
 def problems(corpora, root):
     """What is wrong with the committed files of the held-out sets, without running the engine."""
     found = []
@@ -229,10 +243,10 @@ def problems(corpora, root):
         missing = [k for k in CORPUS_FIELDS if not corpus.get(k)]
         if missing:
             found.append(f"{corpus['id']}: quality/corpora.json lacks {', '.join(missing)}")
-        if not all(isinstance(t, dict) and all(t.get(k) for k in TEXT_FIELDS) for t in corpus.get("texts", [])):
+        if not all(isinstance(t, dict) and all(is_text(t.get(k)) for k in TEXT_FIELDS) for t in corpus.get("texts", [])):
             found.append(f"{corpus['id']}: every item of `texts` needs {', '.join(TEXT_FIELDS)}")
-        if not isinstance(corpus.get("crossCheckedBy", "agent"), str) or corpus.get("crossCheckedBy") == "":
-            found.append(f"{corpus['id']}: `crossCheckedBy` is \"agent\" or a person's name")
+        if "crossCheck" in corpus and not is_cross_check(corpus["crossCheck"]):
+            found.append(f"{corpus['id']}: `crossCheck` needs {', '.join(CHECK_FIELDS)}")
         used = sorted({u for u in listed_sources(corpus, root) if u in ("copied", "consulted")})
         if used:
             found.append(f"{corpus['id']}: registered as held out, but grammars/{corpus['lang']}/SOURCES.yaml "

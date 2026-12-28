@@ -53,8 +53,10 @@ Registering a set says it was not used to build the grammar. The check fails if 
 
 A set made of several texts lists each one in its `corpora.json` entry as `texts`, so the page can
 credit them one by one: `{"title", "author", "publisher", "url", "licence", "licenceUrl"}` each.
-`attribution` then only says what was done to them. If a second judge went through the judgements,
-`crossCheckedBy` names that judge (`"agent"` or a person's name), and the page says so. `url` is the
+`attribution` then only says what was done to them. If a second judge checked a sample of the
+judgements, `crossCheck` records it: `{"by": "agent" or a person's name, "sample": words checked,
+"agreed": how many, "blind": whether the checker did not see the first answers, "corrected": words
+changed afterwards, "listsRead": ["added stems", ...]}`. The page says only what this holds. `url` is the
 address of the source, and `sha256` pins the assembled text whether or not it is published there.
 
 ### The state of each word
@@ -157,7 +159,8 @@ figures: the page says why, with counts and codes and no words.
 result already kept for the same inputs (grammar, PanGloss version, word lists, stems, judgements,
 scripts). A set that does not fit the time, or that fails in the engine twice, reads "not measured"
 with the reason, and that too is kept. To try again, run "Measure held-out sets" by hand with
-`measure_again` ticked; the newest result is the one shown. A run that dies as a whole keeps
+`measure_again` ticked: its result is kept only if every set was measured, and then it is the one
+shown; otherwise the run fails and the earlier result stays. A run that dies as a whole keeps
 nothing, so the set stays "being measured" until the next push or a run by hand.
 
 The Actions cache is not permanent: GitHub drops an entry not read for 7 days, drops the oldest

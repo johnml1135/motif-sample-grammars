@@ -717,6 +717,38 @@ def test_the_check_wants_every_listed_text_credited(tmp_path):
     root = make_held_root(tmp_path)
     [corpus] = [c for c in Q.corpora_of("xx", root) if c["group"] == "heldout"]
     text = dict.fromkeys(Q.M.TEXT_FIELDS, "x")
-    assert Q.M.problems([{**corpus, "texts": [text], "crossCheckedBy": "agent"}], root) == []
-    said = Q.M.problems([{**corpus, "texts": [text, {**text, "licence": ""}], "crossCheckedBy": ""}], root)
-    assert [p.split(": ", 1)[1].split()[0] for p in said] == ["every", "`crossCheckedBy`"]
+    check = {"by": "agent", "sample": 4, "agreed": 3, "blind": False, "corrected": 1, "listsRead": ["added stems"]}
+    assert Q.M.problems([{**corpus, "texts": [text], "crossCheck": check}], root) == []
+    for bad in ({**text, "licence": ""}, {**text, "author": 7}):
+        [said] = Q.M.problems([{**corpus, "texts": [text, bad]}], root)
+        assert "every item of `texts`" in said
+    for bad in ("agent", {**check, "agreed": 5}, {**check, "sample": "4"}):
+        [said] = Q.M.problems([{**corpus, "crossCheck": bad}], root)
+        assert "`crossCheck` needs" in said
+
+
+def test_added_stems_in_a_class_of_names_are_counted(monkeypatch, tmp_path):
+    named = [{**CLASSES[0], "pos": {"id": "pos-n", "label": "prop"}}, CLASSES[1]]
+    monkeypatch.setitem(globals(), "CLASSES", named)
+    held = measure_held(monkeypatch, make_held_root(tmp_path))[0]["heldOut"][0]
+    assert (held["stemsAdded"], held["namesAdded"]) == (3, 2)  # "mu" and "wa"; the two "lim" forms are one verb
+
+
+def test_a_result_with_a_set_not_measured_says_which(tmp_path):
+    rows = [{"id": "a", "before": {}}, {"id": "b", "notMeasured": Q.TIME_RAN_OUT}]
+    assert Q.unmeasured({"heldOut": rows}) == [f"b: {Q.TIME_RAN_OUT}"]
+    assert Q.unmeasured({"heldOut": rows[:1]}) == []
+
+
+def test_measure_again_keeps_a_result_only_when_every_set_was_measured(monkeypatch, tmp_path):
+    out = tmp_path / "out.json"
+    result = {"heldOut": [{"id": "b", "notMeasured": Q.TIME_RAN_OUT}]}
+    monkeypatch.setattr(Q, "measure_held_sets", lambda *a: result)
+    args = ["quality.py", "held-out", "xx", "--pangloss", "p", "--pangloss-version", "v1", "--out", str(out)]
+    monkeypatch.setattr(sys, "argv", args)
+    Q.main()  # a first result is kept as it is
+    monkeypatch.setattr(sys, "argv", [*args, "--all-or-fail"])
+    with pytest.raises(SystemExit, match="not kept"):
+        Q.main()
+    step_run = step(workflow("held-out.yml")["jobs"]["measure"], "Measure")["run"]
+    assert "${{ inputs.measure_again && '--all-or-fail' || '' }}" in step_run

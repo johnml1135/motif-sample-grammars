@@ -78,7 +78,8 @@ jobs:
           echo "${PANGLOSS_CLI_SHA256}  .bin/pangloss" | sha256sum --check --strict -
           chmod +x .bin/pangloss
           python tools/quality.py held-out "${{ matrix.lang }}" --pangloss .bin/pangloss \
-            --pangloss-version "$PANGLOSS_VERSION" --out "quality-out/quality-heldout-${{ matrix.lang }}.json"
+            --pangloss-version "$PANGLOSS_VERSION" --out "quality-out/quality-heldout-${{ matrix.lang }}.json" \
+            ${{ inputs.measure_again && '--all-or-fail' || '' }}
 
       # Each run has its own key, because a cache entry cannot be overwritten; readers take the newest.
       - name: Keep the result

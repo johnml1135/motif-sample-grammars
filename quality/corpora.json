@@ -410,7 +410,14 @@
           "licenceUrl": "https://www.voanews.com/p/5338.html"
         }
       ],
-      "crossCheckedBy": "agent"
+      "crossCheck": {
+        "by": "agent",
+        "sample": 160,
+        "agreed": 142,
+        "blind": false,
+        "corrected": 25,
+        "listsRead": ["added stems", "set-aside words", "grammar gaps"]
+      }
     },
     {
       "id": "heldout-tur-encyclopedia",
@@ -534,7 +541,14 @@
           "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       ],
-      "crossCheckedBy": "agent"
+      "crossCheck": {
+        "by": "agent",
+        "sample": 160,
+        "agreed": 160,
+        "blind": false,
+        "corrected": 0,
+        "listsRead": ["added stems", "set-aside words"]
+      }
     }
   ],
   "notes": {
