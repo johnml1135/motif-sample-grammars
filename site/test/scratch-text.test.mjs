@@ -75,3 +75,10 @@ test('formatting keys stay out of the text, and undo, copy and typing stay as th
   assert.equal(action('Enter', { altKey: true }), 'lookup');
   assert.equal(action('.', { ctrlKey: true }), 'lookup');
 });
+
+test('a checked word whose letters are not at its offsets is dropped by the next edit', () => {
+  const words = [{ start: 0, end: 3, text: 'ONE' }, { start: 4, end: 7, text: 'two' }];
+  const kept = shiftWords(words, ['a', 'b'], 'one two', 'one two x');
+  assert.deepEqual(kept.words.map((w) => w.text), ['two']);
+  assert.deepEqual(kept.results, ['b']);
+});
