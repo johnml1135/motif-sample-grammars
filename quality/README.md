@@ -53,6 +53,9 @@ Each held-out text has:
 - A stem is a real stem, never a whole inflected form. The grammar's rules must do the rest.
 - A compound or derived word whose parts are all in the grammar does not go in the list. It stays
   a failure, because the rules should have built it.
+- Write a stem as the grammar spells it, without the affixes the rules add. PanGloss refuses a
+  capital letter unless the grammar has it, so write names in lowercase: words are tried as
+  written and then in lowercase.
 - An added stem has one form. An irregular word can need two or three entries.
 - A name is a stem whose class has the grammar's part of speech for proper nouns, if it has one.
 
