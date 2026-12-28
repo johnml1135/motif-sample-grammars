@@ -41,6 +41,8 @@ export function readingsFromParse(parse, entries, vernacular, slots = new Map())
         isRoot: found ? found.msa.kind === 'stem' : Boolean(m.guessedString),
         morphType,
         guessed: Boolean(m.guessedString),
+        // PanGloss names no form for some morphemes, an irregular variant among them.
+        dictionaryForm: Boolean(entry) && !allomorph && !m.guessedString,
         irregular: Boolean(m.inflType),
         slots: slots.get(m.msa)?.slots || [],
         features: slots.get(m.msa)?.features || [],
@@ -65,7 +67,8 @@ export function glossSummary(reading) {
 }
 
 // The line stays one line, so a long definition is cut to its first part; the card has it whole.
-const firstSense = (gloss) => gloss.split(/[;,]/)[0].trim();
+// A comma inside parentheses belongs to the part it is in.
+const firstSense = (gloss) => gloss.split(/[;,](?![^()]*\))/)[0].trim();
 
 export function moreReadingsText(count) {
   if (count <= 1) return '';
@@ -97,8 +100,9 @@ export function graphemes(text) {
  * a final empty run carries a removal at the end.
  */
 export function diffLetters(typed, suggested) {
-  const a = graphemes(typed);
-  const b = graphemes(suggested);
+  // Pasted text may be decomposed, while suggestions come composed.
+  const a = graphemes(typed.normalize('NFC'));
+  const b = graphemes(suggested.normalize('NFC'));
   const swapped = swapAt(a, b);
   if (swapped >= 0) {
     return [

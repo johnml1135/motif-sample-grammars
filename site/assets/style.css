@@ -1189,6 +1189,7 @@ code, pre { font-family: var(--font-mono); }
 .wc-card .wc-r-gloss td { min-width: 2.5rem; }
 /* A narrow card scrolls its table sideways and does not break names apart. */
 .wc-card .wc-r-feat td, .wc-card .wc-r-slot td { white-space: nowrap; }
+.wc-dict { font-family: var(--font-sans); }
 .wc-link {
   text-align: left;
   border: none;

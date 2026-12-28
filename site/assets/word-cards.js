@@ -163,7 +163,10 @@ export function createWordCards({ post, esc, linkable }) {
       `<div class="wc-reading">` +
       (total > 1 ? `<h4>Reading ${index + 1} of ${total}</h4>` : '') +
       `<div class="wc-scroll"><table><tbody>` +
-      row('Morpheme', 'wc-r-form', (m) => (m.entryId ? linkHtml(m.entryId, m.form) : esc(m.form))) +
+      row('Morpheme', 'wc-r-form', (m) =>
+        (m.entryId ? linkHtml(m.entryId, m.form) : esc(m.form)) +
+        (m.dictionaryForm ? '<span class="wc-small wc-dict">dictionary form</span>' : ''),
+      ) +
       row('Gloss', 'wc-r-gloss', (m) => esc(m.gloss)) +
       row('Category', 'wc-r-cat', (m) => esc(m.category)) +
       row('Slot', 'wc-r-slot', (m) => m.slots.map((slot) => linkHtml(slot.id, slot.name)).join('<br>')) +
@@ -215,14 +218,18 @@ export function createWordCards({ post, esc, linkable }) {
         `<p class="wc-small">Stem features and inflection classes are not available here yet (${issueLink(DETAILS_ISSUE)}).</p>`;
     }
     const focused = card.el.contains(document.activeElement) ? document.activeElement.dataset.guid : null;
+    // Links arrive after the first paint; a reader who has scrolled stays where they are.
+    const scrolled = card.el.scrollTop;
     card.el.innerHTML =
       `<div class="wc-card-head"><strong>${suggestion ? diffHtml(typed, word) : esc(word)}</strong>` +
       `<button type="button" class="wc-close" aria-label="Close details">Close</button></div>` +
       body +
       changeHtml(card.context);
-    card.el.querySelector('.wc-close').addEventListener('click', dismiss);
-    if (focused) card.el.querySelector(`[data-guid="${focused}"]`)?.focus();
-    position();
+    card.el.querySelector('.wc-close').addEventListener('click', () => dismiss({ refocus: true }));
+    measure();
+    if (!card) return;
+    card.el.scrollTop = scrolled;
+    if (focused) card.el.querySelector(`[data-guid="${focused}"]`)?.focus({ preventScroll: true });
     offerLinks(answer);
   }
 
@@ -239,30 +246,45 @@ export function createWordCards({ post, esc, linkable }) {
     paintCard();
   }
 
-  function position() {
-    if (!card) return;
-    const { el, anchor } = card;
+  /** Find the card's natural width; needed when its content changes. */
+  function measure() {
+    const { el } = card;
     Object.assign(el.style, { width: '', maxHeight: '', top: '0px', left: '0px' });
-    const rect = anchor.getClientRects()[0] || anchor.getBoundingClientRect();
-    const viewport = { width: document.documentElement.clientWidth, height: window.innerHeight };
-    const size = { width: el.offsetWidth, height: el.scrollHeight + 2 };
-    const place = placeCard(rect, size, viewport);
-    // A narrower card wraps and grows taller, so measure again at the final width.
-    el.style.width = `${place.width}px`;
-    const again = placeCard(rect, { width: place.width, height: el.scrollHeight + 2 }, viewport);
-    Object.assign(el.style, { top: `${again.top}px`, left: `${again.left}px`, maxHeight: `${again.maxHeight}px` });
+    card.width = el.offsetWidth;
+    place();
   }
 
-  /** Close on request, keeping keyboard focus on the word the card belonged to. */
-  function dismiss() {
+  /** Put the card by its word, leaving the card's own scroll alone; close it once the word is out of sight. */
+  function place() {
+    if (!card) return;
+    const { el, anchor } = card;
+    const rects = anchor.getClientRects();
+    const rect = rects[0] || anchor.getBoundingClientRect();
+    const viewport = { width: document.documentElement.clientWidth, height: window.innerHeight };
+    const header = document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0;
+    if (rect.bottom <= Math.max(0, header) || rect.top >= viewport.height) {
+      dismiss();
+      return;
+    }
+    const width = Math.min(card.width, viewport.width - 16);
+    el.style.width = `${width}px`;
+    const at = placeCard(rect, { width, height: el.scrollHeight + 2 }, viewport);
+    Object.assign(el.style, { top: `${at.top}px`, left: `${at.left}px`, maxHeight: `${at.maxHeight}px` });
+  }
+
+  /**
+   * Close, keeping keyboard focus on the word the card belonged to when focus was in the card;
+   * `refocus` (the Close button) returns it there however the card was closed.
+   */
+  function dismiss({ refocus = false } = {}) {
     if (!card) return;
     const { el, host } = card;
     const hadFocus = el.contains(document.activeElement);
     close();
-    if (!hadFocus) return;
-    const target = host.querySelector('.wc-pick, .wc-details') || host;
+    if (!refocus && !hadFocus) return;
+    const target = host.querySelector('.wc-pick') || host;
     target.dataset.wcQuiet = '1';
-    target.focus();
+    target.focus({ preventScroll: true });
     delete target.dataset.wcQuiet;
   }
 
@@ -279,9 +301,9 @@ export function createWordCards({ post, esc, linkable }) {
     // The object drawer takes over from the card.
     if (card && e.target.closest('.wc-link')) close();
   });
-  window.addEventListener('resize', position);
+  window.addEventListener('resize', place);
   window.addEventListener('scroll', (e) => {
-    if (card && e.target !== card.el && !card.el.contains(e.target)) position();
+    if (card && e.target !== card.el && !card.el.contains(e.target)) place();
   }, true);
 
   return {
@@ -292,10 +314,17 @@ export function createWordCards({ post, esc, linkable }) {
       const context = { word };
       attach(el, el, context);
       // Spans stay inline so the text does not reflow; the card is fixed-positioned.
+      // The card sits inside the word, so its events arrive here too. Close has already removed
+      // the card by then, which `closest` still sees and `card.el.contains` would not.
       el.addEventListener('click', (e) => {
-        if (card?.el.contains(e.target)) return;
+        if (e.target.closest('.wc-card')) return;
         if (card?.host === el && card.pinned) close();
         else open(el, el, context, true);
+      });
+      el.addEventListener('keydown', (e) => {
+        if (e.target !== el || (e.key !== 'Enter' && e.key !== ' ')) return;
+        e.preventDefault();
+        open(el, el, context, true);
       });
     },
     /** The popover closed or changed word: stop looking words up for it. */

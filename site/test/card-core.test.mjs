@@ -37,6 +37,8 @@ test('readings name each morpheme and put the root gloss apart', () => {
 test('the gloss line keeps only the first part of a long definition', () => {
   const [reading] = readingsFromParse(parse, [entries[0], entry('b', 'tom', 'walk, go; stroll', 'stem')], 'qaa');
   assert.deepEqual(glossSummary(reading), { root: 'walk, go; stroll', line: '1SG-walk' });
+  const [bracketed] = readingsFromParse(parse, [entries[0], entry('b', 'tom', 'pole (of a map, a magnet), axis', 'stem')], 'qaa');
+  assert.equal(glossSummary(bracketed).line, '1SG-pole (of a map, a magnet)');
 });
 
 test('readings that would read the same are given once', () => {
@@ -77,6 +79,51 @@ test('the letters that differ from the typed word are marked', () => {
 
 test('a mark stays with its letter', () => {
   assert.equal(marked('கி', 'க'), '[க]');
+});
+
+test('text pasted decomposed marks only what really changed', () => {
+  const nfd = (s) => s.normalize('NFD');
+  const cases = [
+    ['b\u00f3kinn', 'b\u00f3kin', 'b\u00f3kin^'], // Icelandic: only the last letter went
+    ['r\u00f3kinn', 'b\u00f3kinn', '[b]\u00f3kinn'],
+    ['\u00feju\u00f0', '\u00fej\u00f3\u00f0', '\u00fej[\u00f3]\u00f0'],
+    ['g\u00f6z\u00fcm', 'g\u00f6z\u00fcn', 'g\u00f6z\u00fc[n]'],
+    ['\u0130zmir', '\u0130zmit', '\u0130zmi[t]'], // Turkish dotted capital i
+    ['isik', '\u0131\u015f\u0131k', '[\u0131\u015f\u0131]k'], // dotless i is another letter
+    ['\u0bb5\u0bca\u0bb3\u0bcd', '\u0bb5\u0bca\u0bb2\u0bcd', '\u0bb5\u0bca[\u0bb2\u0bcd]'], // Tamil vowel sign that decomposes
+  ];
+  for (const [typed, word, want] of cases) {
+    assert.equal(marked(nfd(typed), word), want, `NFD ${typed}`);
+    assert.equal(marked(typed, nfd(word)), want, `NFD suggestion ${word}`);
+  }
+});
+
+test('a letter is its base with its marks', () => {
+  assert.equal(marked('\u0b95\u0bbf\u0bb3\u0bcd', '\u0b95\u0bc0\u0bb3\u0bcd'), '[\u0b95\u0bc0]\u0bb3\u0bcd');
+});
+
+test('the sense is the one of the morpheme, not the first of its entry', () => {
+  const two = {
+    id: 'e-d',
+    allomorphs: [{ id: 'f-d', form: { qaa: 'ku' } }],
+    senses: [
+      { gloss: { en: 'eat' }, posName: { en: 'Verb' }, msaId: 'm-other' },
+      { gloss: { en: 'food' }, posName: { en: 'Noun' }, msaId: 'm-d' },
+    ],
+    msas: [{ id: 'm-d', kind: 'stem' }, { id: 'm-other', kind: 'stem' }],
+  };
+  const [reading] = readingsFromParse({ analyses: [{ morphs: [morph('d')] }] }, [two], 'qaa');
+  assert.equal(reading.morphs[0].gloss, 'food');
+  assert.equal(reading.morphs[0].category, 'Noun');
+});
+
+test('a form PanGloss did not give is flagged as the dictionary form', () => {
+  const variant = { analyses: [{ morphs: [{ form: 'f-variant', msa: 'm-b', inflType: 'x' }] }] };
+  const [irregular] = readingsFromParse(variant, entries, 'qaa');
+  assert.equal(irregular.morphs[0].form, 'tom');
+  assert.equal(irregular.morphs[0].dictionaryForm, true);
+  const [plain] = readingsFromParse(parse, entries, 'qaa');
+  assert.equal(plain.morphs[1].dictionaryForm, false);
 });
 
 test('the kind of change in plain words', () => {
