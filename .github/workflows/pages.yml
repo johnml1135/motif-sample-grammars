@@ -157,6 +157,9 @@ jobs:
 
       - name: Run site tests
         working-directory: site
+        env:
+          # Makes the built-site tests fail, not skip, if the site is missing.
+          SITE_TEST_DIR: ${{ github.workspace }}/_site
         run: npm test
 
       - name: Upload Pages artifact

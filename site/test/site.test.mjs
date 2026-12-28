@@ -10,7 +10,6 @@ import {
   parseAndRenderGuide,
   postProcessRecordHtml,
 } from '../lib/fwmd-guide.mjs';
-import { extractFwdata } from '../lib/fwdata-extract.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '../..');
@@ -129,37 +128,20 @@ test('postProcessRecordHtml namespaces footnote IDs per record', () => {
   assert.notEqual(h1, h2);
 });
 
-test('extractFwdata extracts tur grammar accurately and resolves Guide links', async () => {
-  const fwdata = path.join(REPO_ROOT, 'grammars/tur/project/tur.fwdata');
-  const guidePath = path.join(REPO_ROOT, 'grammars/tur/guide/guide-tur.fwmd');
-  assert.ok(fs.existsSync(fwdata), 'tur.fwdata missing');
+const SITE_DIR = process.env.SITE_TEST_DIR || path.join(REPO_ROOT, '_site');
+const NOT_BUILT = 'NOT CHECKED: no built site. These checks of the real grammars run in pages.yml, after the build.';
 
-  const { loadGuideFile } = await import('../lib/fwmd-guide.mjs');
-  const guide = loadGuideFile(guidePath, { vernacular: 'tr', analysis: 'en' });
-  const data = await extractFwdata(fwdata, { referencedGuids: guide.referencedGuids });
+/** False, with the test marked skipped, when there is no site to check and none was promised. */
+function builtSite(t) {
+  if (fs.existsSync(SITE_DIR)) return true;
+  assert.ok(!process.env.SITE_TEST_DIR, `SITE_TEST_DIR is set but ${SITE_DIR} does not exist`);
+  t.skip(NOT_BUILT);
+  return false;
+}
 
-  // Compare with the file itself: a grammar release may add or merge entries, rules and templates.
-  const raw = fs.readFileSync(fwdata, 'utf8');
-  const inFile = (classes) => (raw.match(new RegExp(`<rt [^>]*class="(?:${classes})"`, 'g')) || []).length;
-  assert.ok(data.summary.entries > 0, 'no entries extracted');
-  assert.equal(data.summary.entries, inFile('LexEntry'));
-  assert.equal(data.summary.templates, inFile('MoInflAffixTemplate'));
-  assert.deepEqual(data.lexicon.cols, ['g', 'f', 'gl', 'p', 't']);
-  assert.equal(data.lexicon.rows.length, data.summary.entries);
-
-  // Phonological rules get their cards from the PanGloss snapshot (test/phonology.test.mjs), not from here.
-  const fromSnapshot = new Set(
-    [...raw.matchAll(/<rt class="(?:PhRegularRule|PhMetathesisRule)" guid="([^"]+)"/g)].map((m) => m[1].toLowerCase()),
-  );
-  const wanted = guide.referencedGuids.filter((g) => !fromSnapshot.has(g));
-  assert.ok(wanted.length < guide.referencedGuids.length, 'the Turkish Guide links to phonological rules');
-  const resolved = wanted.filter((g) => Boolean(data.objects[g])).length;
-  assert.ok(resolved / wanted.length >= 0.95, `expected >=95% Guide link resolution, got ${resolved}/${wanted.length}`);
-});
-
-test('built _site (when present) has relative paths, no .fwdata, and no local home paths', () => {
-  const siteDir = process.env.SITE_TEST_DIR || path.join(REPO_ROOT, '_site');
-  if (!fs.existsSync(siteDir)) return;
+test('built _site (when present) has relative paths, no .fwdata, and no local home paths', (t) => {
+  if (!builtSite(t)) return;
+  const siteDir = SITE_DIR;
 
   assert.ok(fs.existsSync(path.join(siteDir, '.nojekyll')));
   assert.ok(fs.existsSync(path.join(siteDir, 'index.html')));
@@ -211,12 +193,14 @@ test('built _site (when present) has relative paths, no .fwdata, and no local ho
     assert.match(html, /href="\.\.\/pangloss\/"/);
     const meta = JSON.parse(fs.readFileSync(path.join(siteDir, lang, 'data', 'meta.json'), 'utf8'));
     assert.ok(Array.isArray(meta.sentences) && meta.sentences.length >= 2, `${lang} missing sample sentences`);
+    const { resolvedLinks, totalLinks } = meta.guideStats;
+    assert.ok(resolvedLinks >= totalLinks * 0.95, `${lang}: only ${resolvedLinks}/${totalLinks} Guide links resolve`);
   }
 });
 
-test('built home page (when present): every relative link resolves and each grammar has a card', () => {
-  const siteDir = process.env.SITE_TEST_DIR || path.join(REPO_ROOT, '_site');
-  if (!fs.existsSync(siteDir)) return;
+test('built home page (when present): every relative link resolves and each grammar has a card', (t) => {
+  if (!builtSite(t)) return;
+  const siteDir = SITE_DIR;
 
   const html = fs.readFileSync(path.join(siteDir, 'index.html'), 'utf8');
   for (const [, href] of html.matchAll(/(?:href|src)="([^"]*)"/g)) {
@@ -228,4 +212,34 @@ test('built home page (when present): every relative link resolves and each gram
   }
   const built = fs.readdirSync(siteDir).filter((d) => fs.existsSync(path.join(siteDir, d, 'data', 'meta.json')));
   assert.equal(html.match(/<article class="grammar-card">/g).length, built.length);
+});
+
+// A renamed snapshot field would leave a view empty without failing the build.
+test('built grammars (when present) have something in every view', (t) => {
+  if (!builtSite(t)) return;
+  const grammars = path.join(REPO_ROOT, 'grammars');
+  const langs = fs.readdirSync(grammars).filter((l) => !fs.existsSync(path.join(grammars, l, '.example')) && fs.existsSync(path.join(grammars, l, 'project')));
+  const built = langs.filter((l) => fs.existsSync(path.join(SITE_DIR, l, 'data', 'meta.json')));
+  if (process.env.SITE_TEST_DIR) assert.deepEqual(built, langs, 'every grammar is built');
+  const read = (lang, file) => JSON.parse(fs.readFileSync(path.join(SITE_DIR, lang, 'data', `${file}.json`), 'utf8'));
+
+  const totals = {};
+  for (const lang of built) {
+    const { summary } = read(lang, 'meta');
+    for (const key of ['entries', 'affixes', 'partsOfSpeech']) assert.ok(summary[key] > 0, `${lang}: no ${key}`);
+    const { rows } = read(lang, 'lexicon');
+    assert.equal(rows.length, summary.entries);
+    // Columns: guid, form, gloss, part of speech, morph type.
+    for (const column of [1, 2, 3]) {
+      assert.ok(rows.filter((r) => r[column] && !r[column].startsWith('(')).length > rows.length / 2, `${lang}: lexicon column ${column} is mostly empty`);
+    }
+    const rules = read(lang, 'rules');
+    for (const [key, list] of Object.entries(rules)) totals[key] = (totals[key] || 0) + list.length;
+    totals.templateSlots = (totals.templateSlots || 0) + rules.templates.flatMap((x) => [...x.prefixSlots, ...x.suffixSlots]).length;
+    totals.stemNameRegions = (totals.stemNameRegions || 0) + rules.stemNames.flatMap((x) => x.regions).length;
+  }
+  // No one grammar need have each of these, but together the five do.
+  if (built.length === langs.length) {
+    for (const [key, count] of Object.entries(totals)) assert.ok(count > 0, `no grammar has any ${key}`);
+  }
 });

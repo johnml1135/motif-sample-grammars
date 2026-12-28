@@ -222,7 +222,7 @@ async function openObject(guid) {
       kind: 'Unresolved Object',
       name: id.slice(0, 8) + '…',
       subtitle: 'Not present in the current grammar snapshot',
-      description: 'This GUID is referenced in the Guide prose but was not found in the current .fwdata export (for example, a retired or renamed object).',
+      description: 'This GUID is referenced in the Guide prose but was not found in this grammar (for example, a retired or renamed object).',
       fields: [],
     },
     id,

@@ -3,24 +3,11 @@
 // MotifIssueData, Discussion and every other field are deliberately never read: they can name the
 // author and their layout is not final. Motif's writer is unfinished, so everything is tolerant of
 // missing and unknown fields.
-import { streamFwdata } from './fwdata-extract.mjs';
+import { decodeXml, refs, section, streamFwdata } from './fwdata-guide-records.mjs';
 import { esc, safeExternalUrl } from './html.mjs';
 
 const CLOSED = new Set(['done', 'answered', 'dropped']);
 const GUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-
-const decodeXml = (s) =>
-  String(s)
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
-    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&amp;/g, '&');
-
-const section = (xml, tag) => new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`).exec(xml)?.[1] ?? '';
-const refs = (xml) => [...xml.matchAll(/<objsur\s+guid="([^"]+)"/g)].map((m) => m[1].toLowerCase());
 
 function parseRuns(xml) {
   return [...xml.matchAll(/<Run\b([^>]*?)(?:\/>|>([\s\S]*?)<\/Run>)/g)].map((m) => ({
@@ -89,7 +76,7 @@ export async function readIssues(fwdataPath) {
   const directRecords = new Set();
   const records = new Map();
   let analysisWs = 'en';
-  await streamFwdata(fwdataPath, new Set(['LangProject', 'RnResearchNbk', 'RnGenericRec']), null, (cls, guid, _o, body) => {
+  await streamFwdata(fwdataPath, new Set(['LangProject', 'RnResearchNbk', 'RnGenericRec']), null, (cls, guid, body) => {
     if (cls === 'LangProject') {
       analysisWs = section(section(body, 'CurAnalysisWss'), 'Uni').trim().split(/\s+/)[0] || analysisWs;
     } else if (cls === 'RnResearchNbk') {
@@ -121,14 +108,14 @@ export async function readIssues(fwdataPath) {
   const paragraphGuids = new Map();
   const textGuids = new Set(issues.map((i) => i.textGuid).filter(Boolean));
   if (textGuids.size) {
-    await streamFwdata(fwdataPath, new Set(), textGuids, (_c, guid, _o, body) => {
+    await streamFwdata(fwdataPath, new Set(), textGuids, (_c, guid, body) => {
       paragraphGuids.set(guid, refs(section(body, 'Paragraphs')));
     });
   }
   const paragraphs = new Map();
   const wanted = new Set([...paragraphGuids.values()].flat());
   if (wanted.size) {
-    await streamFwdata(fwdataPath, new Set(), wanted, (_c, guid, _o, body) => {
+    await streamFwdata(fwdataPath, new Set(), wanted, (_c, guid, body) => {
       const style = /<Prop\b[^>]*?\bnamedStyle="([^"]*)"/.exec(section(body, 'StyleRules'))?.[1] ?? '';
       paragraphs.set(guid, { style: decodeXml(style), runs: parseRuns(section(body, 'Contents')) });
     });
