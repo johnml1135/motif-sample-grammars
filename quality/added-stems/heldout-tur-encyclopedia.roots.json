@@ -1,0 +1,6779 @@
+{
+ "schemaVersion": 2,
+ "grammarName": "tur",
+ "sourceGrammarFingerprint": "",
+ "glossLanguage": "en",
+ "signatures": [
+  {
+   "id": "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243",
+   "pos": {
+    "id": "c346d6c2-865e-8b3a-976e-4fe5322b5562",
+    "label": "adj"
+   },
+   "features": [
+    {
+     "feature": {
+      "id": "__pos__",
+      "label": "partsOfSpeech"
+     },
+     "value": {
+      "symbolic": [
+       {
+        "id": "c346d6c2-865e-8b3a-976e-4fe5322b5562",
+        "label": "adj"
+       }
+      ]
+     }
+    }
+   ],
+   "mpr": [],
+   "canonicalEncoding": "{\"pos\":\"c346d6c2-865e-8b3a-976e-4fe5322b5562\",\"features\":[{\"id\":\"__pos__\",\"symbolic\":[\"c346d6c2-865e-8b3a-976e-4fe5322b5562\"]}],\"mpr\":[]}",
+   "entryCount": 698
+  },
+  {
+   "id": "sig_f3b531a1db89d963bb8902d3091496a13c7078b29f915e394bae16ccce7df90b",
+   "pos": {
+    "id": "b8b5bdb0-b377-8e9b-85b7-95eff8a6de8d",
+    "label": "adv"
+   },
+   "features": [
+    {
+     "feature": {
+      "id": "__pos__",
+      "label": "partsOfSpeech"
+     },
+     "value": {
+      "symbolic": [
+       {
+        "id": "b8b5bdb0-b377-8e9b-85b7-95eff8a6de8d",
+        "label": "adv"
+       }
+      ]
+     }
+    }
+   ],
+   "mpr": [],
+   "canonicalEncoding": "{\"pos\":\"b8b5bdb0-b377-8e9b-85b7-95eff8a6de8d\",\"features\":[{\"id\":\"__pos__\",\"symbolic\":[\"b8b5bdb0-b377-8e9b-85b7-95eff8a6de8d\"]}],\"mpr\":[]}",
+   "entryCount": 141
+  },
+  {
+   "id": "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd",
+   "pos": {
+    "id": "8af4bfee-c412-86ff-a91c-2560617a62f2",
+    "label": "noun"
+   },
+   "features": [
+    {
+     "feature": {
+      "id": "__pos__",
+      "label": "partsOfSpeech"
+     },
+     "value": {
+      "symbolic": [
+       {
+        "id": "8af4bfee-c412-86ff-a91c-2560617a62f2",
+        "label": "noun"
+       }
+      ]
+     }
+    }
+   ],
+   "mpr": [],
+   "canonicalEncoding": "{\"pos\":\"8af4bfee-c412-86ff-a91c-2560617a62f2\",\"features\":[{\"id\":\"__pos__\",\"symbolic\":[\"8af4bfee-c412-86ff-a91c-2560617a62f2\"]}],\"mpr\":[]}",
+   "entryCount": 2321
+  },
+  {
+   "id": "sig_dc56ef9f9fe6dc4fa5bbe158980d1cba811b63cbf0d50a090cb026c7e042fb95",
+   "pos": {
+    "id": "8af4bfee-c412-86ff-a91c-2560617a62f2",
+    "label": "noun"
+   },
+   "features": [
+    {
+     "feature": {
+      "id": "__pos__",
+      "label": "partsOfSpeech"
+     },
+     "value": {
+      "symbolic": [
+       {
+        "id": "8af4bfee-c412-86ff-a91c-2560617a62f2",
+        "label": "noun"
+       }
+      ]
+     }
+    }
+   ],
+   "mpr": [
+    {
+     "id": "546f65cf-bb1b-843b-ade3-7d519cb864b4",
+     "label": "no-devoicing"
+    }
+   ],
+   "canonicalEncoding": "{\"pos\":\"8af4bfee-c412-86ff-a91c-2560617a62f2\",\"features\":[{\"id\":\"__pos__\",\"symbolic\":[\"8af4bfee-c412-86ff-a91c-2560617a62f2\"]}],\"mpr\":[\"546f65cf-bb1b-843b-ade3-7d519cb864b4\"]}",
+   "entryCount": 16
+  },
+  {
+   "id": "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2",
+   "pos": {
+    "id": "a71415b3-620a-8387-86aa-1c8b79e59e8a",
+    "label": "prop"
+   },
+   "features": [
+    {
+     "feature": {
+      "id": "__pos__",
+      "label": "partsOfSpeech"
+     },
+     "value": {
+      "symbolic": [
+       {
+        "id": "a71415b3-620a-8387-86aa-1c8b79e59e8a",
+        "label": "prop"
+       }
+      ]
+     }
+    }
+   ],
+   "mpr": [],
+   "canonicalEncoding": "{\"pos\":\"a71415b3-620a-8387-86aa-1c8b79e59e8a\",\"features\":[{\"id\":\"__pos__\",\"symbolic\":[\"a71415b3-620a-8387-86aa-1c8b79e59e8a\"]}],\"mpr\":[]}",
+   "entryCount": 882
+  },
+  {
+   "id": "sig_39d4b4a331ea145c468c23016829a44f4f9ba59106282ce9c42ed349412551e6",
+   "pos": {
+    "id": "a71415b3-620a-8387-86aa-1c8b79e59e8a",
+    "label": "prop"
+   },
+   "features": [
+    {
+     "feature": {
+      "id": "__pos__",
+      "label": "partsOfSpeech"
+     },
+     "value": {
+      "symbolic": [
+       {
+        "id": "a71415b3-620a-8387-86aa-1c8b79e59e8a",
+        "label": "prop"
+       }
+      ]
+     }
+    }
+   ],
+   "mpr": [
+    {
+     "id": "546f65cf-bb1b-843b-ade3-7d519cb864b4",
+     "label": "no-devoicing"
+    }
+   ],
+   "canonicalEncoding": "{\"pos\":\"a71415b3-620a-8387-86aa-1c8b79e59e8a\",\"features\":[{\"id\":\"__pos__\",\"symbolic\":[\"a71415b3-620a-8387-86aa-1c8b79e59e8a\"]}],\"mpr\":[\"546f65cf-bb1b-843b-ade3-7d519cb864b4\"]}",
+   "entryCount": 6
+  },
+  {
+   "id": "sig_53e3285f0d8720bd0cd46ddb13f4fb60f798f59645db9ba65b1dec239f0643cf",
+   "pos": {
+    "id": "a71415b3-620a-8387-86aa-1c8b79e59e8a",
+    "label": "prop"
+   },
+   "features": [
+    {
+     "feature": {
+      "id": "__pos__",
+      "label": "partsOfSpeech"
+     },
+     "value": {
+      "symbolic": [
+       {
+        "id": "a71415b3-620a-8387-86aa-1c8b79e59e8a",
+        "label": "prop"
+       }
+      ]
+     }
+    }
+   ],
+   "mpr": [
+    {
+     "id": "010473b3-e957-8baf-a098-2915b8fc1057",
+     "label": "no-softening"
+    },
+    {
+     "id": "546f65cf-bb1b-843b-ade3-7d519cb864b4",
+     "label": "no-devoicing"
+    }
+   ],
+   "canonicalEncoding": "{\"pos\":\"a71415b3-620a-8387-86aa-1c8b79e59e8a\",\"features\":[{\"id\":\"__pos__\",\"symbolic\":[\"a71415b3-620a-8387-86aa-1c8b79e59e8a\"]}],\"mpr\":[\"010473b3-e957-8baf-a098-2915b8fc1057\",\"546f65cf-bb1b-843b-ade3-7d519cb864b4\"]}",
+   "entryCount": 27
+  },
+  {
+   "id": "sig_a9c18b385614a69bc567128e05af042ee33c0c08d510f25634d3839804987604",
+   "pos": {
+    "id": "8af4bfee-c412-86ff-a91c-2560617a62f2",
+    "label": "noun"
+   },
+   "features": [
+    {
+     "feature": {
+      "id": "__head__",
+      "label": "head"
+     },
+     "value": {
+      "complex": [
+       {
+        "feature": {
+         "id": "6ef9035c-1d78-8a48-980c-92caa98c22bf",
+         "label": ""
+        },
+        "value": {
+         "symbolic": [
+          {
+           "id": "cbce79a9-bd82-8535-a65d-2667788d5262",
+           "label": ""
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "feature": {
+      "id": "__pos__",
+      "label": "partsOfSpeech"
+     },
+     "value": {
+      "symbolic": [
+       {
+        "id": "8af4bfee-c412-86ff-a91c-2560617a62f2",
+        "label": "noun"
+       }
+      ]
+     }
+    }
+   ],
+   "mpr": [],
+   "canonicalEncoding": "{\"pos\":\"8af4bfee-c412-86ff-a91c-2560617a62f2\",\"features\":[{\"id\":\"__head__\",\"complex\":[{\"id\":\"6ef9035c-1d78-8a48-980c-92caa98c22bf\",\"symbolic\":[\"cbce79a9-bd82-8535-a65d-2667788d5262\"]}]},{\"id\":\"__pos__\",\"symbolic\":[\"8af4bfee-c412-86ff-a91c-2560617a62f2\"]}],\"mpr\":[]}",
+   "entryCount": 310
+  },
+  {
+   "id": "sig_ea0c99598f4b8aa93938239f5af7104cecc70e43deb590ab8bf7ca111746f469",
+   "pos": {
+    "id": "bbb0e10c-8a64-8b22-b0a4-ef67faf883f6",
+    "label": "verb"
+   },
+   "features": [
+    {
+     "feature": {
+      "id": "__pos__",
+      "label": "partsOfSpeech"
+     },
+     "value": {
+      "symbolic": [
+       {
+        "id": "bbb0e10c-8a64-8b22-b0a4-ef67faf883f6",
+        "label": "verb"
+       }
+      ]
+     }
+    }
+   ],
+   "mpr": [],
+   "canonicalEncoding": "{\"pos\":\"bbb0e10c-8a64-8b22-b0a4-ef67faf883f6\",\"features\":[{\"id\":\"__pos__\",\"symbolic\":[\"bbb0e10c-8a64-8b22-b0a4-ef67faf883f6\"]}],\"mpr\":[]}",
+   "entryCount": 805
+  }
+ ],
+ "entries": [
+  {
+   "id": "pgl_GQnex8-agbOcFuhlahLnIA",
+   "stem": "oskeria’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_bE2Hy7RGz99g1TTegMExyw",
+   "stem": "oskoria’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_k59M7lPlS0v2iEas60flUw",
+   "stem": "aspindza’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_iBfCbrlIs4piov5-WvRKlg",
+   "stem": "oskeriya’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Ud7Jv2Xd8ahEU_RlTRN54Q",
+   "stem": "oskoriya’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_dcQysS39SxuaqmaRctQ9bw",
+   "stem": "hertvisi’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_H2UUg9gFFvM3cxr4s_G0mA",
+   "stem": "avgaroz’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Dy9gryaBEUtsnhh2ZXkGnw",
+   "stem": "badura’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_bDhkBSvzdTIpQAjwoyfpOQ",
+   "stem": "batata’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_lyiD8Q_lbI7ByL5wLavmEQ",
+   "stem": "elia’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_l9Z00d3msD6RL9FA4oBGnQ",
+   "stem": "gogina’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_AQ5yVeDnLhz0XNAu6-NtDA",
+   "stem": "ahaltsihe’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_AFc-bE3wHysl-0_SpDB7Dg",
+   "stem": "uraveli’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_OCI6GV_cIN6meUdrBnLY7g",
+   "stem": "toloşi’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_LPNPpRJOIvdxACCJsassOg",
+   "stem": "alandzia’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_6TOq80PwHrrewDWSxhU-yA",
+   "stem": "atskvita’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ZkODEfopriit9MN0hphMlA",
+   "stem": "bnela’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_QpWC9m63bDzS-j_WZs8PHg",
+   "stem": "gelsunda’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ZEK_yBAWTZrAThPY3e8w0w",
+   "stem": "kuntsa’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_zoPeY76yt2Nje88TjFynvA",
+   "stem": "narimani’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ytmxwuOzcw_vwmvL3NptMA",
+   "stem": "iveria’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_94S9v5fh5aEdtZymC47Zxw",
+   "stem": "köroğlu’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_bJXCdlIE8LnjhptZwy6MUg",
+   "stem": "nigar’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_yuL0e4KtognVdzxdVL9KHA",
+   "stem": "kırat’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_UwCYyuTvDYiJTwuLkLZz3A",
+   "stem": "cabbar’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_uj6hABeYp9iDRbSyRCCUVw",
+   "stem": "keçeçioğlu’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ZrRMeprGgBklv2AQlGLxHQ",
+   "stem": "behbudov’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_rLHHdEev0UhdOkZ160ptKA",
+   "stem": "şuşinski’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_uDXxCl0NfvNCUf8LSxr85g",
+   "stem": "zülfü’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_hT1yt2fAwx1XZm7cggDUPQ",
+   "stem": "bülbül’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Q8FFnX4Llz5S5StEO4h42A",
+   "stem": "ismayılova’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_bqDXH7ZgENFGFrl23C6ZCA",
+   "stem": "arif’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_PHvpKaQIgaCaRu_cviNTPg",
+   "stem": "babayev’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_vdzt-1lLEXbMfrRF56q5pg",
+   "stem": "alim’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_GUMYDeWPetj_V1fy7EiXFQ",
+   "stem": "pirimov’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_-R7XKDvQxlywuNwBYoBp6Q",
+   "stem": "sasha’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_K3ixJzT25zW2UkcBLf85Iw",
+   "stem": "hacı’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_yiexATqcQH-t7omkV74Uaw",
+   "stem": "üzeyir’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_JRglDtiO0GB6yI5UAhzhBA",
+   "stem": "mecnun’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_F5W5GWmchXweHzsWxkL7Ng",
+   "stem": "kerimov’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Cuefm2UCXOMeKZTJiBjUfw",
+   "stem": "köl’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_4w_WsOoGZ_TJcProQNlzJA",
+   "stem": "yenisey’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_DyLA2-VFe72yWZpXZ0sujQ",
+   "stem": "hakasya’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_rOb2tNthd0UloGcda0sPpg",
+   "stem": "yefimoviç’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_DcOqFVhP8FdLRAnYqocx_Q",
+   "stem": "malov’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_UHRaGTYQKikIQuRZwitT8A",
+   "stem": "vasilyev’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_pZmefAzxUn16XAnI1ESUwg",
+   "stem": "korçakov’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_TPFqPcB6QEQb53MjnZXUPg",
+   "stem": "markov’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_qWh9jxdwEgkadre4yhZfpg",
+   "stem": "abakan’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_76NfAdgJqXY9ZV7loQrrjw",
+   "stem": "minusinsk’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_qUB7BesmxIXlGZNn7aUM3w",
+   "stem": "klyaştornıy’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ewk2DnAuogY7E1Ojkx_4WQ",
+   "stem": "bazin’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_5an_Xv3FQ_Eutn13n1AoEA",
+   "stem": "radloff’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_FCD1usghPWW5Ob2L2R3-TA",
+   "stem": "marcus’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_AGv9C36MbZ7w1JtPLQM4xA",
+   "stem": "blaze’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_veiMFeGR38t6GIamtuAxxA",
+   "stem": "clinton’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_PToJQTb16cM74RFscmm-uw",
+   "stem": "joey’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_YLw9dHboATzWNFQwM2fmiA",
+   "stem": "amirreza’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_cSG7_f6QjVcxPU_69Poxyw",
+   "stem": "azatberdi’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_tLDKb18pBpRoDqnc7uLiYg",
+   "stem": "ashyrgulyyev’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_mkvr5fQBWN79kRZUyrB_MQ",
+   "stem": "oubayda’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_K1bvp4wuc_6FT3aUUv3FCg",
+   "stem": "itaev’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_0TwLCW9DayEgNgUdqvLAuA",
+   "stem": "samvel’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_DcB4T-CIU7MYTntDfLUXAA",
+   "stem": "gevorgyan’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_TfkQzIcxR2PnV1Due6B1Gg",
+   "stem": "ankush’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Jvh7b3TSnhiRvZKDVUgp0w",
+   "stem": "las’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_yt7hvLBtPp8zsKzLCKSWrg",
+   "stem": "vegas’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_pCW4XqwtbzBxRzYE5blujQ",
+   "stem": "nathan’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_nyvVvgLm3jafULVBxdEckg",
+   "stem": "tomasello’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_OsuRsrWMmfvvGbmPUR0GbQ",
+   "stem": "seth’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Fls1vMYIDFc4Ll5AGmZo6g",
+   "stem": "gross’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Zw9xDH0xoG-ZUt9clKAqUA",
+   "stem": "davino’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_yZWIwLtmXAkgmJqdlpIGwA",
+   "stem": "bo’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_5k5IiLVZRhVpz8NOEcnKLw",
+   "stem": "bassett’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ct1wzQEFCCwJgZA-3uFysw",
+   "stem": "brock’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_8qwfai-ZZeui7lWdNIuZpQ",
+   "stem": "samokov’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_8z15RC-p7m4iafdIsMBUQA",
+   "stem": "sandro’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_fq_fnqCq94_ElgUYU8Welg",
+   "stem": "hungerbuehler’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_FCAADGedMoxpys94QGJiEg",
+   "stem": "askat’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_xQFcbbVUQDEaDqI-3lrWWw",
+   "stem": "toktomatov’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_HK1U3zpFuK2hYeg5YL97zQ",
+   "stem": "magomedhan’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_8hlGPOHVwz6kssHTL6WdIw",
+   "stem": "magomedhanov’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_u0B6hkPGajLK71KDH4jalw",
+   "stem": "ahora’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_rhaOV-lBNA59FmKzKKcbag",
+   "stem": "hateri’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ER1OQFgux_B5UZGSYEUVig",
+   "stem": "novi’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_-AiqTUdPc4lWs9Wu6957NA",
+   "stem": "bilol’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_AMSmbhP0-OG3iufgayL2Aw",
+   "stem": "şarip’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_FZFv8THD8SFGhvQG6QC3pA",
+   "stem": "uulu’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_MM5f7414QgFdV0q2e7yZCA",
+   "stem": "forrest’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_UqFks5BO0Vc087GQE0K2Lw",
+   "stem": "austin’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_mKHipVoHpKG9UTPEiEJCgA",
+   "stem": "desanto’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_XXHbnJe39GgX2O1NcQv7xQ",
+   "stem": "josh’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_AMyE9q5cO-74wiyWNFPdWQ",
+   "stem": "rodriguez’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_fYVf2OZsArxqt-QwEWe07Q",
+   "stem": "kyle’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_hvPMmI-a8MsRJ7h4lrcfjA",
+   "stem": "emrah’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_oeoFF3GQ10Xdi1V0cjdYLA",
+   "stem": "ormanoğlu’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Jq69vqVB2vbh42CKApNx_w",
+   "stem": "cevan’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ZpMEsMYtmrGM_MRdXOqJ8w",
+   "stem": "nikhil’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_a_1CpjW9cm9Xs_8-j00cKg",
+   "stem": "assyl’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_rXYUGZWAVTzrNob2qaI81Q",
+   "stem": "aitakyn’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_tif1bHsMYXixhO5OrQgyRw",
+   "stem": "uybat’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_KzsBRK9ExyjYHYdBlmiIJA",
+   "stem": "çarkov’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_IblyhIu9aPWTTcG9MvL7rg",
+   "stem": "beya’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Y4ftGwCKrZf9Sz1APwDp5A",
+   "stem": "kızlasov’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_TPvBKDZbV_BE9T0IsTBuhw",
+   "stem": "teplouhov’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_2G6rOmg_m_eO_o5GklPBqw",
+   "stem": "ermitaj’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_wS6fDldSLHMBdtarA9bCEw",
+   "stem": "matthias’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_KLmCGYh7iQYX3ozYECb3dQ",
+   "stem": "çaa’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_HimM1t7GNtytUNsUdspPew",
+   "stem": "gaber’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_CuTCgN2JIm-jadhMiEtB4w",
+   "stem": "kazaryan’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_J0KiKmjIyHPtQ7BvjsUhHw",
+   "stem": "kazablanka’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_pP-WOk1yLnu_64khMCBRjg",
+   "stem": "bari’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_2O2YE_oKY3bHNJeybSyo3Q",
+   "stem": "turku’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_haSrgU-OpRQfkQD6Eo1jdQ",
+   "stem": "özal’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ZQ5yuMI5AKEuXO38H3ZGlQ",
+   "stem": "ramaz’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_bP8kAEZN_SBaLT8iHiZcgQ",
+   "stem": "nozadze’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_kiUhV3NtUDW2s_Gp6jjbIw",
+   "stem": "martin’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_7yRA8ks8V0MuyJpf9SL9_Q",
+   "stem": "abuja’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Xyakl2Z_dfd0oYPuYMEESA",
+   "stem": "marek’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ltFOMJK3zVP_O_TTMiQ9EQ",
+   "stem": "sitnik’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_BHpidXIWU3kbcsfMmYe7Pw",
+   "stem": "aset’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_pXVC1DWzQA5jKywosf2aDA",
+   "stem": "mambetov’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_AbTipcldEaOcckQ71H7-QA",
+   "stem": "georgios’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_nvXONtfNJ3AlUKIoT6FOKA",
+   "stem": "koutsioumpas’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_hy6eewL5_QDJE9ssNpMrxw",
+   "stem": "osaka’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_tCmkG8ijy8dxg8n3jpFygg",
+   "stem": "premium’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_iHcYnoD2CEIBDU6Tl1mMmQ",
+   "stem": "dynamite’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_UIHu_IuW6YHf-zOF31aRHw",
+   "stem": "kazuyuki’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_8dzhQSYJREOT2Uc1iY9RFQ",
+   "stem": "fujita’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_x7C6NMBMQB_7bGg5dQ-2Ng",
+   "stem": "pretoria’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_3Ewr0QRluxiw7618M1h52A",
+   "stem": "elis’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_nhFEPwwnxheenhLTw7wytQ",
+   "stem": "guri’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_2q3KJzQvUumX5I9h8p_GDw",
+   "stem": "katar’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_5MqOjkKh9w70u_1A0cSwxw",
+   "stem": "marakeş’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_7RCSHchIfDLsrKiC9wzIfw",
+   "stem": "noumonvi’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_3VuFXCzEwgQ8GdrDAr0OdA",
+   "stem": "damian’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_PKEJcvVxB12dqNw5dsH2rQ",
+   "stem": "hugayev’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_a7ayoRVPY2dAiZ4ezNaWOw",
+   "stem": "loutraki’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_aWHvvx0T7fDTpjmPkP3IjA",
+   "stem": "yessentay’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_0PYQcoTxJRmj-2eQ3Vk6rw",
+   "stem": "khapar’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_YAUHtkuFjQll0gSHf1NKhQ",
+   "stem": "klas’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_9z9zEDY9wRGdlIOPQb2lgQ",
+   "stem": "mattias’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_MfBTWAHcmiuKMPbrYKYnSg",
+   "stem": "svensson’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_SRlkcCNTIMeHC79BhOSL5g",
+   "stem": "mats’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_UKn0MJDT8u5aGbHRxFmlqQ",
+   "stem": "ravnanger’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_oOrsoLOov5LhawRF1XwV7Q",
+   "stem": "rolfsen’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_LnBDLJctFlPiVe0XFIuQjw",
+   "stem": "evgenii’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_a94I1UJysJ0xLNJk7bJ2Rw",
+   "stem": "glazkov’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_p2t6aAUt_UV5b358vKG4ZA",
+   "stem": "amman’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Qltx_Y9K744NDK-f4pWk8g",
+   "stem": "zhaslan’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ZP8IgvLydDEJgHmGg7s02w",
+   "stem": "bereshev’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_p5Z_UPxDzyu0OgJsezWKsw",
+   "stem": "otar’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_DbwtnW8NXgy12ThNH6cK-A",
+   "stem": "tateşvili’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_3baMXVbkpmjoq-PtAyoJxQ",
+   "stem": "akaki’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Ed1wrGR7PjoFN5ccbb1mKQ",
+   "stem": "çaçua’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_uKVYIieErbHzSMwiZIZ8lg",
+   "stem": "falster’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_RGyeG11bd7pJZ5iO_M18Og",
+   "stem": "subotica’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_KcN-j2DFqv5oYciSokayrg",
+   "stem": "mirko’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_fhJaVd5eELSFafMsERGwfA",
+   "stem": "englich’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_cTRrWg7RGhZI3j6JUebIQg",
+   "stem": "saldadze’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_HuRxVtPgRArccpQignQ_kw",
+   "stem": "almatı’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_7nd7MHOZx3k-rOqM10aq9Q",
+   "stem": "gogi’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_zcrCJSK_Z0nPaCakDYoqZQ",
+   "stem": "koguaşvili’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_1qWNEDfEuGUuU0PEImN98A",
+   "stem": "mesud’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_39d4b4a331ea145c468c23016829a44f4f9ba59106282ce9c42ed349412551e6"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_d2D2jLC0odVCAEZyiT5TwA",
+   "stem": "haşemzade’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_K4_B9s55_909QPoWaOJ7XQ",
+   "stem": "jimmy’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_1ra8UM6YDC1-dVKANqduCA",
+   "stem": "daigoro’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_1fa8sYYf0E-f6CWqLglmUA",
+   "stem": "timoncini’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_gfeHpLyreN7wV2lTWrL4kw",
+   "stem": "mindaugas’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ytZ2rmJunk1SI1C3tg_cqQ",
+   "stem": "tampere’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_8wirH515SUCx2yV8ElPGvQ",
+   "stem": "theodoros’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_BRzdOrNW_ZJMVnHyGnSpjw",
+   "stem": "tounousidis’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_0p-UyzHCI2GuYeOHHrmGIg",
+   "stem": "selim’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_YcN-a9SlGi8mlILknoshHg",
+   "stem": "hamparsum’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_LLyhwUMvIFKbbmKKQGEOaw",
+   "stem": "limonciyan’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_EH0WWr8y69Fgk9J_A6GDYQ",
+   "stem": "abdülbâki’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_JrYTwuciTu4PPODMWkd7vQ",
+   "stem": "abdülbâkî’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl__QOdPff-DMTUtVBfirV6iQ",
+   "stem": "nâsır’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_AwsuK9vZFPk8dg0M8So71w",
+   "stem": "dede",
+   "gloss": "dede (Mevlevi title)",
+   "signatures": [
+    "sig_a9c18b385614a69bc567128e05af042ee33c0c08d510f25634d3839804987604"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_MaoJ88FCt3HQTlkKTTmIUg",
+   "stem": "mesut’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Ge1SNdhHh0pOwuJzxlve9Q",
+   "stem": "cemil’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_MXAbPCQ3bAz1uBaA1FuN3w",
+   "stem": "ismail’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_FXByMO18wKSywpimVLAJdQ",
+   "stem": "leon’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_qMNl5ml4N7S-SKp04PUFtA",
+   "stem": "hancıyan’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_yzzf_8Bpg_ET6vKtyQJBPA",
+   "stem": "hamit’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ov30tB32l86PaeuqE-bsNg",
+   "stem": "hüsnü’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_QTdI6HsdEB335J9P4Kecog",
+   "stem": "kayacan’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_AeKPv277DIwGMGDiAXZelw",
+   "stem": "astikzâde’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Jas1vo1A1SLgRR3zESah_A",
+   "stem": "boğos’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_LwOyDT43JYgWslO4p3c3Ag",
+   "stem": "hamamcıyan’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_uAM0TuaAvX6Kb6OTi_Nhqw",
+   "stem": "refik’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_YFugr23U3nbXf8fnN4JDBw",
+   "stem": "fersan’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_8r5qBam9sJYlNrykF4qXnA",
+   "stem": "vecihe’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_1M71LaeHvHqvXYj8GDz0nA",
+   "stem": "daryal’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_6MpPKyGLN9dGl8M5M-1CmA",
+   "stem": "virtus’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_FUDGDPXj0Yrx7pq1DjMLYg",
+   "stem": "reggio’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_kLYo71_xlP9xv9Z7XNiuDg",
+   "stem": "calabria’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_sqWy0mp7fIO5_C5nsw4pCQ",
+   "stem": "serie’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_JEbEXSgkWGS-5MBAC-wGjQ",
+   "stem": "sportiva’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_yrSbKroqzWYEqPcQNiREng",
+   "stem": "viola’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_s-PLSh7n-Ur3yJFZG6NpHQ",
+   "stem": "pallavolo’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_0tVUqdFPBxLVQATf7hBzlQ",
+   "stem": "nausicaa’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_yFJg9bphWtZutbaammZimA",
+   "stem": "gallico’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_IM5SEevcjaSDK0PNumzzoA",
+   "stem": "rappoccio’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ZLjDXqsHr5c7J6Gv5D3snw",
+   "stem": "pinerolo’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_c-yk-qmX2A2PTv9N_pl2xg",
+   "stem": "simona’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_9BtTt6GLl09sH3D0DPTYNg",
+   "stem": "gioli’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_4QZ7IucAnyk9cbNEky0ASA",
+   "stem": "cristina’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_SfbgoZagTRi3A7Y-s_HyKA",
+   "stem": "pîrv’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_hnv5XcKMbt4kR9SK6M7wuQ",
+   "stem": "sumirago’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_V07yRjcoTlZjNDSf5G25NQ",
+   "stem": "simonetta’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_8dtJR0iyJhznnaRdnx6D3w",
+   "stem": "avalle’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_5mRfDbbrYsUHEnOnxhEcHQ",
+   "stem": "carmelo’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_wYqdiicOJ6NGPvtVhxg25g",
+   "stem": "pittera’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_BD2HxQ9ePBEe4vguF0gtJw",
+   "stem": "challenge’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_0YQuMBBjHPqFT8BWBk5j6w",
+   "stem": "emilia’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_N6sTb5lTUfWxf9TaR5b9JQ",
+   "stem": "giuseppe’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_4ZrnApEP-Vdsczc7ZH4jQg",
+   "stem": "cuccarini’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_H0wRFeCpEXoejnjdITUDxw",
+   "stem": "susanne’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Z2YyoePdniC-HUbMF0s9LA",
+   "stem": "lahme’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_HKhogVSg8yX1L6Eptj5yAA",
+   "stem": "yumilka’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl__PXdMJGTByZpg4p6IOUQ8g",
+   "stem": "ruiz’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_KBORLAMuQWYuX_Ok0rH3Iw",
+   "stem": "foppapedretti’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_sfsTnHDqxPpU74HZPzuL3g",
+   "stem": "bergamo’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_KURK8t46BlxZ5E87HQGwRQ",
+   "stem": "minetti’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_FMiTZWJtCknxnAV-pTPBzw",
+   "stem": "vicenza’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_vIw8rSyOxawBoZIwcLCJ9w",
+   "stem": "vakıfbank’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_9Yg4MZ9-kbg8_ch65mIpFQ",
+   "stem": "phone’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_KoTisIfnCP1WKwj5LG0R4g",
+   "stem": "limited’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_39d4b4a331ea145c468c23016829a44f4f9ba59106282ce9c42ed349412551e6"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_VKHvZRFHK_6wecWLF5XOUQ",
+   "stem": "modena’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_FGQlhHoEqt92Z-9ndvllTA",
+   "stem": "capo’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_G0B4sFhLtHKR9NiUm21Oyw",
+   "stem": "volley’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_BX0Wp0tFfh_nTGykGjcMnw",
+   "stem": "giovanni’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_4M8klxcLggByxFikGV48AQ",
+   "stem": "caprara’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_cS1Mw0AbpmM_jKXUb53Bjw",
+   "stem": "yevgeniya’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_F6ihkuEJiWc0PQA_jOUrQQ",
+   "stem": "artamonova’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_bfreqEHThJGsFoHoyD0TSQ",
+   "stem": "olga’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_uBRTQwDWRp9kYW-O3ElyLQ",
+   "stem": "potaşova’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_lVRbItYTE4THEnYCvO9JJA",
+   "stem": "nijni’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_92xzimMQdIhQcqKQmzi4Gw",
+   "stem": "tagil’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_27Kw3SqjmWxyXQQmdx6zlQ",
+   "stem": "minas’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Qv07C3V85QEMP-FlMFR-PQ",
+   "stem": "clube’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_AGqPcw_ajl5Jku-BY980pQ",
+   "stem": "sesso’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_VOXT_5srQepoxhbeHuRoWA",
+   "stem": "esvatini’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_p3fXxtbwqAorckIYxLd0lw",
+   "stem": "lesoto’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_d02UnowwfljaaK5yuDoetA",
+   "stem": "botsvana’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_0hzsQl95ErcD4tbsoyPd7g",
+   "stem": "zulu’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_7YCVs7H37fvuAC7L9DJZOw",
+   "stem": "ndebele’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_sOMEnVEpXR7XIZTDcWOXwQ",
+   "stem": "sotho’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_l2ZnyXdZr8TBB5KSXtnJRg",
+   "stem": "şona’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_WWgldagLGrAxsmdnlJN1IA",
+   "stem": "bantu’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_AZHv886H_tPwgUjtanDjQw",
+   "stem": "jabulani’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_gQOpPCKKf3uyA5N4z2Y1-w",
+   "stem": "tsambo’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_7UaBWlOHxftf9VXrSaagAg",
+   "stem": "lerato’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_jK0FjhmG_NJv-Wx-aHvdeA",
+   "stem": "sengadi’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_BL0kMApjDl6JsDTVHNgonw",
+   "stem": "robert’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl__SmldadhmA1h6teDxizscw",
+   "stem": "safer’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_D1njJq6RYRhAgLj5e2Zmuw",
+   "stem": "merkezefendi’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_WvpEse8AwNmZa_XgvoQNYw",
+   "stem": "zeytinburnu’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_bwME2EPntD2-y-sOwvE06w",
+   "stem": "yenikapı’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Zas6jgyQ34oS90KrMFMbCA",
+   "stem": "ebubekir’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_KUPjpX1gd2Q5OHq_s_z4LQ",
+   "stem": "kütahya’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_gNmoHOwp6hb6DxqOAEt95Q",
+   "stem": "halvetiye’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ZXSycG42jACYOrjcTk_RlQ",
+   "stem": "milasmüftüsüzâde’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_5c_nbRRxzxI9GrpNW2whmA",
+   "stem": "halil’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_AZPdSXyZ5sf6vGyO4P7oIQ",
+   "stem": "nutkî’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_gotOa6brxqLb7MenMHdeJw",
+   "stem": "raif’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ufGVxmiBD_6QUlIwA5sbSQ",
+   "stem": "âyinhân’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Ny3Y6KhQ8ph8K6io8ms0_A",
+   "stem": "acembuselik’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_dvsz123P0DHvIuZ1J_gs0Q",
+   "stem": "isfahân’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_w0r3EzUf6QearwdO-AoITQ",
+   "stem": "şâhidî’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_fRdKe6_lZ8WBhim5oKPINQ",
+   "stem": "tahrîrîye’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_6bBMWVkODUKjUQvAtllIPA",
+   "stem": "şîrin’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_BDxMwE90RRV9tUSdpLrYJQ",
+   "stem": "hong’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_53e3285f0d8720bd0cd46ddb13f4fb60f798f59645db9ba65b1dec239f0643cf"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_qkBN521NhRugq3o8ksTsfA",
+   "stem": "kong’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_53e3285f0d8720bd0cd46ddb13f4fb60f798f59645db9ba65b1dec239f0643cf"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_LJ4S-WLnx7uiZK-E0VGUPg",
+   "stem": "lai’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_mTzCZpWg_ZCTfTtTqGqEtA",
+   "stem": "mok’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_WyXIKAjas8XKMe8yxODK1Q",
+   "stem": "michele’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_mB5UZcRTFQOYhFj8qDtncw",
+   "stem": "takeshi’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_F-UZHSUox88_CchM-aa8VQ",
+   "stem": "kaneshiro’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_bnBAApv1R0WW5v9Dky4NoA",
+   "stem": "charlie’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_m4GXC78g-qAWfHe-IGNGdg",
+   "stem": "yeung’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_53e3285f0d8720bd0cd46ddb13f4fb60f798f59645db9ba65b1dec239f0643cf"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_71Jzn0DkXHOcmkqmGci3hg",
+   "stem": "christopher’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_oZKXb2fpHKovuaASudeg1w",
+   "stem": "doyle’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_OGD6ImjRy9yA2yPP1-NQeg",
+   "stem": "roel’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_81TC8fjiYI2MXw-pcZp5Bg",
+   "stem": "garcia’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_cRLT9Ex6DqNWtucJ3QLy7A",
+   "stem": "frankie’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_5h-VHxGLlEAukzs4aPnxlg",
+   "stem": "chan’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_0X71XnAAt582SmMiD8641A",
+   "stem": "gillingham’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_9KM4R-oCt-zC-yVw5dPdIg",
+   "stem": "godley’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_CTLgLz5OZ_22f-oJ5FDGGQ",
+   "stem": "boer’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_MRc6-a6gklEzVDdyo7lM9w",
+   "stem": "zelanda’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_VH-Y_9MJzCZoAW8SO9iuZQ",
+   "stem": "ypres’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_JzpYWkX3FNH44NOeN84dJA",
+   "stem": "bath’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Q7i0-iSZKVB1bDZVXjI5VQ",
+   "stem": "home’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_DnnU15RipypvCZaaBR1YHQ",
+   "stem": "laura’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_w_QJJtcBl-WL9-SKDDjkGg",
+   "stem": "john’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_zMwVEHl9ldO1GMnakbeZYA",
+   "stem": "canterbury’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_IR2df3_Xzbv6mPy71xSzdA",
+   "stem": "aberdeen’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl__s97qVl0NPYtZxlrI73Ndw",
+   "stem": "royal’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_KG2TNtXUQRK4azrpFWLKqg",
+   "stem": "naval’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_UeZqWgoZJxtcH2UBfm1iww",
+   "stem": "school’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_xSR1fBeDKncFNfE3Y4Zn1w",
+   "stem": "sandhᵁrst’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_YCyCg8TSTRy69ucQT23HYg",
+   "stem": "haileybᵁry’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_guemE7fYqu-LIXMWGb8byw",
+   "stem": "devon’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_9oJ2C8HA44KK0XVAA-OJTg",
+   "stem": "united’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_39d4b4a331ea145c468c23016829a44f4f9ba59106282ce9c42ed349412551e6"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_CEwu6c1vCITBPdJBIMQU0g",
+   "stem": "services’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_X8sMBIXmeac1Lrsgi-oC-A",
+   "stem": "fusiliers’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_0MomnhipH04cn1t_DPsbJA",
+   "stem": "spencer’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_IujTtj69er3r3b8o1g3GWQ",
+   "stem": "mullingar’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_1T6pmoC0aUiR-Y7Rf9jvgw",
+   "stem": "buenos’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Q5CrbcbkqlQ1eXxd_NWT7A",
+   "stem": "aires’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_1l28A5tmd5Yeg6V2IHADxw",
+   "stem": "hurlingham’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_fQDoINocj7Vj0-e6rDPthQ",
+   "stem": "club’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_39d4b4a331ea145c468c23016829a44f4f9ba59106282ce9c42ed349412551e6"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_zSPastUDjzD8gItR6eQ64Q",
+   "stem": "kildare’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_gAK4Cxi9WZ_qtEUa31l3ZQ",
+   "stem": "naas’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_QoGK5_oLmKQ71zwVSMgQ3w",
+   "stem": "louisa’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ShwT6ZZ1uav5Z6gNxfoVXw",
+   "stem": "sharman’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_viYSroVQ6vrnMg_AssCvWA",
+   "stem": "aldershot’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_7AqeTmbKicFzrAFIDgpo7Q",
+   "stem": "rodezya’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Sw950oTXVpVneD3MWhaLNw",
+   "stem": "maşonaland’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_39d4b4a331ea145c468c23016829a44f4f9ba59106282ce9c42ed349412551e6"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ogQvByEJA7y1F5_hDPKabQ",
+   "stem": "camberley’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_qupBdODWn4it49tyt1I8Fg",
+   "stem": "george’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_2S_BIokz4hCbXi0L0j5ApQ",
+   "stem": "francis’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl__2YNT2jhrIgq4gwZCx4T5w",
+   "stem": "henderson’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_m_9AeqzJSU7uH7azk3o-Mw",
+   "stem": "herbert’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_M4zH9u2NQerBWejQE2T7Ww",
+   "stem": "longmoor’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_fYIuXPlecuWDqP3m0nCvZA",
+   "stem": "beauvoir’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_iNQo1ChZAwzBAlaywtQPaw",
+   "stem": "ian’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_dqW3aiL9My0GAlKoxGSGjQ",
+   "stem": "hamilton’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_yG-LSqsi16hzlDHnNjvIpg",
+   "stem": "joseph’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_KkaiDHc6qnBznKBcHKY6ew",
+   "stem": "gordon’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_e5zn3U4HOOnZJ9_WtQ5pug",
+   "stem": "robin’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_mZFKtIi8IA6Tf5ksL1UcHA",
+   "stem": "james’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl__5IDQ9veNgZXEjsZ50bWUQ",
+   "stem": "allen’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_DDqacfETaB3Xj4vOydyLFw",
+   "stem": "teymorizad’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_39d4b4a331ea145c468c23016829a44f4f9ba59106282ce9c42ed349412551e6"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_c_2Rth0_UEc-tEshm1SHjA",
+   "stem": "sad’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_39d4b4a331ea145c468c23016829a44f4f9ba59106282ce9c42ed349412551e6"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_V7jX_Hw10g1H78R1hXTuQw",
+   "stem": "perrysburg’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_53e3285f0d8720bd0cd46ddb13f4fb60f798f59645db9ba65b1dec239f0643cf"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_b8NLkE36_qnEDMaH-LgiZg",
+   "stem": "lidberg’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_53e3285f0d8720bd0cd46ddb13f4fb60f798f59645db9ba65b1dec239f0643cf"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_hwURNmoWxCPci9b7UaQ2tA",
+   "stem": "leomid’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_39d4b4a331ea145c468c23016829a44f4f9ba59106282ce9c42ed349412551e6"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Y0tTzXoUmKUrLHqHaL6dhQ",
+   "stem": "colesnic’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_39d4b4a331ea145c468c23016829a44f4f9ba59106282ce9c42ed349412551e6"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_UBbBjWa288QzR2fj8jotPA",
+   "stem": "ahmed’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_39d4b4a331ea145c468c23016829a44f4f9ba59106282ce9c42ed349412551e6"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_peT7XKT73FGvyZ6As72qAA",
+   "stem": "gottlieb’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_39d4b4a331ea145c468c23016829a44f4f9ba59106282ce9c42ed349412551e6"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_1t_EXpEkUHrsQX3jJioKFw",
+   "stem": "nenad’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_39d4b4a331ea145c468c23016829a44f4f9ba59106282ce9c42ed349412551e6"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_PV90WsHLprTDm-TeubvLuA",
+   "stem": "david’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_39d4b4a331ea145c468c23016829a44f4f9ba59106282ce9c42ed349412551e6"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_zbgalKyEAfx6UIwGPQIr6g",
+   "stem": "chungking’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_53e3285f0d8720bd0cd46ddb13f4fb60f798f59645db9ba65b1dec239f0643cf"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_u4BKHl2g4ylTaq_sr2T9TA",
+   "stem": "johannesburg’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_53e3285f0d8720bd0cd46ddb13f4fb60f798f59645db9ba65b1dec239f0643cf"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_JNJbWE-hItmkHpibow7XWg",
+   "stem": "seyid’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_39d4b4a331ea145c468c23016829a44f4f9ba59106282ce9c42ed349412551e6"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_FWJzDyjNC-wxpwMvIInoTA",
+   "stem": "guard’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_39d4b4a331ea145c468c23016829a44f4f9ba59106282ce9c42ed349412551e6"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ZZcOhMzIDCLdWWZT3kUJew",
+   "stem": "bird’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_39d4b4a331ea145c468c23016829a44f4f9ba59106282ce9c42ed349412551e6"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_OhTL6gGh_fNN0FWeMrfk8w",
+   "stem": "rudyard’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_39d4b4a331ea145c468c23016829a44f4f9ba59106282ce9c42ed349412551e6"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_7eclt57arqOG-R9DiUr6fQ",
+   "stem": "kipling’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_53e3285f0d8720bd0cd46ddb13f4fb60f798f59645db9ba65b1dec239f0643cf"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_BuHc35dVu-k4LYQFo8eZNA",
+   "stem": "mafeking’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_53e3285f0d8720bd0cd46ddb13f4fb60f798f59645db9ba65b1dec239f0643cf"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_qnm318fxxyLmg3RbEt-e8A",
+   "stem": "alfred’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_39d4b4a331ea145c468c23016829a44f4f9ba59106282ce9c42ed349412551e6"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_4MEIpwTqRYTfy2f_Ul5jYQ",
+   "stem": "sud’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_39d4b4a331ea145c468c23016829a44f4f9ba59106282ce9c42ed349412551e6"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_37BVPQ2lznH8AdzzLL3EdA",
+   "stem": "rayon",
+   "gloss": "district",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_X9Ts1K1Pz0Ci52Y9hIMfqw",
+   "stem": "boşal",
+   "gloss": "to become empty",
+   "signatures": [
+    "sig_ea0c99598f4b8aa93938239f5af7104cecc70e43deb590ab8bf7ca111746f469"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_rYDmc7IVaC-O0DcJJaxs2w",
+   "stem": "lağved",
+   "gloss": "to abolish",
+   "signatures": [
+    "sig_ea0c99598f4b8aa93938239f5af7104cecc70e43deb590ab8bf7ca111746f469"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_04xaGH-yIe78Rn9Irw3vIA",
+   "stem": "mufassal",
+   "gloss": "detailed",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_DWIYFq4TgsxCBg60YCM7Bg",
+   "stem": "liva",
+   "gloss": "sanjak, province subdivision",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_wAaPh_OKvtoMXSG44roN3w",
+   "stem": "nahiye",
+   "gloss": "subdistrict",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_0ZLmX5k1BEtmo2yhQqMNag",
+   "stem": "çavdar",
+   "gloss": "rye",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_H9Pg1B6wYYu44PI02d65yw",
+   "stem": "mübadele",
+   "gloss": "exchange",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_509a-Twrbj6t4QbI_2_Oww",
+   "stem": "nitekim",
+   "gloss": "as a matter of fact",
+   "signatures": [
+    "sig_f3b531a1db89d963bb8902d3091496a13c7078b29f915e394bae16ccce7df90b"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ZIAjmkCSywZnNDdQ8CsOwg",
+   "stem": "vilayet",
+   "gloss": "province",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_haSdZgACBOpFOSrh44m0dA",
+   "stem": "demografik",
+   "gloss": "demographic",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_diBsFyMCsPxsTE2B2FMirw",
+   "stem": "terekeme",
+   "gloss": "Terekeme (Karapapakh) people",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_HKbmV-awUWLG67YbFgJ3mQ",
+   "stem": "uyezd",
+   "gloss": "uyezd, Russian district",
+   "signatures": [
+    "sig_dc56ef9f9fe6dc4fa5bbe158980d1cba811b63cbf0d50a090cb026c7e042fb95"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_1nVpl2ol7ApNKZz2q-iPXg",
+   "stem": "uçastok",
+   "gloss": "uchastok, police district",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_4OjAP7g5pYFKFvKV-VeXCg",
+   "stem": "mahnı",
+   "gloss": "Azerbaijani folk song",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_0GrtiDsCgf7PzUQRy0Q5oQ",
+   "stem": "folklor",
+   "gloss": "folklore",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_dyk7dRlfu7KHWyaspXOAbQ",
+   "stem": "sayaçı",
+   "gloss": "sayachi, shepherd song genre",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_lazjejGaHbGiwuwiIlRS-A",
+   "stem": "holavar",
+   "gloss": "holavar, ploughing song",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_EZsxJUylPcJ_4TwTE6fb5Q",
+   "stem": "nevruz",
+   "gloss": "Nowruz",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_-io_5A_knKBkjR3t3M-9cg",
+   "stem": "toy",
+   "gloss": "wedding feast",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_jey2NpPNvzEntr9x6Hp6ow",
+   "stem": "matem",
+   "gloss": "mourning",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_BufL1k0nIwjctprbK1dFBA",
+   "stem": "halay",
+   "gloss": "halay dance",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_YQyogN9CalG6Oc_45aqfiQ",
+   "stem": "ağı",
+   "gloss": "lament",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl__WLtabsD5ajLGK2w6WwB-g",
+   "stem": "bayatı",
+   "gloss": "bayati, quatrain song",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_YXIFCacpM4n_sV9BW68Z_w",
+   "stem": "mersiye",
+   "gloss": "elegy",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_4-_nHcSmXrJMgLoFqMRNQw",
+   "stem": "lirik",
+   "gloss": "lyric",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_XS3_avtg3s-5cVoTgu_SiQ",
+   "stem": "mizahi",
+   "gloss": "humorous",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_PWLoYgc08v-4d3QRHG8tUQ",
+   "stem": "hiciv",
+   "gloss": "satire",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_IhT8oLflg6QQJbocAU14pQ",
+   "stem": "beşik",
+   "gloss": "cradle",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_A4QNozZ9t341HKUC5h1mUQ",
+   "stem": "laylay",
+   "gloss": "lullaby",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_uGEFwC6d0tSniLELNefhJw",
+   "stem": "ninni",
+   "gloss": "lullaby",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_OU0S98fcQgK_ix42IJXrQA",
+   "stem": "sayışmaca",
+   "gloss": "counting-out rhyme",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Rv241DexAICQnTMIedlDDg",
+   "stem": "neşe",
+   "gloss": "joy",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_kdg3YWQkvgo0Irm5OReN9g",
+   "stem": "espri",
+   "gloss": "wit",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_PCZAPNNuid8hANQtpI-p_A",
+   "stem": "estrada",
+   "gloss": "variety stage",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_47bgWZ4lbIKZ6Rb0mekmVg",
+   "stem": "gramofon",
+   "gloss": "gramophone",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Q-RipX9QFp2_WKdppDgsaw",
+   "stem": "hanende",
+   "gloss": "singer",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_2VqjPqIFBkQ6nvAPuHrSwA",
+   "stem": "repertuvar",
+   "gloss": "repertoire",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_oR069-c_k--wxxIuDG-ZyA",
+   "stem": "repertuar",
+   "gloss": "repertoire",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_LOcka7hFOW_mD74SOA12bg",
+   "stem": "tar",
+   "gloss": "tar (lute)",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_pK5HWvB8n5fpYokF8PdAKQ",
+   "stem": "kamança",
+   "gloss": "kamancha (fiddle)",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_FAQgpIscEKY6cxwPUeVLtg",
+   "stem": "sazende",
+   "gloss": "instrumentalist",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_4-yAcRxmGp-RYpxbzfdCVw",
+   "stem": "muğam",
+   "gloss": "mugham",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_giSg9vVQwS9uIZlWehJnGg",
+   "stem": "ansambl",
+   "gloss": "ensemble",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_D7aBTZj75rlfz03-0VEqPw",
+   "stem": "balaban",
+   "gloss": "balaban (reed pipe)",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl__f3rJ5uVBNY2QOgMXKtZLQ",
+   "stem": "ney",
+   "gloss": "ney flute",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_kYIaNvieQrrOm3xkK2Rxww",
+   "stem": "melodik",
+   "gloss": "melodic",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_CM1Pizvq3VKwmjNLSIWMGw",
+   "stem": "nağara",
+   "gloss": "naqara drum",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_0j6MpWupfpdXZH0LzNdpLw",
+   "stem": "ritmik",
+   "gloss": "rhythmic",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_zzqPnPtkdeRYOiVLkAJs9Q",
+   "stem": "ozan",
+   "gloss": "bard",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_B6WhIkS5BVV5QTS9tv8SDQ",
+   "stem": "destan",
+   "gloss": "epic",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_EQ3h5HwHGdLmDYjsqV8oEQ",
+   "stem": "konservatuvar",
+   "gloss": "conservatory",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_X8Gvlsie6X4LJpvTxposCA",
+   "stem": "literatür",
+   "gloss": "literature",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_4diHEX8AydqbTLniXZR-wg",
+   "stem": "envanter",
+   "gloss": "inventory",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_UkhNdNgqLL1C6tRgF_v68Q",
+   "stem": "katalog",
+   "gloss": "catalogue",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_rC86YEh2mSnUqc7WEtq1xQ",
+   "stem": "türkolog",
+   "gloss": "Turkologist",
+   "signatures": [
+    "sig_dc56ef9f9fe6dc4fa5bbe158980d1cba811b63cbf0d50a090cb026c7e042fb95"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_6LVXs-iR8KNtuKMy-_Z17A",
+   "stem": "dörtgen",
+   "gloss": "quadrilateral",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_B8hw5McfrZVFU11oWUmiKQ",
+   "stem": "eşkenar",
+   "gloss": "equilateral",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_xKToYbhKAi7YYNantZSbXw",
+   "stem": "ibare",
+   "gloss": "phrase",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_pc96ao5QBjNh-7s-XFfamA",
+   "stem": "ağabey",
+   "gloss": "elder brother",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_vBgWIIOw1trRaq3XPzuiag",
+   "stem": "tuş",
+   "gloss": "pin (wrestling)",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Wk1LHmNqv749T3wPNwr9Gw",
+   "stem": "müsabaka",
+   "gloss": "bout",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_edmIyn56Lx9vTPa6haA2_w",
+   "stem": "ölçüt",
+   "gloss": "criterion",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_HJigb8UF3x3xSrZO6eGuyQ",
+   "stem": "hükmen",
+   "gloss": "by ruling",
+   "signatures": [
+    "sig_f3b531a1db89d963bb8902d3091496a13c7078b29f915e394bae16ccce7df90b"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_kF57pEzsydRhhqnyE2gAwQ",
+   "stem": "repesaj",
+   "gloss": "repechage",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_lub1kJYbsMA-2i-6rrbucA",
+   "stem": "granit",
+   "gloss": "granite",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Rfrd6Df6RWQ3B4Geo0i4wQ",
+   "stem": "bustrofedon",
+   "gloss": "boustrophedon",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_CzlS8X5AaQOc5uRMP-4dAQ",
+   "stem": "daral",
+   "gloss": "to narrow",
+   "signatures": [
+    "sig_ea0c99598f4b8aa93938239f5af7104cecc70e43deb590ab8bf7ca111746f469"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_UgUzZ0fSxOgl_nTAWxFVjg",
+   "stem": "yamuk",
+   "gloss": "crooked, trapezoidal",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_NQWvsVD_NC8HDaJ3aaQlQg",
+   "stem": "dışbükey",
+   "gloss": "convex",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Le21IMbmS28RY7r8MWYf0Q",
+   "stem": "içbükey",
+   "gloss": "concave",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_OXqulFJ9AfDLTBffJ9xdiw",
+   "stem": "oba",
+   "gloss": "nomad camp",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_4h0CyA9l5iIainoF5eNv2A",
+   "stem": "kurgan",
+   "gloss": "kurgan",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_KrKloLM4oXY_P4z16JaXDQ",
+   "stem": "höyüg",
+   "gloss": "mound",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Jim9cBMgI6ctxPdLop3VoA",
+   "stem": "yassı",
+   "gloss": "flat",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_zjkwAQsNRQ9ZtN2hMENbmw",
+   "stem": "doku",
+   "gloss": "texture",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_gR80f0nD_YRibk0lJEmR9g",
+   "stem": "runik",
+   "gloss": "runic",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_cMBx06pkPVDMQH45zygpZQ",
+   "stem": "grekoromen",
+   "gloss": "Greco-Roman",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_8W_X-g5Z5GvCad1GzCp2Yw",
+   "stem": "raund",
+   "gloss": "round",
+   "signatures": [
+    "sig_dc56ef9f9fe6dc4fa5bbe158980d1cba811b63cbf0d50a090cb026c7e042fb95"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_mi67DdmMEJcetDXhGkkcgA",
+   "stem": "nakavt",
+   "gloss": "knockout",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_nZYUyYe8PYWG98nu4WJXbg",
+   "stem": "men",
+   "gloss": "ban",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_WdSqcEuetIKojZYDcFXK-w",
+   "stem": "tahkim",
+   "gloss": "arbitration",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_K8HesKBidzvTlAJ2iZniew",
+   "stem": "ona",
+   "gloss": "to approve",
+   "signatures": [
+    "sig_ea0c99598f4b8aa93938239f5af7104cecc70e43deb590ab8bf7ca111746f469"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_fv0f9W5fr36O_TMPEWwfIw",
+   "stem": "veteran",
+   "gloss": "veteran",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ndvp5YuOUbv-vmaTH9Ftbg",
+   "stem": "nota",
+   "gloss": "musical note",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_q3mbONGopRMH5N0NRVjJQA",
+   "stem": "musiki",
+   "gloss": "music",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_LNGuMcn-Ndz8u3XfTZyfqQ",
+   "stem": "mûsiki",
+   "gloss": "music",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl__K3hxjDoYZOdpNFsFllqLw",
+   "stem": "mûsikî",
+   "gloss": "music",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_H7ADOG_QzFaQAMA8FtXnSQ",
+   "stem": "külliyat",
+   "gloss": "collected works",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_lFuG8RnVCGaX4trgw7bkqw",
+   "stem": "fasıl",
+   "gloss": "fasil (suite)",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_h_EKpyhHH2UREtKG9seRng",
+   "stem": "kanto",
+   "gloss": "kanto (stage song)",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_73hVstx0ZvzUUQ_M8y8X_Q",
+   "stem": "operet",
+   "gloss": "operetta",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_IeGN-ILu7Z9O6Xbj1hRiKg",
+   "stem": "köçekçe",
+   "gloss": "kochekche dance tune",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Kt9HgQ-PFcFrlUYkDqj31Q",
+   "stem": "tasnif",
+   "gloss": "classification",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_bt45fYhKivVUIR__dkOyQw",
+   "stem": "bestekâr",
+   "gloss": "composer",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_YP0kQjNV9Qla7EcOlmOPNg",
+   "stem": "biyografi",
+   "gloss": "biography",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_x7qtJIRuufokzWQFyxGNxA",
+   "stem": "muallim",
+   "gloss": "teacher",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_HcfUPdSkMAZNc54EXgSuHQ",
+   "stem": "tasavvuf",
+   "gloss": "Sufism",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_QrSXfEWTUu3OpS4wyhY9lQ",
+   "stem": "smaçör",
+   "gloss": "attacker (volleyball)",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_eUMQ5dYlilU7WapNEtKbQA",
+   "stem": "kadro",
+   "gloss": "squad, staff",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_6glnPGMbWFSxBd217OFjyQ",
+   "stem": "lobolo",
+   "gloss": "lobolo, bride price",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_kSiAMUlXTT9GJTYb46Nh6A",
+   "stem": "lobola",
+   "gloss": "lobolo, bride price",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_WA8gqPc6zbexhuyL-f-3Sg",
+   "stem": "gösterge",
+   "gloss": "indicator, token",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_3SXqGvUvmFYvn4wjd207dQ",
+   "stem": "büyükbaş",
+   "gloss": "cattle",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_VZczwzL0X_6Lvss6tYJd3A",
+   "stem": "ayni",
+   "gloss": "in kind",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_q_N53gh5nboJBeDELzqh7w",
+   "stem": "hukuken",
+   "gloss": "legally",
+   "signatures": [
+    "sig_f3b531a1db89d963bb8902d3091496a13c7078b29f915e394bae16ccce7df90b"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_dwr8Gz0xr4l3Epm3DH2U0w",
+   "stem": "sembolik",
+   "gloss": "symbolic",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_09--z4OzVTGhUdZpLfTXfg",
+   "stem": "hicri",
+   "gloss": "Hijri",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_V-0Y-kyODvbo4KkZkQrZTw",
+   "stem": "miladi",
+   "gloss": "Gregorian, CE",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_16GLc3EZqJtEOjKimXThMQ",
+   "stem": "mevlevî",
+   "gloss": "Mevlevi dervish",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_wiPRHk1djaWPJBRaoh4Bcw",
+   "stem": "derviş",
+   "gloss": "dervish",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_pgaVpyf367DLEtlhZ2vFwg",
+   "stem": "mutasavvıf",
+   "gloss": "Sufi",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_KjDhDmWpcL79hmgqCtEYcQ",
+   "stem": "mevlevihane",
+   "gloss": "Mevlevi lodge",
+   "signatures": [
+    "sig_a9c18b385614a69bc567128e05af042ee33c0c08d510f25634d3839804987604"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_eaHqf9_Y-VRtsvX28C9D7A",
+   "stem": "mevlevîhâne",
+   "gloss": "Mevlevi lodge",
+   "signatures": [
+    "sig_a9c18b385614a69bc567128e05af042ee33c0c08d510f25634d3839804987604"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_tUwyFJxOIQuVOARMA8PQfg",
+   "stem": "mevlevîhane",
+   "gloss": "Mevlevi lodge",
+   "signatures": [
+    "sig_a9c18b385614a69bc567128e05af042ee33c0c08d510f25634d3839804987604"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_T0R5gEFNJRQ1NNgP2TawVQ",
+   "stem": "postnişin",
+   "gloss": "head of a lodge",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Edphejn375mhk54n4dmDrw",
+   "stem": "seyyid",
+   "gloss": "sayyid",
+   "signatures": [
+    "sig_dc56ef9f9fe6dc4fa5bbe158980d1cba811b63cbf0d50a090cb026c7e042fb95"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ZcYaqv38FqR5GFIK6JIlAg",
+   "stem": "ilim",
+   "gloss": "science",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_EqQlqUKh0nyNewIP4I7vWA",
+   "stem": "dergâh",
+   "gloss": "dervish lodge",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_0fipnUhoSI7GGoCdzkPuEw",
+   "stem": "sema",
+   "gloss": "sema, whirling rite",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_HP-gRDe3VmRFDigH6rCYTg",
+   "stem": "mukabele",
+   "gloss": "recital ceremony",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_TWX5kAJr6RmdWqtbsy0U8g",
+   "stem": "mûsikişinas",
+   "gloss": "musician",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_A8gLh9T4BoSDyzi6EJNKFA",
+   "stem": "teveccüh",
+   "gloss": "favour",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Gax-i31BvkEOGV8N-xZ3wg",
+   "stem": "şukûfe",
+   "gloss": "flower decoration",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_TchRssoAkrRnxuQIFKaPGA",
+   "stem": "tahkîk",
+   "gloss": "verification",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ayUwRpgKF0_BpjRuNF9xYA",
+   "stem": "risale",
+   "gloss": "treatise",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_A3D2jsEygezuIejEvG9CaA",
+   "stem": "beste",
+   "gloss": "composition",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_RN4Y57WVzCqVhEE154mc3g",
+   "stem": "notasyon",
+   "gloss": "notation",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_owS0gmCpAa1RLDgC9-Xa8Q",
+   "stem": "hazire",
+   "gloss": "graveyard of a lodge",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_F8u2RvHotfL5PP2KMl7wLQ",
+   "stem": "yalnız",
+   "gloss": "alone",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_0QxQzfSE9ibFYJS0UZBbPw",
+   "stem": "ekspres",
+   "gloss": "express",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_PPTzC68Wmv_6yqhOAG-Q-A",
+   "stem": "neon",
+   "gloss": "neon",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_UcJUxnynHWuQKRyJqcuYKg",
+   "stem": "yapıt",
+   "gloss": "work of art",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_X_eMSfU55FrYS9fAW5CWAw",
+   "stem": "kopuk",
+   "gloss": "detached",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_BOXy9d8YsEke0PgnvDTcRw",
+   "stem": "objektif",
+   "gloss": "lens",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_2jJF7cKbmM1Jf0egRGaBIA",
+   "stem": "trip",
+   "gloss": "trip (hop)",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_dJYtU8YxR-9iVhV6PWylyQ",
+   "stem": "hop",
+   "gloss": "hop (music)",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_cVW9IeFvuhl50ni79QcxWw",
+   "stem": "pop",
+   "gloss": "pop music",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_eIPmnAJ3Eps58w-TVxhaXA",
+   "stem": "biçem",
+   "gloss": "style",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_nerPRebzLXaWhZgIBXU_-A",
+   "stem": "dönük",
+   "gloss": "turned towards",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_pRXYw188xEkop7cNADyIVQ",
+   "stem": "çığır",
+   "gloss": "new path",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_VQxW6NrhDUQzNZ_vPrSE8g",
+   "stem": "pastiş",
+   "gloss": "pastiche",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_EpHwzInQ7g9iHPa0OuxcSg",
+   "stem": "metinlerarası",
+   "gloss": "intertextual",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_YUr-QgxC9TZv4k-7CYJ_ig",
+   "stem": "postmodern",
+   "gloss": "postmodern",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_b2ZxLMHC6Nbtfe_qkl9S6A",
+   "stem": "kurmay",
+   "gloss": "staff officer",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_PUaOvOMGcH_PJfR3Wydeqg",
+   "stem": "elveriş",
+   "gloss": "suitability",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_j9YwoMWGG5ihF3zFkk_P8g",
+   "stem": "taarruz",
+   "gloss": "offensive",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Ochzw0bVHICEkTV5OFcocA",
+   "stem": "centilmen",
+   "gloss": "gentleman",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_sdQrjmikK7J_OO8M037xgA",
+   "stem": "kısıt",
+   "gloss": "restriction",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_vrUHtJPJ3aUrBD9UvZqKUw",
+   "stem": "yatı",
+   "gloss": "boarding",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_UDTqWgbHKULo6IqDdtoHbw",
+   "stem": "polo",
+   "gloss": "polo",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_MGhJUBaQwYInbyWHluStFA",
+   "stem": "gider",
+   "gloss": "expense",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_lNwkFwl5euaPaOFweYgPSw",
+   "stem": "sir",
+   "gloss": "Sir (title)",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_j57JV_6isd51SZixNgQ3rw",
+   "stem": "abla",
+   "gloss": "elder sister",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Qiwz6uQu3loF6TbmXMEH6A",
+   "stem": "kurs",
+   "gloss": "course",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_hesdGD8EPmP4kLo-XL4uvQ",
+   "stem": "dayı",
+   "gloss": "maternal uncle",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_w7-fHECiBat4TwVky29C4Q",
+   "stem": "teorisyen",
+   "gloss": "theorist",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_6q4oGtm0cIgmLFyxOTxC7A",
+   "stem": "karargâh",
+   "gloss": "headquarters",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_pykLAXnB4CtjfdZHo9-ORw",
+   "stem": "asaleten",
+   "gloss": "substantively",
+   "signatures": [
+    "sig_f3b531a1db89d963bb8902d3091496a13c7078b29f915e394bae16ccce7df90b"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Q5aYvs_quYktHUDwEFDkhA",
+   "stem": "çekince",
+   "gloss": "reservation",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_H68iQvgl-jQFjsLW0-lNow",
+   "stem": "teftiş",
+   "gloss": "inspection",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ERmjm_rNBkXEev2p7iQrGg",
+   "stem": "teçhizat",
+   "gloss": "equipment",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_insSewtFMRkiQF7eUZV9EQ",
+   "stem": "lojistik",
+   "gloss": "logistic",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_cW6Rvv6lIVybYdLiMiKl2w",
+   "stem": "tehdid",
+   "gloss": "threat",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_QKFDAmuRssMRIDjQC6HJuA",
+   "stem": "eşgüdüm",
+   "gloss": "coordination",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_cUz9lCsYjcZl1O4vR7_xqg",
+   "stem": "tuğgeneral",
+   "gloss": "brigadier general",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_k_mfs2InWe3ImWdIKnYZdg",
+   "stem": "tereddüd",
+   "gloss": "hesitation",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Sc0q3Glq7-VNq9DLRzItNg",
+   "stem": "ast",
+   "gloss": "subordinate",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_b2wwxVxw55rrNTvD3qA4tA",
+   "stem": "doping",
+   "gloss": "doping",
+   "signatures": [
+    "sig_dc56ef9f9fe6dc4fa5bbe158980d1cba811b63cbf0d50a090cb026c7e042fb95"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_K7XIOvmMXpq-2yiBWvYc1w",
+   "stem": "guards’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_y6x1oxTALNbV8EGlzNoRwQ",
+   "stem": "irish’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Ea6XRtp-l6CTy35TD2Mpig",
+   "stem": "çakmakoğlu’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_UtlrN-SQD0i_fJVjopAIGg",
+   "stem": "ujbatskij’",
+   "gloss": "proper name",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_fE6rhc7Hzuadci9XTymPVw",
+   "stem": "halı",
+   "gloss": "carpet",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ka6mXdSto6irQO1Ore9XnA",
+   "stem": "arı",
+   "gloss": "bee",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl__Vk3wCZn4CTTWC_F34G6Xw",
+   "stem": "yayım",
+   "gloss": "publication",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_DlBhYKLXderRBDJW7xJqCg",
+   "stem": "yüküm",
+   "gloss": "obligation",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_WBdT1Pr62w8pIZBRbQjoxA",
+   "stem": "sanatsever",
+   "gloss": "art lover",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_oZDUcEA7BiuhSLUioIgyKw",
+   "stem": "başkurmay",
+   "gloss": "chief of staff",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_VfnWEkzGb5AGBiCNuXcJ-w",
+   "stem": "neyzenbaşı",
+   "gloss": "chief ney player",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_660-dHoO88LDwD4zyiH97g",
+   "stem": "çoksesli",
+   "gloss": "polyphonic",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_BdS3CYu5zBs-xPl_CP6j5A",
+   "stem": "ebced",
+   "gloss": "abjad numerals",
+   "signatures": [
+    "sig_dc56ef9f9fe6dc4fa5bbe158980d1cba811b63cbf0d50a090cb026c7e042fb95"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_1Jg41uJQ5hecAHhPANcr4g",
+   "stem": "refakᴂt",
+   "gloss": "accompaniment",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_YrCs-neeypS3HoqsrYM5WA",
+   "stem": "tarihî",
+   "gloss": "historical",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_bq2ARJS4GIjAZqrvRI_8wQ",
+   "stem": "edebî",
+   "gloss": "literary",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_BhZVmGzEA-5FTxUiIY1QtQ",
+   "stem": "anzak’",
+   "gloss": "ANZAC",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 14:28:58.000",
+   "dateModified": "2026-12-28 14:28:58.000",
+   "authority": "supplied",
+   "state": "active"
+  }
+ ]
+}

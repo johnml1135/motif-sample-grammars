@@ -328,6 +328,23 @@
         "journo.com.tr",
         "voaturkce.com"
       ]
+    },
+    {
+      "id": "heldout-tur-encyclopedia",
+      "lang": "tur",
+      "group": "heldout",
+      "domain": "encyclopedia",
+      "title": "Turkish Wikipedia, 13 articles created in November 2026",
+      "format": "lines",
+      "url": "https://dumps.wikimedia.org/other/incr/trwiki/",
+      "pin": "Prose of 13 articles (revision ids in the attribution), assembled 2026-12-28; the sha256 is that of the assembled text, which is not published",
+      "sha256": "a9cdbc1cf85dd59e902daa9c44f00f6c00ca2dbb4d7991dafcbc5042d33f49ab",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Turkish Wikipedia contributors: \"Oskeria\" https://tr.wikipedia.org/w/index.php?oldid=38851113; \"Azerbaycan halk mahnısı\" https://tr.wikipedia.org/w/index.php?oldid=38580323; \"Altın Köl Yazıtları\" https://tr.wikipedia.org/w/index.php?oldid=38770695; \"Marcus Blaze\" https://tr.wikipedia.org/w/index.php?oldid=38711419; \"Uybat Yazıtları\" https://tr.wikipedia.org/w/index.php?oldid=38787763; \"Karam Gaber\" https://tr.wikipedia.org/w/index.php?oldid=38618074; \"Ramaz Nozadze\" https://tr.wikipedia.org/w/index.php?oldid=38618073; \"TRT Nota Arşivi\" https://tr.wikipedia.org/w/index.php?oldid=38624452; \"Virtus Reggio Calabria\" https://tr.wikipedia.org/w/index.php?oldid=38626186; \"Lobolo\" https://tr.wikipedia.org/w/index.php?oldid=38649334; \"Abdülbâkî Nâsır Dede\" https://tr.wikipedia.org/w/index.php?oldid=38621233; \"Düşkün Melekler\" https://tr.wikipedia.org/w/index.php?oldid=38626182; \"Alexander Godley\" https://tr.wikipedia.org/w/index.php?oldid=38626177. Prose extracted.",
+      "sourceMatch": [
+        "tr.wikipedia.org"
+      ]
     }
   ],
   "notes": {
