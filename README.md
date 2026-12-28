@@ -2,6 +2,20 @@
 
 Open public grammars for PanGloss, built with Motif from openly licensed sources. Each grammar has its own data licence, provenance and release. vern pins a release by tag and checks its sha256.
 
+## Documentation
+
+**The documentation is at <https://johnml1135.github.io/pangloss-public-grammars/>.** It explains how the grammars work and how to build one for your language, and lets you try each grammar in your browser. It is a tech demo and changes rapidly.
+
+| Grammar | Grammar Guide | How well it does | Sources and licence |
+| --- | --- | --- | --- |
+| [Cebuano](https://johnml1135.github.io/pangloss-public-grammars/ceb/) | [Guide](https://johnml1135.github.io/pangloss-public-grammars/ceb/#guide) | [Quality](https://johnml1135.github.io/pangloss-public-grammars/ceb/#quality) | [README](grammars/ceb/README.md) |
+| [Icelandic](https://johnml1135.github.io/pangloss-public-grammars/isl/) | [Guide](https://johnml1135.github.io/pangloss-public-grammars/isl/#guide) | [Quality](https://johnml1135.github.io/pangloss-public-grammars/isl/#quality) | [README](grammars/isl/README.md) |
+| [Swahili](https://johnml1135.github.io/pangloss-public-grammars/swh/) | [Guide](https://johnml1135.github.io/pangloss-public-grammars/swh/#guide) | [Quality](https://johnml1135.github.io/pangloss-public-grammars/swh/#quality) | [README](grammars/swh/README.md) |
+| [Tamil](https://johnml1135.github.io/pangloss-public-grammars/tam/) | [Guide](https://johnml1135.github.io/pangloss-public-grammars/tam/#guide) | [Quality](https://johnml1135.github.io/pangloss-public-grammars/tam/#quality) | [README](grammars/tam/README.md) |
+| [Turkish](https://johnml1135.github.io/pangloss-public-grammars/tur/) | [Guide](https://johnml1135.github.io/pangloss-public-grammars/tur/#guide) | [Quality](https://johnml1135.github.io/pangloss-public-grammars/tur/#quality) | [README](grammars/tur/README.md) |
+
+In this repository: [how quality is measured](quality/README.md), [decisions](docs/adr/) and [terms](GLOSSARY.md).
+
 ## Layout
 
 ```
