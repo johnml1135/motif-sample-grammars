@@ -1,3 +1,4 @@
+import { createGuideWords } from './guide-words.js';
 import { sizeToConfirm } from './pack-size.js';
 import { replaceWord, suggestionsToAppend } from './suggest-core.js';
 import { createWordCards } from './word-cards.js';
@@ -102,6 +103,8 @@ async function ensureMorphIndex() {
   return cache.morphIndex;
 }
 
+const guideWords = createGuideWords({ tryWord: (word) => sendWordToTry(word) });
+
 // ---- Tabs ----
 const tabButtons = [...document.querySelectorAll('.tab-btn')];
 const tabPanels = [...document.querySelectorAll('.tab-panel')];
@@ -117,6 +120,7 @@ function activateTab(tabId) {
   }
   if (tabId === 'rules') renderRulesTab();
   if (tabId === 'lexicon') renderLexiconTab();
+  if (tabId === 'guide' || tabId === 'issues') guideWords.load();
   if ((tabId === 'try' || tabId === 'scratchpad') && HAS_PACK && HAS_WASM && !workerReady && !workerLoading) {
     initWorker();
   }
