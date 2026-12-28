@@ -47,3 +47,7 @@ Push a tag `<lang>-v<semver>` (for example `swh-v0.1.0`). The release workflow r
 ## Adding a grammar
 
 Copy `grammars/_example/`, fill in SOURCES.yaml, run `python tools/check.py --write`, put the full licence text in LICENSE, open a PR.
+
+## Decisions and terms
+
+Why things are done this way: [`docs/adr/`](docs/adr/). What the terms mean: [`GLOSSARY.md`](GLOSSARY.md).

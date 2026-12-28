@@ -1,0 +1,76 @@
+# PanGloss Public Grammars
+
+Openly licensed grammars, and the website that shows what they contain and how they are made.
+
+## Language
+
+### Grammars
+
+**Grammar**:
+One language's FieldWorks project together with its **Guide**, its source list and its licence.
+_Avoid_: sample grammar, lane, project (for the whole)
+
+**Guide**:
+The written explanation of a **Grammar**'s rules and decisions, kept inside its FieldWorks project.
+_Avoid_: documentation, manual
+
+**Entry**:
+One item in a **Grammar**'s lexicon: a root, a stem, an affix or a listed form.
+_Avoid_: word, record
+
+**Issue**:
+A piece of work still to be done on a **Grammar**, kept inside its FieldWorks project as part of the plan for its future.
+_Avoid_: GitHub issue (say **Report**), ticket, backlog item
+
+**Report**:
+A mistake or question about a **Grammar** sent in from outside, with an example or source that shows the difference.
+_Avoid_: Issue
+
+### Sources
+
+**Copied source**:
+A source from which material was taken into a **Grammar**. It affects the grammar's licence.
+
+**Consulted source**:
+A source that was read or cited, with nothing taken from it. It never affects the licence.
+_Avoid_: reference
+
+### Publishing
+
+**Release**:
+A fixed, tagged copy of one **Grammar** that other programs can rely on.
+_Avoid_: version (for whatever is on the site)
+
+**Pack**:
+A **Grammar** prepared for the PanGloss engine to load.
+_Avoid_: grammar file, bundle
+
+**Status**:
+How far a **Grammar** has been checked by people: Demo, Reviewed or Maintained.
+
+**Demo**:
+The **Status** of a **Grammar** that is AI-generated and has had no native speaker review.
+
+**Reviewed**:
+The **Status** of a **Grammar** of which a named speaker or linguist has checked a stated part.
+
+**Maintained**:
+The **Status** of a **Grammar** whose **Owner** looks after it and answers **Reports**.
+
+**Owner**:
+The person or group responsible for a **Grammar**.
+_Avoid_: author, lead
+
+### Quality
+
+**Coverage**:
+The share of words in a stated text or word list for which a **Grammar** gives at least one analysis. It says nothing about whether the analysis is right.
+_Avoid_: accuracy, score
+
+**Accuracy**:
+The share of analyses, in a stated sample, that a person or a trusted reference judges right.
+_Avoid_: coverage
+
+**Not recognised**:
+Said of a word for which a **Grammar** gives no analysis. The word may still be correct.
+_Avoid_: misspelled, wrong
