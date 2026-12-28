@@ -211773,7 +211773,7 @@
 <objsur guid="d888bd41-ba1d-8fae-9aba-344937406d14" t="o" />
 </CompoundRules>
 <ParserParameters>
-<Uni>&lt;ParserParameters&gt;&lt;HC&gt;&lt;NoDefaultCompounding&gt;true&lt;/NoDefaultCompounding&gt;&lt;/HC&gt;&lt;CompoundRules&gt;&lt;CompoundRule guid="84186132-b610-8890-8b4d-b9e2e1cc053b" inflectBeforeCompounding="true" maxApps="1" /&gt;&lt;CompoundRule guid="1ec65c12-3901-8e65-b79e-7ad5f97296d6" inflectBeforeCompounding="true" maxApps="1" /&gt;&lt;CompoundRule guid="17fd2150-7dd3-88f6-9c5a-d17fbefc24ed" deriveBeforeCompounding="true" maxApps="1" /&gt;&lt;CompoundRule guid="7ae193f2-9a9e-872d-9a72-5d2b90963cb7" deriveBeforeCompounding="true" maxApps="1" /&gt;&lt;/CompoundRules&gt;&lt;/ParserParameters&gt;</Uni>
+<Uni>&lt;ParserParameters&gt;&lt;HC&gt;&lt;NoDefaultCompounding&gt;true&lt;/NoDefaultCompounding&gt;&lt;/HC&gt;&lt;CompoundRules&gt;&lt;CompoundRule guid="84186132-b610-8890-8b4d-b9e2e1cc053b" inflectBeforeCompounding="true" maxApps="1" /&gt;&lt;CompoundRule guid="1ec65c12-3901-8e65-b79e-7ad5f97296d6" inflectBeforeCompounding="true" maxApps="1" /&gt;&lt;CompoundRule guid="17fd2150-7dd3-88f6-9c5a-d17fbefc24ed" deriveBeforeCompounding="true" maxApps="1" /&gt;&lt;CompoundRule guid="7ae193f2-9a9e-872d-9a72-5d2b90963cb7" deriveBeforeCompounding="true" maxApps="1" /&gt;&lt;/CompoundRules&gt;&lt;ActiveParser&gt;HC&lt;/ActiveParser&gt;&lt;/ParserParameters&gt;</Uni>
 </ParserParameters>
 <ProdRestrict>
 <objsur guid="b7742e8f-4445-4540-8765-5db37f0bf5f0" t="o" />

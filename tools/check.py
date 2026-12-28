@@ -23,7 +23,7 @@ MIN_LICENCE_CHARS = 5000
 EXAMPLE_MARKER = ".example"  # exempts a placeholder from content checks; release refuses it
 
 # Published before this check. FieldWorks opens them with XAmple; each leaves the list at its next release.
-NO_PARSER_SET = {"ceb", "isl", "swh", "tam", "tur"}
+NO_PARSER_SET = set()
 
 ROOT = Path(__file__).resolve().parent.parent
 

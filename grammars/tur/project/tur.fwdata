@@ -58842,7 +58842,7 @@
 <objsur guid="1ee09905-63dd-4c7a-a9bd-1d496743ccd6" t="o" />
 </ComplexEntryTypes>
 <DateCreated val="2026-12-21 23:21:00.745" />
-<DateModified val="2026-12-28 12:56:11.679" />
+<DateModified val="2026-12-28 22:59:36.945" />
 <DialectLabels>
 <objsur guid="a3a8188b-ab00-4a43-b925-a1eed62287ba" t="o" />
 </DialectLabels>
@@ -58876,6 +58876,7 @@
 <objsur guid="285a8d8a-ed79-4265-8c96-e3f9adc4a2bd" t="o" />
 <objsur guid="2fcfff91-0586-475f-9e45-55bb7272132e" t="o" />
 <objsur guid="338481b1-42e2-45fa-9139-a883fa1be208" t="o" />
+<objsur guid="3a57ebff-b593-46e9-8500-6ee721df79f0" t="o" />
 <objsur guid="3f075462-a319-482e-a30f-4c67dc4ed0ab" t="o" />
 <objsur guid="3f99f25e-72c1-44a3-a9bd-c4e0fb6dcb99" t="o" />
 <objsur guid="4193bd54-85b1-4f90-992a-316e8abe77bc" t="o" />
@@ -62351,6 +62352,12 @@
 <Senses>
 <objsur guid="d8a78587-2c77-8764-a25c-aab840c685b0" t="o" />
 </Senses>
+</rt>
+<rt class="CmResource" guid="3a57ebff-b593-46e9-8500-6ee721df79f0" ownerguid="3760fd0b-5181-4b9d-b9bf-193a80431386">
+<Name>
+<Uni>Motif|2|20261228T225936Z||59bef43c99084a52d873298f0531380c7d3d551aca6b5eeaba1ce474f8ca6b8c|autonomous|Use HermitCrab</Uni>
+</Name>
+<Version val="01a2bee1-1104-c8e1-a719-200a4d2d87f7" />
 </rt>
 <rt class="LexEntry" guid="3a62f5fc-ec03-8156-8f3d-fb4aed91a1c8">
 <Bibliography>
@@ -248973,7 +248980,7 @@
 <Uni>tr</Uni>
 </CurVernWss>
 <DateCreated val="2026-12-21 23:20:59.347" />
-<DateModified val="2026-12-28 12:56:11.683" />
+<DateModified val="2026-12-28 22:59:36.946" />
 <Description>
 <AStr ws="en">
 <Run ws="en">Attribution: kaikki@2026-10-30 CC-BY-SA-4.0 Attribution: kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0 Attribution: ebible-turobt@2026-12-08 CC-BY-SA-4.0 Attribution: ebible-engwebp@7c76696c Public-Domain</Run>
@@ -263079,7 +263086,7 @@
 <objsur guid="fffae19d-69e7-8c62-99c7-7bd1f691bf49" t="o" />
 </AdhocCoProhibitions>
 <ParserParameters>
-<Uni>&lt;ParserParameters&gt;&lt;HC&gt;&lt;NoDefaultCompounding&gt;true&lt;/NoDefaultCompounding&gt;&lt;AffixRules&gt;&lt;AffixRule guid="861456b8-1715-8d5b-a292-9e5e38a15699" maxApps="2" /&gt;&lt;/AffixRules&gt;&lt;/HC&gt;&lt;/ParserParameters&gt;</Uni>
+<Uni>&lt;ParserParameters&gt;&lt;HC&gt;&lt;NoDefaultCompounding&gt;true&lt;/NoDefaultCompounding&gt;&lt;AffixRules&gt;&lt;AffixRule guid="861456b8-1715-8d5b-a292-9e5e38a15699" maxApps="2" /&gt;&lt;/AffixRules&gt;&lt;/HC&gt;&lt;ActiveParser&gt;HC&lt;/ActiveParser&gt;&lt;/ParserParameters&gt;</Uni>
 </ParserParameters>
 <ProdRestrict>
 <objsur guid="4ca4d510-9e1b-41ce-ab81-69149724480c" t="o" />

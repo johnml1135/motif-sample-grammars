@@ -139800,7 +139800,7 @@
 <Uni>ta</Uni>
 </CurVernWss>
 <DateCreated val="2026-10-13 23:00:54.472" />
-<DateModified val="2026-12-28 20:45:08.302" />
+<DateModified val="2026-12-28 23:08:06.280" />
 <Description>
 <AStr ws="en">
 <Run ws="en">Tamil (ta) with English analysis. Placeholder seed objects are scaffolding for the sample builder. Attribution: thamizhi-morph@adbacced Apache-2.0 Attribution: kaikki@14277cb7 CC-BY-SA-4.0</Run>
@@ -146094,7 +146094,7 @@
 </rt>
 <rt class="MoMorphData" guid="8e9a5657-9afd-4e3e-9393-4cd69c9164a1" ownerguid="4faffa2b-4010-49af-a46e-0106d51e6c7b">
 <ParserParameters>
-<Uni>&lt;ParserParameters&gt;&lt;HC&gt;&lt;NoDefaultCompounding&gt;true&lt;/NoDefaultCompounding&gt;&lt;Strata /&gt;&lt;/HC&gt;&lt;/ParserParameters&gt;</Uni>
+<Uni>&lt;ParserParameters&gt;&lt;HC&gt;&lt;NoDefaultCompounding&gt;true&lt;/NoDefaultCompounding&gt;&lt;Strata /&gt;&lt;/HC&gt;&lt;ActiveParser&gt;HC&lt;/ActiveParser&gt;&lt;/ParserParameters&gt;</Uni>
 </ParserParameters>
 <ProdRestrict>
 <objsur guid="812b3563-a567-4a56-bed7-31b2a9169033" t="o" />
@@ -146750,7 +146750,7 @@
 <objsur guid="1ee09905-63dd-4c7a-a9bd-1d496743ccd6" t="o" />
 </ComplexEntryTypes>
 <DateCreated val="2026-10-13 23:01:11.266" />
-<DateModified val="2026-12-28 20:45:08.302" />
+<DateModified val="2026-12-28 23:08:06.280" />
 <DialectLabels>
 <objsur guid="a3a8188b-ab00-4a43-b925-a1eed62287ba" t="o" />
 </DialectLabels>
@@ -147008,6 +147008,7 @@
 <objsur guid="da9ccbb9-8327-44c1-a568-ddf036878ce9" t="o" />
 <objsur guid="dbf0388d-8d41-41a2-8458-8c9b7979343a" t="o" />
 <objsur guid="dc0b9d8c-8845-41f0-a114-c3a40fbf5168" t="o" />
+<objsur guid="dc18ddd0-a141-4337-96de-f664c9832332" t="o" />
 <objsur guid="de51843c-8692-4f63-83c7-8ad9bd8c4399" t="o" />
 <objsur guid="dfec84e9-448d-4320-b7a7-95702035850c" t="o" />
 <objsur guid="e1edab3e-e0b7-4264-97c3-af022df1309f" t="o" />
@@ -153813,6 +153814,12 @@
 </rt>
 <rt class="Segment" guid="dc0ff612-3eae-43ef-bd73-d5ad9111b42f" ownerguid="2fe1d82c-3ac4-895e-a749-33d99124f859">
 <BeginOffset val="390" />
+</rt>
+<rt class="CmResource" guid="dc18ddd0-a141-4337-96de-f664c9832332" ownerguid="95a8bf12-0915-4268-9377-88a7f27fb4e9">
+<Name>
+<Uni>Motif|2|20261228T230805Z||f42609cca6f45ead0763084f367e3eb2c6008396a5f01c6d137d33360aabfd9d|autonomous|Use HermitCrab</Uni>
+</Name>
+<Version val="01a2bee8-f406-1dc8-4779-59ccdbe5e57b" />
 </rt>
 <rt class="StTxtPara" guid="dc1a0fec-11f6-8b7c-bfa7-b8d5bc696d91" ownerguid="998f1753-423e-8c21-b26e-9376745c41b9">
 <Contents>
