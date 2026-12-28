@@ -20,8 +20,8 @@ Many languages pack a whole phrase into one word. Turkish [<i lang="tr">evlerimi
 ## How the pieces fit
 
 - [FieldWorks](https://software.sil.org/fieldworks/) is the official tool, and the only official graphical app, for building and viewing your grammar, along with your dictionary and texts.
-- [Motif](https://github.com/sillsdev/motif) can build grammars with AI, working on a FieldWorks project. It is a very early alpha: expect changes and problems, and use it only on a copy of your project.
-- [PanGloss](pangloss/) is the engine that uses the grammar to read words, quickly enough to run in this page.
+- [Motif](https://github.com/sillsdev/motif) can build grammars with AI, working on a FieldWorks project. It has no window of its own: you use it through an AI assistant or the command line. It is a very early alpha: expect changes and problems, and use it only on a copy of your project.
+- [PanGloss](pangloss/) is the engine that uses the grammar to read words, quickly enough to run in your browser on each grammar's page.
 - [Vern](https://github.com/johnml1135/vern) is an example app that checks spelling and shows word analyses as you write.
 
 ## Why rules?
@@ -47,10 +47,10 @@ Many languages pack a whole phrase into one word. Turkish [<i lang="tr">evlerimi
 
 ## Start with your language
 
-1. Open or create your project in [FieldWorks](https://software.sil.org/fieldworks/download/). It has everything you need to build a grammar by hand.
-2. To try building with AI, make a copy of the project and open the copy in Motif (Windows or Linux).
-3. Work with an AI assistant on one small part of the grammar, such as plurals.
-4. Read the test results, apply what you agree with to the copy, and check it in FieldWorks.
+1. Open or create your project in [FieldWorks](https://software.sil.org/fieldworks/download/) (Windows). It has everything you need to build a grammar by hand.
+2. To try building with AI, make a copy of the project, [install Motif](https://github.com/sillsdev/motif#get-started), and connect it to your AI assistant. Work only on the copy.
+3. Ask the assistant to work on one small part of the grammar, such as plurals.
+4. Read the test results. Close the copy in FieldWorks, apply the changes you agree with, then open it again to check them. Motif has no undo, so keep a backup.
 
 ## Going deeper
 
