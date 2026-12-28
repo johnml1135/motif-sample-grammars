@@ -32,7 +32,7 @@ sources:
     url: https://object.pouta.csc.fi/OPUS-wikimedia/v20260327/moses/en-is.txt.zip
     licence: CC-BY-SA-4.0
     use: consulted
-  - name: World English Bible (eBible engwebp), aligned parallel verses used for gloss and sense verification
+  - name: World English Bible (eBible engwebp), aligned parallel verses used to write some English glosses and to check glosses and senses
     url: https://ebible.org/engwebp/copyright.htm
     licence: LicenseRef-PublicDomain
     use: consulted
