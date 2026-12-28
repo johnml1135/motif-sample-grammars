@@ -285,10 +285,14 @@ function askBeforeLoading() {
     if (!place) continue;
     place.innerHTML = notice;
     place.querySelector('[data-load-engine]').addEventListener('click', () => {
+      const waiting = 'Loading the parser. This can take a while…';
       packSizeToConfirm = '';
-      parseOutput.innerHTML = '';
-      if (spStatusBar) spStatusBar.textContent = 'Waiting for grammar pack to finish loading…';
+      if (parseOutput) parseOutput.innerHTML = `<div class="parse-meta">${waiting}</div>`;
+      if (spStatusBar) spStatusBar.textContent = waiting;
+      updateSpEngineStatus('', waiting);
       initWorker();
+      // The button is gone; keep the keyboard where the visitor was working.
+      (place === parseOutput ? wordInput : spTextarea)?.focus({ preventScroll: true });
     });
   }
 }
@@ -322,6 +326,8 @@ function initWorker() {
         const w = pendingWord;
         pendingWord = null;
         runParse(w);
+      } else if (parseOutput?.querySelector('.parse-meta')) {
+        parseOutput.innerHTML = '';
       }
       if (spPendingRun) {
         spPendingRun = false;
