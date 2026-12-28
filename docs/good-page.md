@@ -23,7 +23,7 @@ Every criterion below is a fact about the grammar's own files and can be checked
 7. **Must.** The Guide does not say a person checked something that no person checked.
 8. **Better.** The Guide's headings cover sounds and spelling, word classes and inflection, derivation, exceptions and sources. A language with little of one of these says so.
 9. **Better.** Every section shows at least one example with its meaning. A list of bare forms tells a reader of another language little.
-10. **Must.** Words, stems and affixes of the language in the Guide, and in issues, are marked with its writing system (`[word]{.v}`), because the page parses them and opens a card for each. The script counts the marked words and the sections that have none, and fails only a Guide that marks none at all: it cannot know every unmarked word.
+10. **Must.** Words, stems and affixes of the language in the Guide, and in issues, are marked with its writing system (`[word]{.v}`, or `[word](link){.v tool=lexiconEdit}` when it is also a link), because the page parses them and opens a card for each. The script counts the marked words and the sections that have none, and fails only a Guide that marks none at all: it cannot know every unmarked word.
 
 ## Rules and Phonology
 

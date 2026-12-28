@@ -1,5 +1,6 @@
 """tools/good_page.py on a small invented grammar: each criterion passes on it and fails when spoiled."""
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -182,3 +183,30 @@ def test_reporting_never_fails_and_marks_what_was_not_measured(tmp_path, capsys)
     out = capsys.readouterr().out
     assert "| every entry has a meaningful gloss | Lexicon | must | NO 1/2 |" in out
     assert "| at most 5% of made-up non-words accepted | Quality | better | n/m |" in out
+
+
+OBJECT = "/objects/11111111-1111-1111-1111-111111111111"
+
+
+@pytest.mark.parametrize("marked", [
+    "[mota]{.v}",
+    f"[mota]({OBJECT}){{.v tool=lexiconEdit}}",
+    f"[mota]({OBJECT}){{tool=lexiconEdit bold=on .v italic=on}}",
+    f"[mota]({OBJECT}){{.name .v}}",
+    "[mota](https://example.org/a_(b)_[c]){italic=on .v}",
+    "[mota](https://example.org/a_(b_(c))){.v}",
+])
+def test_a_marked_word_counts_with_or_without_a_link(marked):
+    assert len(re.findall(good_page.MARKED, f"Say {marked} now.")) == 1
+
+
+@pytest.mark.parametrize("unmarked", [
+    f"[R1]({OBJECT}){{tool=PhonologicalRuleEdit}}",
+    "`R1` and {.v} alone",
+    "[house]{.a}",
+    f"[house]({OBJECT}){{.vx tool=lexiconEdit}}",
+    "[house](https://example.org/a.v){lang=en}",
+    "[mota](https://example.org/x) then {.v}",
+])
+def test_a_rule_code_or_another_writing_system_does_not_count(unmarked):
+    assert re.findall(good_page.MARKED, f"Say {unmarked} now.") == []

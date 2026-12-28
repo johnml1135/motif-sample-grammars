@@ -24,8 +24,10 @@ JARGON = {
     'process word': r'\b(?:lane|oracle|Trial|Draft|Proposal|gate)s?\b',
     'batch or issue code': r'\b(?!GDR-)(?:q\d\d[a-z]?|BI-\d+|[A-Z]{3}\d?-[A-Z]*\d+)\b',
 }
-# [word]{.v}: text marked with the grammar's vernacular writing system.
-MARKED = r'\]\{(?:[^}\n]*\s)?\.v(?=[\s}])'
+# [word]{.v} or [word](address){.v tool=x}: text marked with the grammar's vernacular writing system. The
+# address may hold brackets two deep, and .v may stand anywhere among the other keys.
+ADDRESS = r'\((?:[^()\n]|\((?:[^()\n]|\([^()\n]*\))*\))*\)'
+MARKED = r'\](?:' + ADDRESS + r')?\{(?:[^}\n]*\s)?\.v(?=[\s}])'
 FALSE_REVIEW = r'\b(?:applied|approved|checked|reviewed|judged|confirmed) by (?:a |the )?(?:person|human|native speaker|speaker|linguist|owner)\b'
 TOPICS = {
     'sounds/spelling': r'sound|phonolog|letter|orthograph|spelling',
