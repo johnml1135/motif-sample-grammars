@@ -1013278,8 +1013278,7 @@ s. Ang awturidad nag-awhag sa mga tawu sa pagpabayad sa mga buluhisan, The autho
 </Type>
 </rt>
 <rt class="DsConstChart" guid="42e0e9f3-8f46-4043-9d61-2d9dbe94deed" ownerguid="c3fe8c1e-ea5e-11de-9e45-0013722f8dec">
-<BasedOn>
-</BasedOn>
+<BasedOn></BasedOn>
 <DateCreated val="2025-11-26 01:34:56.131" />
 <DateModified val="2025-11-26 01:34:56.131" />
 <Template>
@@ -2272124,7 +2272123,7 @@ s. Ang awturidad nag-awhag sa mga tawu sa pagpabayad sa mga buluhisan, The autho
 <objsur guid="1ee09905-63dd-4c7a-a9bd-1d496743ccd6" t="o" />
 </ComplexEntryTypes>
 <DateCreated val="2025-08-21 00:10:01.070" />
-<DateModified val="2026-12-26 02:12:42.177" />
+<DateModified val="2026-12-28 22:57:29.568" />
 <DialectLabels>
 <objsur guid="a3a8188b-ab00-4a43-b925-a1eed62287ba" t="o" />
 </DialectLabels>
@@ -2272540,6 +2272539,7 @@ s. Ang awturidad nag-awhag sa mga tawu sa pagpabayad sa mga buluhisan, The autho
 <objsur guid="d6cf4adc-94ff-4588-9d61-7891d387ef57" t="o" />
 <objsur guid="d6da4523-a793-4909-9f90-583c9d2d7751" t="o" />
 <objsur guid="d73288b6-80bb-4601-8cda-24acc5e4f55d" t="o" />
+<objsur guid="d80362f5-2308-4bee-a8cc-c70d14c7e601" t="o" />
 <objsur guid="d8ac06cf-0392-48e5-b7e5-5798fd4a2a95" t="o" />
 <objsur guid="d9270a15-e53a-4b85-a801-78dec77b521f" t="o" />
 <objsur guid="da42d12f-9ed5-44d8-9787-ff8ceb21a1c5" t="o" />
@@ -2379550,7 +2379550,7 @@ s. Ang awturidad nag-awhag sa mga tawu sa pagpabayad sa mga buluhisan, The autho
 &lt;MaxInterfixes&gt;0&lt;/MaxInterfixes&gt;
 &lt;MaxNulls&gt;1&lt;/MaxNulls&gt;
 &lt;MaxAnalysesToReturn&gt;10&lt;/MaxAnalysesToReturn&gt;
-&lt;/XAmple&gt; &lt;HC&gt;&lt;NoDefaultCompounding&gt;true&lt;/NoDefaultCompounding&gt;&lt;NotOnClitics&gt;false&lt;/NotOnClitics&gt;&lt;/HC&gt;&lt;/ParserParameters&gt;</Uni>
+&lt;/XAmple&gt; &lt;HC&gt;&lt;NoDefaultCompounding&gt;true&lt;/NoDefaultCompounding&gt;&lt;NotOnClitics&gt;false&lt;/NotOnClitics&gt;&lt;/HC&gt;&lt;ActiveParser&gt;HC&lt;/ActiveParser&gt;&lt;/ParserParameters&gt;</Uni>
 </ParserParameters>
 <ProdRestrict>
 <objsur guid="b80bb21a-ea5e-11de-8c5d-0013722f8dec" t="o" />
@@ -2404983,7 +2404983,7 @@ s. Ang awturidad nag-awhag sa mga tawu sa pagpabayad sa mga buluhisan, The autho
 <Uni>ceb</Uni>
 </CurVernWss>
 <DateCreated val="2025-08-21 00:10:03.749" />
-<DateModified val="2026-12-26 02:12:42.177" />
+<DateModified val="2026-12-28 22:57:29.569" />
 <Description>
 <AStr ws="en">
 <Run ws="en">Attribution: WCED@1972 Public domain (source copyright notice: claimed until 1982) Attribution: Wiktionary-ceb@2026-10-30 CC BY-SA 4.0 Attribution: cebulb@2019 CC BY-SA 4.0</Run>
@@ -2760093,6 +2760093,12 @@ s. Ang awturidad nag-awhag sa mga tawu sa pagpabayad sa mga buluhisan, The autho
 </SubPossibilities>
 <UnderColor val="0" />
 <UnderStyle val="0" />
+</rt>
+<rt class="CmResource" guid="d80362f5-2308-4bee-a8cc-c70d14c7e601" ownerguid="af26d792-ea5e-11de-8f7e-0013722f8dec">
+<Name>
+<Uni>Motif|2|20261228T225725Z||55089efa405d060cfbf535bcb531c191654abee5c126bcf46ae24751d1a7c1d7|autonomous|Use HermitCrab</Uni>
+</Name>
+<Version val="01a2bede-cdef-df34-013e-c786fb374031" />
 </rt>
 <rt class="LexExampleSentence" guid="d8039a4a-4083-4aaa-bba1-59e9958fa5ff" ownerguid="341ddb0f-b47b-4e00-940c-653905d13bae">
 <Example>

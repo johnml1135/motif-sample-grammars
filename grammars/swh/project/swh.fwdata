@@ -334512,6 +334512,12 @@
 <objsur guid="cc4e6f07-aa8a-8880-9e40-1fe841fac568" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
+<rt class="CmResource" guid="0c61c4d7-c935-404a-8d12-c07f2e36ee48" ownerguid="4e95f947-554b-4bb5-9634-1c6c1c492af9">
+<Name>
+<Uni>Motif|2|20261228T225813Z||42266411172962f5596c14d603c43b16c01a113443eb83199c713e90d7a20509|autonomous|Use HermitCrab</Uni>
+</Name>
+<Version val="01a2bedf-ea97-97d8-3a4e-149feb3466ea" />
+</rt>
 <rt class="LexSense" guid="0c64f6d1-1e9a-81aa-a540-c895cf303ee4" ownerguid="719b3925-6943-8c87-bf47-0dcf2263bb44">
 <Gloss>
 <AUni ws="en">commemoration</AUni>
@@ -366277,7 +366283,7 @@
 <objsur guid="1ee09905-63dd-4c7a-a9bd-1d496743ccd6" t="o" />
 </ComplexEntryTypes>
 <DateCreated val="2026-10-13 19:09:07.480" />
-<DateModified val="2026-12-25 21:31:17.552" />
+<DateModified val="2026-12-28 22:58:14.379" />
 <DialectLabels>
 <objsur guid="a3a8188b-ab00-4a43-b925-a1eed62287ba" t="o" />
 </DialectLabels>
@@ -366325,6 +366331,7 @@
 <objsur guid="0b345207-1d54-439c-92de-9e8b8b75c671" t="o" />
 <objsur guid="0b5d8e8f-136b-48a7-a247-fda588a06016" t="o" />
 <objsur guid="0bec12ad-cd07-4937-8784-a91ca21c9a97" t="o" />
+<objsur guid="0c61c4d7-c935-404a-8d12-c07f2e36ee48" t="o" />
 <objsur guid="0cff661c-6e4b-4284-a854-f421b2067127" t="o" />
 <objsur guid="0d7051e3-3683-4c00-918c-699597a982ff" t="o" />
 <objsur guid="0ea11380-f28d-409e-876f-2520e67f7805" t="o" />
@@ -413106,7 +413113,7 @@
 <objsur guid="4e3d331d-c73c-8b35-8029-5add779b14af" t="o" />
 </AdhocCoProhibitions>
 <ParserParameters>
-<Uni>&lt;ParserParameters&gt;&lt;HC&gt;&lt;NoDefaultCompounding&gt;true&lt;/NoDefaultCompounding&gt;&lt;Strata /&gt;&lt;/HC&gt;&lt;/ParserParameters&gt;</Uni>
+<Uni>&lt;ParserParameters&gt;&lt;HC&gt;&lt;NoDefaultCompounding&gt;true&lt;/NoDefaultCompounding&gt;&lt;Strata /&gt;&lt;/HC&gt;&lt;ActiveParser&gt;HC&lt;/ActiveParser&gt;&lt;/ParserParameters&gt;</Uni>
 </ParserParameters>
 <ProdRestrict>
 <objsur guid="b0f89a0d-de10-435c-999a-193b1575e26b" t="o" />
@@ -449026,7 +449033,7 @@
 <Uni>swh</Uni>
 </CurVernWss>
 <DateCreated val="2026-10-13 19:09:00.636" />
-<DateModified val="2026-12-25 21:31:17.552" />
+<DateModified val="2026-12-28 22:58:14.380" />
 <Description>
 <AStr ws="en">
 <Run ws="en">Kiswahili (swh) with English analysis. Placeholder seed objects are scaffolding for the sample builder. Attribution: kaikki@24fc43b2 CC-BY-SA-4.0</Run>
