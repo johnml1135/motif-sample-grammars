@@ -1,0 +1,305 @@
+{
+  "comment": "Text sources measured by tools/quality.py. Word lists are made once by tools/wordlists.py.",
+  "corpora": [
+    {
+      "id": "cebulb",
+      "lang": "ceb",
+      "group": "nt",
+      "title": "Cebuano Unlocked Literal Bible (cebulb)",
+      "format": "biblenlp",
+      "url": "https://raw.githubusercontent.com/BibleNLP/ebible/2bde52b4c2cfd7056cf4ed07c48969647df79744/corpus/ceb-cebulb.txt",
+      "pin": "BibleNLP/ebible commit 2bde52b4c2cf",
+      "sha256": "67393ffdfbb252d022a4cdc9877d9d7cc3d53921221533d56fa9b57db6c877fa",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://ebible.org/cebulb/copyright.htm",
+      "attribution": "Copyright 2019 Door43 World Missions Community.",
+      "sourceMatch": [
+        "ebible.org/cebulb/"
+      ],
+      "vrefUrl": "https://raw.githubusercontent.com/BibleNLP/ebible/2bde52b4c2cfd7056cf4ed07c48969647df79744/metadata/vref.txt"
+    },
+    {
+      "id": "cebocb",
+      "lang": "ceb",
+      "group": "nt",
+      "title": "Open Cebuano Contemporary Bible (cebocb)",
+      "format": "ebible-vpl",
+      "url": "https://ebible.org/Scriptures/cebocb_vpl.zip",
+      "pin": "eBible download, not versioned; the sha256 is the pin",
+      "sha256": "e5537e155ce42a35384397e6bb5a1d84d4ea7ed9074d2a4a350ad9a380f2641c",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://ebible.org/cebocb/copyright.htm",
+      "attribution": "Copyright 2009, 2010, 2014, 2024 Biblica, Inc. The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.",
+      "sourceMatch": [
+        "ebible.org/cebocb/"
+      ]
+    },
+    {
+      "id": "flores-ceb",
+      "lang": "ceb",
+      "group": "other",
+      "title": "FLORES-200 dev and devtest sentences",
+      "format": "flores",
+      "url": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz",
+      "member": "ceb_Latn",
+      "pin": "FLORES-200 release archive; the sha256 is the pin",
+      "sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://github.com/facebookresearch/flores#licenses",
+      "attribution": "FLORES-200, Meta AI (NLLB Team) and OLDI.",
+      "sourceMatch": [
+        "facebookresearch/flores"
+      ]
+    },
+    {
+      "id": "isl",
+      "lang": "isl",
+      "group": "nt",
+      "title": "Icelandic New Testament, 1979 and 1995 (eBible isl)",
+      "format": "biblenlp",
+      "url": "https://raw.githubusercontent.com/BibleNLP/ebible/2bde52b4c2cfd7056cf4ed07c48969647df79744/corpus/isl-isl.txt",
+      "pin": "BibleNLP/ebible commit 2bde52b4c2cf",
+      "sha256": "4404d49315c23d878658af74110deb8e6a2a1b2c82871378ed02c2828f4cdf75",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://ebible.org/isl/copyright.htm",
+      "attribution": "Copyright 1979, 1995 Biblica, Inc. The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.",
+      "sourceMatch": [
+        "ebible.org/isl/"
+      ],
+      "vrefUrl": "https://raw.githubusercontent.com/BibleNLP/ebible/2bde52b4c2cfd7056cf4ed07c48969647df79744/metadata/vref.txt"
+    },
+    {
+      "id": "flores-isl",
+      "lang": "isl",
+      "group": "other",
+      "title": "FLORES-200 dev and devtest sentences",
+      "format": "flores",
+      "url": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz",
+      "member": "isl_Latn",
+      "pin": "FLORES-200 release archive; the sha256 is the pin",
+      "sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://github.com/facebookresearch/flores#licenses",
+      "attribution": "FLORES-200, Meta AI (NLLB Team) and OLDI.",
+      "sourceMatch": [
+        "facebookresearch/flores"
+      ]
+    },
+    {
+      "id": "ntrex-isl",
+      "lang": "isl",
+      "group": "other",
+      "title": "NTREX-128 news translations",
+      "format": "lines",
+      "url": "https://raw.githubusercontent.com/MicrosoftTranslator/NTREX/468c6b69c7f6a75d31d4743d9daba2af566cc18d/NTREX-128/newstest2019-ref.isl.txt",
+      "pin": "MicrosoftTranslator/NTREX commit 468c6b69c7f6",
+      "sha256": "283548a5bb537d14f13b4ddb3e1e5ba746f81c967f7cba0c1a35798a04688626",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://github.com/MicrosoftTranslator/NTREX/blob/468c6b69c7f6a75d31d4743d9daba2af566cc18d/LICENSE.md",
+      "attribution": "NTREX-128, Federmann, Kocmi and Xin (2022), Microsoft Translator.",
+      "sourceMatch": [
+        "MicrosoftTranslator/NTREX"
+      ]
+    },
+    {
+      "id": "swhonen",
+      "lang": "swh",
+      "group": "nt",
+      "title": "Kiswahili Contemporary Version, Neno 2015 (swhonen)",
+      "format": "biblenlp",
+      "url": "https://raw.githubusercontent.com/BibleNLP/ebible/2bde52b4c2cfd7056cf4ed07c48969647df79744/corpus/swh-swhonen.txt",
+      "pin": "BibleNLP/ebible commit 2bde52b4c2cf",
+      "sha256": "daf5c83a3e6f25f4b98347794733e7732f071548b045c646c8548afa176c52e6",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://ebible.org/swhonen/copyright.htm",
+      "attribution": "Copyright 1984, 1989, 2009, 2015 Biblica, Inc. The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.",
+      "sourceMatch": [
+        "ebible.org/swhonen/"
+      ],
+      "vrefUrl": "https://raw.githubusercontent.com/BibleNLP/ebible/2bde52b4c2cfd7056cf4ed07c48969647df79744/metadata/vref.txt"
+    },
+    {
+      "id": "swhulb",
+      "lang": "swh",
+      "group": "nt",
+      "title": "Swahili Unlocked Literal Bible (swhulb)",
+      "format": "biblenlp",
+      "url": "https://raw.githubusercontent.com/BibleNLP/ebible/2bde52b4c2cfd7056cf4ed07c48969647df79744/corpus/swh-swhulb.txt",
+      "pin": "BibleNLP/ebible commit 2bde52b4c2cf",
+      "sha256": "ed7081a31297f703d198ee06c03f5883c6d7ddbdd7ace1cb43a2361c6d3c3c9f",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://ebible.org/swhulb/copyright.htm",
+      "attribution": "Copyright 2019 Door43 World Missions Community.",
+      "sourceMatch": [
+        "ebible.org/swhulb/"
+      ],
+      "vrefUrl": "https://raw.githubusercontent.com/BibleNLP/ebible/2bde52b4c2cfd7056cf4ed07c48969647df79744/metadata/vref.txt"
+    },
+    {
+      "id": "swhonmm",
+      "lang": "swh",
+      "group": "nt",
+      "title": "Open Neno 2024 (swhonmm)",
+      "format": "ebible-vpl",
+      "url": "https://ebible.org/Scriptures/swhonmm_vpl.zip",
+      "pin": "eBible download, not versioned; the sha256 is the pin",
+      "sha256": "0c926423d7e856635ebb49d0df973ab9a7284e5e80be5f97de821a7d6422ac4d",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://ebible.org/swhonmm/copyright.htm",
+      "attribution": "Copyright 2018, 2024 Biblica, Inc. The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.",
+      "sourceMatch": [
+        "ebible.org/swhonmm/"
+      ],
+      "revisionOf": "swhonen"
+    },
+    {
+      "id": "flores-swh",
+      "lang": "swh",
+      "group": "other",
+      "title": "FLORES-200 dev and devtest sentences",
+      "format": "flores",
+      "url": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz",
+      "member": "swh_Latn",
+      "pin": "FLORES-200 release archive; the sha256 is the pin",
+      "sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://github.com/facebookresearch/flores#licenses",
+      "attribution": "FLORES-200, Meta AI (NLLB Team) and OLDI.",
+      "sourceMatch": [
+        "facebookresearch/flores"
+      ]
+    },
+    {
+      "id": "ntrex-swh",
+      "lang": "swh",
+      "group": "other",
+      "title": "NTREX-128 news translations",
+      "format": "lines",
+      "url": "https://raw.githubusercontent.com/MicrosoftTranslator/NTREX/468c6b69c7f6a75d31d4743d9daba2af566cc18d/NTREX-128/newstest2019-ref.swa.txt",
+      "pin": "MicrosoftTranslator/NTREX commit 468c6b69c7f6",
+      "sha256": "076cec7296ec0d458d4762ddcffcd1d79ce2e7d8ee641467977d0b9f4ec95e8d",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://github.com/MicrosoftTranslator/NTREX/blob/468c6b69c7f6a75d31d4743d9daba2af566cc18d/LICENSE.md",
+      "attribution": "NTREX-128, Federmann, Kocmi and Xin (2022), Microsoft Translator.",
+      "sourceMatch": [
+        "MicrosoftTranslator/NTREX"
+      ]
+    },
+    {
+      "id": "tam2017",
+      "lang": "tam",
+      "group": "nt",
+      "title": "Tamil Indian Revised Version (tam2017)",
+      "format": "biblenlp",
+      "url": "https://raw.githubusercontent.com/BibleNLP/ebible/2bde52b4c2cfd7056cf4ed07c48969647df79744/corpus/tam-tam2017.txt",
+      "pin": "BibleNLP/ebible commit 2bde52b4c2cf",
+      "sha256": "e180532c30b50a63768522f80cd47b00c398ac7f8da1b6b65986e8a25f571fbb",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://ebible.org/tam2017/copyright.htm",
+      "attribution": "Copyright 2017, 2019 Bridge Connectivity Solutions.",
+      "sourceMatch": [
+        "ebible.org/tam2017/"
+      ],
+      "vrefUrl": "https://raw.githubusercontent.com/BibleNLP/ebible/2bde52b4c2cfd7056cf4ed07c48969647df79744/metadata/vref.txt"
+    },
+    {
+      "id": "tamtcv",
+      "lang": "tam",
+      "group": "nt",
+      "title": "Tamil Contemporary Version (tamtcv)",
+      "format": "biblenlp",
+      "url": "https://raw.githubusercontent.com/BibleNLP/ebible/2bde52b4c2cfd7056cf4ed07c48969647df79744/corpus/tam-tamtcv.txt",
+      "pin": "BibleNLP/ebible commit 2bde52b4c2cf",
+      "sha256": "5889e4cb955e1783f5e4ccaf9dd4f889eadb9f5415f988951a6ab0cd90e5269a",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://ebible.org/tamtcv/copyright.htm",
+      "attribution": "Copyright 2005, 2020, 2022 Biblica, Inc. The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.",
+      "sourceMatch": [
+        "ebible.org/tamtcv/"
+      ],
+      "vrefUrl": "https://raw.githubusercontent.com/BibleNLP/ebible/2bde52b4c2cfd7056cf4ed07c48969647df79744/metadata/vref.txt"
+    },
+    {
+      "id": "flores-tam",
+      "lang": "tam",
+      "group": "other",
+      "title": "FLORES-200 dev and devtest sentences",
+      "format": "flores",
+      "url": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz",
+      "member": "tam_Taml",
+      "pin": "FLORES-200 release archive; the sha256 is the pin",
+      "sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://github.com/facebookresearch/flores#licenses",
+      "attribution": "FLORES-200, Meta AI (NLLB Team) and OLDI.",
+      "sourceMatch": [
+        "facebookresearch/flores"
+      ]
+    },
+    {
+      "id": "ntrex-tam",
+      "lang": "tam",
+      "group": "other",
+      "title": "NTREX-128 news translations",
+      "format": "lines",
+      "url": "https://raw.githubusercontent.com/MicrosoftTranslator/NTREX/468c6b69c7f6a75d31d4743d9daba2af566cc18d/NTREX-128/newstest2019-ref.tam.txt",
+      "pin": "MicrosoftTranslator/NTREX commit 468c6b69c7f6",
+      "sha256": "dbc64d8191738c0bad1b6ee0e4357edfa18a02dedd15cb523ae4c9205dce55eb",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://github.com/MicrosoftTranslator/NTREX/blob/468c6b69c7f6a75d31d4743d9daba2af566cc18d/LICENSE.md",
+      "attribution": "NTREX-128, Federmann, Kocmi and Xin (2022), Microsoft Translator.",
+      "sourceMatch": [
+        "MicrosoftTranslator/NTREX"
+      ]
+    },
+    {
+      "id": "turobt",
+      "lang": "tur",
+      "group": "nt",
+      "title": "Open Basic Turkish New Testament (turobt)",
+      "format": "ebible-vpl",
+      "url": "https://ebible.org/Scriptures/turobt_vpl.zip",
+      "pin": "eBible download, not versioned; the sha256 is the pin",
+      "sha256": "53c76ee0a50a9d370623b5a5415f6f4f60f55cb2f752f0a02aa4457bd088849f",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://ebible.org/turobt/copyright.htm",
+      "attribution": "Copyright 2023 Biblica, Inc., The Translation Trust, OM UK and Global Nomads. The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.",
+      "sourceMatch": [
+        "ebible.org/turobt/"
+      ]
+    },
+    {
+      "id": "flores-tur",
+      "lang": "tur",
+      "group": "other",
+      "title": "FLORES-200 dev and devtest sentences",
+      "format": "flores",
+      "url": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz",
+      "member": "tur_Latn",
+      "pin": "FLORES-200 release archive; the sha256 is the pin",
+      "sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://github.com/facebookresearch/flores#licenses",
+      "attribution": "FLORES-200, Meta AI (NLLB Team) and OLDI.",
+      "sourceMatch": [
+        "facebookresearch/flores"
+      ]
+    },
+    {
+      "id": "ntrex-tur",
+      "lang": "tur",
+      "group": "other",
+      "title": "NTREX-128 news translations",
+      "format": "lines",
+      "url": "https://raw.githubusercontent.com/MicrosoftTranslator/NTREX/468c6b69c7f6a75d31d4743d9daba2af566cc18d/NTREX-128/newstest2019-ref.tur.txt",
+      "pin": "MicrosoftTranslator/NTREX commit 468c6b69c7f6",
+      "sha256": "bd0c3978cb7d283ee5f8834d90a32fe2ffd0c71e4b133c677cff259d07a70ea9",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://github.com/MicrosoftTranslator/NTREX/blob/468c6b69c7f6a75d31d4743d9daba2af566cc18d/LICENSE.md",
+      "attribution": "NTREX-128, Federmann, Kocmi and Xin (2022), Microsoft Translator.",
+      "sourceMatch": [
+        "MicrosoftTranslator/NTREX"
+      ]
+    }
+  ]
+}
