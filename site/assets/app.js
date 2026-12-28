@@ -144,6 +144,9 @@ function showCard(card, fallbackGuid) {
   drawerTitle.textContent = card.name || fallbackGuid || 'Object';
   drawerSub.textContent = card.subtitle || '';
   const parts = [];
+  if (card.anchor && document.getElementById(card.anchor)) {
+    parts.push(`<p><a class="btn btn-sm drawer-goto" href="#${esc(card.anchor)}">Show in the Phonology tab</a></p>`);
+  }
   if (card.notation) {
     parts.push(`<div class="rule-notation">${esc(card.notation)}</div>`);
   }
@@ -164,6 +167,11 @@ function showCard(card, fallbackGuid) {
   }
   parts.push(`<div class="drawer-guid">GUID: ${esc(card.guid || fallbackGuid || '')}</div>`);
   drawerBody.innerHTML = parts.join('');
+  drawerBody.querySelector('.drawer-goto')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    closeDrawer();
+    showSection(card.anchor);
+  });
   if (card.tryWord) {
     document.getElementById('drawer-try-btn')?.addEventListener('click', () => {
       closeDrawer();
@@ -530,7 +538,7 @@ for (const chip of document.querySelectorAll('.example-chip')) {
 
 // ---- Rules & Morphology Tab ----
 let rulesRendered = false;
-let activeRuleView = 'phonRules';
+let activeRuleView = 'templates';
 
 async function renderRulesTab() {
   const container = document.getElementById('rules-container');
@@ -540,16 +548,15 @@ async function renderRulesTab() {
   const rules = await ensureRules();
 
   const views = [
-    ['phonRules', `Phonological rules (${rules.phonRules.length})`],
     ['templates', `Affix templates (${rules.templates.length})`],
     ['inflClasses', `Inflection classes (${rules.inflClasses.length})`],
     ['adHocRules', `Ad hoc prohibitions (${rules.adHocRules.length})`],
-    ['naturalClasses', `Natural classes (${rules.naturalClasses.length})`],
     ['compounds', `Compounds (${rules.compounds.length})`],
     ['stemNames', `Stem names (${rules.stemNames.length})`],
   ];
 
   container.innerHTML =
+    `<p class="muted">Phonemes, natural classes and phonological rules are in the <a href="#phonology">Phonology</a> tab.</p>` +
     `<div class="subtabs">${views.map(([k, lbl]) => `<button type="button" class="subtab-btn${k === activeRuleView ? ' active' : ''}" data-view="${k}">${esc(lbl)}</button>`).join('')}</div>` +
     `<div class="filter-bar"><input type="search" id="rules-filter" class="filter-input" spellcheck="false" autocomplete="off" placeholder="Filter by name, notation, POS, or member…"></div>` +
     `<div id="rules-list"></div>`;
@@ -558,24 +565,7 @@ async function renderRulesTab() {
   const draw = () => {
     const q = (filterEl?.value || '').trim().toLowerCase();
     const listEl = document.getElementById('rules-list');
-    if (activeRuleView === 'phonRules') {
-      const items = rules.phonRules.filter((r) => !q || `${r.name} ${r.notation} ${r.description}`.toLowerCase().includes(q));
-      listEl.innerHTML = items.length
-        ? items
-            .map(
-              (r) =>
-                `<div class="rule-card">` +
-                `<div class="rule-card-head">` +
-                `<div><span class="rule-order">#${r.order}</span><a href="#obj-${esc(r.guid)}" class="fw-obj-link" data-guid="${esc(r.guid)}"><strong>${esc(r.name)}</strong></a></div>` +
-                `<div><span class="badge">${esc(r.direction)}</span>${r.disabled ? ' <span class="badge badge-warn">disabled</span>' : ''}</div>` +
-                `</div>` +
-                `<div class="rule-notation">${esc(r.notation)}</div>` +
-                (r.description ? `<p style="margin:0.4rem 0 0;font-size:0.86rem;color:var(--text-muted)">${esc(r.description)}</p>` : '') +
-                `</div>`,
-            )
-            .join('')
-        : '<p style="color:var(--text-muted)">No matching phonological rules.</p>';
-    } else if (activeRuleView === 'templates') {
+    if (activeRuleView === 'templates') {
       const items = rules.templates.filter((t) => !q || `${t.name} ${t.pos} ${t.prefixSlots.map((s) => s.name).join(' ')} ${t.suffixSlots.map((s) => s.name).join(' ')}`.toLowerCase().includes(q));
       listEl.innerHTML = items.length
         ? items
@@ -625,22 +615,6 @@ async function renderRulesTab() {
             .join('') +
           `</tbody></table></div>`
         : '<p style="color:var(--text-muted)">No matching ad hoc prohibitions.</p>';
-    } else if (activeRuleView === 'naturalClasses') {
-      const items = rules.naturalClasses.filter((nc) => !q || `${nc.name} ${nc.abbreviation} ${(nc.segments || []).join(' ')} ${(nc.features || []).join(' ')}`.toLowerCase().includes(q));
-      listEl.innerHTML = items.length
-        ? items
-            .map(
-              (nc) =>
-                `<div class="rule-card">` +
-                `<div class="rule-card-head">` +
-                `<a href="#obj-${esc(nc.guid)}" class="fw-obj-link" data-guid="${esc(nc.guid)}"><strong>${esc(nc.name)}</strong></a>` +
-                `<span class="badge">${esc(nc.abbreviation || nc.kind)}</span>` +
-                `</div>` +
-                `<div class="rule-notation">${esc(nc.segments ? nc.segments.join(' ') : (nc.features || []).join('; '))}</div>` +
-                `</div>`,
-            )
-            .join('')
-        : '<p style="color:var(--text-muted)">No matching natural classes.</p>';
     } else if (activeRuleView === 'compounds') {
       const items = rules.compounds.filter((c) => !q || `${c.name} ${c.leftPos} ${c.rightPos} ${c.resultPos}`.toLowerCase().includes(q));
       listEl.innerHTML = items.length
@@ -1330,19 +1304,27 @@ document.getElementById('sp-clear-btn')?.addEventListener('click', () => {
   scheduleScratchpadRun(true);
 });
 
-// ---- Links to a Guide section or an issue (in-page or from a shared URL) ----
+// ---- Links to a Guide section, an issue or a phonology item (in-page or from a shared URL) ----
 function showSection(id) {
-  const section = /^(sec|issue)-/.test(id) ? document.getElementById(id) : null;
+  // Older `obj-` addresses of phonology items lead to the item too.
+  const anchor = id.replace(/^obj-/, 'ph-');
+  const section = /^(sec|issue|ph)-/.test(anchor) ? document.getElementById(anchor) : null;
   if (!section) return false;
   activateTab(section.closest('.tab-panel').dataset.tabPanel);
   const group = section.closest('details');
   if (group) group.open = true;
   try {
-    history.replaceState(null, '', `#${id}`);
+    history.replaceState(null, '', `#${anchor}`);
   } catch { /* ignore */ }
+  section.dispatchEvent(new CustomEvent('show-section', { bubbles: true }));
   section.scrollIntoView();
   return true;
 }
+// Choosing the same phonology link again changes no hash, so show its target directly.
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[href^="#ph-"]');
+  if (link && link.getAttribute('href') === location.hash) showSection(location.hash.slice(1));
+});
 window.addEventListener('hashchange', () => {
   const id = location.hash.slice(1);
   if (showSection(id)) return;

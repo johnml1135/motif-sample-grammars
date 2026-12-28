@@ -38,6 +38,8 @@ python -m pytest -q
 python tools/release.py <tag> dist   # build the release assets locally
 ```
 
+To build the site locally (`node build.mjs` in `site/`), first run `pangloss import grammars/<lang>/project/<lang>.fwdata --out site/snapshots/<lang>.json` for each grammar.
+
 The site's coverage figures come from `tools/quality.py` and the word lists in [quality/](quality/README.md).
 
 Schema: `schema/sources.schema.json`.

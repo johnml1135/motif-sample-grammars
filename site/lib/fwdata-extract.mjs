@@ -2,7 +2,6 @@ import fs from 'node:fs';
 
 const WANTED_CLASSES = new Set([
   'LangProject',
-  'PhPhonData',
   'MoMorphData',
   'MoMorphType',
   'PartOfSpeech',
@@ -10,18 +9,6 @@ const WANTED_CLASSES = new Set([
   'MoStemName',
   'MoInflAffixSlot',
   'MoInflAffixTemplate',
-  'PhCode',
-  'PhPhoneme',
-  'PhNCSegments',
-  'PhNCFeatures',
-  'PhSimpleContextSeg',
-  'PhSimpleContextNC',
-  'PhSimpleContextBdry',
-  'PhSequenceContext',
-  'PhIterationContext',
-  'PhSegRuleRHS',
-  'PhRegularRule',
-  'PhMetathesisRule',
   'PhEnvironment',
   'MoMorphAdhocProhib',
   'MoAlloAdhocProhib',
@@ -230,20 +217,9 @@ export async function streamFwdata(filePath, wantedClasses, extraGuids, onRecord
   }
 }
 
-function boundaryLabel(guid) {
-  // Well-known FieldWorks LCM boundary GUIDs
-  switch (guid) {
-    case 'd7f713e5-e8cf-11d3-9764-00c04f186933':
-      return '#';
-    case 'd7f713e6-e8cf-11d3-9764-00c04f186933':
-      return '+';
-    default:
-      return '#';
-  }
-}
-
 /**
- * Extract structured grammar data from a `.fwdata` file in a streaming pass.
+ * Extract structured grammar data from a `.fwdata` file in a streaming pass. Phonology is not read
+ * here: it comes from the PanGloss snapshot (phonology.mjs).
  */
 export async function extractFwdata(filePath, options = {}) {
   const referencedGuids = new Set(
@@ -251,7 +227,6 @@ export async function extractFwdata(filePath, options = {}) {
   );
 
   const project = { vernacularWs: [], analysisWs: [], curVernWs: [], curAnalysisWs: [] };
-  let phonRuleOrder = [];
   let adhocOrder = [];
   let compoundOrder = [];
 
@@ -261,17 +236,6 @@ export async function extractFwdata(filePath, options = {}) {
   const stemNames = new Map();
   const slots = new Map();
   const templates = new Map();
-  const phCodes = new Map();
-  const phonemes = new Map();
-  const ncSegments = new Map();
-  const ncFeatures = new Map();
-  const ctxSegs = new Map();
-  const ctxNCs = new Map();
-  const ctxBdrys = new Map();
-  const ctxSeqs = new Map();
-  const ctxIters = new Map();
-  const ruleRHS = new Map();
-  const phonRules = new Map();
   const environments = new Map();
   const adhocRules = new Map();
   const compounds = new Map();
@@ -297,10 +261,6 @@ export async function extractFwdata(filePath, options = {}) {
         if (v) project.vernacularWs = v.split(/\s+/).filter(Boolean);
         if (ca) project.curAnalysisWs = ca.split(/\s+/).filter(Boolean);
         if (cv) project.curVernWs = cv.split(/\s+/).filter(Boolean);
-        break;
-      }
-      case 'PhPhonData': {
-        phonRuleOrder = getObjSurList(getFirstSection(body, 'PhonRules'));
         break;
       }
       case 'MoMorphData': {
@@ -374,95 +334,6 @@ export async function extractFwdata(filePath, options = {}) {
           disabled: getBoolVal(body, 'Disabled'),
           prefixSlots: getObjSurList(getFirstSection(body, 'PrefixSlots')),
           suffixSlots: getObjSurList(getFirstSection(body, 'SuffixSlots')),
-        });
-        break;
-      }
-      case 'PhCode': {
-        phCodes.set(guid, {
-          guid,
-          owner,
-          rep: getAllAUni(getFirstSection(body, 'Representation')),
-        });
-        break;
-      }
-      case 'PhPhoneme': {
-        phonemes.set(guid, {
-          guid,
-          owner,
-          name: getAllAUni(getFirstSection(body, 'Name')),
-          desc: getAllAUni(getFirstSection(body, 'Description')),
-          codes: getObjSurList(getFirstSection(body, 'Codes')),
-        });
-        break;
-      }
-      case 'PhNCSegments': {
-        ncSegments.set(guid, {
-          guid,
-          kind: 'segments',
-          name: getAllAUni(getFirstSection(body, 'Name')),
-          abbr: getAllAUni(getFirstSection(body, 'Abbreviation')),
-          desc: getAllAUni(getFirstSection(body, 'Description')),
-          segments: getObjSurList(getFirstSection(body, 'Segments')),
-        });
-        break;
-      }
-      case 'PhNCFeatures': {
-        ncFeatures.set(guid, {
-          guid,
-          kind: 'features',
-          name: getAllAUni(getFirstSection(body, 'Name')),
-          abbr: getAllAUni(getFirstSection(body, 'Abbreviation')),
-          desc: getAllAUni(getFirstSection(body, 'Description')),
-          features: getObjSurList(getFirstSection(body, 'Features')),
-        });
-        break;
-      }
-      case 'PhSimpleContextSeg': {
-        ctxSegs.set(guid, getObjSurList(getFirstSection(body, 'FeatureStructure'))[0] || '');
-        break;
-      }
-      case 'PhSimpleContextNC': {
-        ctxNCs.set(guid, getObjSurList(getFirstSection(body, 'FeatureStructure'))[0] || '');
-        break;
-      }
-      case 'PhSimpleContextBdry': {
-        ctxBdrys.set(guid, getObjSurList(getFirstSection(body, 'FeatureStructure'))[0] || '');
-        break;
-      }
-      case 'PhSequenceContext': {
-        ctxSeqs.set(guid, getObjSurList(getFirstSection(body, 'Members')));
-        break;
-      }
-      case 'PhIterationContext': {
-        ctxIters.set(guid, {
-          member: getObjSurList(getFirstSection(body, 'Member'))[0] || '',
-          min: getIntVal(body, 'Minimum', 0),
-          max: getIntVal(body, 'Maximum', -1),
-        });
-        break;
-      }
-      case 'PhSegRuleRHS': {
-        ruleRHS.set(guid, {
-          guid,
-          owner,
-          strucChange: getObjSurList(getFirstSection(body, 'StrucChange')),
-          left: getObjSurList(getFirstSection(body, 'LeftContext'))[0] || '',
-          right: getObjSurList(getFirstSection(body, 'RightContext'))[0] || '',
-          reqPOS: getObjSurList(getFirstSection(body, 'ReqPOSes')),
-        });
-        break;
-      }
-      case 'PhRegularRule':
-      case 'PhMetathesisRule': {
-        phonRules.set(guid, {
-          guid,
-          cls,
-          name: getAllAUni(getFirstSection(body, 'Name')),
-          desc: getAllAUni(getFirstSection(body, 'Description')),
-          direction: getIntVal(body, 'Direction', 0),
-          disabled: getBoolVal(body, 'Disabled'),
-          strucDesc: getObjSurList(getFirstSection(body, 'StrucDesc')),
-          rhs: getObjSurList(getFirstSection(body, 'RightHandSides')),
         });
         break;
       }
@@ -634,30 +505,6 @@ export async function extractFwdata(filePath, options = {}) {
     return p ? pickAnal(p.abbr) || pickAnal(p.name) : '';
   };
 
-  const getPhonemeLabel = (phGuid) => {
-    const ph = phonemes.get(phGuid);
-    if (!ph) return '?';
-    for (const cGuid of ph.codes) {
-      const code = phCodes.get(cGuid);
-      const rep = code ? pickVern(code.rep) : '';
-      if (rep) return rep;
-    }
-    return pickVern(ph.name) || pickAnal(ph.name) || '?';
-  };
-
-  const getNCLabel = (ncGuid) => {
-    const seg = ncSegments.get(ncGuid);
-    if (seg) return `[${pickAnal(seg.abbr) || pickAnal(seg.name) || 'NC'}]`;
-    const feat = ncFeatures.get(ncGuid);
-    if (feat) {
-      const label = pickAnal(feat.abbr) || pickAnal(feat.name) || '';
-      if (label && !/^change-[0-9a-f]{16,}$/i.test(label)) return `[${label}]`;
-      const fDesc = feat.features.map(formatFeatStruc).filter(Boolean).join('; ');
-      return `[${fDesc || 'NC'}]`;
-    }
-    return '[NC]';
-  };
-
   const formatFeatStruc = (fsGuid) => {
     const specIds = featStrucs.get(fsGuid);
     if (!specIds || !specIds.length) return '';
@@ -673,44 +520,6 @@ export async function extractFwdata(filePath, options = {}) {
       else if (vn) parts.push(vn);
     }
     return parts.join(', ');
-  };
-
-  const formatContext = (guid, depth = 0) => {
-    if (!guid || depth > 5) return '';
-    if (ctxSegs.has(guid)) return getPhonemeLabel(ctxSegs.get(guid));
-    if (ctxNCs.has(guid)) return getNCLabel(ctxNCs.get(guid));
-    if (ctxBdrys.has(guid)) return boundaryLabel(ctxBdrys.get(guid));
-    if (ctxSeqs.has(guid)) {
-      return ctxSeqs
-        .get(guid)
-        .map((m) => formatContext(m, depth + 1))
-        .filter(Boolean)
-        .join(' ');
-    }
-    if (ctxIters.has(guid)) {
-      const it = ctxIters.get(guid);
-      const inner = formatContext(it.member, depth + 1);
-      if (it.min === 0 && it.max === 1) return `(${inner})`;
-      if (it.min === 0 && it.max < 0) return `${inner}*`;
-      if (it.min === 1 && it.max < 0) return `${inner}+`;
-      return `${inner}{${it.min},${it.max < 0 ? '' : it.max}}`;
-    }
-    return '';
-  };
-
-  const formatPhonRuleNotation = (r) => {
-    const lhs = r.strucDesc.map((id) => formatContext(id)).filter(Boolean).join(' ') || '∅';
-    if (!r.rhs.length) return `${lhs} → ∅`;
-    const subrules = r.rhs.map((rhsId) => {
-      const rhs = ruleRHS.get(rhsId);
-      if (!rhs) return '';
-      const chg = rhs.strucChange.map((id) => formatContext(id)).filter(Boolean).join(' ') || '∅';
-      const left = formatContext(rhs.left);
-      const right = formatContext(rhs.right);
-      const env = left || right ? ` / ${left} _ ${right}`.replace(/\s+/g, ' ').trim() : '';
-      return env ? `${chg} ${env}` : chg;
-    }).filter(Boolean);
-    return `${lhs} → ${subrules.join(' ; ')}`;
   };
 
   const formatEntrySummary = (entryGuid) => {
@@ -738,73 +547,6 @@ export async function extractFwdata(filePath, options = {}) {
       ownCard: hasOwnCard(morphType, lexForm?.cls),
     };
   };
-
-  // Resolve ordered phonological rules
-  const orderedRuleGuids = [
-    ...phonRuleOrder.filter((g) => phonRules.has(g)),
-    ...[...phonRules.keys()].filter((g) => !phonRuleOrder.includes(g)),
-  ];
-  const phonRuleList = orderedRuleGuids.map((guid, idx) => {
-    const r = phonRules.get(guid);
-    const notation = formatPhonRuleNotation(r);
-    const subrules = r.rhs
-      .map((rhsId) => {
-        const rhs = ruleRHS.get(rhsId);
-        if (!rhs) return null;
-        return {
-          change: rhs.strucChange.map((id) => formatContext(id)).filter(Boolean).join(' ') || '∅',
-          left: formatContext(rhs.left),
-          right: formatContext(rhs.right),
-          reqPOS: rhs.reqPOS.map(getPosLabel).filter(Boolean),
-        };
-      })
-      .filter(Boolean);
-    return {
-      guid,
-      order: idx + 1,
-      kind: r.cls === 'PhMetathesisRule' ? 'metathesis' : 'rewrite',
-      name: pickAnal(r.name) || `Rule ${idx + 1}`,
-      description: pickAnal(r.desc),
-      direction: r.direction === 1 ? 'R→L' : 'L→R',
-      disabled: r.disabled,
-      notation,
-      subrules,
-    };
-  });
-
-  // Resolve natural classes
-  const naturalClassList = [];
-  for (const nc of ncSegments.values()) {
-    naturalClassList.push({
-      guid: nc.guid,
-      kind: 'segments',
-      name: pickAnal(nc.name) || pickAnal(nc.abbr) || 'NC',
-      abbreviation: pickAnal(nc.abbr),
-      description: pickAnal(nc.desc),
-      segments: nc.segments.map(getPhonemeLabel),
-    });
-  }
-  for (const nc of ncFeatures.values()) {
-    naturalClassList.push({
-      guid: nc.guid,
-      kind: 'features',
-      name: pickAnal(nc.name) || pickAnal(nc.abbr) || 'NC',
-      abbreviation: pickAnal(nc.abbr),
-      description: pickAnal(nc.desc),
-      features: nc.features.map(formatFeatStruc).filter(Boolean),
-    });
-  }
-  naturalClassList.sort((a, b) => a.name.localeCompare(b.name));
-
-  // Resolve phonemes
-  const phonemeList = [...phonemes.values()]
-    .map((ph) => ({
-      guid: ph.guid,
-      symbol: getPhonemeLabel(ph.guid),
-      name: pickVern(ph.name) || pickAnal(ph.name),
-      codes: ph.codes.map((c) => pickVern(phCodes.get(c)?.rep)).filter(Boolean),
-    }))
-    .sort((a, b) => a.symbol.localeCompare(b.symbol));
 
   // Resolve templates
   const templateList = [...templates.values()]
@@ -961,23 +703,6 @@ export async function extractFwdata(filePath, options = {}) {
     if (guid && card) objects[guid] = card;
   };
 
-  for (const r of phonRuleList) {
-    addObject(r.guid, {
-      guid: r.guid,
-      kind: 'Phonological Rule',
-      name: r.name,
-      subtitle: `${r.direction} · #${r.order}${r.disabled ? ' · disabled' : ''}`,
-      description: r.description,
-      notation: r.notation,
-      fields: [
-        ['Kind', r.kind],
-        ['Direction', r.direction],
-        ['Order', String(r.order)],
-        ...(r.disabled ? [['Status', 'Disabled']] : []),
-      ],
-    });
-  }
-
   for (const t of templateList) {
     addObject(t.guid, {
       guid: t.guid,
@@ -1015,19 +740,6 @@ export async function extractFwdata(filePath, options = {}) {
         ...(ic.pos ? [['Part of speech', ic.pos]] : []),
         ...(ic.abbreviation ? [['Abbreviation', ic.abbreviation]] : []),
       ],
-    });
-  }
-
-  for (const nc of naturalClassList) {
-    addObject(nc.guid, {
-      guid: nc.guid,
-      kind: 'Natural Class',
-      name: nc.name,
-      subtitle: nc.abbreviation || nc.kind,
-      description: nc.description,
-      fields: nc.segments
-        ? [['Segments', nc.segments.join(', ')]]
-        : [['Features', (nc.features || []).join('; ')]],
     });
   }
 
@@ -1197,12 +909,13 @@ export async function extractFwdata(filePath, options = {}) {
       });
     } else if (extraObjects.has(g)) {
       const x = extraObjects.get(g);
+      const phonological = x.cls.startsWith('Ph');
       addObject(g, {
         guid: g,
         kind: x.cls,
         name: pickAnal(x.name) || pickAnal(x.abbr) || g.slice(0, 8),
-        subtitle: pickAnal(x.abbr),
-        description: pickAnal(x.desc),
+        subtitle: phonological ? 'Not part of the grammar PanGloss loads' : pickAnal(x.abbr),
+        description: phonological ? '' : pickAnal(x.desc),
         fields: [],
       });
     }
@@ -1214,12 +927,9 @@ export async function extractFwdata(filePath, options = {}) {
     entries: entries.size,
     stems: entries.size - affixCount,
     affixes: affixCount,
-    phonRules: phonRuleList.length,
     templates: templateList.length,
     inflClasses: inflClassList.length,
     adHocRules: adhocList.length,
-    naturalClasses: naturalClassList.length,
-    phonemes: phonemeList.length,
     stemNames: stemNameList.length,
     compounds: compoundList.length,
     partsOfSpeech: posList.length,
@@ -1228,15 +938,12 @@ export async function extractFwdata(filePath, options = {}) {
   return {
     summary,
     rules: {
-      phonRules: phonRuleList,
       templates: templateList,
       inflClasses: inflClassList,
       adHocRules: adhocList,
-      naturalClasses: naturalClassList,
       stemNames: stemNameList,
       compounds: compoundList,
       partsOfSpeech: posList,
-      phonemes: phonemeList,
     },
     lexicon: {
       cols: ['g', 'f', 'gl', 'p', 't'],

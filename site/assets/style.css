@@ -1369,3 +1369,76 @@ details.prose > summary { cursor: pointer; font-weight: 600; }
   .home-text table { font-size: 0.8rem; overflow-wrap: normal; hyphens: auto; }
   .home-text th, .home-text td { padding: 0.35rem 0.25rem; }
 }
+
+/* Phonology */
+.phonology h2 { margin-top: 0; }
+.phonology h3 { margin: 1.6rem 0 0.35rem; font-size: 1.1rem; }
+.phonology [id] { scroll-margin-top: 4.5rem; }
+.phonology .muted { margin: 0 0 0.6rem; }
+.ph-nofeatures { padding: 0.6rem 0.8rem; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: var(--radius-sm); }
+.ph-tools { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: flex-end; margin-top: 0.8rem; }
+.ph-tools[hidden], .ph-detail[hidden], .ph-view[hidden], .ph-toggle[hidden] { display: none; }
+.ph-tools label { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.82rem; color: var(--text-muted); max-width: 100%; }
+.ph-tools select { max-width: 100%; width: 16rem; font-family: var(--font-serif); }
+.ph-views { display: flex; }
+.ph-views .btn { border-radius: 0; }
+.ph-views .btn:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.ph-views .btn:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.ph-views .btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.ph-status { flex: 1 0 100%; margin: 0; font-size: 0.86rem; color: var(--text-muted); overflow-wrap: anywhere; }
+.ph-detail { flex: 1 0 100%; border: 1px solid var(--accent); border-radius: var(--radius-sm); padding: 0.7rem 0.9rem; background: var(--surface-alt); }
+.ph-detail-head { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }
+.ph-detail h4 { margin: 0; font-family: var(--font-serif); font-size: 1.25rem; }
+.ph-detail h5 { margin: 0.5rem 0 0.2rem; font-size: 0.82rem; color: var(--text-muted); }
+.ph-detail ul { margin: 0; padding-left: 1.1rem; font-size: 0.88rem; max-height: 14rem; overflow: auto; }
+.ph-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0 1rem; }
+.ph-toggle { display: inline-flex; gap: 0.4rem; align-items: baseline; font-size: 0.86rem; margin-bottom: 0.5rem; cursor: pointer; }
+.ph-js .ph-view:not(.ph-show-aside) .ph-aside { display: none; }
+
+.ph-scroll { position: relative; overflow: auto; max-height: 72vh; width: fit-content; max-width: 100%; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); }
+.ph-table { border-collapse: separate; border-spacing: 0; font-size: 0.86rem; }
+.ph-table th, .ph-table td { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 0.2rem 0.4rem; text-align: center; background: var(--surface); }
+.ph-table thead th { position: sticky; top: 0; z-index: 2; background: var(--surface-alt); vertical-align: bottom; border-bottom-color: var(--border-strong); }
+.ph-table thead th .ph-col { writing-mode: vertical-rl; transform: rotate(180deg); display: inline-block; max-height: 10rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; padding: 0.25rem 0; }
+.ph-table .ph-row-head { position: sticky; left: 0; z-index: 1; text-align: left; border-right-color: var(--border-strong); padding: 0; }
+.ph-table thead .ph-corner { left: 0; z-index: 3; text-align: left; border-right-color: var(--border-strong); }
+.ph-table td.ph-sign { font-size: 1.05rem; font-weight: 700; min-width: 2.1rem; }
+.ph-table td.ph-val { min-width: 2.4rem; max-width: 7rem; font-size: 0.76rem; line-height: 1.15; overflow-wrap: break-word; }
+.ph-table td.ph-yes, .ph-table td.ph-no { min-width: 2.1rem; }
+.ph-table td.ph-yes { color: var(--accent); font-size: 1rem; }
+.ph-table .ph-group th { text-align: left; background: var(--surface-alt); font-size: 0.8rem; color: var(--text-muted); border-right: 0; }
+.ph-table .ph-group span { position: sticky; left: 0.5rem; }
+.ph-row-head .ph-pick { display: flex; align-items: baseline; gap: 0.45rem; width: 100%; min-width: 6.5rem; max-width: 11rem; padding: 0.25rem 0.5rem; border: 0; background: none; color: var(--text); cursor: pointer; text-align: left; font: inherit; }
+.ph-form { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; }
+.ph-alt { font-family: var(--font-serif); color: var(--text-muted); white-space: nowrap; }
+.ph-name { margin-left: auto; font-size: 0.75rem; font-weight: 400; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ph-row-head .ph-pick:hover .ph-form { color: var(--accent); }
+.ph-table tr.ph-hit th, .ph-table tr.ph-hit td { background: var(--accent-soft); border-bottom-color: var(--accent); }
+.ph-table tr.ph-hit .ph-row-head { box-shadow: inset 5px 0 0 var(--accent); }
+.ph-table tr.ph-hit .ph-form::before { content: "\25B6"; font-size: 0.65rem; margin-right: 0.3rem; color: var(--accent); vertical-align: middle; }
+.ph-table .ph-col-hit { box-shadow: inset 2px 0 0 var(--accent), inset -2px 0 0 var(--accent); }
+
+.ph-cards { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.6rem; grid-template-columns: minmax(0, 1fr); }
+.ph-card { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.6rem 0.85rem; background: var(--surface-alt); }
+.ph-card.ph-current, .ph-features .ph-current { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.ph-card h4 { margin: 0 0 0.25rem; font-size: 0.95rem; overflow-wrap: anywhere; }
+.ph-card h4 .ph-pick { border: 0; background: none; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-align: left; }
+.ph-full { font-weight: 400; color: var(--text-muted); }
+.ph-def, .ph-members { margin: 0.2rem 0 0; font-size: 0.9rem; overflow-wrap: anywhere; }
+.ph-members a { font-family: var(--font-serif); font-size: 1rem; padding: 0 0.1rem; }
+.ph-lines { list-style: none; margin: 0.3rem 0 0; padding: 0; }
+.ph-lines li { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0.3rem 0.6rem; margin-top: 0.3rem; overflow-wrap: anywhere; }
+.ph-formula { font-family: var(--font-serif); font-size: 1.05rem; }
+.ph-formula a.ph-seg { color: var(--text); text-decoration: underline dotted; text-underline-offset: 3px; }
+.ph-only { display: inline-block; font-size: 0.8rem; color: var(--text-muted); }
+.ph-features { margin-top: 1.6rem; }
+.ph-features summary { cursor: pointer; font-weight: 600; }
+.ph-features li { margin-bottom: 0.25rem; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .phonology { padding: 1rem 0.7rem; }
+  .ph-row-head .ph-pick { min-width: 4.5rem; max-width: 7rem; }
+  .ph-name, .ph-alt { display: none; }
+  .ph-scroll { max-height: 65vh; }
+}
+/* A phonological rule's card has one line for each of its environments. */
+.drawer .rule-notation { white-space: pre-line; }

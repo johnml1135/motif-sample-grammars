@@ -54,6 +54,7 @@ test('a built site has the Issues tab and never contains MotifIssueData, comment
     execFileSync(process.execPath, [
       path.join(SITE, 'build.mjs'), '--out', out, '--grammars', GRAMMARS,
       '--packs', path.join(out, 'none'), '--wasm', path.join(out, 'none'),
+      '--snapshots', path.join(SITE, 'test/fixtures/issues-snapshots'),
     ], { env: { ...process.env, PANGLOSS_VERSION: '' }, stdio: 'pipe' });
     const files = fs.readdirSync(out, { recursive: true, withFileTypes: true }).filter((f) => f.isFile());
     assert.match(fs.readFileSync(path.join(out, 'zzz/index.html'), 'utf8'), /data-tab="issues"/);
