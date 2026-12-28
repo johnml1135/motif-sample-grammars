@@ -136,11 +136,29 @@ is judged by itself. The grade follows the first figure, fixes included.
 A list PanGloss refuses, a bad judgement or a measurement that takes too long costs only that set's
 figures: the page says why, with counts and codes and no words.
 
-The Pages workflow measures held-out sets in their own job, only for a grammar that has one. The job
-has 60 minutes; a set that does not fit reads "not measured", never a partial figure. The result is
-kept until an input changes, also when a set did not fit or words timed out. The site is built after
-this job ends. `python -m pytest tests` checks the
-form of the committed files, without measuring.
+`python -m pytest tests` checks the form of the committed files, without measuring.
+
+### Registering a set, and what happens after a merge
+
+1. Add the `corpora.json` entry and the three files listed under "Files of a set".
+2. Run `python tools/check.py` and `python -m pytest tests`, then merge to `main`.
+3. Two workflows start. `pages.yml` deploys the site at once; the set reads "being measured".
+   `held-out.yml` measures it, in a job per grammar with 60 minutes, and no later push cancels it.
+4. When it has a new result it keeps it in the Actions cache and starts `pages.yml` once, which
+   shows the figures.
+
+`held-out.yml` runs on every push to `main` and does nothing for a grammar without a set, or with a
+result already kept for the same inputs (grammar, PanGloss version, word lists, stems, judgements,
+scripts). A set that does not fit the time, or that fails in the engine twice, reads "not measured"
+with the reason, and that too is kept. To try again, run "Measure held-out sets" by hand with
+`measure_again` ticked; the newest result is the one shown. A run that dies as a whole keeps
+nothing, so the set stays "being measured" until the next push or a run by hand.
+
+The Actions cache is not permanent: GitHub drops an entry not read for 7 days, drops the oldest
+when the repository's caches are full, and shows a branch only its own entries and `main`'s (so
+both workflows measure and read on `main` only). After a drop the next deploy says "being
+measured" without waiting, and the next push, or a run by hand, measures again. Of pushes that
+arrive while a measurement runs, only the last is queued.
 
 ### Complete example
 

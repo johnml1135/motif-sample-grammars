@@ -122,8 +122,8 @@ const isHeldRow = (row) =>
       row.numerals,
     ].every(isCount));
 
-// The held-out sets' figures come from their own job; without a current, complete file each set
-// reads as not measured and nothing else changes.
+// The held-out sets' figures come from their own workflow; without a current, complete file each set
+// reads as being measured and nothing else changes.
 export function readHeld(file, lang, expected, held) {
   if (!fs.existsSync(file)) return [];
   let data;
@@ -288,10 +288,8 @@ function heldOutParts(set) {
   const { result } = set;
   const credit = `${extLink(set.licenceUrl, set.title)}, ${esc(`${set.attribution} ${set.licence}.`)}`;
   const relation = esc(`Relation to the grammar: ${RELATION_LABEL[set.relation]}.`);
-  if (!result || result.notMeasured) {
-    const why = result ? `: ${result.notMeasured}` : '';
-    return { reason: esc(`${NOT_MEASURED}${why}.`), credit, relation };
-  }
+  if (!result) return { reason: 'These figures are being measured. A later build of the site shows them.', credit, relation };
+  if (result.notMeasured) return { reason: esc(`${NOT_MEASURED}: ${result.notMeasured}.`), credit, relation };
   const { stemsAdded, alreadyInGrammar, droppedStems, staleFixes, staleGaps, numerals, judges, limited } = result;
   const facts = [
     `Measured ${result.date}.`,

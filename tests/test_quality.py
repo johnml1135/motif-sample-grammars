@@ -468,17 +468,68 @@ def test_an_unexpected_error_is_named_by_its_type_only(monkeypatch, capsys, tmp_
     assert not HELD.search(json.dumps(result) + said.out + said.err)
 
 
-def workflow():
-    return yaml.safe_load((Path(__file__).resolve().parent.parent / ".github/workflows/pages.yml").read_text("utf-8"))
+def workflow(name):
+    path = Path(__file__).resolve().parent.parent / ".github/workflows" / name
+    loaded = yaml.safe_load(path.read_text("utf-8"))
+    loaded["on"] = loaded.pop(True)  # YAML 1.1 reads the key `on` as true
+    return loaded
 
 
-def test_held_out_sets_have_their_own_job_that_blocks_nothing():
-    jobs = workflow()["jobs"]
-    job = jobs["held-out"]
-    assert Q.HELD_SECONDS <= (job["timeout-minutes"] - 10) * 60
-    assert job["continue-on-error"] is True
-    assert "!= '[]'" in job["if"] and "held" in job["strategy"]["matrix"]["lang"]
-    assert jobs["build"]["needs"] == ["quality", "held-out"] and "!cancelled()" in jobs["build"]["if"]
+def step(job, start):
+    return next(s for s in job["steps"] if s.get("name", "").startswith(start))
+
+
+def test_the_deploy_never_measures_or_waits_for_held_out_sets():
+    pages = workflow("pages.yml")
+    assert set(pages["jobs"]) == {"quality", "build", "deploy"} and pages["jobs"]["build"]["needs"] == "quality"
+    assert "quality.py held" not in str(pages)  # no job here measures or lists them
+
+
+def test_held_out_sets_are_measured_in_a_run_that_is_not_cancelled_and_cannot_start_itself():
+    held = workflow("held-out.yml")
+    assert set(held["on"]) == {"push", "workflow_dispatch"}
+    assert held["concurrency"]["cancel-in-progress"] is False
+    jobs = held["jobs"]
+    assert jobs["measure"]["if"] == "needs.list.outputs.langs != '[]'"
+    assert Q.HELD_SECONDS <= (jobs["measure"]["timeout-minutes"] - 10) * 60
+    assert "permissions" not in jobs["measure"] and held["permissions"] == {"contents": "read"}
+    assert [n for n, j in jobs.items() if "actions" in j.get("permissions", {})] == ["publish"]
+    start = str(jobs["publish"])
+    assert "gh workflow run pages.yml" in start and "gh workflow run held-out" not in str(held)
+    assert "workflow_run" not in str(workflow("pages.yml")["on"])
+
+
+def test_the_deploy_reads_the_newest_result_each_run_saved_under_its_own_key():
+    measure = workflow("held-out.yml")["jobs"]["measure"]
+    fetch = step(workflow("pages.yml")["jobs"]["quality"], "Fetch the held-out")["with"]
+    look, keep = step(measure, "Look for")["with"], step(measure, "Keep")["with"]
+    prefix = fetch["restore-keys"]
+    assert look["restore-keys"] == prefix and look["path"] == fetch["path"] == keep["path"]
+    assert keep["key"] == prefix + "${{ github.run_id }}-${{ github.run_attempt }}"
+    assert step(measure, "Look for")["if"] == "${{ !inputs.measure_again }}"
+    assert step(measure, "Keep")["if"] == step(measure, "Measure")["if"] == "steps.cache.outputs.cache-matched-key == ''"
+
+
+def test_the_measuring_workflow_takes_the_release_pages_yml_names():
+    env = workflow("pages.yml")["env"]
+    assert Q.pins() == [f"{name}={env[name]}" for name in Q.PINS]
+
+
+@pytest.mark.parametrize("failures, measured", [(1, True), (2, False)])
+def test_an_engine_failure_is_tried_once_more_and_then_kept(monkeypatch, tmp_path, failures, measured):
+    real, calls = Q.load_added, []
+
+    def fails(*args, **kwargs):
+        calls.append(1)
+        if len(calls) <= failures:
+            raise ValueError("boom")
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(Q, "load_added", fails)
+    result, _ = measure_held(monkeypatch, make_held_root(tmp_path))
+    assert len(calls) == 2
+    assert ("before" in result["heldOut"][0]) is measured
+    assert measured or result["heldOut"] == [{"id": "h", "notMeasured": Q.ENGINE_FAILED}]
 
 
 def test_only_a_registered_set_asks_for_the_job(tmp_path):
@@ -500,7 +551,6 @@ def test_time_that_runs_out_inside_an_engine_call_is_named(monkeypatch, tmp_path
     monkeypatch.setattr(Q, "load_added", slow)
     result, _ = measure_held(monkeypatch, make_held_root(tmp_path))
     assert result["heldOut"] == [{"id": "h", "notMeasured": Q.TIME_RAN_OUT}]
-    assert Q.cacheable({"heldOut": result["heldOut"]})
 
 
 @pytest.mark.parametrize("use", ["copied", "consulted"])
@@ -580,7 +630,6 @@ def test_a_bad_held_out_set_loses_only_its_pair_and_names_no_word(monkeypatch, c
     [held] = result["heldOut"]
     assert set(held) == {"id", "notMeasured"} and why in held["notMeasured"]
     assert result["groups"]["nt"]["tokens"]["total"] == 6 and len(result["sources"]) == 3
-    assert Q.cacheable({"heldOut": result["heldOut"]}) is (held["notMeasured"] != Q.ENGINE_FAILED)
     said = capsys.readouterr()
     assert not HELD.search(json.dumps(result) + said.out + said.err)
 
@@ -615,12 +664,6 @@ def test_key_changes_with_each_held_out_input(tmp_path, changed):
     before = key(root)
     (root / changed).write_bytes(b"other")
     assert key(root) != before
-
-
-def test_held_out_results_are_kept_unless_the_engine_failed():
-    kept = [{"before": {"timedOut": 1}}, {"notMeasured": Q.TIME_RAN_OUT}, {"notMeasured": "a list was refused"}]
-    assert Q.cacheable({"heldOut": kept}) is True
-    assert Q.cacheable({"heldOut": [*kept, {"notMeasured": Q.ENGINE_FAILED}]}) is False
 
 
 def test_the_committed_held_out_files_are_well_formed():

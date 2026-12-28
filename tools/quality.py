@@ -4,6 +4,7 @@
     python tools/quality.py measure ceb --pangloss PATH --pangloss-version v1.2.3 --out ceb.json
     python tools/quality.py held-out ceb --pangloss PATH --pangloss-version v1.2.3 --out ceb-held.json
     python tools/quality.py held-langs
+    python tools/quality.py pins
     python tools/quality.py key ceb --pangloss-version v1.2.3
     python tools/quality.py cacheable ceb --out ceb.json
 
@@ -14,8 +15,8 @@ have one. A held-out set (tools/heldout.py) is asked twice, with the grammar
 as it is and with its added stems loaded; there a word with a single spelling fix counts as parsed (a change
 of accents only once a reader has confirmed it). Only counts are written or printed for it, never
 its words; `to-judge` writes the words to judge to a git-ignored file, and never in CI. `key` prints the cache key of those inputs. `cacheable` fails when a
-result should not be kept: main figures with undecided words, or held-out sets after an engine
-failure.
+result holds main figures with undecided words, which another run might decide. Held-out figures
+are always kept; an engine failure is tried once more in the same run.
 """
 import argparse
 import datetime
@@ -24,6 +25,7 @@ import hashlib
 import json
 import os
 import random
+import re
 import subprocess
 import sys
 import time
@@ -46,8 +48,9 @@ HELD_OUT = M.GROUP
 BATCH = 500
 FIX_KINDS = ("script", "case", "diacritic")  # a `suggest` answer that changes no letter
 FIX_TIMEOUT_MS = 10000
-# For all held-out sets of one grammar together. Their job has 60 minutes; this leaves 10 to set up
-# and keep the result. With added stems loaded `suggest` has no screen and is several times slower.
+PINS = ("PANGLOSS_VERSION", "PANGLOSS_CLI_SHA256")
+# For all held-out sets of one grammar together. Their job (held-out.yml) has 60 minutes; this leaves
+# 10 to set up and keep the result. With added stems loaded `suggest` has no screen and is several times slower.
 HELD_SECONDS = 3000
 TIME_RAN_OUT = "the time allowed for held-out sets ran out"
 ENGINE_FAILED = "the engine did not complete the measurement"
@@ -239,15 +242,15 @@ def check_words(pangloss, fwdata, words, jobs, document=None, held_out=False, ti
 
 
 def cacheable(result):
-    """Whether a result may be kept until an input changes.
-
-    The main figures are kept only if every word was decided: a search that hit a limit or timed out
-    may end elsewhere next time. The figures of held-out sets are costly, so they are kept also with
-    such words, or with a set that did not fit its time; only an unexpected engine failure is retried.
-    """
-    if "heldOut" in result:
-        return all(text.get("notMeasured") != ENGINE_FAILED for text in result["heldOut"])
+    """Whether the main figures may be kept: a search that hit a limit or timed out may end
+    elsewhere next time. The figures of held-out sets are too costly to repeat and are always kept."""
     return all(row["capped"] == 0 and row["timedOut"] == 0 for row in result["sources"])
+
+
+def pins(root=ROOT):
+    """The PanGloss release pages.yml names, as `NAME=value` lines for another workflow."""
+    text = (root / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
+    return [f"{name}={re.search(rf'^  {name}: (\S+)$', text, re.M).group(1)}" for name in PINS]
 
 
 def casings(stem):
@@ -459,7 +462,14 @@ def measure_held_sets(lang, pangloss, version, root=ROOT, jobs=None):
     fwdata, jobs = project_of(lang, root), jobs or min(4, os.cpu_count() or 1)
     result = header(lang, version, root)
     deadline = time.monotonic() + HELD_SECONDS
-    return {**result, "heldOut": [measure_held_out(pangloss, fwdata, c, jobs, root, deadline) for c in held]}
+
+    def figures(corpus):
+        row = measure_held_out(pangloss, fwdata, corpus, jobs, root, deadline)
+        if row.get("notMeasured") == ENGINE_FAILED:  # once more, within the same time
+            row = measure_held_out(pangloss, fwdata, corpus, jobs, root, deadline)
+        return row
+
+    return {**result, "heldOut": [figures(c) for c in held]}
 
 
 def measure(lang, pangloss, version, root=ROOT, jobs=None):
@@ -499,14 +509,17 @@ def measure(lang, pangloss, version, root=ROOT, jobs=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("command", choices=("measure", "key", "cacheable", "to-judge", "held-out", "held-langs"))
-    parser.add_argument("lang", nargs="?", help="(all but held-langs)")
+    parser.add_argument("command", choices=("measure", "key", "cacheable", "to-judge", "held-out", "held-langs", "pins"))
+    parser.add_argument("lang", nargs="?", help="(all but held-langs and pins)")
     parser.add_argument("--pangloss-version", help="(measure, held-out, key)")
     parser.add_argument("--pangloss", type=Path, help="the pangloss binary (measure, held-out, to-judge)")
     parser.add_argument("--out", type=Path, help="the result JSON (measure, cacheable) or a git-ignored folder (to-judge)")
     args = parser.parse_args()
     if args.command == "held-langs":
         print(json.dumps(held_langs()))
+        return
+    if args.command == "pins":
+        print("\n".join(pins()))
         return
     if not args.lang:
         parser.error(f"{args.command} needs a language")

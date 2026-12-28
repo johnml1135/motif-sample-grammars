@@ -1,0 +1,117 @@
+name: Measure held-out sets
+
+# These figures take far longer than the site, so they are measured here; pages.yml only reads them
+# from the cache. Only a push or a person starts this workflow, so starting pages.yml cannot loop.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      measure_again:
+        description: Measure every held-out set again, also where a result is already kept
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# A running measurement is never cancelled. A manual "measure again" has its own queue, so a later
+# push cannot drop it while it waits.
+concurrency:
+  group: held-out-${{ inputs.measure_again && 'again' || 'new' }}
+  cancel-in-progress: false
+
+jobs:
+  list:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      langs: ${{ steps.held.outputs.langs }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: held
+        run: echo "langs=$(python tools/quality.py held-langs)" >> "$GITHUB_OUTPUT"
+
+  measure:
+    needs: list
+    if: needs.list.outputs.langs != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lang: ${{ fromJSON(needs.list.outputs.langs) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Use the PanGloss release that pages.yml names
+        run: python tools/quality.py pins >> "$GITHUB_ENV"
+
+      - name: Key the inputs
+        id: key
+        run: |
+          key="$(python tools/quality.py key "${{ matrix.lang }}" --pangloss-version "$PANGLOSS_VERSION")"
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+
+      - name: Look for a result made from the same inputs
+        id: cache
+        if: ${{ !inputs.measure_again }}
+        uses: actions/cache/restore@v4
+        with:
+          path: quality-out/quality-heldout-${{ matrix.lang }}.json
+          key: quality-heldout-${{ matrix.lang }}-${{ steps.key.outputs.key }}-${{ env.PANGLOSS_CLI_SHA256 }}-newest
+          restore-keys: quality-heldout-${{ matrix.lang }}-${{ steps.key.outputs.key }}-${{ env.PANGLOSS_CLI_SHA256 }}-
+          lookup-only: true
+
+      - name: Measure the held-out sets
+        if: steps.cache.outputs.cache-matched-key == ''
+        run: |
+          mkdir -p .bin
+          curl -fSL "https://github.com/sillsdev/PanGloss/releases/download/${PANGLOSS_VERSION}/pangloss-linux-x64" -o .bin/pangloss
+          echo "${PANGLOSS_CLI_SHA256}  .bin/pangloss" | sha256sum --check --strict -
+          chmod +x .bin/pangloss
+          python tools/quality.py held-out "${{ matrix.lang }}" --pangloss .bin/pangloss \
+            --pangloss-version "$PANGLOSS_VERSION" --out "quality-out/quality-heldout-${{ matrix.lang }}.json"
+
+      # Each run has its own key, because a cache entry cannot be overwritten; readers take the newest.
+      - name: Keep the result
+        if: steps.cache.outputs.cache-matched-key == ''
+        uses: actions/cache/save@v4
+        with:
+          path: quality-out/quality-heldout-${{ matrix.lang }}.json
+          key: quality-heldout-${{ matrix.lang }}-${{ steps.key.outputs.key }}-${{ env.PANGLOSS_CLI_SHA256 }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Note that there is a new result
+        if: steps.cache.outputs.cache-matched-key == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: heldout-new-${{ matrix.lang }}
+          path: quality-out/quality-heldout-${{ matrix.lang }}.json
+
+  publish:
+    needs: measure
+    if: ${{ !cancelled() && needs.measure.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: heldout-new-*
+          path: new
+      - name: Start the Pages workflow once, if there is a new result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "$(find new -type f 2>/dev/null)" ]; then
+            gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"
+          else
+            echo "No new result."
+          fi
