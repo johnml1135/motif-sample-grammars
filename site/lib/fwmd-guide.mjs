@@ -153,7 +153,7 @@ export function createFwmdRenderer() {
       return (
         `<div class="motif-query-block">` +
         `<div class="motif-query-label">Motif query</div>` +
-        `<pre class="motif-query"><code>${escapeHtml(tok.content)}</code></pre>` +
+        `<pre class="motif-query" tabindex="0"><code>${escapeHtml(tok.content)}</code></pre>` +
         `</div>\n`
       );
     }
@@ -205,6 +205,13 @@ function isSafeHref(href) {
   if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) return false; // block javascript:, silfw:, data:, vbscript:, etc.
   return true;
 }
+
+/**
+ * A screen reader knows these languages by their two-letter codes only. For a finished page: the
+ * build itself looks for the grammar's own codes.
+ */
+export const screenReaderLanguages = (html) =>
+  html.replace(/(<[^>]*\slang=")(tam|isl|tur)(?=")/g, (m, tag, code) => tag + { tam: 'ta', isl: 'is', tur: 'tr' }[code]);
 
 /**
  * Post-process rendered record HTML:

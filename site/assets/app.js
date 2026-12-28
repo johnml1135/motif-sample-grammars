@@ -831,7 +831,7 @@ async function renderLexiconTab() {
   container.innerHTML =
     `<div class="filter-bar">` +
     `<input type="search" id="lex-search" class="filter-input" spellcheck="false" autocomplete="off" placeholder="Search vernacular form or English gloss…">` +
-    `<select id="lex-pos" class="filter-select"><option value="">All parts of speech (${posValues.length})</option>${posValues.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select>` +
+    `<select id="lex-pos" class="filter-select" aria-label="Part of speech"><option value="">All parts of speech (${posValues.length})</option>${posValues.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select>` +
     `</div>` +
     `<div id="lex-summary" style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.55rem"></div>` +
     `<div class="data-table-wrap"><table class="data-table"><thead><tr><th>Form</th><th>Gloss</th><th>POS</th><th>Type</th></tr></thead><tbody id="lex-tbody"></tbody></table></div>` +

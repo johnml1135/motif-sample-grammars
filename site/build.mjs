@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
-import { loadGuideFile } from './lib/fwmd-guide.mjs';
+import { loadGuideFile, screenReaderLanguages } from './lib/fwmd-guide.mjs';
 import { joinGuideSections, tocEntry } from './lib/decision-records.mjs';
 import { buildGrammar } from './lib/grammar.mjs';
 import { liveWords } from './lib/guide-words.mjs';
@@ -641,7 +641,7 @@ async function main() {
       downloads: renderDownloads({ code, zip, changed: await readChanged(remote, code), releases }),
     });
     const live = liveWords(html, { code, extracted, phonemes: snapshot.phonology.phonemes.flatMap((p) => (p.representations || []).map((r) => r.form)), pangloss: args.pangloss, pack: path.join(args.packs, packName), warn });
-    fs.writeFileSync(path.join(langOut, 'index.html'), live.html, 'utf8');
+    fs.writeFileSync(path.join(langOut, 'index.html'), screenReaderLanguages(live.html), 'utf8');
     if (live.data) {
       const json = JSON.stringify(live.data);
       fs.writeFileSync(path.join(dataOut, 'words.json'), json, 'utf8');

@@ -32,7 +32,7 @@ export function renderRepoMarkdown(source, ref) {
     }
   });
   md.renderer.rules.table_open = () =>
-    '<div class="data-table-wrap" role="region" aria-label="Table" tabindex="0"><table class="data-table">\n';
+    '<div class="data-table-wrap" role="group" aria-label="Table" tabindex="0"><table class="data-table">\n';
   md.renderer.rules.table_close = () => '</table></div>\n';
   return md.render(source);
 }
@@ -97,7 +97,7 @@ function renderDownloads(assets, releaseUrl) {
     })
     .join('');
   return (
-    `<div class="data-table-wrap" role="region" aria-label="Downloads" tabindex="0"><table class="data-table">` +
+    `<div class="data-table-wrap" role="group" aria-label="Downloads" tabindex="0"><table class="data-table">` +
     `<thead><tr><th>Platform</th><th>File</th><th>Size</th></tr></thead><tbody>${rows}</tbody></table></div>` +
     `<p>All files and notes: ${extLink(releaseUrl, 'release page')}.</p>`
   );
