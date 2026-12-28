@@ -38,9 +38,14 @@ async function loadGrammar({ wasmUrl, packUrl, lang }) {
   const packBuf = await resp.arrayBuffer();
 
   self.postMessage({ type: 'status', message: `Compiling grammar (${formatBytes(packBuf.byteLength)})…` });
-  const builder = new mod.PanGlossSessionBuilder();
-  const nextBuilder = builder.addPack(new Uint8Array(packBuf), null);
-  session = (nextBuilder || builder).build();
+  try {
+    const builder = new mod.PanGlossSessionBuilder();
+    const nextBuilder = builder.addPack(new Uint8Array(packBuf), null);
+    session = (nextBuilder || builder).build();
+  } catch (cause) {
+    // The download worked and the engine refused the grammar, which the page explains differently.
+    throw Object.assign(new Error(errorText(cause)), { engineRejected: true });
+  }
   loadedLang = lang;
 
   let ready = null;
@@ -58,6 +63,10 @@ async function loadGrammar({ wasmUrl, packUrl, lang }) {
   });
 }
 
+function errorText(err) {
+  return err?.message || (typeof err === 'object' ? JSON.stringify(err) : String(err));
+}
+
 function invoke(payload) {
   const id = String(++reqSeq);
   const raw = session.call(JSON.stringify({ ...payload, id }));
@@ -72,7 +81,8 @@ self.addEventListener('message', async (ev) => {
     } catch (err) {
       self.postMessage({
         type: 'init-error',
-        error: err?.message || (typeof err === 'object' ? JSON.stringify(err) : String(err)),
+        error: errorText(err),
+        engineRejected: Boolean(err?.engineRejected),
       });
     }
     return;
@@ -158,12 +168,13 @@ self.addEventListener('message', async (ev) => {
         op: 'suggest',
         word: msg.word,
         maxSuggestions: msg.maxSuggestions || 8,
-        maxEdits: msg.maxEdits || 2,
-        timeoutMs: msg.timeoutMs || 1500,
+        maxEdits: msg.maxEdits,
+        timeoutMs: msg.timeoutMs,
       });
       self.postMessage({
         type: 'suggest-result',
         reqId: msg.reqId,
+        maxEdits: msg.maxEdits,
         word: msg.word,
         response: res,
         elapsedMs: Math.round(performance.now() - t0),
@@ -172,6 +183,7 @@ self.addEventListener('message', async (ev) => {
       self.postMessage({
         type: 'suggest-result',
         reqId: msg.reqId,
+        maxEdits: msg.maxEdits,
         word: msg.word,
         error: err?.message || String(err),
       });

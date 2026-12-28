@@ -14,9 +14,10 @@ concurrency:
 
 env:
   # The one place the PanGloss release is chosen: the packs, the WASM engine and the About page use it.
-  PANGLOSS_VERSION: v0.55.0
-  # Must match wasm-bindgen version in sillsdev/PanGloss rust/Cargo.lock at v0.55.0
-  WASM_BINDGEN_VERSION: 0.2.126
+  # The checksums are the sha256 digests of that release's assets; change all three together.
+  PANGLOSS_VERSION: v0.56.0
+  PANGLOSS_CLI_SHA256: bae2c91f15e437e70e2037bb863a1e3b1045ef4060cf3b05f921f8893358b3c7
+  PANGLOSS_WASM_SHA256: 9886be0ddb0c86ea8398521d76b7560d0a04a305ce34461d1c0332cdf64691c6
 
 jobs:
   build:
@@ -29,6 +30,7 @@ jobs:
         run: |
           mkdir -p .bin site/packs
           curl -fSL "https://github.com/sillsdev/PanGloss/releases/download/${PANGLOSS_VERSION}/pangloss-linux-x64" -o .bin/pangloss
+          echo "${PANGLOSS_CLI_SHA256}  .bin/pangloss" | sha256sum --check --strict -
           chmod +x .bin/pangloss
           for gdir in grammars/*/; do
             [ -e "${gdir}.example" ] && continue
@@ -47,27 +49,13 @@ jobs:
           done
           ls -lh site/packs/
 
-      - name: Cache pg-wasm bundle
-        id: cache-wasm
-        uses: actions/cache@v4
-        with:
-          path: site/wasm
-          key: pg-wasm-${{ env.PANGLOSS_VERSION }}-wbg-${{ env.WASM_BINDGEN_VERSION }}
-
-      - name: Install Rust toolchain (wasm32)
-        if: steps.cache-wasm.outputs.cache-hit != 'true'
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-
-      - name: Build pg-wasm from PanGloss release tag
-        if: steps.cache-wasm.outputs.cache-hit != 'true'
+      - name: Download the PanGloss browser package
         run: |
-          git clone --depth 1 --branch "${PANGLOSS_VERSION}" https://github.com/sillsdev/PanGloss.git pangloss-src
-          cargo install wasm-bindgen-cli --version "${WASM_BINDGEN_VERSION}" --locked
-          cargo build --manifest-path pangloss-src/rust/Cargo.toml -p pg-wasm --target wasm32-unknown-unknown --release --features pack-gzip
-          mkdir -p site/wasm
-          wasm-bindgen --target web --out-dir site/wasm pangloss-src/rust/target/wasm32-unknown-unknown/release/pg_wasm.wasm
+          mkdir -p .bin/wasm site/wasm
+          curl -fSL "https://github.com/sillsdev/PanGloss/releases/download/${PANGLOSS_VERSION}/pangloss-wasm-web.tar.gz" -o .bin/pangloss-wasm-web.tar.gz
+          echo "${PANGLOSS_WASM_SHA256}  .bin/pangloss-wasm-web.tar.gz" | sha256sum --check --strict -
+          tar -xzf .bin/pangloss-wasm-web.tar.gz -C .bin/wasm web/pg_wasm.js web/pg_wasm_bg.wasm
+          cp .bin/wasm/web/pg_wasm.js .bin/wasm/web/pg_wasm_bg.wasm site/wasm/
           ls -lh site/wasm/
 
       - name: Setup Node.js 22

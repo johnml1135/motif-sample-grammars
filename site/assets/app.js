@@ -4,6 +4,7 @@ if (!root) throw new Error('Missing #explorer-root');
 const LANG = root.dataset.lang;
 const HAS_PACK = root.dataset.hasPack === 'true';
 const HAS_WASM = root.dataset.hasWasm === 'true';
+const SUGGESTION_LIMIT = 8;
 
 const cache = {
   objects: null,
@@ -17,13 +18,15 @@ let worker = null;
 let workerReady = false;
 let workerLoading = false;
 let engineError = '';
+let engineNotice = ''; // shown in place of parser output once the engine has failed
 let parseSeq = 0;
 let currentTrace = null;
 let lexState = { query: '', pos: '', page: 0, pageSize: 100 };
 
 // Scratchpad state
 let spSeq = 0;
-let spSuggSeq = 0;
+let spSuggSeq = 0; // bumping it drops every suggestion answer still on its way
+let spSugg = null; // the search behind the open popover
 let spBatchSeq = 0;
 let spDebounce = null;
 let spMode = 'spell'; // 'spell' | 'interlinear'
@@ -288,7 +291,8 @@ function initWorker() {
     } else if (msg.type === 'init-error') {
       workerLoading = false;
       workerReady = false;
-      showEngineError(`Could not load WASM engine: ${msg.error}`);
+      if (msg.engineRejected) showGrammarRejected(msg.error);
+      else showEngineError(`Could not load WASM engine: ${msg.error}`);
     } else if (msg.type === 'parse-result') {
       if (msg.reqId !== parseSeq) return;
       if (parseBtn) parseBtn.disabled = false;
@@ -302,7 +306,7 @@ function initWorker() {
       await handleScratchpadCheckResult(msg);
     } else if (msg.type === 'suggest-result') {
       if (msg.reqId !== spSuggSeq) return;
-      renderSuggestPopoverResult(msg);
+      handleSuggestResult(msg);
     } else if (msg.type === 'parse-batch-result') {
       if (msg.reqId !== spBatchSeq) return;
       await handleScratchpadBatchResult(msg);
@@ -318,14 +322,31 @@ function initWorker() {
 let pendingWord = null;
 
 // The engine does not retry, so nothing may be left saying it is still loading.
-function showEngineError(message) {
+function showEngineError(message, notice = '') {
   engineError = message;
+  engineNotice = notice;
+  closeSuggestPopover();
   pendingWord = null;
   spPendingRun = false;
   setStatus('error', message);
   updateSpEngineStatus('error', message);
-  if (parseOutput) parseOutput.innerHTML = '';
-  if (spStatusBar) spStatusBar.textContent = 'Live checking is not available for this grammar. The other tabs still work.';
+  if (parseOutput) parseOutput.innerHTML = engineNotice;
+  if (spStatusBar) {
+    if (engineNotice) spStatusBar.innerHTML = engineNotice;
+    else spStatusBar.textContent = 'Live checking is not available for this grammar. The other tabs still work.';
+  }
+}
+
+function showGrammarRejected(raw) {
+  // The one cause with an open report; any other refusal gets no link.
+  const tracked = /exceeds limit of \d+ byte/.test(raw)
+    ? ' The problem is tracked in <a href="https://github.com/sillsdev/PanGloss/issues/1822" target="_blank" rel="noopener noreferrer">PanGloss issue #1822</a>.'
+    : '';
+  showEngineError(
+    'The live parser does not work for this grammar yet.',
+    `<div class="notice"><p>The live parser does not work for this grammar yet. The other tabs still work.${tracked}</p>` +
+      `<details><summary>Error from the engine</summary><pre class="trace-json">${esc(raw)}</pre></details></div>`,
+  );
 }
 
 function sendWordToTry(word) {
@@ -338,7 +359,7 @@ function runParse(rawWord) {
   const word = String(rawWord ?? wordInput?.value ?? '').trim();
   if (!word) return;
   if (engineError) {
-    parseOutput.innerHTML = `<div class="notice">The live parser is not available for this grammar. The other tabs still work.</div>`;
+    parseOutput.innerHTML = engineNotice || `<div class="notice">The live parser is not available for this grammar. The other tabs still work.</div>`;
     return;
   }
   if (!HAS_PACK || !HAS_WASM) {
@@ -774,10 +795,16 @@ function setScratchpadMode(mode) {
   }
   if (spSpellView) spSpellView.style.display = spMode === 'spell' ? 'block' : 'none';
   if (spIlView) spIlView.style.display = spMode === 'interlinear' ? 'block' : 'none';
-  if (spPopover) spPopover.style.display = 'none';
+  closeSuggestPopover();
   if (spIlPanel) spIlPanel.style.display = 'none';
   spSelectedIdx = -1;
   scheduleScratchpadRun(true);
+}
+
+function closeSuggestPopover() {
+  spSuggSeq++;
+  spSugg = null;
+  if (spPopover) spPopover.style.display = 'none';
 }
 
 function scheduleScratchpadRun(immediate = false) {
@@ -811,7 +838,7 @@ function runScratchpad() {
     if (spStatusBar) spStatusBar.textContent = 'Type or pick a sample sentence above.';
     if (spPreview) spPreview.innerHTML = '';
     if (spIlSurface) spIlSurface.innerHTML = '';
-    if (spPopover) spPopover.style.display = 'none';
+    closeSuggestPopover();
     if (spIlPanel) spIlPanel.style.display = 'none';
     return;
   }
@@ -824,7 +851,7 @@ function replaceOccurrenceInScratchpad(start, end, replacement) {
   if (!spTextarea) return;
   const text = spTextarea.value;
   spTextarea.value = text.slice(0, start) + replacement + text.slice(end);
-  if (spPopover) spPopover.style.display = 'none';
+  closeSuggestPopover();
   spSelectedIdx = -1;
   scheduleScratchpadRun(true);
 }
@@ -926,7 +953,7 @@ function openSuggestPopover(idx) {
   spPopover.innerHTML = `${headerHtml}${infoHtml}${quickFixHtml}<div id="sp-sugg-area" style="font-size:0.86rem;color:var(--text-muted)">Loading suggestions…</div>`;
   spPopover.style.display = 'block';
   document.getElementById('sp-pop-close')?.addEventListener('click', () => {
-    spPopover.style.display = 'none';
+    closeSuggestPopover();
     spSelectedIdx = -1;
     renderSpellCheckPreview(spTextarea.value);
   });
@@ -934,53 +961,82 @@ function openSuggestPopover(idx) {
     btn.addEventListener('click', () => replaceOccurrenceInScratchpad(w.start, w.end, btn.dataset.replace));
   }
 
-  const reqId = ++spSuggSeq;
+  spSugg = { reqId: ++spSuggSeq, word: w, shown: new Set(), elapsedMs: 0 };
+  requestSuggestions(1);
+}
+
+// One edit is searched and shown first; two edits can take the whole time limit.
+function requestSuggestions(maxEdits) {
   worker.postMessage({
     type: 'suggest',
-    reqId,
-    word: w.text,
-    maxSuggestions: 8,
-    maxEdits: 2,
+    reqId: spSugg.reqId,
+    word: spSugg.word.text,
+    maxSuggestions: SUGGESTION_LIMIT,
+    maxEdits,
     timeoutMs: 5000,
   });
 }
 
-function renderSuggestPopoverResult(msg) {
+function handleSuggestResult(msg) {
   const area = document.getElementById('sp-sugg-area');
-  if (!area || spSelectedIdx < 0) return;
-  const w = spWords[spSelectedIdx];
-  if (!w) return;
-  if (msg.error) {
-    area.innerHTML = `<span>Could not fetch suggestions: ${esc(msg.error)}</span>`;
+  if (!area || !spSugg) return;
+  const first = msg.maxEdits === 1;
+  const error = msg.error || (msg.response?.type === 'error' ? msg.response.message || 'unknown error' : '');
+  if (error) {
+    if (first) area.textContent = `Could not fetch suggestions: ${error}`;
+    else renderSuggestStatus(area, `The wider search failed: ${error}`);
     return;
   }
-  if (msg.response?.type === 'error') {
-    area.innerHTML = `<span>${esc(msg.response.message || 'Could not fetch suggestions.')}</span>`;
+  const group = msg.response?.results?.[0];
+  if (first) {
+    area.innerHTML = '<div class="sp-sugg-note" role="status"></div><div class="sp-sugg-list"></div>';
+  }
+  const list = area.querySelector('.sp-sugg-list');
+  const { word } = spSugg;
+  // Only append: a chip already on screen must not move under the pointer.
+  for (const s of group?.suggestions || []) {
+    if (spSugg.shown.has(s.word)) continue;
+    spSugg.shown.add(s.word);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sp-sugg-chip';
+    btn.dataset.sugg = s.word;
+    btn.innerHTML = `${esc(s.word)}${s.edits ? `<span class="sp-sugg-meta">d=${s.edits}</span>` : ''}`;
+    btn.addEventListener('click', () => replaceOccurrenceInScratchpad(word.start, word.end, s.word));
+    list.append(btn);
+  }
+  spSugg.elapsedMs += msg.elapsedMs || 0;
+  spSugg.maxEdits = group?.maxEditsApplied ?? msg.response?.maxEditsApplied;
+  spSugg.timedOut = group?.stopReason === 'deadline';
+  const screen = msg.response?.screen;
+  // Without its screen the engine searches no further than one edit.
+  const canSearchFurther = !screen || screen === 'used' || screen === 'building' || group?.complete === false;
+  if (first && group?.status !== 'accepted' && spSugg.shown.size < SUGGESTION_LIMIT && canSearchFurther) {
+    renderSuggestStatus(area, '', true);
+    requestSuggestions(2);
     return;
   }
-  const suggs = msg.response?.results?.[0]?.suggestions || [];
-  const edits = msg.response?.maxEditsApplied ?? msg.response?.results?.[0]?.maxEditsApplied;
-  const timedOut = (msg.response?.results?.[0]?.stopReason ?? msg.response?.stopReason) === 'deadline';
-  if (suggs.length === 0) {
-    area.innerHTML = timedOut
-      ? `<span>No suggestions found before the time limit. The search did not finish.</span>`
-      : `<span>No suggestions found${edits ? ` (within ${edits} edit${edits === 1 ? '' : 's'})` : ''}.</span>`;
-    return;
+  renderSuggestStatus(area);
+}
+
+function renderSuggestStatus(area, problem = '', searching = false) {
+  const { shown, elapsedMs, maxEdits, timedOut } = spSugg;
+  const note = area.querySelector('.sp-sugg-note');
+  const further = searching ? ' <span class="sp-sugg-further">Looking further…</span>' : '';
+  let text;
+  if (shown.size) {
+    text = `Suggestions (${elapsedMs} ms) — click to replace:`;
+    if (!searching && timedOut) text += ' (the search reached its time limit, so the list may be incomplete)';
+  } else if (searching) {
+    text = 'No suggestions yet.';
+  } else if (timedOut) {
+    text = 'No suggestions found before the time limit. The search did not finish.';
+  } else if (problem) {
+    text = 'No suggestions found.';
+  } else {
+    text = `No suggestions found${maxEdits ? ` (within ${maxEdits} edit${maxEdits === 1 ? '' : 's'})` : ''}.`;
   }
-  area.innerHTML =
-    `<div style="font-size:0.8rem;color:var(--text-muted)">Suggestions${Number.isFinite(msg.elapsedMs) ? ` (${msg.elapsedMs} ms)` : ''} — click to replace:${timedOut ? ' (the search reached its time limit, so the list may be incomplete)' : ''}</div>` +
-    `<div class="sp-sugg-list">` +
-    suggs
-      .map((s) => {
-        const sw = typeof s === 'string' ? s : s.word;
-        const ed = typeof s === 'object' && Number.isFinite(s.edits) ? s.edits : null;
-        return `<button type="button" class="sp-sugg-chip" data-sugg="${esc(sw)}">${esc(sw)}${ed ? `<span class="sp-sugg-meta">d=${ed}</span>` : ''}</button>`;
-      })
-      .join('') +
-    `</div>`;
-  for (const btn of area.querySelectorAll('[data-sugg]')) {
-    btn.addEventListener('click', () => replaceOccurrenceInScratchpad(w.start, w.end, btn.dataset.sugg));
-  }
+  note.innerHTML = `${esc(problem ? `${text} ${problem}` : text)}${further}`;
 }
 
 async function handleScratchpadCheckResult(msg) {
@@ -1213,7 +1269,7 @@ function renderAnalysisPanel(idx) {
 }
 
 spTextarea?.addEventListener('input', () => {
-  if (spPopover) spPopover.style.display = 'none';
+  closeSuggestPopover();
   if (spIlPanel) spIlPanel.style.display = 'none';
   spSelectedIdx = -1;
   scheduleScratchpadRun(false);
@@ -1236,7 +1292,7 @@ for (const btn of document.querySelectorAll('.sp-sample-btn')) {
     spTextarea.value = btn.dataset.text || '';
     spSelectedIdx = -1;
     spReadingChoice.clear();
-    if (spPopover) spPopover.style.display = 'none';
+    closeSuggestPopover();
     if (spIlPanel) spIlPanel.style.display = 'none';
     scheduleScratchpadRun(true);
   });
@@ -1246,6 +1302,7 @@ document.getElementById('sp-clear-btn')?.addEventListener('click', () => {
   spTextarea.value = '';
   spSelectedIdx = -1;
   spReadingChoice.clear();
+  closeSuggestPopover();
   scheduleScratchpadRun(true);
 });
 
