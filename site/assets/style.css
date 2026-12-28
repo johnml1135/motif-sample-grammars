@@ -149,7 +149,7 @@ code, pre { font-family: var(--font-mono); }
 /* Grammar Card Grid */
 .grammar-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
   gap: 1.15rem;
 }
 
@@ -169,7 +169,7 @@ code, pre { font-family: var(--font-mono); }
   align-items: flex-start;
   gap: 0.5rem;
 }
-.grammar-card h2 {
+.grammar-card h3 {
   margin: 0;
   font-size: 1.3rem;
 }
@@ -1349,4 +1349,23 @@ details.prose > summary { cursor: pointer; font-weight: 600; }
   .quality-table td { border-bottom: 0; }
   .quality-table tr { border-bottom: 1px solid var(--border); }
   .quality-table td[data-label]::before { content: attr(data-label) ": "; color: var(--text-muted); }
+}
+
+/* Home page text */
+.home-text { overflow-wrap: break-word; }
+.home-text p, .home-text li, .home-text table, .home-text .notice { max-width: 68ch; }
+.hero.home-text p + p { margin-top: 0.75rem; }
+.hero .notice p { color: var(--text); font-size: 0.9rem; }
+.home-section { margin-bottom: 1.5rem; scroll-margin-top: 8rem; }
+.home-section h2 { margin: 0 0 0.6rem; font-size: 1.35rem; }
+.home-section > :last-child { margin-bottom: 0; }
+.home-section li { margin-bottom: 0.3rem; }
+.home-text a { text-decoration: underline; }
+.home-text table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+.home-text th, .home-text td { border-bottom: 1px solid var(--border); padding: 0.45rem 0.5rem; text-align: left; vertical-align: top; }
+@media (max-width: 600px) {
+  .hero.home-text, .panel.home-text { padding: 1.1rem 1rem; }
+  .hero.home-text h1 { font-size: 1.5rem; }
+  .home-text table { font-size: 0.8rem; overflow-wrap: normal; hyphens: auto; }
+  .home-text th, .home-text td { padding: 0.35rem 0.25rem; }
 }
