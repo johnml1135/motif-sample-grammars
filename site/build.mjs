@@ -152,6 +152,7 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(name)} (${esc(code)}) — PanGloss Public Grammars</title>
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/layout.css">
 </head>
 <body>
   <header class="site-header">
@@ -330,6 +331,7 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
 
   <script type="module" src="../assets/phonology.js"></script>
   <script type="module" src="../assets/app.js"></script>
+  <script type="module" src="../assets/layout.js"></script>
 </body>
 </html>
 `;
@@ -379,6 +381,7 @@ function renderIndexPage(grammars) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   ${home.head}
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/layout.css">
 </head>
 <body>
   <header class="site-header">
@@ -417,6 +420,7 @@ function renderPanGlossPage(main) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About PanGloss — PanGloss Public Grammars</title>
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/layout.css">
 </head>
 <body>
   <header class="site-header">

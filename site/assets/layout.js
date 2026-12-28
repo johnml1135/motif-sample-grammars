@@ -1,0 +1,76 @@
+// What the layout in layout.css cannot do alone. The pages work without it.
+
+// Tabs that scroll sideways: arrows show that there are more, and the chosen tab stays in sight.
+const tabs = document.querySelector('.tabs');
+if (tabs) {
+  const wrap = document.createElement('div');
+  wrap.className = 'tabs-wrap';
+  tabs.before(wrap);
+  wrap.append(tabs);
+  const arrow = (side, sign, label, direction) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `tabs-more tabs-more-${side}`;
+    button.textContent = sign;
+    button.title = label;
+    // The keyboard reaches every tab directly, which scrolls it into view.
+    button.tabIndex = -1;
+    button.setAttribute('aria-hidden', 'true');
+    button.addEventListener('click', () => tabs.scrollBy({ left: direction * tabs.clientWidth * 0.6, behavior: 'smooth' }));
+    wrap.append(button);
+  };
+  arrow('left', '\u2039', 'Earlier tabs', -1);
+  arrow('right', '\u203a', 'More tabs', 1);
+
+  const hints = () => {
+    const rest = tabs.scrollWidth - tabs.clientWidth - tabs.scrollLeft;
+    wrap.classList.toggle('more-left', tabs.scrollLeft > 1);
+    wrap.classList.toggle('more-right', rest > 1);
+  };
+  const reveal = () => {
+    const chosen = tabs.querySelector('.tab-btn.active');
+    if (chosen) {
+      const box = tabs.getBoundingClientRect();
+      const item = chosen.getBoundingClientRect();
+      tabs.scrollLeft += item.left + item.width / 2 - (box.left + box.width / 2);
+    }
+    hints();
+  };
+  tabs.addEventListener('scroll', hints, { passive: true });
+  new ResizeObserver(reveal).observe(tabs);
+  new MutationObserver(reveal).observe(tabs, { subtree: true, attributeFilter: ['aria-selected'] });
+}
+
+// On a narrow screen the contents list of the Guide and the Issues folds behind a button.
+for (const sidebar of document.querySelectorAll('.guide-sidebar')) {
+  const links = sidebar.querySelectorAll('.toc-link');
+  if (!links.length) continue;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'btn toc-toggle';
+  button.textContent = `Contents (${links.length})`;
+  button.setAttribute('aria-expanded', 'false');
+  const show = (open) => {
+    sidebar.classList.toggle('toc-open', open);
+    button.setAttribute('aria-expanded', String(open));
+  };
+  button.addEventListener('click', () => show(!sidebar.classList.contains('toc-open')));
+  sidebar.addEventListener('click', (event) => {
+    // Folding before the browser follows the link keeps the target where it scrolls to.
+    if (event.target.closest('.toc-link')) show(false);
+  });
+  sidebar.prepend(button);
+  sidebar.classList.add('toc-folds');
+}
+
+// The phoneme's details stand beside the chart, so they need to know how wide it is.
+const phonology = document.querySelector('.phonology');
+if (phonology) {
+  const charts = [...phonology.querySelectorAll('.ph-scroll')];
+  const measure = () => {
+    const width = Math.max(0, ...charts.map((chart) => chart.offsetWidth));
+    if (width) phonology.style.setProperty('--ph-chart-w', `${width}px`);
+  };
+  const observer = new ResizeObserver(measure);
+  for (const chart of charts) observer.observe(chart);
+}
