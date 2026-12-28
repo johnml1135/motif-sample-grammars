@@ -30,9 +30,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def names_hermitcrab(fwdata):
     """Whether a FieldWorks project selects HermitCrab. Without a choice FieldWorks uses XAmple."""
-    text = html.unescape(fwdata.read_text(encoding="utf-8"))
+    text = fwdata.read_text(encoding="utf-8")
     params = re.search(r"<ParserParameters>\s*<Uni>(.*?)</Uni>", text, re.S)
-    return bool(params and re.search(r"<ActiveParser>HC</ActiveParser>", params.group(1)))
+    return bool(params and re.search(r"<ActiveParser>HC</ActiveParser>", html.unescape(params.group(1))))
 
 
 def check_parser(gdir):
