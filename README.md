@@ -14,6 +14,8 @@ Open public grammars for PanGloss, built with Motif from openly licensed sources
 | [Tamil](https://johnml1135.github.io/pangloss-public-grammars/tam/) | [Guide](https://johnml1135.github.io/pangloss-public-grammars/tam/#guide) | [Quality](https://johnml1135.github.io/pangloss-public-grammars/tam/#quality) | [README](grammars/tam/README.md) |
 | [Turkish](https://johnml1135.github.io/pangloss-public-grammars/tur/) | [Guide](https://johnml1135.github.io/pangloss-public-grammars/tur/#guide) | [Quality](https://johnml1135.github.io/pangloss-public-grammars/tur/#quality) | [README](grammars/tur/README.md) |
 
+To open a grammar in FieldWorks, first choose the parser it is written for: in Texts & Words, **Parser > Choose Parser > Phonological Rule-based Parser (HermitCrab.NET)**. The published projects do not set this yet.
+
 In this repository: [how quality is measured](quality/README.md), [decisions](docs/adr/) and [terms](GLOSSARY.md).
 
 ## Layout

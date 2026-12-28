@@ -203,3 +203,20 @@ def test_readme_escapes_pipes():
 def test_release_refuses_example_unless_dry_run(tmp_path):
     with pytest.raises(ValueError, match="example"):
         release.build("_example-v0.0.1", tmp_path)
+
+
+@pytest.mark.parametrize("code, chosen, wanted", [
+    ("xxx", "&lt;ActiveParser&gt;HC&lt;/ActiveParser&gt;", None),
+    ("xxx", "&lt;ActiveParser&gt;XAmple&lt;/ActiveParser&gt;", "does not name HermitCrab"),
+    ("xxx", "", "does not name HermitCrab"),
+    ("tur", "", None),
+    ("tur", "&lt;ActiveParser&gt;HC&lt;/ActiveParser&gt;", "remove it from NO_PARSER_SET"),
+])
+def test_project_must_name_hermitcrab(tmp_path, monkeypatch, code, chosen, wanted):
+    monkeypatch.setattr(check, "NO_PARSER_SET", {"tur"})
+    (tmp_path / code / "project").mkdir(parents=True)
+    (tmp_path / code / "project" / f"{code}.fwdata").write_text(
+        f"<ParserParameters>\n<Uni>&lt;ParserParameters&gt;{chosen}&lt;HC /&gt;&lt;/ParserParameters&gt;</Uni>\n"
+        "</ParserParameters>", encoding="utf-8")
+    errs = check.check_parser(tmp_path / code)
+    assert not errs if wanted is None else len(errs) == 1 and wanted in errs[0]
