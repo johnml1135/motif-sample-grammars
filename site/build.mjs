@@ -3,7 +3,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 import { loadGuideFile } from './lib/fwmd-guide.mjs';
-import { extractFwdata } from './lib/fwdata-extract.mjs';
+import { buildGrammar } from './lib/grammar.mjs';
+import { readEntries, readSnapshot } from './lib/snapshot.mjs';
+import { readListRecords } from './lib/fwdata-guide-records.mjs';
 import { esc, extLink, newIssueUrl } from './lib/html.mjs';
 import { createRemote, warn } from './lib/remote.mjs';
 import { renderReadmePanel } from './lib/readme.mjs';
@@ -11,7 +13,7 @@ import { readIssues, renderIssuesPanel } from './lib/issues.mjs';
 import { loadPanGloss, renderPanGlossMain } from './lib/pangloss.mjs';
 import { loadQuality, renderQualityCard, renderQualityPanel } from './lib/quality.mjs';
 import { renderHome } from './lib/home.mjs';
-import { loadPhonology } from './lib/phonology.mjs';
+import { buildPhonology } from './lib/phonology.mjs';
 import { phonologyCards, renderPhonologyPanel } from './lib/phonology-html.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -504,7 +506,6 @@ async function main() {
       continue;
     }
 
-    // Extract grammar first only if we need WS tags, or parse Guide then enrich
     const guideRaw = guidePath
       ? loadGuideFile(guidePath, { vernacular: code, analysis: 'en' })
       : { records: [], tree: [], referencedGuids: [], stats: { totalRecords: 0, rootSections: 0, objectLinks: 0 } };
@@ -513,14 +514,17 @@ async function main() {
     if (!fs.existsSync(snapshotPath)) {
       throw new Error(`${code}: no PanGloss snapshot. Run: pangloss import <project>.fwdata --out ${snapshotPath}`);
     }
-    const phonology = await loadPhonology(snapshotPath);
+    const snapshot = await readSnapshot(snapshotPath);
+    const phonology = buildPhonology(snapshot);
 
     const issues = await readIssues(fwdataPath);
-    const extracted = await extractFwdata(fwdataPath, {
-      referencedGuids: [...guideRaw.referencedGuids, ...issues.referencedGuids],
-    });
-
+    const referencedGuids = [...new Set([...guideRaw.referencedGuids, ...issues.referencedGuids])];
+    const extracted = await buildGrammar(snapshot, readEntries(snapshotPath), referencedGuids);
     Object.assign(extracted.objects, phonologyCards(phonology));
+    // The Guide also links to its own list records, which are not part of the grammar.
+    const unresolved = referencedGuids.filter((g) => !extracted.objects[g]);
+    Object.assign(extracted.objects, await readListRecords(fwdataPath, unresolved, extracted.summary.analysisWs));
+
     Object.assign(extracted.summary, {
       phonRules: phonology.counts.rules,
       naturalClasses: phonology.counts.naturalClasses,

@@ -1,51 +1,9 @@
 // Phonology as PanGloss reads it, from a `pangloss import` snapshot. Nothing here opens a FieldWorks file.
-import fs from 'node:fs';
-import readline from 'node:readline';
+import { readSnapshot } from './snapshot.mjs';
 
-const SCHEMA = 'pangloss.snapshot';
-const SCHEMA_VERSION = 4;
-const WANTED = ['schema', 'schemaVersion', 'project', 'featureSystems', 'phonology', 'morphology'];
 const GREEK = 'αβγδεζηθικλμνξοπρστυφχψω';
 // Names that Motif gives to classes it makes for rule outputs; the features say more than the name.
 const GENERATED_NAME = /^change-[0-9a-f]{16,}$/i;
-
-/**
- * Read only the parts of a snapshot the site uses. A snapshot is pretty-printed with two-space
- * indent, so each top-level property starts a line, and reading stops before the large lexicon.
- */
-export async function readSnapshot(file) {
-  if (!fs.existsSync(file)) throw new Error(`PanGloss snapshot not found: ${file}`);
-  const input = fs.createReadStream(file, { encoding: 'utf8' });
-  const lines = readline.createInterface({ input, crlfDelay: Infinity });
-  const snapshot = {};
-  let key = null;
-  let buffer = [];
-  const flush = () => {
-    if (key && WANTED.includes(key)) snapshot[key] = JSON.parse(buffer.join('\n').replace(/,\s*$/, ''));
-    key = null;
-    buffer = [];
-  };
-  try {
-    for await (const line of lines) {
-      const start = /^ {2}"(\w+)": (.*)$/.exec(line);
-      if (start || line === '}') {
-        flush();
-        if (line === '}' || WANTED.every((k) => k in snapshot)) break;
-        key = start[1];
-        buffer = [start[2]];
-      } else if (key && WANTED.includes(key)) {
-        buffer.push(line);
-      }
-    }
-  } finally {
-    lines.close();
-    input.destroy();
-  }
-  if (snapshot.schema !== SCHEMA || snapshot.schemaVersion !== SCHEMA_VERSION || !snapshot.phonology) {
-    throw new Error(`${file} is not a ${SCHEMA} version ${SCHEMA_VERSION} snapshot with phonology`);
-  }
-  return snapshot;
-}
 
 const signOf = (v) => {
   for (const s of [v.abbreviation, v.name]) {

@@ -5,7 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { syncBuiltinESMExports } from 'node:module';
-import { buildPhonology, classMembers, loadPhonology, notation, phonemeRoles, readSnapshot } from '../lib/phonology.mjs';
+import { buildPhonology, classMembers, loadPhonology, notation, phonemeRoles } from '../lib/phonology.mjs';
+import { readSnapshot } from '../lib/snapshot.mjs';
 import { phonologyCards, renderPhonologyPanel } from '../lib/phonology-html.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

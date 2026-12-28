@@ -10,7 +10,6 @@ import {
   parseAndRenderGuide,
   postProcessRecordHtml,
 } from '../lib/fwmd-guide.mjs';
-import { extractFwdata } from '../lib/fwdata-extract.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '../..');
@@ -129,34 +128,6 @@ test('postProcessRecordHtml namespaces footnote IDs per record', () => {
   assert.notEqual(h1, h2);
 });
 
-test('extractFwdata extracts tur grammar accurately and resolves Guide links', async () => {
-  const fwdata = path.join(REPO_ROOT, 'grammars/tur/project/tur.fwdata');
-  const guidePath = path.join(REPO_ROOT, 'grammars/tur/guide/guide-tur.fwmd');
-  assert.ok(fs.existsSync(fwdata), 'tur.fwdata missing');
-
-  const { loadGuideFile } = await import('../lib/fwmd-guide.mjs');
-  const guide = loadGuideFile(guidePath, { vernacular: 'tr', analysis: 'en' });
-  const data = await extractFwdata(fwdata, { referencedGuids: guide.referencedGuids });
-
-  // Compare with the file itself: a grammar release may add or merge entries, rules and templates.
-  const raw = fs.readFileSync(fwdata, 'utf8');
-  const inFile = (classes) => (raw.match(new RegExp(`<rt [^>]*class="(?:${classes})"`, 'g')) || []).length;
-  assert.ok(data.summary.entries > 0, 'no entries extracted');
-  assert.equal(data.summary.entries, inFile('LexEntry'));
-  assert.equal(data.summary.templates, inFile('MoInflAffixTemplate'));
-  assert.deepEqual(data.lexicon.cols, ['g', 'f', 'gl', 'p', 't']);
-  assert.equal(data.lexicon.rows.length, data.summary.entries);
-
-  // Phonological rules get their cards from the PanGloss snapshot (test/phonology.test.mjs), not from here.
-  const fromSnapshot = new Set(
-    [...raw.matchAll(/<rt class="(?:PhRegularRule|PhMetathesisRule)" guid="([^"]+)"/g)].map((m) => m[1].toLowerCase()),
-  );
-  const wanted = guide.referencedGuids.filter((g) => !fromSnapshot.has(g));
-  assert.ok(wanted.length < guide.referencedGuids.length, 'the Turkish Guide links to phonological rules');
-  const resolved = wanted.filter((g) => Boolean(data.objects[g])).length;
-  assert.ok(resolved / wanted.length >= 0.95, `expected >=95% Guide link resolution, got ${resolved}/${wanted.length}`);
-});
-
 test('built _site (when present) has relative paths, no .fwdata, and no local home paths', () => {
   const siteDir = process.env.SITE_TEST_DIR || path.join(REPO_ROOT, '_site');
   if (!fs.existsSync(siteDir)) return;
@@ -211,6 +182,8 @@ test('built _site (when present) has relative paths, no .fwdata, and no local ho
     assert.match(html, /href="\.\.\/pangloss\/"/);
     const meta = JSON.parse(fs.readFileSync(path.join(siteDir, lang, 'data', 'meta.json'), 'utf8'));
     assert.ok(Array.isArray(meta.sentences) && meta.sentences.length >= 2, `${lang} missing sample sentences`);
+    const { resolvedLinks, totalLinks } = meta.guideStats;
+    assert.ok(resolvedLinks >= totalLinks * 0.95, `${lang}: only ${resolvedLinks}/${totalLinks} Guide links resolve`);
   }
 });
 
