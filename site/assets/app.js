@@ -868,10 +868,22 @@ function loadEditor() {
   return spEditorLoading;
 }
 
+// Scrolls `element` to a share of its height, once it is tall enough to scroll: the editor draws its text later.
+function scrollWhenDrawn(element, share) {
+  const observer = new ResizeObserver(() => {
+    if (element.scrollHeight <= element.clientHeight) return;
+    element.scrollTop = share * element.scrollHeight;
+    observer.disconnect();
+  });
+  observer.observe(element);
+}
+
 // The visitor may be typing: the text, caret, selection, scroll and focus all move to the editor.
 function replaceTextBox(createTextEditor) {
   const hadFocus = document.activeElement === spTextarea;
-  const { selectionStart, selectionEnd, scrollTop } = spTextarea;
+  const { selectionStart, selectionEnd } = spTextarea;
+  // The editor's lines are not the box's height, so the scroll is carried as a share of the text.
+  const scrolled = spTextarea.scrollTop / (spTextarea.scrollHeight || 1);
   spEditorBox.hidden = false;
   spEditor = createTextEditor(spEditorBox, spTextarea.value, {
     label: 'Scratchpad text',
@@ -884,8 +896,9 @@ function replaceTextBox(createTextEditor) {
   if (spPreview) spPreview.hidden = true;
   if (spNextBtn) spNextBtn.hidden = false;
   wireEditor();
-  spEditor.element.scrollTop = scrollTop;
+  // Someone typing is taken to the caret; someone reading stays at the same place in the text.
   if (hadFocus) spEditor.select(selectionStart, selectionEnd);
+  else if (scrolled) scrollWhenDrawn(spEditor.element, scrolled);
   // A card opened from the preview has lost its word.
   wordCards.reset();
   paintSpelling();
