@@ -232,10 +232,14 @@ function featureList(model) {
 }
 
 function controls(model) {
+  const aside = model.features.filter((f) => f.aside).length;
+  const asideNote = aside
+    ? `<p class="muted" data-aside-note>The list leaves out ${count(aside, 'more feature')} that the table hides too; tick \u201cShow ${count(aside, 'more feature')}\u201d under Features to list ${aside === 1 ? 'it' : 'them'}.</p>`
+    : '';
   const featureOptions = model.features
     .map(
       (f) =>
-        `<optgroup label="${esc(f.label)}">` +
+        `<optgroup label="${esc(f.label)}"${f.aside ? ' data-aside' : ''}>` +
         f.values.map((v) => `<option value="${esc(`${f.id} ${v.id}`)}">${esc(f.label)}: ${esc(v.label)}</option>`).join('') +
         `</optgroup>`,
     )
@@ -251,6 +255,7 @@ function controls(model) {
     `<div class="ph-tools js-only" hidden>${views}` +
     (featureOptions ? `<label>Highlight a feature value <select class="filter-select" data-highlight="value"><option value="">none</option>${featureOptions}</select></label>` : '') +
     (classOptions ? `<label>Highlight a class <select class="filter-select" data-highlight="class"><option value="">none</option>${classOptions}</select></label>` : '') +
+    (featureOptions ? asideNote : '') +
     `<p class="ph-status" role="status">Choose a phoneme in the table to see what it has and which rules name it.</p>` +
     `<div class="ph-detail" hidden></div></div>`
   );
