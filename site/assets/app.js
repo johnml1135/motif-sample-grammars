@@ -1,5 +1,6 @@
 import { sizeToConfirm } from './pack-size.js';
 import { replaceWord, suggestionsToAppend } from './suggest-core.js';
+import { createWordCards } from './word-cards.js';
 
 const root = document.getElementById('explorer-root');
 if (!root) throw new Error('Missing #explorer-root');
@@ -51,6 +52,16 @@ function esc(s) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 }
+
+const wordCards = createWordCards({
+  post: (message) => worker?.postMessage(message),
+  esc,
+  // The ids among `ids` that the object drawer can show.
+  async linkable(ids) {
+    const [objects] = await Promise.all([ensureObjects().catch(() => ({})), ensureLexicon().catch(() => null)]);
+    return new Set(ids.filter((id) => objects[id.toLowerCase()] || cache.lexByGuid?.has(id.toLowerCase())));
+  },
+});
 
 async function fetchJson(url) {
   const res = await fetch(url);
@@ -312,6 +323,7 @@ function initWorker() {
   worker = new Worker(workerUrl, { type: 'module' });
   worker.addEventListener('message', async (ev) => {
     const msg = ev.data || {};
+    if (wordCards.handleMessage(msg)) return;
     if (msg.type === 'status') {
       setStatus('', msg.message);
     } else if (msg.type === 'ready') {
@@ -812,6 +824,7 @@ function setScratchpadMode(mode) {
 function closeSuggestPopover() {
   spSuggSeq++;
   spSugg = null;
+  wordCards.reset();
   if (spPopover) spPopover.style.display = 'none';
 }
 
@@ -895,6 +908,7 @@ function wordClassForStatus(status) {
 
 function renderSpellCheckPreview(text) {
   if (!spPreview) return;
+  wordCards.close();
   let html = '';
   let cursor = 0;
   spWords.forEach((w, idx) => {
@@ -915,7 +929,9 @@ function renderSpellCheckPreview(text) {
             : status === 'misspelled'
               ? ` title="Click for spelling suggestions"`
               : '';
-    if (!isFlaggedSpellStatus(status)) {
+    if (status === 'accepted') {
+      html += `<span class="${wordClassForStatus(status)}${sel}" data-sp-word="${idx}" tabindex="0">${esc(text.slice(start, end))}</span>`;
+    } else if (!isFlaggedSpellStatus(status)) {
       html += `<span class="${wordClassForStatus(status)}${sel}"${titleAttr}>${esc(text.slice(start, end))}</span>`;
     } else {
       html += `<span class="${wordClassForStatus(status)}${sel}" data-sp-idx="${idx}" role="button" tabindex="0"${titleAttr}>${esc(text.slice(start, end))}</span>`;
@@ -925,6 +941,10 @@ function renderSpellCheckPreview(text) {
   if (cursor < text.length) html += esc(text.slice(cursor));
   spPreview.innerHTML = html;
 
+  for (const el of spPreview.querySelectorAll('[data-sp-word]')) {
+    wordCards.attachWord(el, spWords[Number(el.dataset.spWord)].text);
+  }
+
   for (const el of spPreview.querySelectorAll('[data-sp-idx]')) {
     const open = () => openSuggestPopover(Number(el.dataset.spIdx));
     el.addEventListener('click', open);
@@ -932,6 +952,8 @@ function renderSpellCheckPreview(text) {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         open();
+        // The word was redrawn; put the keyboard at the start of its popover.
+        spPopover?.focus({ preventScroll: true });
       }
     });
   }
@@ -943,6 +965,7 @@ function openSuggestPopover(idx) {
   // The preview lags the textarea until the next check answers; its offsets are no use until then.
   if (!w || !r || !spPopover || spTextarea.value !== spCheckedText) return;
   spSelectedIdx = idx;
+  wordCards.reset();
   renderSpellCheckPreview(spCheckedText);
 
   const fixWord = r.fix?.word;
@@ -952,9 +975,10 @@ function openSuggestPopover(idx) {
     `<button type="button" class="btn btn-sm" id="sp-pop-close">Close</button>` +
     `</div>`;
 
-  const quickFixHtml = fixWord
-    ? `<div style="margin-bottom:0.45rem;font-size:0.86rem">Script fix: <button type="button" class="sp-sugg-chip" data-replace="${esc(fixWord)}">${esc(fixWord)}</button></div>`
-    : '';
+  const quickFixHtml = fixWord ? '<div class="sp-fix"><span>Script fix:</span></div>' : '';
+  const noGlossHtml = `<div class="wc-none wc-typed">No gloss for “${esc(w.text)}”: ${
+    r.status === 'incomplete' ? 'the parse did not finish.' : 'this grammar cannot parse it.'
+  }</div>`;
 
   const foreignText = formatForeignLetters(r.foreignLetters);
   const infoHtml =
@@ -964,15 +988,21 @@ function openSuggestPopover(idx) {
         ? `<div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.4rem">Parser reached a limit before completing this word.</div>`
         : '';
 
-  spPopover.innerHTML = `${headerHtml}${infoHtml}${quickFixHtml}<div id="sp-sugg-area" style="font-size:0.86rem;color:var(--text-muted)">Loading suggestions…</div>`;
+  spPopover.setAttribute('tabindex', '-1');
+  spPopover.setAttribute('aria-label', `Spelling suggestions for ${w.text}`);
+  spPopover.innerHTML = `${headerHtml}${noGlossHtml}${infoHtml}${quickFixHtml}<div id="sp-sugg-area" style="font-size:0.86rem;color:var(--text-muted)">Loading suggestions…</div>`;
   spPopover.style.display = 'block';
   document.getElementById('sp-pop-close')?.addEventListener('click', () => {
     closeSuggestPopover();
     spSelectedIdx = -1;
     renderSpellCheckPreview(spCheckedText);
   });
-  for (const btn of spPopover.querySelectorAll('[data-replace]')) {
-    btn.addEventListener('click', () => replaceOccurrenceInScratchpad(w, btn.dataset.replace));
+  if (fixWord) {
+    spPopover.querySelector('.sp-fix').append(
+      wordCards.suggestionTile({ word: fixWord, kind: 'script' }, w.text, {
+        onPick: (chosen) => replaceOccurrenceInScratchpad(w, chosen),
+      }),
+    );
   }
 
   spSugg = { reqId: ++spSuggSeq, word: w, shown: new Set(), elapsedMs: 0 };
@@ -1008,16 +1038,20 @@ function handleSuggestResult(msg) {
   }
   const list = area.querySelector('.sp-sugg-list');
   const { word } = spSugg;
+  const search = {
+    maxEdits: group?.maxEditsApplied ?? msg.response?.maxEditsApplied,
+    elapsedMs: msg.elapsedMs,
+    timedOut: group?.stopReason === 'deadline',
+  };
   // Only append: a chip already on screen must not move under the pointer.
   for (const s of suggestionsToAppend(spSugg.shown, group?.suggestions || [], SUGGESTION_LIMIT)) {
     spSugg.shown.add(s.word);
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'sp-sugg-chip';
-    btn.dataset.sugg = s.word;
-    btn.innerHTML = `${esc(s.word)}${s.edits ? `<span class="sp-sugg-meta">d=${s.edits}</span>` : ''}`;
-    btn.addEventListener('click', () => replaceOccurrenceInScratchpad(word, s.word));
-    list.append(btn);
+    list.append(
+      wordCards.suggestionTile(s, word.text, {
+        search,
+        onPick: (chosen) => replaceOccurrenceInScratchpad(word, chosen),
+      }),
+    );
   }
   spSugg.elapsedMs += msg.elapsedMs || 0;
   spSugg.maxEdits = group?.maxEditsApplied ?? msg.response?.maxEditsApplied;
