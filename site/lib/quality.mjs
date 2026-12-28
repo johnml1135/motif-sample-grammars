@@ -115,7 +115,8 @@ export function relationOf(corpus, sources, corpora) {
   const original = corpora.find((c) => c.id === corpus.revisionOf);
   if (original && relationOf(original, sources, corpora) === 'built') return 'built-revision';
   if (!entries.length) return 'unknown';
-  return entries.some((s) => /held[- ]out/i.test(`${s.name || ''} ${s.copied || ''}`)) ? 'independent' : 'consulted';
+  // Only the recorded `use` can say a text was held out; a source's free text is not evidence.
+  return entries.every((s) => s.use === 'held-out') ? 'independent' : 'consulted';
 }
 
 const isBuilt = (relation) => relation === 'built' || relation === 'built-revision';
