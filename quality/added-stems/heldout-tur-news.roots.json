@@ -2575,6 +2575,258 @@
    "dateModified": "2026-12-28 09:00:00.000",
    "authority": "supplied",
    "state": "active"
+  },
+  {
+   "id": "pgl_EZN_8l-tsWvoZh9M43xAPA",
+   "stem": "irish’",
+   "gloss": "Irish (word in a foreign name)",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 09:00:00.000",
+   "dateModified": "2026-12-28 09:00:00.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_BPtBaULAzIDlo3nOe5-b5A",
+   "stem": "press’",
+   "gloss": "Press (word in a foreign name)",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 09:00:00.000",
+   "dateModified": "2026-12-28 09:00:00.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_Oj3o9qSEltBrxNN1y-GhpA",
+   "stem": "gazette’",
+   "gloss": "Gazette (word in a foreign name)",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 09:00:00.000",
+   "dateModified": "2026-12-28 09:00:00.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_srs1Fe6_4zJQ61GBrE2ZLA",
+   "stem": "guardian’",
+   "gloss": "Guardian (word in a foreign name)",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 09:00:00.000",
+   "dateModified": "2026-12-28 09:00:00.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_10VFEHEtDs6wLq-VV1WemA",
+   "stem": "economist’",
+   "gloss": "Economist (word in a foreign name)",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 09:00:00.000",
+   "dateModified": "2026-12-28 09:00:00.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_rnMv27lYfgvcV5lIqgDEVA",
+   "stem": "times’",
+   "gloss": "Times (word in a foreign name)",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 09:00:00.000",
+   "dateModified": "2026-12-28 09:00:00.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_93GMRmKa_sh1-QFD5WspVA",
+   "stem": "telegraph’",
+   "gloss": "Telegraph (word in a foreign name)",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 09:00:00.000",
+   "dateModified": "2026-12-28 09:00:00.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_dm5YQQj4JTQhCDuqpdI-yA",
+   "stem": "cable’",
+   "gloss": "Cable (word in a foreign name)",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 09:00:00.000",
+   "dateModified": "2026-12-28 09:00:00.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_3uSgMe4ttOHp6z_2RPtJ5A",
+   "stem": "journal’",
+   "gloss": "Journal (word in a foreign name)",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 09:00:00.000",
+   "dateModified": "2026-12-28 09:00:00.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_NMmE1JSSUxcYab87eD6uTA",
+   "stem": "media’",
+   "gloss": "Media (word in a foreign name)",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 09:00:00.000",
+   "dateModified": "2026-12-28 09:00:00.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_t402q6U3aqxfpZtECkLQzA",
+   "stem": "public’",
+   "gloss": "Public (word in a foreign name)",
+   "signatures": [
+    "sig_39d4b4a331ea145c468c23016829a44f4f9ba59106282ce9c42ed349412551e6"
+   ],
+   "dateCreated": "2026-12-28 09:00:00.000",
+   "dateModified": "2026-12-28 09:00:00.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_UkUV7umuLBifQBNOk3LhSA",
+   "stem": "alliance’",
+   "gloss": "Alliance (word in a foreign name)",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 09:00:00.000",
+   "dateModified": "2026-12-28 09:00:00.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_t38IU21La4dVuVnD9JcvqA",
+   "stem": "future’",
+   "gloss": "Future (word in a foreign name)",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 09:00:00.000",
+   "dateModified": "2026-12-28 09:00:00.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_qkVVLycZDP1S749p_e6G_A",
+   "stem": "of’",
+   "gloss": "Of (word in a foreign name)",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 09:00:00.000",
+   "dateModified": "2026-12-28 09:00:00.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ELybByOcJJUpdNQbaaDbVA",
+   "stem": "the’",
+   "gloss": "The (word in a foreign name)",
+   "signatures": [
+    "sig_4827f63429d44fbb57d2adf46c1b7d7d6f1cc6265af629cfe2b7e8fd883436d2"
+   ],
+   "dateCreated": "2026-12-28 09:00:00.000",
+   "dateModified": "2026-12-28 09:00:00.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_3IHtoT8u3ssYYUJLINu-OA",
+   "stem": "darboğaz",
+   "gloss": "bottleneck",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 09:00:00.000",
+   "dateModified": "2026-12-28 09:00:00.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_NIxAbUjlZt_lGhTrGp1juA",
+   "stem": "kolbastı",
+   "gloss": "kolbastı (a dance)",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 09:00:00.000",
+   "dateModified": "2026-12-28 09:00:00.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_ErrMtUD3r2ToWEIv-utb-A",
+   "stem": "eşbaşkan",
+   "gloss": "co-chair",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 09:00:00.000",
+   "dateModified": "2026-12-28 09:00:00.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_uDJz2aAw8xGBHbtvUVXi1A",
+   "stem": "başyazı",
+   "gloss": "editorial",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 09:00:00.000",
+   "dateModified": "2026-12-28 09:00:00.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_unrfRCxmqwyovHpAVie_-A",
+   "stem": "otopark",
+   "gloss": "car park",
+   "signatures": [
+    "sig_6645cded451e77debc2f796a445419cdac95aa4c11eb2c1ed58d757378838dcd"
+   ],
+   "dateCreated": "2026-12-28 09:00:00.000",
+   "dateModified": "2026-12-28 09:00:00.000",
+   "authority": "supplied",
+   "state": "active"
+  },
+  {
+   "id": "pgl_PzYR8oNYJcnqL7uqe2EaCA",
+   "stem": "çağdışı",
+   "gloss": "outdated",
+   "signatures": [
+    "sig_28b5efd04df53a59a05bc2807d0340922684ef64cc095c7edd51174f1555b243"
+   ],
+   "dateCreated": "2026-12-28 09:00:00.000",
+   "dateModified": "2026-12-28 09:00:00.000",
+   "authority": "supplied",
+   "state": "active"
   }
  ]
 }

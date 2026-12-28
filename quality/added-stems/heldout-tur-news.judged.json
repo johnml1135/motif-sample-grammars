@@ -156,96 +156,6 @@
    "judgedBy": "agent"
   },
   {
-   "word": "The",
-   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
-   "judgedBy": "agent"
-  },
-  {
-   "word": "Irish",
-   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
-   "judgedBy": "agent"
-  },
-  {
-   "word": "News",
-   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
-   "judgedBy": "agent"
-  },
-  {
-   "word": "Media",
-   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
-   "judgedBy": "agent"
-  },
-  {
-   "word": "Public",
-   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
-   "judgedBy": "agent"
-  },
-  {
-   "word": "Alliance",
-   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
-   "judgedBy": "agent"
-  },
-  {
-   "word": "Future",
-   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
-   "judgedBy": "agent"
-  },
-  {
-   "word": "of",
-   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
-   "judgedBy": "agent"
-  },
-  {
-   "word": "Awards",
-   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
-   "judgedBy": "agent"
-  },
-  {
-   "word": "Press",
-   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
-   "judgedBy": "agent"
-  },
-  {
-   "word": "Gazette",
-   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
-   "judgedBy": "agent"
-  },
-  {
-   "word": "Guardian",
-   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
-   "judgedBy": "agent"
-  },
-  {
-   "word": "Economist",
-   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
-   "judgedBy": "agent"
-  },
-  {
-   "word": "Times",
-   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
-   "judgedBy": "agent"
-  },
-  {
-   "word": "Telegraph",
-   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
-   "judgedBy": "agent"
-  },
-  {
-   "word": "Cable",
-   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
-   "judgedBy": "agent"
-  },
-  {
-   "word": "Journal",
-   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
-   "judgedBy": "agent"
-  },
-  {
-   "word": "Veřejnoprávně",
-   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
-   "judgedBy": "agent"
-  },
-  {
    "word": "VAO",
    "reason": "typing error for VOA",
    "judgedBy": "agent"
@@ -1112,6 +1022,90 @@
   {
    "id": "pgl_Jue_Ih8Ugun547vCBg7VgA",
    "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_EZN_8l-tsWvoZh9M43xAPA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_BPtBaULAzIDlo3nOe5-b5A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Oj3o9qSEltBrxNN1y-GhpA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_srs1Fe6_4zJQ61GBrE2ZLA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_10VFEHEtDs6wLq-VV1WemA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_rnMv27lYfgvcV5lIqgDEVA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_93GMRmKa_sh1-QFD5WspVA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_dm5YQQj4JTQhCDuqpdI-yA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_3uSgMe4ttOHp6z_2RPtJ5A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_NMmE1JSSUxcYab87eD6uTA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_t402q6U3aqxfpZtECkLQzA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_UkUV7umuLBifQBNOk3LhSA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_t38IU21La4dVuVnD9JcvqA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_qkVVLycZDP1S749p_e6G_A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ELybByOcJJUpdNQbaaDbVA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_3IHtoT8u3ssYYUJLINu-OA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_NIxAbUjlZt_lGhTrGp1juA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ErrMtUD3r2ToWEIv-utb-A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_uDJz2aAw8xGBHbtvUVXi1A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_unrfRCxmqwyovHpAVie_-A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_PzYR8oNYJcnqL7uqe2EaCA",
+   "judgedBy": "agent"
   }
  ],
  "rightFixes": [],
@@ -1201,19 +1195,11 @@
    "judgedBy": "agent"
   },
   {
-   "word": "darboğaz",
-   "judgedBy": "agent"
-  },
-  {
    "word": "el-Nahyan'ın",
    "judgedBy": "agent"
   },
   {
    "word": "kavrayış",
-   "judgedBy": "agent"
-  },
-  {
-   "word": "kolbastı",
    "judgedBy": "agent"
   },
   {
@@ -1389,19 +1375,11 @@
    "judgedBy": "agent"
   },
   {
-   "word": "Eşbaşkanı",
-   "judgedBy": "agent"
-  },
-  {
    "word": "Haber’den",
    "judgedBy": "agent"
   },
   {
    "word": "Haber’in",
-   "judgedBy": "agent"
-  },
-  {
-   "word": "KOLBASTI",
    "judgedBy": "agent"
   },
   {
@@ -1462,10 +1440,6 @@
   },
   {
    "word": "bağımsızlaşmasının",
-   "judgedBy": "agent"
-  },
-  {
-   "word": "başyazısında",
    "judgedBy": "agent"
   },
   {
@@ -1541,10 +1515,6 @@
    "judgedBy": "agent"
   },
   {
-   "word": "otoparkında",
-   "judgedBy": "agent"
-  },
-  {
    "word": "sahiplenip",
    "judgedBy": "agent"
   },
@@ -1593,10 +1563,6 @@
    "judgedBy": "agent"
   },
   {
-   "word": "çağdışı",
-   "judgedBy": "agent"
-  },
-  {
    "word": "çıkarılışını",
    "judgedBy": "agent"
   },
@@ -1606,6 +1572,18 @@
   },
   {
    "word": "şekilleniyor",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "News",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Awards",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Veřejnoprávně",
    "judgedBy": "agent"
   }
  ],
