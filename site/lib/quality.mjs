@@ -14,6 +14,9 @@ const GRADE_BASIS_SENTENCE = {
   types: 'The grade is based on distinct words: each different word counts once.',
   tokens: 'The grade is based on every word in the text (running words), so a frequent word counts each time.',
 };
+// A held-out text is measured apart: with the grammar as it is, then with its added stems.
+const HELD_OUT = 'heldout';
+const isHeldOut = (c) => c.group === HELD_OUT;
 const GROUP_LABEL = { nt: 'New Testament', other: 'Other text' };
 const RELATION_LABEL = {
   built: 'built from this text',
@@ -67,10 +70,20 @@ export function inputsOf(root, lang, version, grammarsDir = path.join(root, 'gra
     .sort(byId)
     .map((c) => `${c.id}\t${c.group}\t${fileSha256(path.join(root, 'quality', 'wordlists', `${c.id}.tsv.gz`))}\n`)
     .join('');
+  const stemFile = (name) => {
+    const file = path.join(root, 'quality', 'added-stems', name);
+    return fs.existsSync(file) ? fileSha256(file) : '-';
+  };
+  const added = loadCorpora(root)
+    .filter((c) => c.lang === lang && isHeldOut(c))
+    .sort(byId)
+    .map((c) => `${c.id}\t${stemFile(`${c.id}.roots.json`)}\t${stemFile(`${c.id}.judged.json`)}\n`)
+    .join('');
   return {
     grammarSha256: sha256(grammar),
     pangloss: version.replace(/^v/, ''),
     wordlistsSha256: sha256(lists),
+    addedStemsSha256: sha256(added),
     scriptSha256: fileSha256(path.join(root, 'tools', 'quality.py')),
   };
 }
@@ -79,6 +92,12 @@ const isCount = (n) => Number.isInteger(n) && n >= 0;
 const isShare = (s) => isCount(s?.covered) && isCount(s?.total) && s.total > 0 && s.covered <= s.total;
 const isRow = (row) =>
   isShare(row?.types) && isShare(row?.tokens) && ['capped', 'timedOut', 'skipped'].every((k) => isCount(row[k]));
+
+const isHeldRow = (row) =>
+  isRow(row?.before) &&
+  isRow(row?.after) &&
+  [row.stemsAdded, row.excluded?.types, row.excluded?.tokens].every(isCount) &&
+  (row.excluded.types === 0 || typeof row.judgedBy === 'string');
 
 // Returns { data } when the file is a complete result for these inputs, else { reason }.
 export function readResult(file, lang, expected, corpora) {
@@ -93,10 +112,16 @@ export function readResult(file, lang, expected, corpora) {
   const stale = Object.keys(expected).filter((k) => data.inputs?.[k] !== expected[k]);
   if (stale.length) return { reason: `made from other inputs (${stale.join(', ')})` };
   const ids = (list) => list.map((c) => c.id).sort().join();
-  const groups = [...new Set(corpora.map((c) => c.group))];
+  const listed = corpora.filter((c) => !isHeldOut(c));
+  const held = corpora.filter(isHeldOut);
+  const heldRows = data.heldOut || [];
+  const groups = [...new Set(listed.map((c) => c.group))];
   const complete =
+    Array.isArray(heldRows) &&
+    ids(heldRows) === ids(held) &&
+    heldRows.every(isHeldRow) &&
     Array.isArray(data.sources) &&
-    ids(data.sources) === ids(corpora) &&
+    ids(data.sources) === ids(listed) &&
     data.sources.every(isRow) &&
     groups.every((g) => isRow(data.groups?.[g])) &&
     isCount(data.nonWords?.accepted) &&
@@ -128,12 +153,14 @@ export function loadQuality({ root, grammarsDir, lang, sources, version, results
   const file = path.join(resultsDir, `quality-${lang}.json`);
   const { data = null, reason } = readResult(file, lang, inputsOf(root, lang, version, grammarsDir), corpora);
   const all = loadCorpora(root);
-  const rows = corpora.map((c) => ({
+  const withResult = (c, results) => ({
     ...c,
     relation: relationOf(c, sources, all),
-    result: data?.sources.find((s) => s.id === c.id) || null,
-  }));
-  return { data, reason, rows, notes: loadNotes(root, lang) };
+    result: results?.find((s) => s.id === c.id) || null,
+  });
+  const rows = corpora.filter((c) => !isHeldOut(c)).map((c) => withResult(c, data?.sources));
+  const heldOut = corpora.filter(isHeldOut).map((c) => withResult(c, data?.heldOut));
+  return { data, reason, rows, heldOut, notes: loadNotes(root, lang) };
 }
 
 // Which text stands how to the grammar, naming each source when they differ.
@@ -164,6 +191,59 @@ function gradeMark(result, built, note) {
   return `<span class="grade grade-${letter.toLowerCase()}">${letter}</span>`;
 }
 
+const PAIR_LABEL = 'Parses / parses with added stems';
+const PAIR_EXPLANATION =
+  'The first figure is the grammar as it is. The second adds stems that are missing from its dictionary, ' +
+  'which shows how well the rules work.';
+
+// Whole numbers, rounded down like the other shares.
+const whole = ({ covered, total }) => `${Math.floor((covered * 100) / total)}%`;
+const pair = ({ before, after }, basis) => `${whole(before[basis])} / ${whole(after[basis])}`;
+const counted = (n, one, many) => `${n.toLocaleString('en')} ${n === 1 ? one : many}`;
+
+function heldOutParts(text, data) {
+  const { result } = text;
+  const { excluded, stemsAdded, judgedBy } = result;
+  const left = excluded.types
+    ? `${counted(excluded.tokens, 'running word', 'running words')} (${excluded.types.toLocaleString('en')} distinct) ` +
+      `left out as not valid words, judged by ${judgedBy}.`
+    : 'No words were left out.';
+  return {
+    mark: gradeMark(result.before, isBuilt(text.relation), RELATION_LABEL[text.relation]),
+    facts:
+      `${extLink(text.licenceUrl, text.title)}, measured ${esc(data.date)}. ` +
+      `${counted(stemsAdded, 'stem', 'stems')} added. ${esc(left)}`,
+    credit: esc(`${text.attribution} ${text.licence}.`),
+  };
+}
+
+const heldOutCard = (quality) =>
+  quality.heldOut
+    .map((text) => {
+      const { mark, facts, credit } = heldOutParts(text, quality.data);
+      return (
+        `<div class="quality-heldout">${PAIR_LABEL}: <strong>${pair(text.result, GRADE_BASIS)}</strong> ` +
+        `of ${BASIS_LABEL[GRADE_BASIS]} ${mark} <span class="muted">(${pair(text.result, otherBasis)} of ${BASIS_LABEL[otherBasis]})</span>` +
+        `<div class="muted">${PAIR_EXPLANATION} ${facts} ${credit}</div></div>`
+      );
+    })
+    .join('');
+
+const heldOutPanel = (quality) =>
+  quality.heldOut
+    .map((text) => {
+      const { mark, facts, credit } = heldOutParts(text, quality.data);
+      return (
+        `<div class="quality-figure quality-heldout"><h3>Held-out text</h3><div>${PAIR_LABEL}</div>` +
+        `<div class="quality-main"><strong>${pair(text.result, GRADE_BASIS)}</strong> ${mark}</div>` +
+        `<div>of ${text.result.before[GRADE_BASIS].total.toLocaleString('en')} ${BASIS_LABEL[GRADE_BASIS]}; ` +
+        `the grade is for the first figure</div>` +
+        `<div>${pair(text.result, otherBasis)} of ${text.result.before[otherBasis].total.toLocaleString('en')} ${BASIS_LABEL[otherBasis]}</div>` +
+        `<p>${PAIR_EXPLANATION}</p><div class="muted">${facts}</div><div class="muted">${credit}</div></div>`
+      );
+    })
+    .join('');
+
 const groupsOf = (quality) => Object.keys(GROUP_LABEL).filter((g) => quality.rows.some((r) => r.group === g));
 
 export function renderQualityCard(quality, href) {
@@ -182,6 +262,7 @@ export function renderQualityCard(quality, href) {
           );
         })
         .join('') +
+      heldOutCard(quality) +
       `<div class="muted">Coverage, not accuracy. ${GRADE_BASIS_SENTENCE[GRADE_BASIS]} ` +
       `Non-words accepted: ${percent(quality.data.nonWords.accepted, quality.data.nonWords.total)} ` +
       `(an upper limit on wrong acceptances).</div>`
@@ -240,7 +321,7 @@ export function renderQualityPanel(quality) {
     `<p>A word is covered when the grammar gives it at least one analysis. The analysis may still be wrong: this is coverage, not accuracy. Guessed roots do not count.</p>` +
     `<p><strong>${GRADE_BASIS_SENTENCE[GRADE_BASIS]}</strong></p>` +
     notes +
-    `<div class="quality-figures">${headlines}</div>` +
+    `<div class="quality-figures">${headlines}${heldOutPanel(quality)}</div>` +
     `<p><strong>Non-words accepted: ${percent(data.nonWords.accepted, data.nonWords.total)}</strong> ` +
     `(${data.nonWords.accepted.toLocaleString('en')} of ${data.nonWords.total.toLocaleString('en')}). ` +
     `These strings are made by changing real words: one letter is deleted, added, replaced or swapped with its neighbour. ` +

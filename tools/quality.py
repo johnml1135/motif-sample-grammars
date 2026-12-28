@@ -7,7 +7,9 @@
 
 Coverage is the share of words the grammar gives at least one analysis. It is not accuracy.
 Words are asked through `pangloss serve`'s `check` operation under the site's case policy,
-with the root guesser off. `key` prints the cache key of those inputs. `cacheable` fails when a
+with the root guesser off. A held-out text is asked twice: with the grammar as it is, then with
+its list of added stems loaded (quality/added-stems/). Only counts are written or printed for it,
+never its words. `key` prints the cache key of those inputs. `cacheable` fails when a
 result holds words whose search did not finish, which another run might decide.
 """
 import argparse
@@ -29,6 +31,7 @@ WORD_TIMEOUT_MS = 10000
 NON_WORDS = 1000
 SEED = 20261228
 GROUPS = ("nt", "other")
+HELD_OUT = "heldout"  # measured apart: with and without added stems
 BATCH = 500
 
 
@@ -45,6 +48,16 @@ def list_path(corpus, root=ROOT):
     return root / "quality" / "wordlists" / f"{corpus['id']}.tsv.gz"
 
 
+def stems_path(corpus, root=ROOT):
+    """The added stems of a held-out text: a PanGloss LexiconDocument."""
+    return root / "quality" / "added-stems" / f"{corpus['id']}.roots.json"
+
+
+def judged_path(corpus, root=ROOT):
+    """The words of a held-out text judged not valid. Optional."""
+    return root / "quality" / "added-stems" / f"{corpus['id']}.judged.json"
+
+
 def inputs_of(lang, version, root=ROOT):
     """Everything a result depends on. site/lib/quality.mjs computes the same hashes."""
     project = root / "grammars" / lang / "project"
@@ -54,10 +67,16 @@ def inputs_of(lang, version, root=ROOT):
         f"{c['id']}\t{c['group']}\t{file_sha256(list_path(c, root))}\n"
         for c in sorted(corpora_of(lang, root), key=lambda c: c["id"])
     )
+    added = "".join(
+        "\t".join([c["id"], *(file_sha256(p) if p.is_file() else "-"
+                              for p in (stems_path(c, root), judged_path(c, root)))]) + "\n"
+        for c in sorted(corpora_of(lang, root), key=lambda c: c["id"]) if c["group"] == HELD_OUT
+    )
     return {
         "grammarSha256": hashlib.sha256(grammar.encode()).hexdigest(),
         "pangloss": version.removeprefix("v"),
         "wordlistsSha256": hashlib.sha256(lists.encode()).hexdigest(),
+        "addedStemsSha256": hashlib.sha256(added.encode()).hexdigest(),
         "scriptSha256": file_sha256(root / "tools" / "quality.py"),
     }
 
@@ -131,28 +150,39 @@ def non_words(words, count=NON_WORDS, seed=SEED):
     return made
 
 
-def ask(pangloss, fwdata, words):
-    """One `serve` process: the `check` result of every word, in order."""
-    requests = "".join(
-        json.dumps({"id": str(i), "op": "check", "casePolicy": CASE_POLICY,
-                    "checks": [{"word": w} for w in words[i:i + BATCH]]}, ensure_ascii=False) + "\n"
-        for i in range(0, len(words), BATCH)
-    )
+def serve(pangloss, fwdata, requests, private=False):
+    """One `serve` process: its replies by request id. `private` keeps words out of failure messages."""
     run = subprocess.run(
         [str(pangloss), "serve", "--project", str(fwdata), "--guess=false",
          "--word-timeout-ms", str(WORD_TIMEOUT_MS)],
-        input=requests, capture_output=True, encoding="utf-8", timeout=900,
+        input="".join(json.dumps(r, ensure_ascii=False) + "\n" for r in requests),
+        capture_output=True, encoding="utf-8", timeout=900,
     )
     if run.returncode != 0:
-        raise SystemExit(f"pangloss serve failed ({run.returncode}): {run.stderr[-2000:]}")
+        detail = "" if private else f": {run.stderr[-2000:]}"
+        raise SystemExit(f"pangloss serve failed ({run.returncode}){detail}")
     replies = {}
     for line in run.stdout.splitlines():
         reply = json.loads(line)
-        if reply.get("type") == "result":
-            replies[reply["id"]] = reply["results"]
-        elif reply.get("type") != "ready":
-            raise SystemExit(f"pangloss serve answered: {line[:500]}")
-    results = [r for i in range(0, len(words), BATCH) for r in replies.get(str(i), [])]
+        if reply.get("type") in ("result", "error") and "id" in reply:
+            replies[reply["id"]] = reply
+        if reply.get("type") not in ("result", "ready"):
+            what = f"{reply.get('id')}: {reply.get('code')}" if private else line[:500]
+            raise SystemExit(f"pangloss serve answered: {what}")
+    return replies
+
+
+def lexicon_request(document):
+    return {"id": "lexicon", "op": "lexicon", "document": document}
+
+
+def ask(pangloss, fwdata, words, document=None, private=False):
+    """The `check` result of every word, in order, with the added stems of `document` if given."""
+    requests = [] if document is None else [lexicon_request(document)]
+    requests += [{"id": str(i), "op": "check", "casePolicy": CASE_POLICY,
+                  "checks": [{"word": w} for w in words[i:i + BATCH]]} for i in range(0, len(words), BATCH)]
+    replies = serve(pangloss, fwdata, requests, private)
+    results = [r for i in range(0, len(words), BATCH) for r in replies.get(str(i), {}).get("results", [])]
     if len(results) != len(words):
         raise SystemExit(f"pangloss serve answered {len(results)} of {len(words)} words")
     return results
@@ -175,10 +205,11 @@ def outcome(result):
     return "rejected"
 
 
-def check_words(pangloss, fwdata, words, jobs):
+def check_words(pangloss, fwdata, words, jobs, document=None, private=False):
     shares = [words[i::jobs] for i in range(jobs)]
     with ThreadPoolExecutor(jobs) as pool:
-        answers = list(pool.map(lambda share: ask(pangloss, fwdata, share) if share else [], shares))
+        answers = list(pool.map(
+            lambda share: ask(pangloss, fwdata, share, document, private) if share else [], shares))
     return {w: outcome(r) for share, results in zip(shares, answers) for w, r in zip(share, results)}
 
 
@@ -195,7 +226,85 @@ def tally(counts, outcomes):
 
 def cacheable(result):
     """Whether every word was decided: a search that hit a limit or timed out may end elsewhere next time."""
-    return all(row["capped"] == 0 and row["timedOut"] == 0 for row in result["sources"])
+    rows = result["sources"] + [held[k] for held in result.get("heldOut", []) for k in ("before", "after")]
+    return all(row["capped"] == 0 and row["timedOut"] == 0 for row in rows)
+
+
+def load_added(pangloss, fwdata, path):
+    """The LexiconDocument of a held-out text, and how many words and entries it adds.
+
+    Fails unless PanGloss takes every entry. Entries with the same gloss and part of speech are the
+    forms of one word; an entry without a gloss is a word of its own.
+    """
+    if not path.is_file():
+        raise SystemExit(f"{path.name} is missing: a held-out text needs its list of added stems")
+    document = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        replies = serve(pangloss, fwdata, [{"id": "inventory", "op": "inventory"}, lexicon_request(document)])
+    except SystemExit as refused:
+        raise SystemExit(f"{path.name}: PanGloss refused the document: {refused}") from None
+    classes = {row["id"]: row for row in replies["inventory"].get("stemClasses", [])}
+    reply = replies["lexicon"]
+    if reply["inactiveEntries"]:
+        why = "; ".join(f"{e['id']} ({', '.join(e['diagnostics'])})" for e in reply.get("inactive", []))
+        raise SystemExit(f"{path.name}: PanGloss cannot use {len(reply['inactiveEntries'])} entries: {why}")
+
+    def ids(signature):
+        return ((signature.get("pos") or {}).get("id"), sorted(m["id"] for m in signature.get("mpr", [])))
+
+    signatures = {s["id"]: s for s in document["signatures"]}
+    used = {i for e in document["entries"] for i in e["signatures"]}
+    wrong = sorted(i for i in used if i not in classes or ids(classes[i]) != ids(signatures[i]))
+    if wrong:
+        raise SystemExit(f"{path.name}: the part of speech or class written for {', '.join(wrong)} "
+                         "is not what the grammar has under that id")
+    # An entry the grammar has taken over under the same id is no longer an added stem.
+    promoted = set(reply["supersededEntries"])
+    if promoted:
+        print(f"{path.name}: not counted, now in the grammar: {', '.join(sorted(promoted))}")
+    added = [e for e in document["entries"] if e["id"] not in promoted]
+    words = {
+        (e["gloss"].strip(), tuple(sorted({ids(signatures[i])[0] or "" for i in e["signatures"]})))
+        if e["gloss"].strip() else e["id"]
+        for e in added
+    }
+    return document, len(words), len(added)
+
+
+def load_judged(corpus, counts, root=ROOT):
+    """(who judged, the words of `counts` judged not valid)."""
+    path = judged_path(corpus, root)
+    if not path.is_file():
+        return None, set()
+    judged = json.loads(path.read_text(encoding="utf-8"))
+    who, entries = judged.get("judgedBy"), judged.get("notValid", [])
+    if not isinstance(who, str) or not who.strip():
+        raise SystemExit(f"{path.name}: judgedBy must say \"AI\" or name a person")
+    words = set()
+    for number, entry in enumerate(entries, 1):
+        word = entry.get("word")
+        if word not in counts or word in words or not str(entry.get("reason") or "").strip():
+            raise SystemExit(f"{path.name}: notValid item {number} needs a reason and a word that is "
+                             "in the text's list and not named twice")
+        words.add(word)
+    return who.strip(), words
+
+
+def measure_held_out(pangloss, fwdata, corpus, jobs, root=ROOT):
+    counts = read_list(list_path(corpus, root))
+    who, not_valid = load_judged(corpus, counts, root)
+    valid = {w: n for w, n in counts.items() if w not in not_valid}
+    document, stems, entries = load_added(pangloss, fwdata, stems_path(corpus, root))
+    words = sorted(valid)
+    return {
+        "id": corpus["id"],
+        "before": tally(valid, check_words(pangloss, fwdata, words, jobs, private=True)),
+        "after": tally(valid, check_words(pangloss, fwdata, words, jobs, document, private=True)),
+        "stemsAdded": stems,
+        "entries": entries,
+        "excluded": {"types": len(not_valid), "tokens": sum(counts[w] for w in not_valid)},
+        "judgedBy": who if not_valid else None,
+    }
 
 
 def measure(lang, pangloss, version, root=ROOT, jobs=None):
@@ -206,6 +315,8 @@ def measure(lang, pangloss, version, root=ROOT, jobs=None):
     if not corpora:
         raise SystemExit(f"quality/corpora.json lists no text for {lang}")
     inputs = inputs_of(lang, version, root)
+    held = [c for c in corpora if c["group"] == HELD_OUT]
+    corpora = [c for c in corpora if c["group"] != HELD_OUT]  # nothing else sees a held-out text
     lists = {c["id"]: read_list(list_path(c, root)) for c in corpora}
     listed = {w for counts in lists.values() for w in counts}
     made = non_words(listed)
@@ -222,6 +333,7 @@ def measure(lang, pangloss, version, root=ROOT, jobs=None):
                     total[word] = total.get(word, 0) + n
         if total:
             groups[group] = tally(total, outcomes)
+    held_out = [measure_held_out(pangloss, fwdata, c, jobs, root) for c in held]
     return {
         "schema": SCHEMA,
         "language": lang,
@@ -231,6 +343,7 @@ def measure(lang, pangloss, version, root=ROOT, jobs=None):
         "wordTimeoutMs": WORD_TIMEOUT_MS,
         "sources": [{"id": c["id"], "group": c["group"], **tally(lists[c["id"]], outcomes)} for c in corpora],
         "groups": groups,
+        **({"heldOut": held_out} if held_out else {}),
         "nonWords": {
             "accepted": sum(1 for w in made if outcomes[w] == "accepted"),
             "total": len(made),
@@ -266,6 +379,10 @@ def main():
     for row in result["sources"]:
         print(f"{row['id']}: {row['types']['covered']}/{row['types']['total']} distinct, "
               f"{row['tokens']['covered']}/{row['tokens']['total']} running")
+    for row in result.get("heldOut", []):
+        before, after = row["before"]["tokens"], row["after"]["tokens"]
+        print(f"{row['id']}: {before['covered']}/{before['total']} running as is, "
+              f"{after['covered']}/{after['total']} with {row['stemsAdded']} added stems")
     print(f"non-words accepted: {result['nonWords']['accepted']}/{result['nonWords']['total']}")
 
 

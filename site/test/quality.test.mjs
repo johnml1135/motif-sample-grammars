@@ -81,14 +81,30 @@ function fixture(t) {
     edit((file) => file.corpora.push(corpus(id, group)));
     write(`quality/wordlists/${id}.tsv.gz`, id);
   };
+  const addHeldOut = () => {
+    add('h', 'heldout');
+    write('quality/added-stems/h.roots.json', 'stems');
+    write('quality/added-stems/h.judged.json', 'judged');
+  };
   const addUnbuiltNt = () => add('d', 'nt');
   const addSecondOther = () => add('c', 'other');
+  const listed = () => JSON.parse(fs.readFileSync(path.join(root, 'quality/corpora.json'), 'utf8')).corpora;
+  const heldRow = () => ({
+    id: 'h',
+    before: { ...row(7), tokens: share(729, 1000) },
+    after: { ...row(8), tokens: share(819, 1000) },
+    stemsAdded: 23,
+    entries: 25,
+    excluded: { types: 4, tokens: 56 },
+    judgedBy: 'Ann Example',
+  });
   const result = () => ({
+    ...(listed().some((c) => c.group === 'heldout') ? { heldOut: [heldRow()] } : {}),
     schema: 1,
     language: 'xx',
     date: '2000-01-02',
     inputs: inputsOf(root, 'xx', 'v1.2.3'),
-    sources: JSON.parse(fs.readFileSync(path.join(root, 'quality/corpora.json'), 'utf8')).corpora.map((c) => ({
+    sources: listed().filter((c) => c.group !== 'heldout').map((c) => ({
       id: c.id,
       group: c.group,
       ...row(9),
@@ -106,11 +122,12 @@ function fixture(t) {
       resultsDir: path.join(root, 'results'),
     });
   const save = (data) => write('results/quality-xx.json', typeof data === 'string' ? data : JSON.stringify(data));
-  return { root, write, result, load, save, edit, addUnbuiltNt, addSecondOther };
+  return { root, write, result, load, save, edit, addHeldOut, addUnbuiltNt, addSecondOther };
 }
 
 test('the site and the script hash the inputs alike', (t) => {
-  const { root } = fixture(t);
+  const { root, addHeldOut } = fixture(t);
+  addHeldOut();
   const code =
     'import json,sys; sys.path.insert(0, sys.argv[1]); import quality; from pathlib import Path; ' +
     'print(json.dumps(quality.inputs_of("xx", "v1.2.3", Path(sys.argv[2]))))';
@@ -142,9 +159,12 @@ for (const [what, file] of [
   ['grammar', 'grammars/xx/project/xx.fwdata'],
   ['word list', 'quality/wordlists/a.tsv.gz'],
   ['script', 'tools/quality.py'],
+  ['list of added stems', 'quality/added-stems/h.roots.json'],
+  ['list of words judged not valid', 'quality/added-stems/h.judged.json'],
 ]) {
   test(`a result made before the ${what} changed is not shown`, (t) => {
     const f = fixture(t);
+    f.addHeldOut();
     f.save(f.result());
     assert.ok(f.load().data);
     f.write(file, 'changed');
@@ -232,6 +252,51 @@ test('a language note comes from the data file and only on that language', (t) =
   assert.doesNotMatch(renderQualityPanel(f.load()), /A known limit/);
   f.edit((file) => (file.notes = { xx: [{ text: 'A known limit.' }] }));
   assert.match(renderQualityPanel(f.load()), /A known limit\./);
+});
+
+const views = (quality) => [renderQualityPanel(quality), renderQualityCard(quality, 'xx/')];
+
+test('a held-out text shows both figures in order, graded on the first', (t) => {
+  const f = fixture(t);
+  f.addHeldOut();
+  f.save(f.result());
+  for (const html of views(f.load())) {
+    const held = html.slice(html.indexOf('quality-heldout'));
+    assert.match(held, /Parses \/ parses with added stems/);
+    assert.match(held, /<strong>72% \/ 81%<\/strong>/);
+    assert.match(held, /70% \/ 80%.{0,40}distinct words/);
+    assert.match(held, /class="grade grade-unusable">Unusable</);
+    assert.doesNotMatch(held.split('Coverage, not accuracy')[0], /grade-d/);
+    assert.match(held, /23 stems added/);
+    assert.match(held, /56 running words \(4 distinct\) left out as not valid words, judged by Ann Example\./);
+    assert.match(held, /2000-01-02/);
+    assert.match(held, /Text h/);
+    assert.match(held, /shows how well the rules work/);
+  }
+});
+
+test('a held-out text changes no other figure, and without one nothing is said of it', (t) => {
+  const f = fixture(t);
+  f.save(f.result());
+  const plain = views(f.load());
+  for (const html of plain) assert.doesNotMatch(html, /held-out text|added stems|quality-heldout/i);
+  f.addHeldOut();
+  f.save(f.result());
+  const [panel, card] = views(f.load());
+  const figures = (html) => html.split('<div class="quality-figure">').slice(1, 3).map((x) => x.split('</div></div>')[0]);
+  assert.deepEqual(figures(panel), figures(plain[0]));
+  assert.equal(card.replace(/<div class="quality-heldout">.*?<\/div><\/div>/, ''), plain[1]);
+  assert.doesNotMatch(panel, /<td>.*Text h/);
+});
+
+test('a result that lacks its held-out figures shows nothing', (t) => {
+  const f = fixture(t);
+  f.addHeldOut();
+  const { heldOut, ...rest } = f.result();
+  f.save(rest);
+  assertNotMeasured(f.load());
+  f.save({ ...rest, heldOut: [{ ...heldOut[0], judgedBy: null }] });
+  assertNotMeasured(f.load());
 });
 
 test('the Pages workflow measures every grammar', () => {

@@ -75,6 +75,14 @@ _Avoid_: coverage
 Said of a word for which a **Grammar** gives no analysis. The word may still be correct.
 _Avoid_: misspelled, wrong
 
+**Held-out text**:
+A text kept away from the people who build a **Grammar**, so that its **Coverage** shows how the grammar does on text it was not built from. Once a builder reads the text or its list of **Added stems**, it is no longer held out.
+_Avoid_: test set, blind text
+
+**Added stem**:
+A dictionary stem that a **Grammar** lacks, listed for one **Held-out text** and loaded only to measure it a second time. It shows how much of the gap is missing dictionary entries. It is not part of the grammar.
+_Avoid_: guessed root, new entry
+
 **Non-word**:
 A string made for testing by altering a real word, and not found in our word lists. A few may still be real words that nobody has checked. The share of non-words a **Grammar** accepts is reported beside its **Coverage**, because accepting everything would also give high coverage.
 _Avoid_: garbage, typo

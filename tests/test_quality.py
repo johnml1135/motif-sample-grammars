@@ -93,23 +93,44 @@ def test_every_listed_corpus_has_its_committed_list():
 
 
 class FakePangloss:
-    """Stands in for the pangloss binary: accepts the words in `accepts` and records what it was asked."""
+    """Stands in for the pangloss binary: accepts the words in `accepts` and records what it was asked.
 
-    def __init__(self, accepts, drop=0, returncode=0, extra=None):
+    A loaded added stem makes the words listed for it in `unlocks` accepted too, unless it is in `refuses`.
+    """
+
+    def __init__(self, accepts, drop=0, returncode=0, extra=None, unlocks=None, refuses=()):
         self.accepts, self.drop, self.returncode, self.extra = set(accepts), drop, returncode, extra
-        self.commands, self.requests = [], []
+        self.unlocks, self.refuses = unlocks or {}, set(refuses)
+        self.commands, self.requests, self.asked = [], [], []
 
     def __call__(self, args, input=None, **kwargs):
         if args[1:] == ["--version"]:
             return subprocess.CompletedProcess(args, 0, "pangloss 1.0.0\nbuild x\n", "")
         self.commands.append(args[1:])
         lines = [json.dumps({"type": "ready"})]
+        accepts = set(self.accepts)
+        stems = []
         for line in input.splitlines():
             request = json.loads(line)
+            if request["op"] == "inventory":
+                lines.append(json.dumps({"type": "result", "id": request["id"], "stemClasses": CLASSES}))
+                continue
+            if request["op"] == "lexicon":
+                entries = request["document"]["entries"]
+                bad = [e for e in entries if e["stem"] in self.refuses]
+                stems = [e["stem"] for e in entries if e not in bad]
+                accepts.update(w for stem in stems for w in self.unlocks.get(stem, ()))
+                lines.append(json.dumps({
+                    "type": "result", "id": request["id"], "inactiveEntries": [e["id"] for e in bad],
+                    "inactive": [{"id": e["id"], "stem": e["stem"], "diagnostics": ["invalidShape"]} for e in bad],
+                    "supersededEntries": [],
+                }))
+                continue
             self.requests.append(request)
-            results = [{"status": "accepted" if c["word"] in self.accepts else "misspelled"} for c in request["checks"]]
+            self.asked.append(([c["word"] for c in request["checks"]], bool(stems)))
+            results = [{"status": "accepted" if c["word"] in accepts else "misspelled"} for c in request["checks"]]
             lines.append(json.dumps({"type": "result", "id": request["id"], "results": results[self.drop:]}))
-        if self.extra:
+        if self.extra and (self.extra.get("id") != "lexicon" or '"op": "lexicon"' in input):
             lines.append(json.dumps(self.extra))
         return subprocess.CompletedProcess(args, self.returncode, "\n".join(lines) + "\n", "")
 
@@ -171,3 +192,106 @@ def test_a_source_with_another_checksum_is_refused(tmp_path):
     assert W.fetch(url, tmp_path, hashlib.sha256(b"words").hexdigest()) == b"words"
     with pytest.raises(SystemExit):
         W.fetch(url, tmp_path, hashlib.sha256(b"other").hexdigest())
+
+
+CLASSES = [{"id": "sig_n", "pos": {"id": "pos-n", "label": "N"}, "mpr": []},
+           {"id": "sig_v", "pos": {"id": "pos-v", "label": "V"}, "mpr": []}]
+
+
+def entry(number, stem, gloss, signature="sig_n"):
+    return {"id": f"pgl_{number}", "stem": stem, "gloss": gloss, "signatures": [signature]}
+
+
+def document(*entries, signatures=CLASSES):
+    return {"schemaVersion": 2, "grammarName": "xx", "signatures": list(signatures), "entries": list(entries)}
+
+
+# Two entries with one gloss and part of speech are one word: three entries add two stems.
+STEMS = document(entry(1, "mu", "person"), entry(2, "wa", "person"), entry(3, "lim", "farm", "sig_v"))
+UNLOCKS = {"mu": ["held-one"], "lim": ["held-two"]}
+JUDGED = {"judgedBy": "AI", "notValid": [{"word": "held-typo", "reason": "a typing error"}]}
+
+
+def make_held_root(tmp_path, stems=STEMS, judged=JUDGED):
+    root = make_measured_root(tmp_path)
+    corpora = json.loads((root / "quality" / "corpora.json").read_text())["corpora"]
+    corpora.append({"id": "h", "lang": "xx", "group": "heldout"})
+    (root / "quality" / "corpora.json").write_text(json.dumps({"corpora": corpora}), encoding="utf-8")
+    text = "held-known\t4\nheld-one\t3\nheld-two\t2\nheld-three\t1\nheld-typo\t10\nshared\t1\n"
+    (root / "quality" / "wordlists" / "h.tsv.gz").write_bytes(gzip.compress(text.encode(), mtime=0))
+    (root / "quality" / "added-stems").mkdir()
+    for name, data in (("h.roots.json", stems), ("h.judged.json", judged)):
+        if data is not None:
+            (root / "quality" / "added-stems" / name).write_text(json.dumps(data), encoding="utf-8")
+    return root
+
+
+def measure_held(monkeypatch, root, **fake):
+    fake = FakePangloss(["held-known", "shared"], **{"unlocks": UNLOCKS, **fake})
+    monkeypatch.setattr(Q.subprocess, "run", fake)
+    return Q.measure("xx", "pangloss", "v1.0.0", root, jobs=2), fake
+
+
+def test_a_held_out_text_is_measured_before_and_after_its_stems(monkeypatch, tmp_path):
+    result, _ = measure_held(monkeypatch, make_held_root(tmp_path))
+    [held] = result["heldOut"]
+    # The word judged not valid leaves both denominators, by running and by distinct words.
+    assert held["before"]["tokens"] == {"covered": 5, "total": 11}
+    assert held["after"]["tokens"] == {"covered": 10, "total": 11}
+    assert held["before"]["types"] == {"covered": 2, "total": 5}
+    assert held["after"]["types"] == {"covered": 4, "total": 5}
+    assert held["excluded"] == {"types": 1, "tokens": 10}
+    assert (held["stemsAdded"], held["entries"], held["judgedBy"]) == (2, 3, "AI")
+
+
+def test_added_stems_and_held_out_words_reach_no_other_figure(monkeypatch, tmp_path):
+    unlocks = {"mu": ["held-one", "first", "apart"]}
+    with_held, fake = measure_held(monkeypatch, make_held_root(tmp_path / "with"), unlocks=unlocks)
+    monkeypatch.setattr(Q.subprocess, "run", FakePangloss(["held-known", "shared"], unlocks=unlocks))
+    without = Q.measure("xx", "pangloss", "v1.0.0", make_measured_root(tmp_path / "without"), jobs=2)
+    for name in ("sources", "groups", "nonWords"):
+        assert with_held[name] == without[name]
+    assert "heldOut" not in without
+    loaded = [words for words, stems in fake.asked if stems]
+    assert loaded and all(w.startswith("held-") or w == "shared" for words in loaded for w in words)
+
+
+def test_the_result_holds_no_word_of_a_held_out_text(monkeypatch, tmp_path):
+    result, _ = measure_held(monkeypatch, make_held_root(tmp_path))
+    assert "held-" not in json.dumps(result)
+
+
+@pytest.mark.parametrize("change, message", [
+    ({"fake": {"refuses": ["wa"]}}, "cannot use 1 entries: pgl_2"),
+    ({"fake": {"extra": {"type": "error", "id": "lexicon", "code": "lexicon_invalid"}}}, "refused"),
+    ({"stems": None}, "is missing"),
+    ({"stems": document(entry(1, "mu", "person", "sig_x"))}, "sig_x"),
+    ({"stems": document(entry(1, "mu", "person"),
+                        signatures=[{"id": "sig_n", "pos": {"id": "pos-gone", "label": "N"}, "mpr": []}])}, "sig_n"),
+    ({"judged": {"notValid": JUDGED["notValid"]}}, "judgedBy"),
+    ({"judged": {"judgedBy": "AI", "notValid": [{"word": "absent", "reason": "x"}]}}, "item 1"),
+    ({"judged": {"judgedBy": "AI", "notValid": [{"word": "held-typo"}]}}, "item 1"),
+])
+def test_a_held_out_text_that_cannot_be_measured_as_written_fails(monkeypatch, tmp_path, change, message):
+    root = make_held_root(tmp_path, **{k: v for k, v in change.items() if k != "fake"})
+    with pytest.raises(SystemExit, match=message):
+        measure_held(monkeypatch, root, **change.get("fake", {}))
+
+
+@pytest.mark.parametrize("changed", [
+    "quality/added-stems/h.roots.json", "quality/added-stems/h.judged.json", "quality/wordlists/h.tsv.gz",
+])
+def test_key_changes_with_each_held_out_input(tmp_path, changed):
+    root = make_held_root(tmp_path)
+    (root / "tools").joinpath("quality.py").write_text("script", encoding="utf-8")
+    before = key(root)
+    (root / changed).write_bytes(b"other")
+    assert key(root) != before
+
+
+@pytest.mark.parametrize("which", ["before", "after"])
+def test_an_undecided_held_out_word_keeps_the_result_uncached(which):
+    row = {"capped": 0, "timedOut": 0}
+    held = {"before": dict(row), "after": dict(row)}
+    held[which]["timedOut"] = 1
+    assert Q.cacheable({"sources": [], "heldOut": [held]}) is False
