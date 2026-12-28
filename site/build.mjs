@@ -324,7 +324,6 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
 
   <script type="module" src="../assets/phonology.js"></script>
   <script type="module" src="../assets/app.js"></script>
-  <script type="module" src="../assets/card-links.js"></script>
 </body>
 </html>
 `;

@@ -173,6 +173,12 @@ function showCard(card, fallbackGuid) {
     }
     parts.push('</dl>');
   }
+  for (const [label, links] of card.links || []) {
+    const items = links.map(
+      ([text, id]) => `<li><a href="#obj-${esc(id)}" class="fw-obj-link" data-guid="${esc(id)}">${esc(text)}</a></li>`,
+    );
+    parts.push(`<div class="card-links"><h4>${esc(label)}</h4><ul>${items.join('')}</ul></div>`);
+  }
   if (card.tryWord) {
     parts.push(
       `<p style="margin-top:1rem;"><button type="button" class="btn btn-primary btn-sm" id="drawer-try-btn">Try "${esc(card.tryWord)}" in parser</button></p>`,
@@ -630,12 +636,14 @@ async function renderRulesTab() {
         : '<p style="color:var(--text-muted)">No matching affix templates.</p>';
     } else if (activeRuleView === 'inflClasses') {
       const items = rules.inflClasses.filter((ic) => !q || `${ic.name} ${ic.abbreviation} ${ic.pos} ${ic.description}`.toLowerCase().includes(q));
+      // No column that is empty for every class.
+      const described = rules.inflClasses.some((ic) => ic.description);
       listEl.innerHTML = items.length
-        ? `<div class="data-table-wrap"><table class="data-table"><thead><tr><th>Name</th><th>Abbrev</th><th>POS</th><th>Description</th></tr></thead><tbody>` +
+        ? `<div class="data-table-wrap"><table class="data-table"><thead><tr><th>Name</th><th>Abbrev</th><th>POS</th>${described ? '<th>Description</th>' : ''}</tr></thead><tbody>` +
           items
             .map(
               (ic) =>
-                `<tr class="clickable fw-obj-link" data-guid="${esc(ic.guid)}"><td><strong>${esc(ic.name)}</strong></td><td><code>${esc(ic.abbreviation)}</code></td><td>${esc(ic.pos)}</td><td>${esc(ic.description)}</td></tr>`,
+                `<tr class="clickable fw-obj-link" data-guid="${esc(ic.guid)}"><td><strong>${esc(ic.name)}</strong></td><td><code>${esc(ic.abbreviation)}</code></td><td>${esc(ic.pos)}</td>${described ? `<td>${esc(ic.description)}</td>` : ''}</tr>`,
             )
             .join('') +
           `</tbody></table></div>`
