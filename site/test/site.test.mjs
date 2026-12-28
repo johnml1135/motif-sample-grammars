@@ -138,9 +138,13 @@ test('extractFwdata extracts tur grammar accurately and resolves Guide links', a
   const guide = loadGuideFile(guidePath, { vernacular: 'tr', analysis: 'en' });
   const data = await extractFwdata(fwdata, { referencedGuids: guide.referencedGuids });
 
-  assert.ok(data.summary.entries > 4000, `expected >4000 entries, got ${data.summary.entries}`);
-  assert.ok(data.summary.phonRules >= 10, `expected >=10 phonRules, got ${data.summary.phonRules}`);
-  assert.ok(data.summary.templates >= 10, `expected >=10 templates, got ${data.summary.templates}`);
+  // Compare with the file itself: a grammar release may add or merge entries, rules and templates.
+  const raw = fs.readFileSync(fwdata, 'utf8');
+  const inFile = (classes) => (raw.match(new RegExp(`<rt [^>]*class="(?:${classes})"`, 'g')) || []).length;
+  assert.ok(data.summary.entries > 0, 'no entries extracted');
+  assert.equal(data.summary.entries, inFile('LexEntry'));
+  assert.equal(data.summary.phonRules, inFile('PhRegularRule|PhMetathesisRule'));
+  assert.equal(data.summary.templates, inFile('MoInflAffixTemplate'));
   assert.deepEqual(data.lexicon.cols, ['g', 'f', 'gl', 'p', 't']);
   assert.equal(data.lexicon.rows.length, data.summary.entries);
 
