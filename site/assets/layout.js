@@ -16,7 +16,9 @@ if (tabs) {
     // The keyboard reaches every tab directly, which scrolls it into view.
     button.tabIndex = -1;
     button.setAttribute('aria-hidden', 'true');
-    button.addEventListener('click', () => tabs.scrollBy({ left: direction * tabs.clientWidth * 0.6, behavior: 'smooth' }));
+    // A click on an arrow leaves focus where it was.
+    button.addEventListener('mousedown', (event) => event.preventDefault());
+    button.addEventListener('click', () => tabs.scrollBy({ left: direction * tabs.clientWidth * 0.6, behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
     wrap.append(button);
   };
   arrow('left', '\u2039', 'Earlier tabs', -1);
@@ -50,6 +52,9 @@ for (const sidebar of document.querySelectorAll('.guide-sidebar')) {
   button.className = 'btn toc-toggle';
   button.textContent = `Contents (${links.length})`;
   button.setAttribute('aria-expanded', 'false');
+  const lists = [...sidebar.querySelectorAll(':scope > .toc-list, :scope > .closed-issues')];
+  lists.forEach((list, i) => (list.id ||= `${sidebar.getAttribute('aria-label')}-${i}`.toLowerCase().replace(/\W+/g, '-')));
+  button.setAttribute('aria-controls', lists.map((list) => list.id).join(' '));
   const show = (open) => {
     sidebar.classList.toggle('toc-open', open);
     button.setAttribute('aria-expanded', String(open));
@@ -59,6 +64,8 @@ for (const sidebar of document.querySelectorAll('.guide-sidebar')) {
     // Folding before the browser follows the link keeps the target where it scrolls to.
     if (event.target.closest('.toc-link')) show(false);
   });
+  // Typing a search shows its matches; the button still folds them.
+  sidebar.querySelector('.guide-search')?.addEventListener('input', (event) => show(Boolean(event.target.value.trim())));
   sidebar.prepend(button);
   sidebar.classList.add('toc-folds');
 }
@@ -73,4 +80,16 @@ if (phonology) {
   };
   const observer = new ResizeObserver(measure);
   for (const chart of charts) observer.observe(chart);
+}
+
+// Where the Guide and the Lexicon keep a place for the drawer, it starts level with that place.
+const drawer = document.getElementById('obj-drawer');
+if (drawer) {
+  const level = () => {
+    const place = document.querySelector('.tab-panel.active .guide-layout, [data-tab-panel="lexicon"].active');
+    if (place) drawer.style.setProperty('--slot-top', `${Math.max(72, place.getBoundingClientRect().top)}px`);
+  };
+  window.addEventListener('scroll', level, { passive: true });
+  window.addEventListener('resize', level);
+  document.addEventListener('drawer-change', level);
 }
