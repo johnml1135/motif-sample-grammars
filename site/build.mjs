@@ -17,6 +17,7 @@ import { loadQuality, renderQualityCard, renderQualityPanel } from './lib/qualit
 import { renderHome } from './lib/home.mjs';
 import { buildPhonology } from './lib/phonology.mjs';
 import { phonologyCards, renderPhonologyPanel } from './lib/phonology-html.mjs';
+import { bundleEditor } from './lib/editor-bundle.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -230,6 +231,8 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
             <span style="font-size:0.82rem;color:var(--text-muted)">Samples:</span>
             ${sentenceChipsHtml}
             <button type="button" class="btn btn-sm" id="sp-clear-btn">Clear</button>
+            <button type="button" class="btn btn-sm" id="sp-undo-btn" hidden>Undo replacement</button>
+            <button type="button" class="btn btn-sm" id="sp-next-btn" title="Ctrl+. asks about the word at the cursor" hidden>Next unrecognised word</button>
           </div>
         </div>
         ${missingLiveNotice}
@@ -239,6 +242,8 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
         </div>
         <label for="sp-textarea" class="sr-only">Scratchpad text</label>
         <textarea id="sp-textarea" class="sp-textarea" placeholder="Type or paste ${esc(name)} sentences…" spellcheck="false" autocomplete="off">${esc(defaultSentence)}</textarea>
+        <div id="sp-editor" class="sp-editor" hidden></div>
+        <div id="sp-card-host"></div>
         <p class="muted">A word this grammar cannot parse is not proof of a misspelling. The grammar or its lexicon may be incomplete.</p>
         <p class="muted">${DEMO_NOTE}</p>
         <div class="sp-statusbar" id="sp-statusbar">Type or pick a sample sentence above.</div>
@@ -463,6 +468,7 @@ async function main() {
 
   // Copy static browser assets
   copyDirFiles(ASSETS_DIR, path.join(args.out, 'assets'));
+  await bundleEditor(path.join(args.out, 'assets'));
 
   // Copy optional WASM bundle and .pgpack files
   const wasmFiles = copyDirFiles(args.wasm, path.join(args.out, 'wasm'));

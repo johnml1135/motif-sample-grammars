@@ -24,6 +24,7 @@ export function createWordCards({ post, esc, linkable }) {
   let card = null; // { el, anchor, host, context, pinned }
   let openTimer = null;
   let closeTimer = null;
+  let hovered = null; // key of the editor word under the pointer
   const issueLink = (number) =>
     `<a href="https://github.com/sillsdev/PanGloss/issues/${number}" target="_blank" rel="noopener noreferrer">PanGloss issue #${number}</a>`;
 
@@ -111,6 +112,38 @@ export function createWordCards({ post, esc, linkable }) {
     closeTimer = setTimeout(() => {
       if (card && !card.pinned && !card.el.matches(':hover') && !card.el.contains(document.activeElement)) close();
     }, CLOSE_DELAY);
+  }
+
+  /**
+   * The card of a word that cannot hold it, such as one inside the editor: it goes in `host` and
+   * sits by `anchor`, anything with `getClientRects` and `getBoundingClientRect`. `key` names the
+   * occurrence; `returnFocus` takes the keyboard back when the card is dismissed.
+   */
+  function openWord({ key, word, anchor, host, returnFocus, pinned = true, focus = false }) {
+    open(host, anchor, { key, word, returnFocus }, pinned);
+    if (!card) return;
+    const { el } = card;
+    el.tabIndex = -1;
+    el.addEventListener('focusout', (e) => {
+      if (card?.el === el && e.relatedTarget && !el.contains(e.relatedTarget)) close();
+    });
+    // The card itself, which stays while its content is redrawn.
+    if (focus) el.focus({ preventScroll: true });
+  }
+
+  /** The pointer is over a word as `openWord` takes it, or over none. */
+  function hoverWord(target) {
+    const key = target ? target.key : null;
+    if (key === hovered) return;
+    hovered = key;
+    clearTimeout(openTimer);
+    if (!target) {
+      if (card?.context.key !== undefined) closeSoon();
+      return;
+    }
+    clearTimeout(closeTimer);
+    if (card?.pinned || card?.context.key === key) return;
+    openTimer = setTimeout(() => openWord({ ...target, pinned: false }), OPEN_DELAY);
   }
 
   function close() {
@@ -260,7 +293,12 @@ export function createWordCards({ post, esc, linkable }) {
     const { el, anchor } = card;
     const rects = anchor.getClientRects();
     const rect = rects[0] || anchor.getBoundingClientRect();
-    const viewport = { width: document.documentElement.clientWidth, height: window.innerHeight };
+    // An on-screen keyboard shrinks the visual viewport, not the window.
+    const visual = window.visualViewport;
+    const viewport = {
+      width: document.documentElement.clientWidth,
+      height: visual ? visual.offsetTop + visual.height : window.innerHeight,
+    };
     const header = document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0;
     if (rect.bottom <= Math.max(0, header) || rect.top >= viewport.height) {
       dismiss();
@@ -278,10 +316,14 @@ export function createWordCards({ post, esc, linkable }) {
    */
   function dismiss({ refocus = false } = {}) {
     if (!card) return;
-    const { el, host } = card;
+    const { el, host, context } = card;
     const hadFocus = el.contains(document.activeElement);
     close();
     if (!refocus && !hadFocus) return;
+    if (context.returnFocus) {
+      context.returnFocus();
+      return;
+    }
     const target = host.querySelector('.wc-pick') || host;
     target.dataset.wcQuiet = '1';
     target.focus({ preventScroll: true });
@@ -302,12 +344,15 @@ export function createWordCards({ post, esc, linkable }) {
     if (card && e.target.closest('.wc-link')) close();
   });
   window.addEventListener('resize', place);
+  window.visualViewport?.addEventListener('resize', place);
   window.addEventListener('scroll', (e) => {
     if (card && e.target !== card.el && !card.el.contains(e.target)) place();
   }, true);
 
   return {
     suggestionTile,
+    openWord,
+    hoverWord,
     close,
     /** An accepted word in the text: hover, focus, click or tap shows its readings. */
     attachWord(el, word) {
@@ -329,6 +374,7 @@ export function createWordCards({ post, esc, linkable }) {
     },
     /** The popover closed or changed word: stop looking words up for it. */
     reset() {
+      hovered = null;
       close();
       tiles.clear();
       lookup.clear();

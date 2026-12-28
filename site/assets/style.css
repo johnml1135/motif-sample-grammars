@@ -1582,3 +1582,63 @@ details.prose > summary { cursor: pointer; font-weight: 600; }
 /* One line for each line of a notation, as a process affix has many */
 .drawer-body .rule-notation { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
 .download-note { flex-basis: 100%; margin: 0; font-size: 0.82rem; }
+
+/* The Scratchpad's editor: plain text in the site's type, with the underlines on the text itself. */
+.sp-editor .fwmd-editor {
+  --fwmd-bg: var(--surface);
+  --fwmd-fg: var(--text);
+  --fwmd-muted: var(--text-muted);
+  --fwmd-border: var(--border-strong);
+  --fwmd-accent: var(--accent);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.sp-editor .fwmd-editor:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.sp-editor .fwmd-editor .fwmd-pm {
+  min-height: 6.5rem;
+  max-height: 45vh;
+  overflow-y: auto;
+  padding: 0.7rem 0.85rem;
+  margin: 0;
+  max-width: none;
+  outline: none;
+}
+.sp-editor .fwmd-editor .fwmd-pm > * { margin: 0; }
+.sp-editor .fwmd-editor .fwmd-code-block-wrap { background: none; border: 0; padding: 0; margin: 0; }
+.sp-editor .fwmd-editor pre.fwmd-code-pre,
+.sp-editor .fwmd-editor pre.fwmd-code-pre code {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sp-editor .fwmd-editor pre.fwmd-code-pre code { display: block; min-height: 1.9em; unicode-bidi: plaintext; text-align: start; }
+.sp-editor.is-empty .fwmd-pm { position: relative; }
+.sp-editor.is-empty .fwmd-pm::before {
+  content: attr(data-placeholder);
+  position: absolute;
+  color: var(--text-muted);
+  pointer-events: none;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.9;
+}
+.sp-editor .fwmd-editor .fwmd-ext-deco-underline {
+  text-decoration: underline wavy var(--fwmd-ext-deco-color, var(--danger));
+  text-decoration-thickness: 1.6px;
+  text-underline-offset: 4px;
+  border: 0;
+  cursor: pointer;
+}
+.sp-editor .fwmd-editor .fwmd-ext-deco-box { background: var(--accent-soft); outline: 1.5px solid var(--accent); border: 0; }
+.sp-textarea[hidden], .sp-preview[hidden], .sp-editor[hidden] { display: none; }
+.sp-samples [hidden] { display: none; }
+.sp-popover { scroll-margin-top: 10rem; }

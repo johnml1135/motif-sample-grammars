@@ -243,3 +243,11 @@ test('built grammars (when present) have something in every view', (t) => {
     for (const [key, count] of Object.entries(totals)) assert.ok(count > 0, `no grammar has any ${key}`);
   }
 });
+
+test('the built site serves the editor itself, with its licences', (t) => {
+  if (!builtSite(t)) return;
+  const asset = (name) => path.join(SITE_DIR, 'assets', name);
+  for (const name of ['editor.js', 'editor.css', 'scratch-text.js']) assert.ok(fs.existsSync(asset(name)), name);
+  const licences = fs.readFileSync(asset('editor.LICENSE.txt'), 'utf8');
+  for (const name of ['@fwmd/editor', 'prosemirror-view', 'dompurify']) assert.ok(licences.includes(name), name);
+});

@@ -12,8 +12,13 @@
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
+    "@fwmd/editor": "https://github.com/johnml1135/Fieldworks-Markdown/releases/download/v0.8.0/fwmd-editor-0.8.0.tgz",
     "js-yaml": "^4.1.0",
     "markdown-it": "^14.1.0",
     "markdown-it-fwmd": "https://github.com/johnml1135/Fieldworks-Markdown/releases/download/v0.8.0/markdown-it-fwmd-0.8.1.tgz"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0"
   }
 }
