@@ -6,10 +6,14 @@ import path from 'node:path';
 import { esc, extLink } from './html.mjs';
 
 // Which share the letter is given for: 'types' (distinct words) or 'tokens' (running words).
-export const GRADE_BASIS = 'types';
+export const GRADE_BASIS = 'tokens';
 
 const GRADES = [[99, 'A'], [95, 'B'], [90, 'C'], [80, 'D']];
 const BASIS_LABEL = { types: 'distinct words', tokens: 'running words' };
+const GRADE_BASIS_SENTENCE = {
+  types: 'The grade is based on distinct words: each different word counts once.',
+  tokens: 'The grade is based on every word in the text (running words), so a frequent word counts each time.',
+};
 const GROUP_LABEL = { nt: 'New Testament', other: 'Other text' };
 const RELATION_LABEL = {
   built: 'built from this text',
@@ -34,10 +38,15 @@ const sha256 = (data) => crypto.createHash('sha256').update(data).digest('hex');
 const fileSha256 = (file) => sha256(fs.readFileSync(file));
 const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 
-export function loadCorpora(root) {
+function readCorporaFile(root) {
   const file = path.join(root, 'quality', 'corpora.json');
-  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).corpora : [];
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
 }
+
+export const loadCorpora = (root) => readCorporaFile(root).corpora || [];
+
+// Known limits of one language's figures, kept in quality/corpora.json so they are easy to remove.
+const loadNotes = (root, lang) => readCorporaFile(root).notes?.[lang] || [];
 
 function filesUnder(dir, prefix = '') {
   return fs.readdirSync(path.join(dir, prefix), { withFileTypes: true }).flatMap((entry) => {
@@ -114,7 +123,7 @@ const isBuilt = (relation) => relation === 'built' || relation === 'built-revisi
 // Everything a page needs for one grammar; `data` is null when there is no current result.
 export function loadQuality({ root, grammarsDir, lang, sources, version, resultsDir }) {
   const corpora = loadCorpora(root).filter((c) => c.lang === lang);
-  if (!corpora.length || !version) return { data: null, reason: 'no word lists or no PanGloss version', rows: [] };
+  if (!corpora.length || !version) return { data: null, reason: 'no word lists or no PanGloss version', rows: [], notes: [] };
   const file = path.join(resultsDir, `quality-${lang}.json`);
   const { data = null, reason } = readResult(file, lang, inputsOf(root, lang, version, grammarsDir), corpora);
   const all = loadCorpora(root);
@@ -123,17 +132,26 @@ export function loadQuality({ root, grammarsDir, lang, sources, version, results
     relation: relationOf(c, sources, all),
     result: data?.sources.find((s) => s.id === c.id) || null,
   }));
-  return { data, reason, rows };
+  return { data, reason, rows, notes: loadNotes(root, lang) };
 }
+
+// Which text stands how to the grammar, naming each source when they differ.
+function relationNote(rows, labels) {
+  const relations = [...new Set(rows.map((r) => r.relation))];
+  if (relations.length === 1) return labels[relations[0]];
+  return rows.map((r) => `${r.short || r.title}: ${labels[r.relation]}`).join('; ');
+}
+
+const SHORT_LABEL = { consulted: 'consulted', independent: 'held out', unknown: 'relation unknown' };
 
 function groupSummary(quality, group) {
   const rows = quality.rows.filter((r) => r.group === group);
   const built = rows.some((r) => isBuilt(r.relation));
-  const relations = [...new Set(rows.map((r) => r.relation))];
-  const note = built
-    ? 'includes text the grammar was built from'
-    : relations.map((r) => RELATION_LABEL[r]).join('; ');
-  return { rows, built, note, result: quality.data.groups[group] };
+  const note = built ? 'includes text the grammar was built from' : relationNote(rows, RELATION_LABEL);
+  const shortNote = built ? 'built from this text' : relationNote(rows, SHORT_LABEL);
+  // Translations of one text add their running words together, so a passage counts once for each.
+  const pooled = group === 'nt' && rows.length > 1 ? rows.length : 0;
+  return { rows, built, note, shortNote, pooled, result: quality.data.groups[group] };
 }
 
 const share = (result, basis) => percent(result[basis].covered, result[basis].total);
@@ -152,14 +170,20 @@ export function renderQualityCard(quality, href) {
     ? groupsOf(quality)
         .map((group) => {
           const s = groupSummary(quality, group);
-          const mark = s.built
-            ? gradeMark(s.result, true, 'built from this text')
-            : gradeMark(s.result, false);
-          return `<div>${GROUP_LABEL[group]}: <strong>${share(s.result, GRADE_BASIS)}</strong> ${mark}</div>`;
+          const detail = [
+            `${share(s.result, otherBasis)} of ${BASIS_LABEL[otherBasis]}`,
+            ...(s.built ? [] : [s.shortNote]),
+            ...(s.pooled ? [`${s.pooled} translations pooled`] : []),
+          ].join('; ');
+          return (
+            `<div>${GROUP_LABEL[group]}: <strong>${share(s.result, GRADE_BASIS)}</strong> of ${BASIS_LABEL[GRADE_BASIS]} ` +
+            `${gradeMark(s.result, s.built, s.shortNote)} <span class="muted">(${esc(detail)})</span></div>`
+          );
         })
         .join('') +
-      `<div class="muted">Coverage, not accuracy (${BASIS_LABEL[GRADE_BASIS]}). ` +
-      `Non-words accepted: ${percent(quality.data.nonWords.accepted, quality.data.nonWords.total)}.</div>`
+      `<div class="muted">Coverage, not accuracy. ${GRADE_BASIS_SENTENCE[GRADE_BASIS]} ` +
+      `Non-words accepted: ${percent(quality.data.nonWords.accepted, quality.data.nonWords.total)} ` +
+      `(an upper limit on wrong acceptances).</div>`
     : `<div class="muted">${NOT_MEASURED}</div>`;
   return `<div class="card-quality"><a href="${esc(href)}">Quality</a>${body}</div>`;
 }
@@ -176,8 +200,12 @@ export function renderQualityPanel(quality) {
         `<div class="quality-figure"><h3>${GROUP_LABEL[group]}</h3>` +
         `<div class="quality-main"><strong>${share(s.result, GRADE_BASIS)}</strong> ${gradeMark(s.result, s.built, s.note)}</div>` +
         `<div>coverage, not accuracy, of ${s.result[GRADE_BASIS].total.toLocaleString('en')} ${BASIS_LABEL[GRADE_BASIS]}</div>` +
-        `<div class="muted">${share(s.result, otherBasis)} of ${s.result[otherBasis].total.toLocaleString('en')} ${BASIS_LABEL[otherBasis]}` +
-        `${s.built ? '' : ` · ${esc(s.note)}`}</div></div>`
+        `<div>${share(s.result, otherBasis)} of ${s.result[otherBasis].total.toLocaleString('en')} ${BASIS_LABEL[otherBasis]}</div>` +
+        (s.built ? '' : `<div class="muted">${esc(s.note)}</div>`) +
+        (s.pooled
+          ? `<div class="muted">The running words pool ${s.pooled} translations of the New Testament, so each passage counts ${s.pooled} times.</div>`
+          : '') +
+        `</div>`
       );
     })
     .join('');
@@ -185,38 +213,42 @@ export function renderQualityPanel(quality) {
     .map((group) => {
       const body = groupSummary(quality, group)
         .rows.map((r) => {
-          const built = isBuilt(r.relation);
-          const [first, second] = [share(r.result, GRADE_BASIS), share(r.result, otherBasis)];
-          const cells = GRADE_BASIS === 'types' ? [first, second] : [second, first];
+          const cell = (label, html) => `<td data-label="${label}">${html}</td>`;
           return (
             `<tr><td>${extLink(r.licenceUrl, r.title)}<div class="muted">${esc(r.attribution)} ${esc(r.licence)}.</div></td>` +
-            `<td>${esc(RELATION_LABEL[r.relation])}</td>` +
-            `<td>${cells[0]}</td><td>${cells[1]}</td>` +
-            `<td>${built ? 'none' : gradeMark(r.result, false)}</td></tr>`
+            cell('Relation to the grammar', esc(RELATION_LABEL[r.relation])) +
+            cell('Running words covered', share(r.result, 'tokens')) +
+            cell('Distinct words covered', share(r.result, 'types')) +
+            cell('Grade', isBuilt(r.relation) ? 'none' : gradeMark(r.result, false)) +
+            `</tr>`
           );
         })
         .join('');
       return (
-        `<h3>${GROUP_LABEL[group]}: sources</h3><div class="data-table-wrap"><table class="data-table">` +
-        `<thead><tr><th>Text</th><th>Relation to the grammar</th><th>Distinct words covered</th><th>Running words covered</th><th>Grade</th></tr></thead>` +
+        `<h3>${GROUP_LABEL[group]}: sources</h3><div class="data-table-wrap"><table class="data-table quality-table">` +
+        `<thead><tr><th>Text</th><th>Relation to the grammar</th><th>Running words covered</th><th>Distinct words covered</th><th>Grade</th></tr></thead>` +
         `<tbody>${body}</tbody></table></div>`
       );
     })
     .join('');
-  const sum = (key) => Object.values(data.groups).reduce((a, g) => a + g[key], 0);
+  const notes = quality.notes
+    .map((n) => `<p class="notice">${esc(n.text)} ${n.url ? extLink(n.url, n.link || n.url) : ''}</p>`)
+    .join('');
   return (
     `<div class="panel"><h2 style="margin-top:0">Quality</h2>` +
     `<p>A word is covered when the grammar gives it at least one analysis. The analysis may still be wrong: this is coverage, not accuracy. Guessed roots do not count.</p>` +
+    `<p><strong>${GRADE_BASIS_SENTENCE[GRADE_BASIS]}</strong></p>` +
+    notes +
     `<div class="quality-figures">${headlines}</div>` +
     `<p><strong>Non-words accepted: ${percent(data.nonWords.accepted, data.nonWords.total)}</strong> ` +
     `(${data.nonWords.accepted.toLocaleString('en')} of ${data.nonWords.total.toLocaleString('en')}). ` +
-    `Each is one random edit away from a word in the texts and occurs in none of them; some may still be real words. Lower is better.</p>` +
+    `These strings are made by changing real words: one letter is deleted, added, replaced or swapped with its neighbour. ` +
+    `Some are therefore real words, or well-formed words that nobody has checked, above all where a language builds many words from affixes. ` +
+    `Read the figure as an upper limit on wrong acceptances, not as an error rate.</p>` +
     tables +
     // A table of spelling-correction results goes here.
-    `<p class="muted">Grades are for ${BASIS_LABEL[GRADE_BASIS]}: A 99% or more, B 95%, C 90%, D 80%, below that Unusable. ` +
-    `Text the grammar was built from gets no grade.</p>` +
-    `<p class="muted">Summed over the figures above, words not covered include ${sum('capped')} whose search stopped at a limit, ` +
-    `${sum('timedOut')} that timed out and ${sum('skipped')} that the grammar’s letters cannot spell. ` +
+    `<p class="muted">Grades: A 99% or more, B 95%, C 90%, D 80%, below that Unusable. Text the grammar was built from gets no grade.</p>` +
+    `<p class="muted">A word is not covered if its search stopped at a limit or timed out, or if the grammar’s letters cannot spell it. ` +
     `Capital letters are treated as on this site: the word as written, then in lower case. ` +
     `Measured ${esc(data.date)} with PanGloss ${esc(data.inputs.pangloss)}; grammar <code>${esc(data.inputs.grammarSha256.slice(0, 12))}</code>, ` +
     `word lists <code>${esc(data.inputs.wordlistsSha256.slice(0, 12))}</code>. ` +

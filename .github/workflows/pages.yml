@@ -47,10 +47,10 @@ jobs:
 
       - name: Reuse the result made from the same inputs
         id: cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: quality-out/quality-${{ matrix.lang }}.json
-          key: quality-${{ matrix.lang }}-${{ steps.key.outputs.key }}
+          key: quality-${{ matrix.lang }}-${{ steps.key.outputs.key }}-${{ env.PANGLOSS_CLI_SHA256 }}
 
       - name: Measure
         if: steps.cache.outputs.cache-hit != 'true'
@@ -62,10 +62,29 @@ jobs:
           python tools/quality.py measure "${{ matrix.lang }}" --pangloss .bin/pangloss \
             --pangloss-version "$PANGLOSS_VERSION" --out "quality-out/quality-${{ matrix.lang }}.json"
 
+      # A result with undecided words is shown but not kept, so the next build measures again.
+      - name: See whether the result may be kept
+        id: keep
+        if: steps.cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: python tools/quality.py cacheable "${{ matrix.lang }}" --out "quality-out/quality-${{ matrix.lang }}.json"
+
+      - name: Keep the result
+        if: steps.cache.outputs.cache-hit != 'true' && steps.keep.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: quality-out/quality-${{ matrix.lang }}.json
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+
       - uses: actions/upload-artifact@v4
         with:
           name: quality-${{ matrix.lang }}
           path: quality-out/quality-${{ matrix.lang }}.json
+
+      # The job may not block the deploy, so say in the run that this grammar was not measured.
+      - name: Warn that the grammar was not measured
+        if: failure() || cancelled()
+        run: echo "::warning title=Quality not measured::${{ matrix.lang }} was not measured; its pages will say so."
 
   build:
     needs: quality

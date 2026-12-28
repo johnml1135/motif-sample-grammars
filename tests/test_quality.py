@@ -1,5 +1,7 @@
 import gzip
+import hashlib
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -88,3 +90,84 @@ def test_every_listed_corpus_has_its_committed_list():
         for corpus in Q.corpora_of(lang_dir.name):
             assert Q.list_path(corpus).is_file(), corpus["id"]
             assert Q.read_list(Q.list_path(corpus))
+
+
+class FakePangloss:
+    """Stands in for the pangloss binary: accepts the words in `accepts` and records what it was asked."""
+
+    def __init__(self, accepts, drop=0, returncode=0, extra=None):
+        self.accepts, self.drop, self.returncode, self.extra = set(accepts), drop, returncode, extra
+        self.commands, self.requests = [], []
+
+    def __call__(self, args, input=None, **kwargs):
+        if args[1:] == ["--version"]:
+            return subprocess.CompletedProcess(args, 0, "pangloss 1.0.0\nbuild x\n", "")
+        self.commands.append(args[1:])
+        lines = [json.dumps({"type": "ready"})]
+        for line in input.splitlines():
+            request = json.loads(line)
+            self.requests.append(request)
+            results = [{"status": "accepted" if c["word"] in self.accepts else "misspelled"} for c in request["checks"]]
+            lines.append(json.dumps({"type": "result", "id": request["id"], "results": results[self.drop:]}))
+        if self.extra:
+            lines.append(json.dumps(self.extra))
+        return subprocess.CompletedProcess(args, self.returncode, "\n".join(lines) + "\n", "")
+
+
+def make_measured_root(tmp_path):
+    root = make_root(tmp_path)
+    lists = {"a": ("nt", "shared\t3\nfirst\t1\n"), "b": ("nt", "shared\t2\n"), "c": ("other", "apart\t5\n")}
+    corpora = [{"id": i, "lang": "xx", "group": group} for i, (group, _) in lists.items()]
+    (root / "quality" / "corpora.json").write_text(json.dumps({"corpora": corpora}), encoding="utf-8")
+    for i, (_, text) in lists.items():
+        (root / "quality" / "wordlists" / f"{i}.tsv.gz").write_bytes(gzip.compress(text.encode(), mtime=0))
+    return root
+
+
+def run_measure(monkeypatch, tmp_path, fake):
+    monkeypatch.setattr(Q.subprocess, "run", fake)
+    return Q.measure("xx", "pangloss", "v1.0.0", make_measured_root(tmp_path), jobs=2)
+
+
+def test_measure_sums_running_words_within_a_group_only(monkeypatch, tmp_path):
+    result = run_measure(monkeypatch, tmp_path, FakePangloss(["shared", "apart"]))
+    assert result["groups"]["nt"]["tokens"] == {"covered": 5, "total": 6}
+    assert result["groups"]["nt"]["types"] == {"covered": 1, "total": 2}
+    assert result["groups"]["other"]["tokens"] == {"covered": 5, "total": 5}
+    assert result["groups"]["other"]["types"] == {"covered": 1, "total": 1}
+    assert [s["tokens"]["total"] for s in result["sources"]] == [4, 2, 5]
+
+
+def test_measure_asks_without_the_guesser_under_the_sites_case_policy(monkeypatch, tmp_path):
+    fake = FakePangloss([])
+    run_measure(monkeypatch, tmp_path, fake)
+    assert fake.commands and all("--guess=false" in command for command in fake.commands)
+    assert fake.requests and all(r["casePolicy"] == "written-then-lower" for r in fake.requests)
+    worker = Path(__file__).resolve().parent.parent / "site" / "assets" / "pangloss-worker.js"
+    assert f"casePolicy: '{fake.requests[0]['casePolicy']}'" in worker.read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("fault", [
+    {"drop": 1},
+    {"returncode": 1},
+    {"extra": {"type": "error", "message": "no"}},
+])
+def test_measure_fails_on_a_bad_serve_run(monkeypatch, tmp_path, fault):
+    with pytest.raises(SystemExit):
+        run_measure(monkeypatch, tmp_path, FakePangloss([], **fault))
+
+
+@pytest.mark.parametrize("name, keep", [(None, True), ("capped", False), ("timedOut", False)])
+def test_only_a_fully_decided_result_is_cacheable(name, keep):
+    row = {"capped": 0, "timedOut": 0, "skipped": 3}
+    if name:
+        row[name] = 1
+    assert Q.cacheable({"sources": [row]}) is keep
+
+
+def test_a_source_with_another_checksum_is_refused(tmp_path):
+    url = "https://example.org/text"
+    (tmp_path / hashlib.sha256(url.encode()).hexdigest()[:16]).write_bytes(b"words")
+    assert W.fetch(url, tmp_path, hashlib.sha256(b"words").hexdigest()) == b"words"
+    with pytest.raises(SystemExit):
+        W.fetch(url, tmp_path, hashlib.sha256(b"other").hexdigest())

@@ -1343,3 +1343,10 @@ details.prose > summary { cursor: pointer; font-weight: 600; }
 .grade-a, .grade-b { color: var(--ok); background: var(--ok-soft); }
 .grade-c, .grade-d { color: var(--warn); background: var(--warn-soft); }
 .grade-unusable { color: var(--danger); background: var(--danger-soft); }
+@media (max-width: 600px) {
+  .quality-table thead { display: none; }
+  .quality-table tr, .quality-table td { display: block; }
+  .quality-table td { border-bottom: 0; }
+  .quality-table tr { border-bottom: 1px solid var(--border); }
+  .quality-table td[data-label]::before { content: attr(data-label) ": "; color: var(--text-muted); }
+}

@@ -3,10 +3,12 @@
 
     python tools/quality.py measure ceb --pangloss PATH --pangloss-version v1.2.3 --out ceb.json
     python tools/quality.py key ceb --pangloss-version v1.2.3
+    python tools/quality.py cacheable ceb --out ceb.json
 
 Coverage is the share of words the grammar gives at least one analysis. It is not accuracy.
 Words are asked through `pangloss serve`'s `check` operation under the site's case policy,
-with the root guesser off. `key` prints the cache key of those inputs.
+with the root guesser off. `key` prints the cache key of those inputs. `cacheable` fails when a
+result holds words whose search did not finish, which another run might decide.
 """
 import argparse
 import datetime
@@ -191,6 +193,11 @@ def tally(counts, outcomes):
     return row
 
 
+def cacheable(result):
+    """Whether every word was decided: a search that hit a limit or timed out may end elsewhere next time."""
+    return all(row["capped"] == 0 and row["timedOut"] == 0 for row in result["sources"])
+
+
 def measure(lang, pangloss, version, root=ROOT, jobs=None):
     said = subprocess.run([str(pangloss), "--version"], capture_output=True, text=True, check=True).stdout.split()
     if said[:2] != ["pangloss", version.removeprefix("v")]:
@@ -234,12 +241,20 @@ def measure(lang, pangloss, version, root=ROOT, jobs=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("command", choices=("measure", "key"))
+    parser.add_argument("command", choices=("measure", "key", "cacheable"))
     parser.add_argument("lang")
-    parser.add_argument("--pangloss-version", required=True)
+    parser.add_argument("--pangloss-version", help="(measure, key)")
     parser.add_argument("--pangloss", type=Path, help="the pangloss binary (measure)")
-    parser.add_argument("--out", type=Path, help="where to write the JSON (measure)")
+    parser.add_argument("--out", type=Path, help="the result JSON (measure writes it, cacheable reads it)")
     args = parser.parse_args()
+    if args.command == "cacheable":
+        if not args.out:
+            parser.error("cacheable needs --out")
+        if not cacheable(json.loads(args.out.read_text(encoding="utf-8"))):
+            raise SystemExit("some words were not decided: the result is not kept")
+        return
+    if not args.pangloss_version:
+        parser.error(f"{args.command} needs --pangloss-version")
     if args.command == "key":
         print(cache_key(args.lang, inputs_of(args.lang, args.pangloss_version)))
         return

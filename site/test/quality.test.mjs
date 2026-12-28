@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import yaml from 'js-yaml';
 import {
   NOT_MEASURED,
   grade,
@@ -68,26 +69,41 @@ function fixture(t) {
   write('grammars/xx/project/Store/xx.ldml', 'ldml');
   fs.mkdirSync(path.join(root, 'tools'));
   fs.copyFileSync(path.join(REPO_ROOT, 'tools', 'quality.py'), path.join(root, 'tools', 'quality.py'));
+  const edit = (change) => {
+    const file = JSON.parse(fs.readFileSync(path.join(root, 'quality/corpora.json'), 'utf8'));
+    change(file);
+    write('quality/corpora.json', JSON.stringify(file));
+  };
+  const add = (id, group) => {
+    edit((file) => file.corpora.push(corpus(id, group)));
+    write(`quality/wordlists/${id}.tsv.gz`, id);
+  };
+  const addUnbuiltNt = () => add('d', 'nt');
+  const addSecondOther = () => add('c', 'other');
   const result = () => ({
     schema: 1,
     language: 'xx',
     date: '2000-01-02',
     inputs: inputsOf(root, 'xx', 'v1.2.3'),
-    sources: [{ id: 'a', group: 'nt', ...row(9) }, { id: 'b', group: 'other', ...row(9) }],
+    sources: JSON.parse(fs.readFileSync(path.join(root, 'quality/corpora.json'), 'utf8')).corpora.map((c) => ({
+      id: c.id,
+      group: c.group,
+      ...row(9),
+    })),
     groups: { nt: row(9), other: row(9) },
     nonWords: { accepted: 1, total: 8 },
   });
-  const load = () =>
+  const load = (more = []) =>
     loadQuality({
       root,
       grammarsDir: path.join(root, 'grammars'),
       lang: 'xx',
-      sources: { sources: [{ url: 'https://example.org/a/', use: 'copied' }] },
+      sources: { sources: [{ url: 'https://example.org/a/', use: 'copied' }, ...more] },
       version: 'v1.2.3',
       resultsDir: path.join(root, 'results'),
     });
   const save = (data) => write('results/quality-xx.json', typeof data === 'string' ? data : JSON.stringify(data));
-  return { root, write, result, load, save };
+  return { root, write, result, load, save, edit, addUnbuiltNt, addSecondOther };
 }
 
 test('the site and the script hash the inputs alike', (t) => {
@@ -150,6 +166,69 @@ test('text the grammar was built from gets no grade', (t) => {
   assert.match(other, /class="grade grade-c">C</);
   assert.match(panel, /coverage, not accuracy/);
   assert.match(panel, /Non-words accepted: 12\.5%/);
+  assert.match(panel, /grade is based on every word in the text/);
+});
+
+test('one built-from text keeps the grade off its whole figure', (t) => {
+  const f = fixture(t);
+  f.addUnbuiltNt();
+  f.save(f.result());
+  const quality = f.load();
+  const nt = renderQualityPanel(quality).split('class="quality-figure"')[1];
+  assert.doesNotMatch(nt.split('</h3>')[1].split('<div>')[1], /class="grade/);
+  const card = renderQualityCard(quality, 'xx/').split('Other text')[0];
+  assert.doesNotMatch(card, /class="grade/);
+  assert.match(card, /built from/);
+});
+
+test('the grade follows running words, and both shares are shown', (t) => {
+  const f = fixture(t);
+  const data = f.result();
+  data.groups.other = { ...row(1), tokens: share(99, 100) };
+  f.save(data);
+  const quality = f.load();
+  for (const html of [renderQualityPanel(quality), renderQualityCard(quality, 'xx/')]) {
+    const other = html.split('Other text')[1];
+    assert.match(other, /99\.0%/);
+    assert.match(other, /10\.0%/);
+    assert.match(other, /class="grade grade-a">A</);
+  }
+});
+
+test('a home card shows the figures of a current result', (t) => {
+  const f = fixture(t);
+  f.save(f.result());
+  const card = renderQualityCard(f.load(), 'xx/');
+  assert.match(card, /New Testament: <strong>90\.0%<\/strong>/);
+  assert.match(card, /Other text: <strong>90\.0%<\/strong>/);
+  assert.match(card, /Non-words accepted: 12\.5%/);
+  assert.match(card, /relation unknown/);
+  assert.doesNotMatch(card, new RegExp(NOT_MEASURED));
+});
+
+test('sources that stand differently are each named', (t) => {
+  const f = fixture(t);
+  f.addSecondOther();
+  f.save(f.result());
+  const quality = f.load([{ url: 'https://example.org/c/', use: 'consulted' }]);
+  const other = renderQualityPanel(quality).split('class="quality-figure"')[2].split('</h3>')[1];
+  assert.match(other, /Text b: unknown[^;<]*; Text c: consulted/);
+  assert.match(renderQualityCard(quality, 'xx/'), /Text b: relation unknown; Text c: consulted/);
+});
+
+test('pooled translations are said to be pooled', (t) => {
+  const f = fixture(t);
+  f.addUnbuiltNt();
+  f.save(f.result());
+  assert.match(renderQualityPanel(f.load()), /pool 2 translations/);
+});
+
+test('a language note comes from the data file and only on that language', (t) => {
+  const f = fixture(t);
+  f.save(f.result());
+  assert.doesNotMatch(renderQualityPanel(f.load()), /A known limit/);
+  f.edit((file) => (file.notes = { xx: [{ text: 'A known limit.' }] }));
+  assert.match(renderQualityPanel(f.load()), /A known limit\./);
 });
 
 test('the Pages workflow measures every grammar', () => {
@@ -159,4 +238,30 @@ test('the Pages workflow measures every grammar', () => {
     .readdirSync(path.join(REPO_ROOT, 'grammars'))
     .filter((n) => !n.startsWith('_'));
   assert.deepEqual(listed.sort(), grammars.sort());
+});
+
+test('a failed measurement warns and never blocks the deploy', () => {
+  const { jobs } = yaml.load(fs.readFileSync(path.join(REPO_ROOT, '.github/workflows/pages.yml'), 'utf8'));
+  assert.equal(jobs.quality['continue-on-error'], true);
+  assert.equal(jobs.quality.strategy['fail-fast'], false);
+  assert.equal(jobs.build.needs, 'quality');
+  assert.equal(jobs.build.if, '${{ !cancelled() }}');
+  assert.equal(jobs.deploy.if, "${{ !cancelled() && needs.build.result == 'success' }}");
+  const download = jobs.build.steps.find((s) => s.uses?.startsWith('actions/download-artifact'));
+  assert.equal(download['continue-on-error'], true);
+  const warning = jobs.quality.steps.find((s) => s.run?.includes('::warning'));
+  assert.equal(warning.if, 'failure() || cancelled()');
+});
+
+test('the measuring job checks the binary and keeps only decided results', () => {
+  const { jobs } = yaml.load(fs.readFileSync(path.join(REPO_ROOT, '.github/workflows/pages.yml'), 'utf8'));
+  const steps = jobs.quality.steps;
+  const script = steps.find((s) => s.name === 'Measure').run;
+  const check = script.indexOf('echo "${PANGLOSS_CLI_SHA256}  .bin/pangloss" | sha256sum --check --strict -');
+  assert.ok(check >= 0 && check < script.indexOf('chmod +x'));
+  const restore = steps.find((s) => s.uses?.startsWith('actions/cache/restore'));
+  assert.match(restore.with.key, /steps\.key\.outputs\.key.*env\.PANGLOSS_CLI_SHA256/);
+  assert.match(steps.find((s) => s.id === 'keep').run, /quality\.py cacheable/);
+  assert.match(steps.find((s) => s.uses?.startsWith('actions/cache/save')).if, /steps\.keep\.outcome == 'success'/);
+  assert.ok(!steps.some((s) => /^actions\/cache@/.test(s.uses || '')));
 });

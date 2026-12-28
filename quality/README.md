@@ -11,6 +11,9 @@ the grammar gives it at least one analysis, which may be wrong.
 - `../tools/quality.py`: measures one grammar. The Pages workflow runs it and keeps the result
   until the grammar, the PanGloss version, the word lists or the script change.
 
+The grade is based on running words (`GRADE_BASIS` in `../site/lib/quality.mjs`); the site shows
+distinct words too. `notes` in `corpora.json` holds known limits of one language's figures.
+
 How a text stands to a grammar (built from it, consulted, held out, or not listed) is read from
 the grammar's `SOURCES.yaml`. Text the grammar was built from gets no grade.
 
@@ -24,7 +27,8 @@ then in lower case, as on the site.
 
 1,000 strings per language, made with a fixed seed by one edit (delete, insert, replace or swap
 of a letter with its marks) to a listed word. None occurs in any of that language's lists, in any
-case. Some may still be real words.
+case. Because they are made by changing real words, some are real or well-formed words that nobody
+has checked, so the share accepted is an upper limit on wrong acceptances, not an error rate.
 
 ## Licences of the word lists
 

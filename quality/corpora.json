@@ -49,7 +49,8 @@
       "attribution": "FLORES-200, Meta AI (NLLB Team) and OLDI.",
       "sourceMatch": [
         "facebookresearch/flores"
-      ]
+      ],
+      "short": "FLORES-200"
     },
     {
       "id": "isl",
@@ -83,7 +84,8 @@
       "attribution": "FLORES-200, Meta AI (NLLB Team) and OLDI.",
       "sourceMatch": [
         "facebookresearch/flores"
-      ]
+      ],
+      "short": "FLORES-200"
     },
     {
       "id": "ntrex-isl",
@@ -99,7 +101,8 @@
       "attribution": "NTREX-128, Federmann, Kocmi and Xin (2022), Microsoft Translator.",
       "sourceMatch": [
         "MicrosoftTranslator/NTREX"
-      ]
+      ],
+      "short": "NTREX-128"
     },
     {
       "id": "swhonen",
@@ -167,7 +170,8 @@
       "attribution": "FLORES-200, Meta AI (NLLB Team) and OLDI.",
       "sourceMatch": [
         "facebookresearch/flores"
-      ]
+      ],
+      "short": "FLORES-200"
     },
     {
       "id": "ntrex-swh",
@@ -183,7 +187,8 @@
       "attribution": "NTREX-128, Federmann, Kocmi and Xin (2022), Microsoft Translator.",
       "sourceMatch": [
         "MicrosoftTranslator/NTREX"
-      ]
+      ],
+      "short": "NTREX-128"
     },
     {
       "id": "tam2017",
@@ -234,7 +239,8 @@
       "attribution": "FLORES-200, Meta AI (NLLB Team) and OLDI.",
       "sourceMatch": [
         "facebookresearch/flores"
-      ]
+      ],
+      "short": "FLORES-200"
     },
     {
       "id": "ntrex-tam",
@@ -250,7 +256,8 @@
       "attribution": "NTREX-128, Federmann, Kocmi and Xin (2022), Microsoft Translator.",
       "sourceMatch": [
         "MicrosoftTranslator/NTREX"
-      ]
+      ],
+      "short": "NTREX-128"
     },
     {
       "id": "turobt",
@@ -283,7 +290,8 @@
       "attribution": "FLORES-200, Meta AI (NLLB Team) and OLDI.",
       "sourceMatch": [
         "facebookresearch/flores"
-      ]
+      ],
+      "short": "FLORES-200"
     },
     {
       "id": "ntrex-tur",
@@ -299,7 +307,17 @@
       "attribution": "NTREX-128, Federmann, Kocmi and Xin (2022), Microsoft Translator.",
       "sourceMatch": [
         "MicrosoftTranslator/NTREX"
-      ]
+      ],
+      "short": "NTREX-128"
     }
-  ]
+  ],
+  "notes": {
+    "tur": [
+      {
+        "text": "Capital I is currently read as i, not as dotless ı, so the Turkish figures may be slightly generous.",
+        "url": "https://github.com/sillsdev/PanGloss/issues/1824",
+        "link": "PanGloss issue 1824"
+      }
+    ]
+  }
 }
