@@ -9,7 +9,8 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "walkthroughs": "playwright test -c walkthroughs"
   },
   "dependencies": {
     "@fwmd/editor": "https://github.com/johnml1135/Fieldworks-Markdown/releases/download/v0.8.0/fwmd-editor-0.8.0.tgz",
@@ -18,6 +19,8 @@
     "markdown-it-fwmd": "https://github.com/johnml1135/Fieldworks-Markdown/releases/download/v0.8.0/markdown-it-fwmd-0.8.1.tgz"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "esbuild": "^0.28.2",
     "jsdom": "^31.3.0"
   }

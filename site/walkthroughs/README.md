@@ -1,0 +1,60 @@
+# Walkthroughs
+
+Headless browser tests of the built site, as a visitor uses it: page, worker, WASM engine, packs
+and data files together. They do not test PanGloss's linguistics or the FWMD renderer. `npm test`
+does not run them.
+
+## Run them
+
+Build the site first (`npm run build -- --out ../_site ...`, see `.github/actions/build-site`),
+then, in `site/`:
+
+```sh
+npx playwright install chromium firefox webkit   # once
+npm run walkthroughs                              # all, one worker
+npm run walkthroughs -- --project=chromium        # one browser
+npm run walkthroughs -- 4-scratchpad              # one file
+npm run walkthroughs -- -g "phone screen"         # by name
+```
+
+`SITE_TEST_DIR` names a built site other than `../_site`. A failure leaves a screenshot and a trace
+in `walkthroughs/results/`; open the trace with `npx playwright show-trace <trace.zip>`.
+
+## What each one covers
+
+| File | Story |
+|---|---|
+| `1-links` | From the home page to a grammar and to PanGloss; no dead link or missing anchor anywhere. External links are listed in the report, not fetched. |
+| `2-tabs-and-deep-links` | Every tab of every grammar; shared addresses; back and forward. |
+| `3-try-a-word` | A known word, an impossible one, a morpheme's drawer, the rule trace. |
+| `4-scratchpad` | Marked words, suggestions, replacing, cards by mouse, keyboard and touch, Interlinear, samples, Clear. |
+| `5-large-grammar` | A grammar over the size limit asks first, loads, and keeps the keyboard where it was. |
+| `6-guide-lexicon-phonology` | Guide links, lexicon search, Phonology, Quality, licence and README. |
+| `7-when-things-fail` | Missing pack, engine or data file, and a pack the engine refuses. |
+| `8-keyboard-and-accessibility` | The keyboard alone, and axe on every tab. |
+| `9-every-control` | Every control at four screen sizes (`support/viewports.mjs`): visible, on screen, on top, named; a click does something. No sideways scroll. |
+
+Chromium runs everything; Firefox and WebKit run files 3, 4 and 5.
+
+`9-every-control` finds controls itself, so a new button needs no entry anywhere. It checks every
+control on every tab of every grammar, and on the smallest grammar clicks the first, middle and last
+of each repeated kind, tab by tab, and in the drawer, cards, suggestions, Interlinear and phoneme
+details. Its exceptions are short commented lists in `support/controls.mjs`.
+
+A known fault is marked `test.fail` with its reason. The marks for narrow-screen layout faults apply
+only to a site built without `assets/layout.css`; delete them once it is in.
+
+## Add one
+
+- Import `test` and `expect` from `./support/walk.mjs`. Any console error, page error or failed
+  request then fails the test. If you break something on purpose, say what follows with
+  `trouble.expect(/pattern/)`.
+- Take words, glosses and counts from the built data (`support/site.mjs`). Grammars change weekly.
+- Wait for a condition, never for a time.
+- Anything that depends on how the Scratchpad shows its text goes in `pages/scratchpad.mjs`.
+
+## In CI
+
+`pages.yml` builds the site and `walkthroughs.yml` runs them on it in four parallel parts; only a
+site that passes is published. `site.yml` does the same on pull requests, without publishing.
+A test is retried once; one that needed it is named in the run summary.

@@ -1,0 +1,110 @@
+name: Build and check the site
+description: Build the grammar site into _site with the chosen PanGloss release, then run its tests and walkthroughs.
+
+inputs:
+  github-token:
+    description: Read-only token for api.github.com, to avoid the anonymous rate limit.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Choose the PanGloss release
+      shell: bash
+      run: grep '^PANGLOSS_' .github/pangloss.env >> "$GITHUB_ENV"
+
+    - name: Download PanGloss CLI, then build .pgpack files and import snapshots
+      shell: bash
+      run: |
+        mkdir -p .bin site/packs site/snapshots
+        curl -fSL "https://github.com/sillsdev/PanGloss/releases/download/${PANGLOSS_VERSION}/pangloss-linux-x64" -o .bin/pangloss
+        echo "${PANGLOSS_CLI_SHA256}  .bin/pangloss" | sha256sum --check --strict -
+        chmod +x .bin/pangloss
+        for gdir in grammars/*/; do
+          [ -e "${gdir}.example" ] && continue
+          lang="$(basename "$gdir")"
+          fwdata="$(ls "${gdir}project/"*.fwdata 2>/dev/null | head -n 1 || true)"
+          [ -z "$fwdata" ] && continue
+          echo "Importing ${lang} from ${fwdata}..."
+          if ! .bin/pangloss import "$fwdata" --out "site/snapshots/${lang}.json"; then
+            echo "::error title=PanGloss import failed::${lang} could not be imported; the site is not built."
+            exit 1
+          fi
+          echo "Packing ${lang} from ${fwdata}..."
+          out="site/packs/${lang}.pgpack"
+          .bin/pangloss pack "$fwdata" --out "$out" --compress
+          size_bytes="$(stat -c%s "$out")"
+          # Keep SCRN for fast edit-2 suggest on compact packs (<=12 MiB); fall back to --no-screen for huge lexicons (e.g. ceb: 24 MiB -> 16 MiB).
+          if [ "$size_bytes" -gt 12582912 ]; then
+            echo "${lang}.pgpack with SCRN is ${size_bytes} bytes (>12 MiB); repacking with --no-screen..."
+            .bin/pangloss pack "$fwdata" --out "$out" --compress --no-screen
+          fi
+        done
+        ls -lh site/packs/
+
+    - name: Download the PanGloss browser package
+      shell: bash
+      run: |
+        mkdir -p .bin/wasm site/wasm
+        curl -fSL "https://github.com/sillsdev/PanGloss/releases/download/${PANGLOSS_VERSION}/pangloss-wasm-web.tar.gz" -o .bin/pangloss-wasm-web.tar.gz
+        echo "${PANGLOSS_WASM_SHA256}  .bin/pangloss-wasm-web.tar.gz" | sha256sum --check --strict -
+        tar -xzf .bin/pangloss-wasm-web.tar.gz -C .bin/wasm web/pg_wasm.js web/pg_wasm_bg.wasm
+        cp .bin/wasm/web/pg_wasm.js .bin/wasm/web/pg_wasm_bg.wasm site/wasm/
+        ls -lh site/wasm/
+
+    - name: Setup Node.js 22
+      uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+
+    - name: Install site dependencies
+      shell: bash
+      working-directory: site
+      run: npm ci --no-audit --no-fund
+
+    - name: Build static site
+      shell: bash
+      working-directory: site
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+      run: node build.mjs --out ../_site --packs packs --wasm wasm --quality quality-results --snapshots snapshots
+
+    - name: Run site tests
+      shell: bash
+      working-directory: site
+      env:
+        # Makes the built-site tests fail, not skip, if the site is missing.
+        SITE_TEST_DIR: ${{ github.workspace }}/_site
+      run: npm test
+
+    - name: Find the Playwright version
+      id: playwright
+      shell: bash
+      working-directory: site
+      run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+
+    - name: Keep the browsers between runs
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+
+    - name: Install browsers and their system libraries
+      shell: bash
+      working-directory: site
+      run: npx playwright install --with-deps chromium firefox webkit
+
+    - name: Walk through the built site
+      shell: bash
+      working-directory: site
+      env:
+        SITE_TEST_DIR: ${{ github.workspace }}/_site
+      run: npm run walkthroughs
+
+    - name: Keep the traces and screenshots of a failure
+      if: failure()
+      uses: actions/upload-artifact@v4
+      with:
+        name: walkthrough-results
+        path: site/walkthroughs/results/
+        retention-days: 7
