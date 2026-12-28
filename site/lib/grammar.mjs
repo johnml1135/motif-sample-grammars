@@ -69,6 +69,9 @@ const pick = (forms, preferred) => {
 
 const byPosThenName = (a, b) => a.pos.localeCompare(b.pos) || a.name.localeCompare(b.name);
 
+// Shown as the headword when PanGloss read no lexeme form, so that no alternate passes for it.
+const NO_LEXEME_FORM = '(no lexeme form)';
+
 /** Keep of one entry only what the site shows. */
 function slimEntry(raw, vernWs, analWs) {
   const allomorphs = (raw.allomorphs || []).map((a) => ({
@@ -80,12 +83,10 @@ function slimEntry(raw, vernWs, analWs) {
   }));
   return {
     guid: raw.guid,
-    // PanGloss lists the alternate forms first and the lexeme form last.
-    lexeme: allomorphs.at(-1),
-    alternates: allomorphs.slice(0, -1),
     allomorphs,
     msas: (raw.msas || []).map((m) => ({ guid: m.guid, kind: m.kind, pos: m.part_of_speech || '', slots: m.slots || [] })),
-    glosses: (raw.senses || []).map((s) => pick(s.gloss, analWs)).filter(Boolean),
+    // Subsenses are listed among the senses and often repeat a gloss: each is shown once.
+    glosses: [...new Set((raw.senses || []).map((s) => pick(s.gloss, analWs)).filter(Boolean))],
   };
 }
 
@@ -114,9 +115,9 @@ function flattenPartsOfSpeech(roots) {
  * The site's data for one grammar. `snapshot` holds the parts before the lexicon (snapshot.mjs),
  * `rawEntries` yields its lexicon entries, and `referencedGuids` are the objects the Guide and the
  * open issues link to, which get a card even when nothing else would give them one. Phonological
- * cards come from phonology-html.mjs.
+ * cards come from phonology-html.mjs. `lexicon` is the object readEntries fills.
  */
-export async function buildGrammar(snapshot, rawEntries, referencedGuids = []) {
+export async function buildGrammar(snapshot, rawEntries, referencedGuids = [], lexicon = {}) {
   const referenced = new Set(referencedGuids);
   const vernWs = snapshot.project?.vernacularWritingSystems || [];
   const analWs = snapshot.project?.analysisWritingSystems || [];
@@ -158,11 +159,16 @@ export async function buildGrammar(snapshot, rawEntries, referencedGuids = []) {
       .filter(Boolean)
       .join(', ');
 
+  // PanGloss lists the alternate forms first and the lexeme form, when it read one, last.
+  const noLexemeForm = (e) => Boolean(lexicon.missingLexemeForms?.has(e.guid));
+  const alternatesOf = (e) => (noLexemeForm(e) ? e.allomorphs : e.allomorphs.slice(0, -1));
+
   const summarize = (e) => {
     const posIds = [...new Set(e.msas.map((m) => m.pos).filter(Boolean))];
-    const morphType = e.lexeme?.morphType || 'stem';
+    // Without a lexeme form this is an alternate's type, which is also what PanGloss takes.
+    const morphType = e.allomorphs.at(-1)?.morphType || 'stem';
     return {
-      form: e.lexeme?.form || '(unnamed)',
+      form: noLexemeForm(e) ? NO_LEXEME_FORM : e.allomorphs.at(-1)?.form || '(unnamed)',
       gloss: e.glosses[0] || '',
       allGlosses: e.glosses,
       pos: posIds.map(posLabel).filter(Boolean).join(', '),
@@ -338,8 +344,8 @@ export async function buildGrammar(snapshot, rawEntries, referencedGuids = []) {
 
   for (const e of entries.values()) {
     const sum = summarize(e);
-    if (!sum.ownCard && !referenced.has(e.guid)) continue;
-    const alternates = e.alternates
+    if (!sum.ownCard && !referenced.has(e.guid) && !noLexemeForm(e)) continue;
+    const alternates = alternatesOf(e)
       .map((a) => {
         const env = envPatterns(a.environments);
         return `${a.form}${env ? ` (${env})` : ''}`;
@@ -352,6 +358,7 @@ export async function buildGrammar(snapshot, rawEntries, referencedGuids = []) {
       sum.form,
       [sum.morphType, sum.pos].filter(Boolean).join(' · '),
       [
+        ...(noLexemeForm(e) ? [['Lexeme form', 'PanGloss read none; the allomorphs are alternate forms']] : []),
         ['Morph type', sum.morphType],
         ...(sum.pos ? [['Part of speech', sum.pos]] : []),
         ...(sum.allGlosses.length ? [['Gloss', sum.allGlosses.join('; ')]] : []),

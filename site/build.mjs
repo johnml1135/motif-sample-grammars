@@ -514,12 +514,17 @@ async function main() {
     if (!fs.existsSync(snapshotPath)) {
       throw new Error(`${code}: no PanGloss snapshot. Run: pangloss import <project>.fwdata --out ${snapshotPath}`);
     }
-    const snapshot = await readSnapshot(snapshotPath);
+    const named = (err) => {
+      throw new Error(`${code}: ${err.message}`);
+    };
+    const snapshot = await readSnapshot(snapshotPath).catch(named);
     const phonology = buildPhonology(snapshot);
 
     const issues = await readIssues(fwdataPath);
     const referencedGuids = [...new Set([...guideRaw.referencedGuids, ...issues.referencedGuids])];
-    const extracted = await buildGrammar(snapshot, readEntries(snapshotPath), referencedGuids);
+    const lexicon = {};
+    const entries = readEntries(snapshotPath, { lexicon });
+    const extracted = await buildGrammar(snapshot, entries, referencedGuids, lexicon).catch(named);
     Object.assign(extracted.objects, phonologyCards(phonology));
     // The Guide also links to its own list records, which are not part of the grammar.
     const unresolved = referencedGuids.filter((g) => !extracted.objects[g]);
@@ -540,7 +545,7 @@ async function main() {
     let examples = Array.isArray(examplesAll[code]) && examplesAll[code].length
       ? examplesAll[code]
       : extracted.lexicon.rows
-          .filter((r) => r[4] === 'stem' && r[1] && !r[1].startsWith('-') && r[1].length >= 3)
+          .filter((r) => r[4] === 'stem' && r[1] && !/^[-(]/.test(r[1]) && r[1].length >= 3)
           .slice(0, 6)
           .map((r) => ({ word: r[1], hint: r[2] || r[3] }));
 

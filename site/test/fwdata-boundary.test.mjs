@@ -17,12 +17,23 @@ const sources = ['build.mjs', ...['lib', 'assets'].flatMap((d) => fs.readdirSync
   .map((f) => [f, fs.readFileSync(path.join(SITE, f), 'utf8')]);
 const having = (pattern) => sources.filter(([, text]) => pattern.test(text)).map(([f]) => f).sort();
 
-test('only the Guide and issues reader knows the .fwdata format, and only two modules use it', () => {
+test('only the Guide and issues reader knows the .fwdata format, and only the issues reader may stream one', () => {
   assert.deepEqual(having(/<rt\b|objsur/), [PARSER]);
-  assert.deepEqual(having(/fwdata-guide-records\.mjs/), ['build.mjs', 'lib/issues.mjs']);
+  assert.deepEqual(having(/fwdata-guide-records/), ['build.mjs', 'lib/issues.mjs']);
+  // The build may take the one narrow reader from it, and nothing that would read other records.
+  const build = sources.find(([f]) => f === 'build.mjs')[1];
+  assert.deepEqual(build.split('\n').filter((l) => l.includes('fwdata-guide-records')), [
+    "import { readListRecords } from './lib/fwdata-guide-records.mjs';",
+  ]);
+  const issues = sources.find(([f]) => f === 'lib/issues.mjs')[1];
+  assert.doesNotMatch(issues, /export[^;\n]*(streamFwdata|fwdata-guide-records)/);
 });
 
-test('a build opens a .fwdata file only from that reader, or to hash it', () => {
+// Watches the build's own reads of any file that holds a FieldWorks project, whatever its name, so a
+// renamed copy is caught too. NOT caught: a child process reading a project, a copy whose
+// <languageproject> root has been removed or moved past the first 4 KB, reads through fs APIs not
+// listed below, and code that the fixture build never runs.
+test('a build reads a FieldWorks project only from that reader, or to hash it', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-boundary-'));
   const log = path.join(dir, 'opened.txt');
   const spy = path.join(dir, 'spy.mjs');
@@ -31,11 +42,24 @@ test('a build opens a .fwdata file only from that reader, or to hash it', () => 
     `import fs from 'node:fs';
 import { syncBuiltinESMExports } from 'node:module';
 const note = fs.appendFileSync;
+const { openSync, readSync, closeSync } = fs;
+const isProject = (target) => {
+  if (String(target).endsWith('.fwdata')) return true;
+  try {
+    const fd = openSync(target, 'r');
+    const head = Buffer.alloc(4096);
+    const length = readSync(fd, head, 0, head.length, 0);
+    closeSync(fd);
+    return head.toString('utf8', 0, length).includes('<languageproject');
+  } catch {
+    return false;
+  }
+};
 Error.stackTraceLimit = 30;
 for (const [object, name] of [[fs, 'createReadStream'], [fs, 'readFileSync'], [fs, 'openSync'], [fs, 'readFile'], [fs.promises, 'readFile'], [fs.promises, 'open']]) {
   const real = object[name];
   object[name] = function (target, ...rest) {
-    if (String(target).endsWith('.fwdata')) note(${JSON.stringify(log)}, JSON.stringify([name, new Error().stack]) + '\\n');
+    if (typeof target !== 'number' && isProject(target)) note(${JSON.stringify(log)}, JSON.stringify([name, new Error().stack]) + '\\n');
     return real.call(this, target, ...rest);
   };
 }
@@ -56,7 +80,7 @@ syncBuiltinESMExports();
   }
 });
 
-test('the reader gives cards for list records only, never for grammar objects', async () => {
+test('the reader names list records, and of any other record says only its class', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-records-'));
   const file = path.join(dir, 'xx.fwdata');
   const record = (cls, guid) =>
@@ -65,6 +89,14 @@ test('the reader gives cards for list records only, never for grammar objects', 
   const cards = await readListRecords(file, ['aa', 'bb'], ['fr']);
   assert.deepEqual(cards, {
     aa: { guid: 'aa', kind: 'Reference / Feature', name: 'Livre & <notes>', subtitle: 'ABR', description: '', fields: [] },
+    bb: {
+      guid: 'bb',
+      kind: 'PartOfSpeech',
+      name: 'bb',
+      subtitle: 'A FieldWorks record of class PartOfSpeech',
+      description: 'The site shows no details of this kind of record.',
+      fields: [],
+    },
   });
   fs.rmSync(dir, { recursive: true });
 });

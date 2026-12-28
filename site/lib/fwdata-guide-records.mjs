@@ -69,8 +69,9 @@ const alternatives = (xml, tag) =>
 const pick = (map, preferred) => [...preferred, ...Object.keys(map)].map((ws) => map[ws]).find(Boolean) ?? '';
 
 /**
- * Cards for the list records the Guide links to (its own sections and the sources it cites). They are
- * not part of the grammar, so a PanGloss snapshot has none of them. Other classes are never read.
+ * Cards for linked records that the snapshot gave no card. Guide sections and cited sources are list
+ * records (CmPossibility), which are not part of the grammar, so their name is read here. Of any
+ * other record only the class is read, to say what the link points to.
  */
 export async function readListRecords(filePath, guids, analysisWs = []) {
   const wanted = new Set(guids);
@@ -78,10 +79,16 @@ export async function readListRecords(filePath, guids, analysisWs = []) {
   if (!wanted.size) return cards;
   const preferred = [...analysisWs, 'en'];
   await streamFwdata(filePath, new Set(), wanted, (cls, guid, body) => {
-    if (cls !== 'CmPossibility') return;
-    const abbr = pick(alternatives(body, 'Abbreviation'), preferred);
-    const name = pick(alternatives(body, 'Name'), preferred) || abbr || guid.slice(0, 8);
-    cards[guid] = { guid, kind: 'Reference / Feature', name, subtitle: abbr, description: '', fields: [] };
+    const card = { guid, kind: 'Reference / Feature', name: guid.slice(0, 8), subtitle: '', description: '', fields: [] };
+    if (cls === 'CmPossibility') {
+      card.subtitle = pick(alternatives(body, 'Abbreviation'), preferred);
+      card.name = pick(alternatives(body, 'Name'), preferred) || card.subtitle || card.name;
+    } else {
+      card.kind = cls;
+      card.subtitle = `A FieldWorks record of class ${cls}`;
+      card.description = 'The site shows no details of this kind of record.';
+    }
+    cards[guid] = card;
   });
   return cards;
 }
