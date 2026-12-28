@@ -133784,13 +133784,13 @@
 <rt class="StTxtPara" guid="0df9812c-91a6-8fc3-aff2-bf605efbe64d" ownerguid="1b722258-8f1c-82e4-8820-31a96a27280c">
 <Contents>
 <Str>
-<Run ws="en">write transitive and intransitive glosses by hand for the split stems (trans.glosses.tsv), replacing the copied '(weak-nt paradigm)' glosses and the swapped ones or keep the existing glosses, I am choosing write transitive and intransitive glosses by hand for the split stems (trans.glosses.tsv), replacing the copied '(weak-nt paradigm)' glosses and the swapped ones, because a (weak-nt paradigm) tag is not a meaning; the new glosses state the argument structure, from Tamil usage and the corpus past forms, and are the one part of this item a lexicon owner should check.</Run>
+<Run ws="en">write transitive and intransitive glosses for the split stems (trans.glosses.tsv), replacing the copied '(weak-nt paradigm)' glosses and the swapped ones or keep the existing glosses, I am choosing write transitive and intransitive glosses for the split stems (trans.glosses.tsv), replacing the copied '(weak-nt paradigm)' glosses and the swapped ones, because a (weak-nt paradigm) tag is not a meaning; the new glosses state the argument structure, from Tamil usage and the corpus past forms, and are the one part of this item a lexicon owner should check.</Run>
 </Str>
 </Contents>
 <ParseIsCurrent val="False" />
 <Segments>
 <objsur guid="6d998c1f-3d49-46a8-85d1-674cded00ca9" t="o" />
-<objsur guid="8687be70-5b7c-448f-98cf-d9f5e4a70415" t="o" />
+<objsur guid="a8d9a16e-61a8-414a-a97b-dae791c251a9" t="o" />
 <objsur guid="2478ffa5-087f-4c54-bec3-af7ce48ec43c" t="o" />
 <objsur guid="7f7ef520-c41c-4dbe-b480-094465822ae6" t="o" />
 <objsur guid="468f58dc-2deb-4436-b958-f097d6f7a9f7" t="o" />
@@ -134953,7 +134953,7 @@
 <BeginOffset val="0" />
 </rt>
 <rt class="StText" guid="1b722258-8f1c-82e4-8820-31a96a27280c" ownerguid="01a215f4-3ac8-069f-0746-e09b47ae00ea">
-<DateModified val="2026-12-04 02:44:32.694" />
+<DateModified val="2026-12-28 20:45:08.302" />
 <Paragraphs>
 <objsur guid="5827bd23-a8b9-891b-93b2-ac7a30829f57" t="o" />
 <objsur guid="3091fbf1-9f1e-82ee-8b3c-6adf2470d04e" t="o" />
@@ -135740,7 +135740,7 @@
 <BeginOffset val="0" />
 </rt>
 <rt class="Segment" guid="2478ffa5-087f-4c54-bec3-af7ce48ec43c" ownerguid="0df9812c-91a6-8fc3-aff2-bf605efbe64d">
-<BeginOffset val="85" />
+<BeginOffset val="77" />
 </rt>
 <rt class="Segment" guid="24873b15-f154-4644-9d56-344de33814e4" ownerguid="c20df60e-30a1-8145-bf7a-9ba51b35c70d">
 <BeginOffset val="157" />
@@ -136655,6 +136655,9 @@
 <rt class="Segment" guid="2f73d69a-d0f6-4e4b-9a46-c30bf73f572c" ownerguid="5bb1c602-126a-8a0f-9ef4-c9ecf5d3baa1">
 <BeginOffset val="0" />
 </rt>
+<rt class="Segment" guid="2f9e9246-a15b-458e-a0a8-a2f4fab8efb1" ownerguid="f97a1328-4c36-8292-8ddd-9e53f87b653c">
+<BeginOffset val="261" />
+</rt>
 <rt class="Segment" guid="2fb6b9f1-b6af-42b2-943b-da0cb18b5e4c" ownerguid="75a1c8f1-822b-86f6-bd73-c08c796728d3">
 <BeginOffset val="0" />
 </rt>
@@ -137512,7 +137515,7 @@
 <BeginOffset val="0" />
 </rt>
 <rt class="StText" guid="38298dc2-9667-8d40-b6a4-bbf2cec76795" ownerguid="01a215f2-7aef-0b54-0e6e-b6f0d0000d29">
-<DateModified val="2026-12-02 05:23:53.369" />
+<DateModified val="2026-12-28 20:45:08.302" />
 <Paragraphs>
 <objsur guid="b0df0f45-f2ea-8837-a98f-86b6d2bc4e52" t="o" />
 <objsur guid="bb40bc08-3123-8bbb-8efb-70836b4d8b58" t="o" />
@@ -137851,7 +137854,7 @@
 </StyleRules>
 </rt>
 <rt class="StText" guid="3aee5761-5262-8bd1-9228-29240ef47c75" ownerguid="01a215f2-321e-15da-135d-dd96a9eeeba7">
-<DateModified val="2026-12-04 01:30:15.267" />
+<DateModified val="2026-12-28 20:45:08.301" />
 <Paragraphs>
 <objsur guid="0e36a578-b962-857b-8580-f59a28ecc80f" t="o" />
 <objsur guid="8f453439-655c-8e45-bfb3-d25e9951407e" t="o" />
@@ -139062,7 +139065,7 @@
 <Version val="01a24008-0ca0-da86-73cf-e9b62251f12f" />
 </rt>
 <rt class="Segment" guid="468f58dc-2deb-4436-b958-f097d6f7a9f7" ownerguid="0df9812c-91a6-8fc3-aff2-bf605efbe64d">
-<BeginOffset val="291" />
+<BeginOffset val="275" />
 </rt>
 <rt class="Segment" guid="4697da17-256e-404b-8aad-23ab52ac4676" ownerguid="2bea2d06-e452-88db-ab60-bcb102b87c43">
 <BeginOffset val="292" />
@@ -139797,7 +139800,7 @@
 <Uni>ta</Uni>
 </CurVernWss>
 <DateCreated val="2026-10-13 23:00:54.472" />
-<DateModified val="2026-12-11 01:57:41.751" />
+<DateModified val="2026-12-28 20:45:08.302" />
 <Description>
 <AStr ws="en">
 <Run ws="en">Tamil (ta) with English analysis. Placeholder seed objects are scaffolding for the sample builder. Attribution: thamizhi-morph@adbacced Apache-2.0 Attribution: kaikki@14277cb7 CC-BY-SA-4.0</Run>
@@ -142532,11 +142535,7 @@
 <rt class="StTxtPara" guid="6a8daa43-4b6c-868a-8d3e-3b81d1740c4a" ownerguid="f1b48be3-7c2c-8708-9892-17a095a32fd9">
 <Contents>
 <Str>
-<Run ws="en">Noun classes: </Run>
-<Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a1e9c0-c43e-bffd-2caa-e858b5ab6255%26tag%3d" namedStyle="Hyperlink" ws="en">N-vow</Run>
-<Run ws="en">, </Run>
-<Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a1e9ac-c0c7-8dde-568c-39cb68fde909%26tag%3d" namedStyle="Hyperlink" ws="en">N-cons</Run>
-<Run ws="en">, </Run>
+<Run ws="en">Noun classes: N-vow, N-cons, </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a1383a-85a0-1fa4-46f0-4240f8e42b60%26tag%3d" namedStyle="Hyperlink" ws="en">eli (class 2)</Run>
 <Run ws="en">, </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a1f92b-e3aa-419f-e4bf-58700851559d%26tag%3d" namedStyle="Hyperlink" ws="en">noun glide stems</Run>
@@ -143017,13 +143016,14 @@
 <Contents>
 <Str>
 <Run bold="on" ws="en">Process.</Run>
-<Run ws="en"> Every change is a Proposal in a Draft, tried against the full word set, gated, and applied by a person. A Guide-only Proposal has no word to lose; it is applied with the owner rule of 2026-11-26 (backup, Guide-only dry run, 500-word readings before and after, apply once, baseline). From 2026-11-27 a decision is filed in the section that links the object the Proposal changes; process notes go here.</Run>
+<Run ws="en"> Every change is a Proposal in a Draft, tried against the full word set, gated, and applied by an AI agent. Our records show no review of the analyses by a person. A Guide-only Proposal has no word to lose; it is applied with the owner rule of 2026-11-26 (backup, Guide-only dry run, 500-word readings before and after, apply once, baseline). From 2026-11-27 a decision is filed in the section that links the object the Proposal changes; process notes go here.</Run>
 </Str>
 </Contents>
 <ParseIsCurrent val="False" />
 <Segments>
 <objsur guid="7472329c-743e-4f18-a9fb-01d64a3c3507" t="o" />
 <objsur guid="11687270-95b4-46d1-a963-661d6831fa4b" t="o" />
+<objsur guid="aada2efd-31ba-4e84-a71c-08de934fc2b8" t="o" />
 <objsur guid="9f407ad5-2524-4994-9d9c-862f0f6d9f84" t="o" />
 <objsur guid="db56a266-256d-4e98-9268-3510e3c8e38d" t="o" />
 </Segments>
@@ -143647,11 +143647,7 @@
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a1383a-8601-837a-aed9-d762129aefad%26tag%3d" namedStyle="Hyperlink" ws="en">pul (class 12)</Run>
 <Run ws="en">, </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a1383a-8607-4544-b79e-db86f4a49268%26tag%3d" namedStyle="Hyperlink" ws="en">pu (class 3)</Run>
-<Run ws="en">, </Run>
-<Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a1e9ac-c0c7-8dde-568c-39cb68fde909%26tag%3d" namedStyle="Hyperlink" ws="en">N-cons</Run>
-<Run ws="en">, </Run>
-<Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a1e9c0-c43e-bffd-2caa-e858b5ab6255%26tag%3d" namedStyle="Hyperlink" ws="en">N-vow</Run>
-<Run ws="en">, </Run>
+<Run ws="en">, N-cons, N-vow, </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a1f92b-e3aa-419f-e4bf-58700851559d%26tag%3d" namedStyle="Hyperlink" ws="en">noun glide stems</Run>
 <Run ws="en">. The existing phonological rule for a pulli before a dependent vowel sign is </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a13a16-51b9-856d-9fb2-04e83d8779a7%26tag%3d" namedStyle="Hyperlink" ws="en">R10-pulli-loss</Run>
@@ -144412,7 +144408,7 @@
 <Version val="01a142dd-9fbc-5f74-90f7-5beb82ba060d" />
 </rt>
 <rt class="Segment" guid="7f7ef520-c41c-4dbe-b480-094465822ae6" ownerguid="0df9812c-91a6-8fc3-aff2-bf605efbe64d">
-<BeginOffset val="283" />
+<BeginOffset val="267" />
 </rt>
 <rt class="Segment" guid="7f833555-7bd0-4cfa-98ca-c1ed56fb78ec" ownerguid="70e4f4df-c146-8407-ac64-185a3e23429a">
 <BeginOffset val="532" />
@@ -145246,9 +145242,6 @@
 <rt class="Segment" guid="867d6bba-531b-43f9-b40a-894e895a099e" ownerguid="8136b1cc-88cc-8c55-9843-722697a2ac7e">
 <BeginOffset val="1140" />
 </rt>
-<rt class="Segment" guid="8687be70-5b7c-448f-98cf-d9f5e4a70415" ownerguid="0df9812c-91a6-8fc3-aff2-bf605efbe64d">
-<BeginOffset val="77" />
-</rt>
 <rt class="StTxtPara" guid="868fc4ef-3f3a-8a02-af5e-844535575cfb" ownerguid="f5f01b50-4ce1-83ba-95ae-9dc39db1eec9">
 <Contents>
 <Str>
@@ -146046,11 +146039,7 @@
 <Contents>
 <Str>
 <Run bold="on" ws="en">Noun classes.</Run>
-<Run xml:space="preserve" ws="en"> </Run>
-<Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a1e9c0-c43e-bffd-2caa-e858b5ab6255%26tag%3d" namedStyle="Hyperlink" ws="en">N-vow</Run>
-<Run ws="en"> (1197), </Run>
-<Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a1e9ac-c0c7-8dde-568c-39cb68fde909%26tag%3d" namedStyle="Hyperlink" ws="en">N-cons</Run>
-<Run ws="en"> (828), </Run>
+<Run ws="en"> N-vow (1197), N-cons (828), </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a1383a-85a0-1fa4-46f0-4240f8e42b60%26tag%3d" namedStyle="Hyperlink" ws="en">eli (class 2)</Run>
 <Run ws="en"> (3), </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a1f92b-e3aa-419f-e4bf-58700851559d%26tag%3d" namedStyle="Hyperlink" ws="en">noun glide stems</Run>
@@ -146761,7 +146750,7 @@
 <objsur guid="1ee09905-63dd-4c7a-a9bd-1d496743ccd6" t="o" />
 </ComplexEntryTypes>
 <DateCreated val="2026-10-13 23:01:11.266" />
-<DateModified val="2026-12-11 01:57:41.748" />
+<DateModified val="2026-12-28 20:45:08.302" />
 <DialectLabels>
 <objsur guid="a3a8188b-ab00-4a43-b925-a1eed62287ba" t="o" />
 </DialectLabels>
@@ -146928,6 +146917,7 @@
 <objsur guid="9a3e5006-c906-4b25-98f7-452b6892ee86" t="o" />
 <objsur guid="9a404fe7-9c12-4621-afd5-0d4235963d56" t="o" />
 <objsur guid="9af24d7f-01c8-4ce5-8646-8d599d4e20fb" t="o" />
+<objsur guid="9b3e9b0e-aa6b-4a00-be36-979e7d64940a" t="o" />
 <objsur guid="9bef32a9-fe29-4fc2-ad68-8582a5a1a215" t="o" />
 <objsur guid="9bfbe051-4d2f-43d7-8a47-3e666c22031e" t="o" />
 <objsur guid="9cdbd79a-8fd6-487a-bc98-0031c1bf3d02" t="o" />
@@ -147519,7 +147509,7 @@
 <BeginOffset val="0" />
 </rt>
 <rt class="StText" guid="9adbea0c-d599-8d5b-89df-2bfd76e32806" ownerguid="01a21e3c-71c4-1226-9eb6-1bac11be56fd">
-<DateModified val="2026-11-27 18:25:52.701" />
+<DateModified val="2026-12-28 20:45:08.302" />
 <Paragraphs>
 <objsur guid="34043a29-10ea-857c-898d-8b873a98df92" t="o" />
 <objsur guid="683bfae6-82d1-8e6c-abae-3d61189e6312" t="o" />
@@ -147587,6 +147577,12 @@
 <StyleRules>
 <Prop namedStyle="Table Row"></Prop>
 </StyleRules>
+</rt>
+<rt class="CmResource" guid="9b3e9b0e-aa6b-4a00-be36-979e7d64940a" ownerguid="95a8bf12-0915-4268-9377-88a7f27fb4e9">
+<Name>
+<Uni>Motif|2|20261228T204507Z||46b8d75d5b05f4e89a27406bf42092fc48c35075fa5e20dc2f211f41174233ba|autonomous|Correct who checked the work and two dead Guide links</Uni>
+</Name>
+<Version val="01a2be60-c998-34e8-77b3-25652f9f5c05" />
 </rt>
 <rt class="Segment" guid="9b587425-76aa-4d87-ac3b-9770172260c9" ownerguid="d769bedf-3c27-84d1-a81c-12d419067def">
 <BeginOffset val="0" />
@@ -147945,7 +147941,7 @@
 </StyleRules>
 </rt>
 <rt class="Segment" guid="9f407ad5-2524-4994-9d9c-862f0f6d9f84" ownerguid="709a4937-10df-8369-8f4c-c21ac23099e9">
-<BeginOffset val="113" />
+<BeginOffset val="172" />
 </rt>
 <rt class="StTxtPara" guid="9f759082-59a6-8679-955d-3a01daaf22de" ownerguid="e1d0858f-e356-8f85-b54b-b1ae0fce4731">
 <Contents>
@@ -148702,6 +148698,9 @@
 </Name>
 <Version val="01a1f858-5c5a-e736-d7b3-e7630e275d63" />
 </rt>
+<rt class="Segment" guid="a8d9a16e-61a8-414a-a97b-dae791c251a9" ownerguid="0df9812c-91a6-8fc3-aff2-bf605efbe64d">
+<BeginOffset val="69" />
+</rt>
 <rt class="CmResource" guid="a8eeb8ab-9bfd-4cde-b9ff-58b272f7c777" ownerguid="95a8bf12-0915-4268-9377-88a7f27fb4e9">
 <Name>
 <Uni>Motif|2|20261125T233229Z||f34248535c8c6fe75320190efab26981b4c9e0573deb8bb47988cd1b042d16ee|autonomous|q31: inflectional verbal noun (vn slots/templates); q26 route retired</Uni>
@@ -148858,6 +148857,9 @@
 <StyleRules>
 <Prop namedStyle="Bulleted List"></Prop>
 </StyleRules>
+</rt>
+<rt class="Segment" guid="aada2efd-31ba-4e84-a71c-08de934fc2b8" ownerguid="709a4937-10df-8369-8f4c-c21ac23099e9">
+<BeginOffset val="116" />
 </rt>
 <rt class="Segment" guid="aadd5542-4639-41f2-b183-4d882f0ea021" ownerguid="01374cd9-4c88-8320-a21c-35627020109e">
 <BeginOffset val="0" />
@@ -150752,6 +150754,9 @@
 <Uni>Motif|1|20261014T160031Z||caae62b9dc3cd8dea053fd695346a813fd11619c0f1c1c7d123b9012e267ec33|0065-p4-corpus-25</Uni>
 </Name>
 <Version val="01a13b21-5c95-91b3-a911-2785313442ad" />
+</rt>
+<rt class="Segment" guid="bfaddc1d-ff93-4eea-8890-5de7901e34da" ownerguid="f97a1328-4c36-8292-8ddd-9e53f87b653c">
+<BeginOffset val="153" />
 </rt>
 <rt class="Segment" guid="bfeb6800-a02e-4b68-9d5c-6cf096ce3d7d" ownerguid="9f759082-59a6-8679-955d-3a01daaf22de">
 <BeginOffset val="4335" />
@@ -153677,7 +153682,7 @@
 <BeginOffset val="0" />
 </rt>
 <rt class="Segment" guid="db56a266-256d-4e98-9268-3510e3c8e38d" ownerguid="709a4937-10df-8369-8f4c-c21ac23099e9">
-<BeginOffset val="292" />
+<BeginOffset val="351" />
 </rt>
 <rt class="Segment" guid="db5b6e6e-ac28-4fa5-b51d-6a5e1a1fc26d" ownerguid="fafe660a-3b21-808c-a0cb-c096cf31823c">
 <BeginOffset val="633" />
@@ -154119,7 +154124,7 @@
 <BeginOffset val="358" />
 </rt>
 <rt class="Segment" guid="e0717421-75e0-46aa-9b14-0f269170dcae" ownerguid="f97a1328-4c36-8292-8ddd-9e53f87b653c">
-<BeginOffset val="165" />
+<BeginOffset val="387" />
 </rt>
 <rt class="Segment" guid="e0719006-a55c-431c-8c8d-0c45b1fc0311" ownerguid="4b774274-953b-8d0b-b2c6-e94ea54a9333">
 <BeginOffset val="0" />
@@ -154416,7 +154421,7 @@
 </StyleRules>
 </rt>
 <rt class="Segment" guid="e46fa942-a49b-4a31-a230-81080cca8493" ownerguid="f97a1328-4c36-8292-8ddd-9e53f87b653c">
-<BeginOffset val="344" />
+<BeginOffset val="566" />
 </rt>
 <rt class="Segment" guid="e4919817-48f8-488c-ad55-b4ae5f231e8b" ownerguid="c104a55b-a353-8ac2-903b-0db1423c928f">
 <BeginOffset val="0" />
@@ -155750,7 +155755,7 @@
 <BeginOffset val="0" />
 </rt>
 <rt class="StText" guid="f1b48be3-7c2c-8708-9892-17a095a32fd9" ownerguid="01a21e3b-cf50-57e0-0572-3d0093353e4a">
-<DateModified val="2026-12-04 10:22:25.373" />
+<DateModified val="2026-12-28 20:45:08.302" />
 <Paragraphs>
 <objsur guid="14acdac8-4d3e-852f-82a5-eb2f9e7bbb11" t="o" />
 <objsur guid="6a34e415-dc9e-8b73-90bc-46129e256692" t="o" />
@@ -156397,13 +156402,15 @@
 <Contents>
 <Str>
 <Run bold="on" ws="en">Method.</Run>
-<Run ws="en"> Every grammar change is staged as a Proposal in a Draft, tried in a Trial against the full word set, checked by the gate, and only then applied by a person. The gate requires lost 0: no word that parsed before may fail to parse, and previously accepted readings are preserved (gate failures also report doubled words and capped words). A change that cannot reach lost 0 is revised, not applied; see the q31 and q32 records for worked cases.</Run>
+<Run ws="en"> Every grammar change is staged as a Proposal in a Draft, tried in a Trial against the full word set, checked by the gate, and only then applied. AI agents propose, judge and apply the changes, and our records show no review of the analyses by a person. Where this Guide speaks of a review or an inspection, of "the oracle" or of an "approved" reading, an AI agent did that work. The gate requires lost 0: no word that parsed before may fail to parse, and previously accepted readings are preserved (gate failures also report doubled words and capped words). A change that cannot reach lost 0 is revised, not applied; see the q31 and q32 records for worked cases.</Run>
 </Str>
 </Contents>
 <ParseIsCurrent val="False" />
 <Segments>
 <objsur guid="8776a6cc-9451-40f8-aa85-00ec9ac89a57" t="o" />
 <objsur guid="05772a44-90a6-49da-8a4b-4316c133503f" t="o" />
+<objsur guid="bfaddc1d-ff93-4eea-8890-5de7901e34da" t="o" />
+<objsur guid="2f9e9246-a15b-458e-a0a8-a2f4fab8efb1" t="o" />
 <objsur guid="e0717421-75e0-46aa-9b14-0f269170dcae" t="o" />
 <objsur guid="e46fa942-a49b-4a31-a230-81080cca8493" t="o" />
 </Segments>
