@@ -1,0 +1,1582 @@
+{
+ "setAside": [
+  {
+   "word": "ABD",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "SIPRI",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "DEM",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "AB",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "VOA",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "HTŞ",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "BBC",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "CAATSA",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "EBU",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "EFJ",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "IFJ",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "RSF",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "TGS",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "BBP",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "CNBC",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "DBP",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "DTK",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "EFFAT",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "EHA",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "EPSU",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "IRA",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "UNI",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "ČRo",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "ČT",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "İHA",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "F-16",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "S-400",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "F-35",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "S&P",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "T54",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "ABD-AB",
+   "reason": "bare abbreviation or letter-number code, no Turkish ending",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "The",
+   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Irish",
+   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "News",
+   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Media",
+   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Public",
+   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Alliance",
+   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Future",
+   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "of",
+   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Awards",
+   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Press",
+   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Gazette",
+   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Guardian",
+   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Economist",
+   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Times",
+   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Telegraph",
+   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Cable",
+   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Journal",
+   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Veřejnoprávně",
+   "reason": "foreign-language word in a foreign title (newspaper, award or organisation title)",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "VAO",
+   "reason": "typing error for VOA",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "kazanalar",
+   "reason": "typing error for kazananlar",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "okama",
+   "reason": "typing error for okuma",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "istikara",
+   "reason": "typing error for istikrara",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "dan",
+   "reason": "fragment: ending detached by a stray space and quote mark (Avrupa 'dan)",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "gayeti",
+   "reason": "typing error for gayet",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "YANYANA",
+   "reason": "misspelling of yan yana",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "evsahipliği",
+   "reason": "misspelling of ev sahipliği",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "biraraya",
+   "reason": "misspelling of bir araya",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "gözönüne",
+   "reason": "misspelling of göz önüne",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "kaydadeğer",
+   "reason": "misspelling of kayda değer",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "yerfıstığı",
+   "reason": "misspelling of yer fıstığı",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "masabaşı",
+   "reason": "misspelling of masa başı",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "masabaşında",
+   "reason": "misspelling of masa başında",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "masabaşına",
+   "reason": "misspelling of masa başına",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "BAE",
+   "reason": "bare abbreviation, no Turkish ending (parses, set aside for consistency)",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "NATO",
+   "reason": "bare abbreviation, no Turkish ending (parses, set aside for consistency)",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "PAK",
+   "reason": "bare abbreviation, no Turkish ending (parses, set aside for consistency)",
+   "judgedBy": "agent"
+  }
+ ],
+ "addedStems": [
+  {
+   "id": "pgl_mTZWMBjezM2nvcDp0nQvzw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_uMwNHv1Cd4jhwAWCZQ4ulg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_9W55Fgmbh2zBSOTkV-9bXg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_PJlpMYdoDoLgEfg-ZptRMg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_dzRbCIJYVimKHkS3Tr9dQg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_nvDHs6CBYl3Br9TZXFnJpw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_cYRh9jRilmH6-ynDzLN3Yw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_rUu5_Fe3vnD7kMGMoonNKw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_FUlHPxI5jld7E6YYZXsvvQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_GGIaFa3Rap1uVN_e_pveKw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_hZ5KRNiizvo7lmP6uR5hDg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Dv1MQWWWuB_N04IYyAH8zA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_mz7rx-BM8to34I254m3YVg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_MHggXYp1HUC2X_pajJNvJg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_yYeG4s0nFdKYg5AzaV9nWQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Spn0G6KZQL8ZIhn8fIRFbw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_a-8jLCJWojdKt0uesZaVqg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_NgmfV5UM985ma2BcEgh4TA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_KRePQQj0-NHPidHLaog4MQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_3i_mrM50oAxIAp5OrCw6Dw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_hPxPAEBwJi7XEWZ0acDA9A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_1DrkfVmTDTlj5weVsw5Ibw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_RqjG4pjyo3v7G_kU5jgi_Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_x-l9W-Qvaw9iP9cCp1Y4Sw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_zDTqkdAl50lAWTPGRc3NKQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_cNvkDGSXZT92WayErMmfrg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_RUjETdUHTkCAT0wgNk8KmQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_c76xcuuNUxqL1qOqnY7ZzQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ECiJSksOkKH58GuB3Adh-g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_jynWV83LCR3o3CmnRy8OSw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_2s6ABtm9HAdSE4TpPRFoFQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_MImF7FXZvrx6ubqrwqpgzg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_-gN3xt4rl4oS3GzrCCEHyA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_X7GQtZDnUbPp-YzdbmGU1w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_bbXONv2kHRTj2oIJaKbwwQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Atuz-8xvT6ZZxHVig-Ab2w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Tk4H1o6MhogvpqgZYa1r2Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_TnyAw7gNSjX00oygxd6ncQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_pv5DzIGnavqDyXzG2nVDZg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_RWha_-kuPWImp5ZdvDdoCg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_vTQQtUdVe7B9EdEVlJMm2Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl__r76qRDRTHm4ZnqP8oh3xQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_SALztHslcXCjXs7hmTbxpQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_yNYkLvLAOJoVHidf6kfCJA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_x3g9KlTZJvbSek1AQh81zg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_1r6HeOHyF5jxHWWbY777ag",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_jyhRmaVvOTwFcSF-cZZFnQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_I2xiFrwPJv1oV1wJAbbjBQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_8ax-EeLSGedIok6ZJd3l0w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_iuzeSaPHYv7YmsN8Vyxmtw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_lCkHsMAeIhLkvLRaqRds2A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_CcfwdCYRqhWZH5qpn8_ZJg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_M4amgtu-IizTgwq7z4LKLA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_jDlDpU1O-cBWEMVzYUhakQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_zkuvI6ryIntkP5QanjBtLw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_APVxkZL0oYTiHB8omoQJcA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_wo-cI_6AUM_O6lXmYGxw8w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_QACWRiHjIFliCJo7_UPMRg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_mFSdYhFXMqpv_RWA0g0lkQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_HIjw-Hr1s5UP-_I-_4k_8Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_DDrGFLlYr_wOerRMKi63vg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_aXqC1Rv4rffDnCmLAIvOsg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_UEmkO6zPOYkwVhxhmu9a0g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Ep8FbZnWkVGt4RLoh-kCvQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_utXiHYfq9y5yoDsmLohC2g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_nY5LP-vMox349__uucimRg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_I2qfF-eZuyH5w-lfloVXuw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_4554Lgj2px8pwTu3s27JJA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_9EP5zhXPJq5Ct50R8NbiLw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Qu0j9wEd1zyMQuqjtgBB6w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_uDJ4Z_c9XggOQDFQXGR1kw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_-yV2YK4ACclgwFnoyWPtXQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_1p4gjdUovIlKMok9J0_LVw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_3Lrlo0fv1pscdAaNwQVtvQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_MXKgcksGSIGYy4Pq-6i2PQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_XBcUp84-BUKSvjKmtPCoBA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Sr9YweplQrV-doeGyPWRQA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_RftRVqWG-vKHehfqXODrdA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_BmbPvGtA-YAjnJRe9X7AVw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_9mffFiXxs2Jcdihh4mh9rw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_upglwPid-L1lfjcFOEJ16A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_QtwvHZAxNp47kW9V8Bto4g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_C6W9IexdPFcy4XFe3tbCOA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_9S5iFkhr9kdQ9Kle75QtMw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_XAHWGuZGlrfHElnnASMGxw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_VJs66G6Nq6yRv1OgJURboQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_YKP1ULj1kDurotoY1B514g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_p711SnTDOZ2kIt-YGvQSHQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_x0NAuTZpRQxu1NoIDDniJQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_0EafjNbvDqmmK7AJTcQMKA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_yBMLNZy2E-7jUYLciDeM1A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_pzw3UVgRGLhFG0Qa9iEBJw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_aL1qLnfNVtaqNMr5PPvMVg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_jUcSDpgDvdnjztfHG0uSWA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_nHffd5cOgr4Mc3NBgqXRDg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_OqKjTLbn-UNKS8n4ICC7qw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_htE7gZ0_l5WD7x76M0_3Ng",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_QL5dHCfUFd_FHSFHng0AyQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_B5Z7Ou4htEuA9CF3hWCYBw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Hw_ZK4q5ns9UWX7fcWttHA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_tsMDAL0IykIBbqzPBQtnog",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_5v9xlt_GscYYD8FGTKw6Zw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_PtectgszxaFFx_8BCx8izw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_uM3xTiTsGK3VFoE384AO_Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_GiZ6MOSfb5iNNrJdX7p9Og",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_8z7pfE_bdq_SWz2d8tQBPQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_C4meOj36-ntcgc5w1guRAQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_SWjsRSQQnLrWE5dzJlej3w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_OjF7UKeOgT_m22eE58zrfg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_thKueAP6IusLfu04PYkT9w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ZqCuS73ktiA6w2NDHR_3xA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_HStNy__nqtU5fqfhkzQiIw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_IhIdkGCYDgvxKSDuZl9eNA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_t-9Vz-VoKkuxcBA4pbSCkQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_kLcbS8b7b-eSgh2g09qPow",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_6r7FrjhgnxOofFn1N5cbCg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_MiiFYaS9Dfu_Dgh6_ISs-g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_RBRlDdZ6xfOqOkPXaw8RYQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_NQ4w0VhsKK_ZtQEb2RzKVQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_PNPqbEzik2et-KVrdYCmyw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_QrNiNErSsjADTjWp8ypTtA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_D5WF4aMksIYg6rRNje4TvA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_E8u1VrCy4SwrN3s02z68PQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_r0xTJWv64UeKSSxb2SY27w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_x1f8rNSe1JSu7R9v5zeJkw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_xMCMT6ljIyLGwQRgCaBlKA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_f2Ejhm7a12ffdjddpLiLlg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_fzFcJXhvL6hPm_heBVTaXw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Ns8rUVw3Y7tTefaQ6j9_9Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_8ZTvwCvo4fviMEL1_Hqvzw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_nYcFgPs2QEht-zl0n-Ixmw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_kuQN2PLP3OHWVftDb3oqSQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_IknUAJw_ZKUOLe0l04RkfQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_UbmUt8VAstXt_bEmfpuaSg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_CkCz_NZjdAdEtI1pomJojQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_xzJZMjnaqE8Lm05N3Ic-vA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_aYq9DkjQLsW-q34c4RRAXQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Sm0yxn17iU5tCJxEJ4nPEA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_kOpaqd32ESxC49vO6kcWiw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_gwIKN57lFjr3jbkZHUH9bg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_7GflH7rENmrPNEdEwa32Qg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_hRYR5HIbdSdQdN1Z-mmyyQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_K40XETmoRrR4TQGmOKCy4Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_hVae-DwHfTFzKFI_R7AdMg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_PSjOT6U-3ZbHlBpa4b8oSQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_kSmyc9K0IZqm3cI4scXkDg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_OhaZEfg2sUta-9yOvslEmA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_cShnShSex_S-fOENerygpQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_fHSYVt1eu6E-HduOBZ9bTA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_QEEHwCth2QjQxiv4LT6xcg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_WvR4NSDSqVobOfXEoh0wbA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_wFivRvSE-SZtb2Ar0zumFQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ZV-LGVTE67KVCGxKJKaxHg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_qJ4AgNyOSSEPy7zNOTVoLQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_oxXIqlIAR2lJl2WkLTUZvw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_hzR9kgbrh_bxGYyDuUJtIQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_iK7-cIGym4bRLzMViciEMA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_EF329DJE7dkpYeY0W1bqPQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_rjB87XM0wGTtK6-5bDhZqQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_nja8X2jqcG6V7IkmRdHLOA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_FON4KHL5siFSaj4qLBJ6eQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_-hWMViYpttRPp0lrpOUY4Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_JLwUMt0r7TF6NNQ0GMJs2w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_CE7b5GB1XPNyjeQusKcPtg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_059-TitqhWpForv1uTkmiQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_iMAjF54lAacf5duhX0wEUw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Ubz1V1xhq8UVhxk7dTGGow",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl__v2HyIr2HPT5c9lw52u5ig",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_KGPmER2jtpyKgaRIWU4Geg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Jgv5R1NEbHl1cFVzMsLNbg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl__gVBnXHHDGeiWzMJP4UaIg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_09bwV2xSlMKVisR3yOHW8g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_E5zAFDoDuoOQPPhAjj9SHA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_wQ2AkZ3YRGSztaebaVd_QA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_WVb8Su39AJTStTdn6DnMRA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_z7mDj11QFUul-oGFKnJcMw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_2riasCvLTK-Ctj74ecwVXA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_tNQ1DxRP5HJtF9jE67DqRQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ea22v5kfKruih4QY_O9_2g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_3E3yUAWwylshMu3omgPySg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_i1Ei9Drd9ghpe7Bo_GEcrQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_1yBeLqZRzslL7A5KO2QNOw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ZwnL-ClxuFmXjpbskjTY3w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_yAqA__7VwLiUSTdiwRHCMg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ckQ2B1fbS3WD54g8DNCv0Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_1J8i_QYX0c1l2fqlSA9BKQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl__qbDz94TcZKfVBuvAtcj4w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_bEmn3CL10EaiTFwtj5wh8g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Joh4XziS57OToYa6Vf6yZg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_RsvmIJVzjOQTOe2y3zRPjA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_-UxgqSnHkN8iPjAJTGTeAw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_zwmt9RM648mYCTtAEr781A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_m6U8O_r9F93ha6m4vp6jBg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_jzRFzsRfecsjQ53PLk0oJw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_CvArNjA97Q73xBQzdhnrxw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_6xk2RYUZwEzmP6DaoCM0yg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_ybGZjJfZZ9qcFXNthwPiwA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_USGrBOTyQGBN0zQRSt9xtw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_xYJahLcnchc6nGdGmvXOoA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_dUO61RqGkvVwXS-2YLLcng",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_Ceux-RsoptwOWMMxEnfLEQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_JxzIPRU_F3q0agT2y_3big",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_iUh0lwKS8FEbiormeGs-7g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_bgm1QMOlLzhGAeal0FV7Lw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_-kgIjCU5GPJrkXpYx_MtYA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_SrNp7AY2MOE9b6VQKLzKag",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_0mSAmlUpxoyMeCuoSxN2-g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_BiJBcUyG3cPnVP6-b0nNWw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_4cZ8FvZvp4CXRKXtvxSWxw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_be1gZCAYOwUSEw1uQHnwdA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_xlRlnGO2bHFqQ_fMtnVnow",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_B0cbuRcJnuKhe__8CsGeZw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_uBUp1qHkrB3Yuixmh2FdiQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_GSezPV1_vLyepnNmFwV_tQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_UoDydZrV1aKjxLRDbT9e0Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_02I3ZXMIOunpQf6MJrfq4g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_xPlvZgy1UEKcvZG4YRIX5Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_DBw8RrvMj3M-VELQ2ka-_Q",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_vULL12ueXNXuk-PBWKSPlQ",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_dxRe9FMNvL1yIY-U-APffg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_hLBKJhRj9EgE-GKjQo0ttg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_T2adbJHyZpB6vUi2TkO2iw",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_fBZOdOVo-HibLCgS49LL1g",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_vPoAW-4QaJm9nQdI3Yddbg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_FvCL0nS5AjHmTNABQqtN4A",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_HEoepnbNFKkGAXYQpRbgHg",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_HJubm8rl_z8rGXa9jUF31w",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_c831_Mdjjf4Z_CwCfzBgxA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_aY5d3xousan0F2dUyUWwIA",
+   "judgedBy": "agent"
+  },
+  {
+   "id": "pgl_oHAxBBoc2DTIqMJb2gk23Q",
+   "judgedBy": "agent"
+  }
+ ],
+ "rightFixes": [],
+ "grammarGaps": [
+  {
+   "word": "ABD’nin",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "AB'nin",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "ABD'nin",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Swonger",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "ABD'ye",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Trump'ın",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Trump’ın",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "2019’da",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "2021’de",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "2022’den",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "50'lik",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "ABD’yi",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "AB’ye",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Brexit",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Brown",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Newroz’u",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Wall",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Wezeman",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "darboğaz",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "el-Nahyan'ın",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "kavrayış",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "kolbastı",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "04.00’te",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1,7’sini",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "17’sini",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1891’de",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "18’ini",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1995’te",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1997'den",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1997’deki",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1998’deki",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "19’unu",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "1’er",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "2011’de",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "2011’den",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "2017'den",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "2021'e",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "2022’de",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "2022’deki",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "2024'te",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "2024’te",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "2026’nın",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "24’ünü",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "25’ini",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "26’sını",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "34’ünü",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "38’ini",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "3’e",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "4,7’sini",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "43’ünü",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "45’ini",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "65’ini",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "8,8’ini",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "AB'yi",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "ABD’li",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Babiš",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Dow",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Eşbaşkanı",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "KOLBASTI",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Kocaelispor-Amedspor",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Londra-Dublin",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Nasdaq",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Newroz’da",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Newroz’un",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "News’un",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "PKK’ya",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "Rusya-Ukrayna",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "S-400'lerden",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "başyazısında",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "bordo-mavili",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "gazeteci-editör",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "kalınırsa",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "olduğunca",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "veritabanına",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "veritabanından",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "çağdışı",
+   "judgedBy": "agent"
+  },
+  {
+   "word": "çıkarılışını",
+   "judgedBy": "agent"
+  }
+ ],
+ "sameWord": [
+  [
+   "pgl_MImF7FXZvrx6ubqrwqpgzg",
+   "pgl_-gN3xt4rl4oS3GzrCCEHyA"
+  ],
+  [
+   "pgl_MHggXYp1HUC2X_pajJNvJg",
+   "pgl_yYeG4s0nFdKYg5AzaV9nWQ"
+  ]
+ ]
+}

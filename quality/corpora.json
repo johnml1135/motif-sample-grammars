@@ -309,6 +309,25 @@
         "MicrosoftTranslator/NTREX"
       ],
       "short": "NTREX-128"
+    },
+    {
+      "id": "heldout-tur-news",
+      "lang": "tur",
+      "group": "heldout",
+      "domain": "news",
+      "title": "Turkish news: 5 Journo and 5 VOA Türkçe articles",
+      "short": "Journo and VOA news",
+      "format": "lines",
+      "url": "https://journo.com.tr/#heldout-news-text-2026-12-28",
+      "pin": "Paragraph prose of 10 articles retrieved 2026-12-28, assembled into one local file that is not published at this URL; the sha256 is the pin",
+      "sha256": "27d470c283c91d4d16ed7cbecd01ea7034e8d6a89d922419bdbccb51436694af",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Journo articles: CC BY-SA 4.0. VOA Türkçe articles: VOA-produced, public domain (https://www.voanews.com/p/5338.html). \"Yerel basında muhabir azalıyor, gazetecilik masabaşına sıkışıyor\", Sinan Tartanoğlu, Journo, https://journo.com.tr/yerel-basinda-muhabir-azaliyor-gazetecilik-masabasina-sikisiyor, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Prose extracted; see Text preparation. \"Kocaeli, Trabzon ve Ankara basınında “Amedspor” dili\", Sinan Tartanoğlu, Journo, https://journo.com.tr/kocaeli-trabzon-ve-ankara-basininda-amedspor-dili, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Prose extracted; see Text preparation. \"Çekya’da kamu yayıncılığı için dayanışma çağrısı\", admin, Journo, https://journo.com.tr/cekyada-kamu-yayinciligi-icin-dayanisma-cagrisi, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Prose extracted; see Text preparation. \"Mahkeme darp edilen gazeteciyi “kamu görevlisi” kabul etti, saldırganlara hapis cezası verdi\", Sinan Tartanoğlu, Journo, https://journo.com.tr/mahkeme-darp-edilen-gazeteciyi-kamu-gorevlisi-kabul-etti-saldirganlara-hapis-cezasi-verdi, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Prose extracted; see Text preparation. \"The Irish News okuru abone olmaya nasıl ikna ediyor?\", admin, Journo, https://journo.com.tr/the-irish-news-okuru-abone-olmaya-nasil-ikna-ediyor, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Prose extracted; see Text preparation. \"Paris Alevi dernekleri Suriye’deki Alevi katliamını protesto etti\", Voice of America (VOA Türkçe), https://www.voaturkce.com/a/paris-alevi-dernekleri-suriye-deki-alevi-katliamini-protesto-etti/8011741.html, public domain (https://www.voanews.com/p/5338.html). Prose extracted; see Text preparation. \"Trump’tan AB’de üretilen alkollü içkilere yüzde 200 gümrük vergisi uygulama sinyali\", Voice of America (VOA Türkçe), https://www.voaturkce.com/a/trump-ab-uretilen-alkollu-ickilere-yuzde-200-gumruk-vergisi-uygulama-sinyali/8009894.html, public domain (https://www.voanews.com/p/5338.html). Prose extracted; see Text preparation. \"Erdoğan’dan Rusya ve Ukrayna görüşmelerine evsahipliği teklifi\", Voice of America (VOA Türkçe), https://www.voaturkce.com/a/erdogandan-rusya-ve-ukrayna-gorusmelerine-evsahipligi-teklifi/8008585.html, public domain (https://www.voanews.com/p/5338.html). Prose extracted; see Text preparation. \"DEM Parti Nevruz öncesi Öcalan’ın çağrısını anlatmak üzere halk toplantıları düzenliyor\", Voice of America (VOA Türkçe), https://www.voaturkce.com/a/dem-parti-nevruz-oncesi-ocalan-cagrisini-anlatmak-uzere-halk-toplantilari-duzenliyor/8007125.html, public domain (https://www.voanews.com/p/5338.html). Prose extracted; see Text preparation. \"SIPRI’nin silah transferi verilerinde Türkiye: “ABD'nin Türkiye'ye yaptığı silah satışlarında bir miktar artış görebiliriz”\", Voice of America (VOA Türkçe), https://www.voaturkce.com/a/sipri-silah-transferi-verilerinde-turkiye-abd-turkiye-yaptigi-silah-satislarinda-bir-miktar-artis-gorebiliriz/8007107.html, public domain (https://www.voanews.com/p/5338.html). Prose extracted; see Text preparation.",
+      "sourceMatch": [
+        "journo.com.tr",
+        "voaturkce.com"
+      ]
     }
   ],
   "notes": {
