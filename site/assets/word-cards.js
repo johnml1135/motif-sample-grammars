@@ -198,6 +198,7 @@ export function createWordCards({ post, esc, linkable }) {
       `<div class="wc-scroll"><table><tbody>` +
       row('Morpheme', 'wc-r-form', (m) =>
         (m.entryId ? linkHtml(m.entryId, m.form) : esc(m.form)) +
+        (m.reduplication ? '<span class="wc-small wc-dict">copies the stem; no spelling of its own</span>' : '') +
         (m.dictionaryForm ? '<span class="wc-small wc-dict">dictionary form</span>' : ''),
       ) +
       row('Gloss', 'wc-r-gloss', (m) => esc(m.gloss)) +

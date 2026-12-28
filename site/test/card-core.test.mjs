@@ -186,3 +186,19 @@ test('the card never covers its word and stays on screen', () => {
     }
   }
 });
+
+test('a reduplication with no spelling of its own is named, from what its sense says', () => {
+  const process = (gloss, definition) => ({
+    id: 'e-r',
+    headword: {},
+    allomorphs: [{ id: 'f-r', form: {} }],
+    senses: [{ gloss: { en: gloss }, definition: { en: definition }, msaId: 'm-r' }],
+    msas: [{ id: 'm-r', kind: 'derivational' }],
+  });
+  const read = (entry) =>
+    readingsFromParse({ analyses: [{ morphs: [morph('r'), morph('b')] }] }, [entry, entries[1]], 'qaa')[0].morphs[0];
+  assert.equal(read(process('REDUP', '')).form, 'reduplication');
+  assert.equal(read(process('PL', 'full reduplication of the root')).reduplication, true);
+  // Nothing in the answer says it copies, so the form stays unknown.
+  assert.equal(read(process('PL', 'plural')).form, '?');
+});
