@@ -1440,3 +1440,5 @@ details.prose > summary { cursor: pointer; font-weight: 600; }
   .ph-name, .ph-alt { display: none; }
   .ph-scroll { max-height: 65vh; }
 }
+/* A phonological rule's card has one line for each of its environments. */
+.drawer .rule-notation { white-space: pre-line; }
