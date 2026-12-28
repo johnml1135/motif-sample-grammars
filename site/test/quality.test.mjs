@@ -83,8 +83,11 @@ function fixture(t) {
     edit((file) => file.corpora.push(corpus(id, group)));
     write(`quality/wordlists/${id}.tsv.gz`, id);
   };
-  const addHeldOut = () => {
-    add('h', 'heldout');
+  const addHeldOut = (more = {}) => {
+    if (!listed().some((c) => c.id === 'h')) add('h', 'heldout');
+    const file = JSON.parse(fs.readFileSync(path.join(root, 'quality/corpora.json'), 'utf8'));
+    Object.assign(file.corpora.find((c) => c.id === 'h'), { crossCheckedBy: undefined }, more);
+    write('quality/corpora.json', JSON.stringify(file));
     write('quality/added-stems/h.roots.json', 'stems');
     write('quality/added-stems/h.judged.json', 'judged');
   };
@@ -328,18 +331,44 @@ test('the Quality tab counts the words of each state and names the kind of judge
   assert.match(panel, /2000-01-02/);
 });
 
-test('one kind of judge is named alone', (t) => {
+test('the page says who judged and who cross-checked, from the data', (t) => {
   const f = fixture(t);
   f.addHeldOut();
   const result = f.result();
-  for (const [judges, said] of [
-    [{ agent: 4, person: 0 }, /Judgements: 4, all by an agent\./],
-    [{ agent: 0, person: 2 }, /Judgements: 2, all by a named person\./],
-    [{ agent: 0, person: 0 }, /Nothing in this set has been judged yet\./],
+  for (const [judges, crossCheckedBy, said] of [
+    [{ agent: 4, person: 0 }, 'agent', /Judged by an AI agent and cross-checked by a second one, not by a person\./],
+    [{ agent: 4, person: 0 }, undefined, /Judged by an AI agent, not by a person\./],
+    [{ agent: 4, person: 0 }, 'Ann', /Judged by an AI agent and cross-checked by a named person\./],
+    [{ agent: 0, person: 2 }, undefined, /Judged by a named person\./],
+    [{ agent: 12, person: 3 }, 'agent', /Judged by an AI agent and a named person and cross-checked by an AI agent\./],
+    [{ agent: 0, person: 0 }, 'agent', /Nothing in this set has been judged yet\./],
   ]) {
-    f.save({ ...result, heldOut: [{ ...result.heldOut[0], judges }] });
-    assert.match(views(f.load())[0], said);
+    f.addHeldOut({ crossCheckedBy });
+    f.save({ ...f.result(), heldOut: [{ ...result.heldOut[0], judges }] });
+    for (const html of views(f.load())) assert.match(html, said);
   }
+});
+
+test('each text of a set is listed with its author, link and own licence', (t) => {
+  const f = fixture(t);
+  const text = (n, author, licence) => ({
+    title: `Article ${n}`, author, publisher: 'The Paper', url: `https://example.org/${n}`,
+    licence, licenceUrl: `https://example.org/licence/${licence.replaceAll(' ', '-')}`,
+  });
+  f.addHeldOut({
+    attribution: 'Prose extracted from the articles.',
+    texts: [text(1, 'Ada', 'CC BY-SA 4.0'), text(2, 'The Paper', 'Public domain'), text(3, 'Bo', 'CC BY-SA 4.0'),
+      text(4, 'Cy', 'CC BY-SA 4.0')],
+  });
+  f.save(f.result());
+  const [panel, card] = views(f.load());
+  assert.match(panel, /<details><summary>4 articles: title, author and licence<\/summary>/);
+  assert.equal(panel.match(/<li>/g).length, 4);
+  assert.match(panel, /Article 1<\/a>\. Ada, The Paper\. <a [^>]*licence\/CC-BY-SA-4\.0[^>]*>CC BY-SA 4\.0<\/a>/);
+  assert.match(panel, /Article 2<\/a>\. The Paper\. <a [^>]*>Public domain<\/a>/);
+  assert.equal(panel.match(/Prose extracted/g).length, 1);
+  assert.doesNotMatch(card, /<li>|Article 1/);
+  assert.match(panel, /Measured on the published .+ grammar, version [0-9a-f]{12} \(a digest of its project files\), with PanGloss 1\.2\.3\./);
 });
 
 test('a held-out set states its real relation to the grammar', (t) => {

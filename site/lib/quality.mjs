@@ -204,7 +204,8 @@ export function loadQuality({ root, grammarsDir, lang, sources, version, results
   const sets = corpora.filter(isHeldOut);
   const measured = readHeld(path.join(resultsDir, `quality-heldout-${lang}.json`), lang, expected, sets);
   const heldOut = sets.map((c) => withResult(c, measured.filter(Boolean)));
-  return { data, reason, rows, heldOut, notes: loadNotes(root, lang) };
+  const language = sources?.language?.name || lang;
+  return { data, reason, rows, heldOut, language, notes: loadNotes(root, lang) };
 }
 
 // Which text stands how to the grammar, naming each source when they differ.
@@ -265,13 +266,32 @@ const unreadNote = ({ before, after }) =>
   `(${number(before.unread.tokens)} / ${number(after.unread.tokens)} running) have an accent fix nobody has ` +
   'confirmed, and count as not parsed.';
 
-function judgesNote({ agent, person }) {
-  if (agent && person) {
-    return `Judgements: ${number(agent)} by an agent, ${number(person)} by a named person.`;
-  }
-  if (agent) return `Judgements: ${number(agent)}, all by an agent.`;
-  if (person) return `Judgements: ${number(person)}, all by a named person.`;
-  return 'Nothing in this set has been judged yet.';
+// Who judged the set, from the judgements' `judgedBy` and the set's `crossCheckedBy`; both are
+// "agent" or a person's name.
+function judgedSentence({ agent, person }, checker) {
+  if (!agent && !person) return 'Nothing in this set has been judged yet.';
+  const who = [...(agent ? ['an AI agent'] : []), ...(person ? ['a named person'] : [])].join(' and ');
+  const second = checker && (checker !== 'agent' ? 'a named person' : person ? 'an AI agent' : 'a second one');
+  const noPerson = !person && (!checker || checker === 'agent');
+  return `Judged by ${who}${second ? ` and cross-checked by ${second}` : ''}${noPerson ? ', not by a person' : ''}.`;
+}
+
+const judgesCount = ({ agent, person }) =>
+  agent && person
+    ? `Judgements: ${number(agent)} by an agent, ${number(person)} by a named person.`
+    : `Judgements: ${number(agent + person)}.`;
+
+// The articles of a set, one line each with its own licence; folded when there are several.
+function textList({ texts }) {
+  const lines = texts
+    .map((t) => {
+      const who = t.author === t.publisher ? t.author : `${t.author}, ${t.publisher}`;
+      return `<li>${extLink(t.url, t.title)}. ${esc(who)}. ${extLink(t.licenceUrl, t.licence)}.</li>`;
+    })
+    .join('');
+  const list = `<ul class="quality-texts">${lines}</ul>`;
+  if (texts.length <= 3) return list;
+  return `<details><summary>${number(texts.length)} articles: title, author and licence</summary>${list}</details>`;
 }
 
 const stateTable = ({ states, before }) =>
@@ -284,13 +304,19 @@ const stateTable = ({ states, before }) =>
   }).join('') +
   '</tbody></table>';
 
-function heldOutParts(set) {
+function heldOutParts(set, language, data) {
   const { result } = set;
-  const credit = `${extLink(set.licenceUrl, set.title)}, ${esc(`${set.attribution} ${set.licence}.`)}`;
+  const credit = set.texts
+    ? `${esc(`${set.title}. ${set.attribution}`)}${textList(set)}`
+    : `${extLink(set.licenceUrl, set.title)}, ${esc(`${set.attribution} ${set.licence}.`)}`;
   const relation = esc(`Relation to the grammar: ${RELATION_LABEL[set.relation]}.`);
   if (!result) return { reason: 'These figures are being measured. A later build of the site shows them.', credit, relation };
   if (result.notMeasured) return { reason: esc(`${NOT_MEASURED}: ${result.notMeasured}.`), credit, relation };
   const { stemsAdded, alreadyInGrammar, droppedStems, staleFixes, staleGaps, numerals, judges, limited } = result;
+  const measuredOn =
+    `Measured on the published ${language} grammar, version ${data.inputs.grammarSha256.slice(0, 12)} ` +
+    `(a digest of its project files), with PanGloss ${data.inputs.pangloss}.`;
+  const judged = judgedSentence(judges, set.crossCheckedBy);
   const facts = [
     `Measured ${result.date}.`,
     `${counted(stemsAdded, 'added stem', 'added stems')}.`,
@@ -300,7 +326,7 @@ function heldOutParts(set) {
     ...(droppedStems
       ? [`${counted(droppedStems, 'listed stem', 'listed stems')} left out: the class is not in this grammar.`]
       : []),
-    judgesNote(judges),
+    judgesCount(judges),
     ...(limited.types
       ? [
           `${counted(limited.types, 'different word', 'different words')} (${number(limited.tokens)} running) stopped ` +
@@ -319,6 +345,8 @@ function heldOutParts(set) {
       : []),
   ];
   return {
+    measuredOn: esc(measuredOn),
+    judged: esc(judged),
     mark: gradeMark(result.before, isBuilt(set.relation), RELATION_LABEL[set.relation], HELD_OUT_LEAD),
     explanation: esc(pairExplanation(stemsAdded)),
     gradeNote: 'The grade is for the first figure, spelling fixes included.',
@@ -332,14 +360,17 @@ function heldOutParts(set) {
 const heldOutCard = (quality) =>
   quality.heldOut
     .map((set) => {
-      const p = heldOutParts(set);
+      const p = heldOutParts(set, quality.language, quality.data);
       const figure = p.reason
         ? `${PAIR_LABEL}: ${p.reason}`
         : `${PAIR_LABEL}: <strong>${pair(set.result, HELD_OUT_LEAD)}</strong> ${under(set.result, HELD_OUT_LEAD)} ` +
           `${p.mark}<div>${pair(set.result, heldOutSecond)} ${under(set.result, heldOutSecond)}</div>`;
       const detail = p.reason
-        ? [p.relation, p.credit]
-        : [p.explanation, p.gradeNote, p.relation, 'The Quality tab shows the words by state.', p.credit];
+        ? [p.relation]
+        : [p.explanation, p.gradeNote, p.relation, p.judged, p.measuredOn];
+      detail.push(
+        set.texts ? 'The Quality tab shows the words by state and each text with its author and licence.' : p.credit,
+      );
       return `<div class="quality-heldout">Held-out set (${esc(set.domain)}). ${figure}<div class="muted">${detail.join(' ')}</div></div>`;
     })
     .join('');
@@ -347,12 +378,13 @@ const heldOutCard = (quality) =>
 const heldOutPanel = (quality) =>
   quality.heldOut
     .map((set) => {
-      const p = heldOutParts(set);
+      const p = heldOutParts(set, quality.language, quality.data);
       const body = p.reason
         ? `<p>${p.reason}</p>`
         : `<div class="quality-main"><strong>${pair(set.result, HELD_OUT_LEAD)}</strong> ${p.mark}</div>` +
           `<div>${under(set.result, HELD_OUT_LEAD)}</div>` +
           `<div>${pair(set.result, heldOutSecond)} ${under(set.result, heldOutSecond)}</div>` +
+          `<p><strong>${p.judged}</strong> ${p.measuredOn}</p>` +
           `<p>${p.explanation} ${p.gradeNote}</p>${stateTable(set.result)}<p>${p.details}</p>` +
           `<div class="muted">${p.facts}</div>`;
       return (

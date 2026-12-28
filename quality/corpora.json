@@ -318,16 +318,99 @@
       "title": "Turkish news: 5 Journo and 5 VOA Türkçe articles",
       "short": "Journo and VOA news",
       "format": "lines",
-      "url": "https://journo.com.tr/#heldout-news-text-2026-12-28",
+      "url": "https://journo.com.tr/",
       "pin": "Paragraph prose of 10 articles retrieved 2026-12-28, assembled into one local file that is not published at this URL; the sha256 is the pin",
       "sha256": "27d470c283c91d4d16ed7cbecd01ea7034e8d6a89d922419bdbccb51436694af",
       "licence": "CC-BY-SA-4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "attribution": "Journo articles: CC BY-SA 4.0. VOA Türkçe articles: VOA-produced, public domain (https://www.voanews.com/p/5338.html). \"Yerel basında muhabir azalıyor, gazetecilik masabaşına sıkışıyor\", Sinan Tartanoğlu, Journo, https://journo.com.tr/yerel-basinda-muhabir-azaliyor-gazetecilik-masabasina-sikisiyor, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Prose extracted; see Text preparation. \"Kocaeli, Trabzon ve Ankara basınında “Amedspor” dili\", Sinan Tartanoğlu, Journo, https://journo.com.tr/kocaeli-trabzon-ve-ankara-basininda-amedspor-dili, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Prose extracted; see Text preparation. \"Çekya’da kamu yayıncılığı için dayanışma çağrısı\", admin, Journo, https://journo.com.tr/cekyada-kamu-yayinciligi-icin-dayanisma-cagrisi, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Prose extracted; see Text preparation. \"Mahkeme darp edilen gazeteciyi “kamu görevlisi” kabul etti, saldırganlara hapis cezası verdi\", Sinan Tartanoğlu, Journo, https://journo.com.tr/mahkeme-darp-edilen-gazeteciyi-kamu-gorevlisi-kabul-etti-saldirganlara-hapis-cezasi-verdi, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Prose extracted; see Text preparation. \"The Irish News okuru abone olmaya nasıl ikna ediyor?\", admin, Journo, https://journo.com.tr/the-irish-news-okuru-abone-olmaya-nasil-ikna-ediyor, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Prose extracted; see Text preparation. \"Paris Alevi dernekleri Suriye’deki Alevi katliamını protesto etti\", Voice of America (VOA Türkçe), https://www.voaturkce.com/a/paris-alevi-dernekleri-suriye-deki-alevi-katliamini-protesto-etti/8011741.html, public domain (https://www.voanews.com/p/5338.html). Prose extracted; see Text preparation. \"Trump’tan AB’de üretilen alkollü içkilere yüzde 200 gümrük vergisi uygulama sinyali\", Voice of America (VOA Türkçe), https://www.voaturkce.com/a/trump-ab-uretilen-alkollu-ickilere-yuzde-200-gumruk-vergisi-uygulama-sinyali/8009894.html, public domain (https://www.voanews.com/p/5338.html). Prose extracted; see Text preparation. \"Erdoğan’dan Rusya ve Ukrayna görüşmelerine evsahipliği teklifi\", Voice of America (VOA Türkçe), https://www.voaturkce.com/a/erdogandan-rusya-ve-ukrayna-gorusmelerine-evsahipligi-teklifi/8008585.html, public domain (https://www.voanews.com/p/5338.html). Prose extracted; see Text preparation. \"DEM Parti Nevruz öncesi Öcalan’ın çağrısını anlatmak üzere halk toplantıları düzenliyor\", Voice of America (VOA Türkçe), https://www.voaturkce.com/a/dem-parti-nevruz-oncesi-ocalan-cagrisini-anlatmak-uzere-halk-toplantilari-duzenliyor/8007125.html, public domain (https://www.voanews.com/p/5338.html). Prose extracted; see Text preparation. \"SIPRI’nin silah transferi verilerinde Türkiye: “ABD'nin Türkiye'ye yaptığı silah satışlarında bir miktar artış görebiliriz”\", Voice of America (VOA Türkçe), https://www.voaturkce.com/a/sipri-silah-transferi-verilerinde-turkiye-abd-turkiye-yaptigi-silah-satislarinda-bir-miktar-artis-gorebiliriz/8007107.html, public domain (https://www.voanews.com/p/5338.html). Prose extracted; see Text preparation.",
+      "attribution": "Prose extracted from the articles.",
       "sourceMatch": [
         "journo.com.tr",
         "voaturkce.com"
-      ]
+      ],
+      "texts": [
+        {
+          "title": "Yerel basında muhabir azalıyor, gazetecilik masabaşına sıkışıyor",
+          "author": "Sinan Tartanoğlu",
+          "publisher": "Journo",
+          "url": "https://journo.com.tr/yerel-basinda-muhabir-azaliyor-gazetecilik-masabasina-sikisiyor",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "title": "Kocaeli, Trabzon ve Ankara basınında “Amedspor” dili",
+          "author": "Sinan Tartanoğlu",
+          "publisher": "Journo",
+          "url": "https://journo.com.tr/kocaeli-trabzon-ve-ankara-basininda-amedspor-dili",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "title": "Çekya’da kamu yayıncılığı için dayanışma çağrısı",
+          "author": "Journo",
+          "publisher": "Journo",
+          "url": "https://journo.com.tr/cekyada-kamu-yayinciligi-icin-dayanisma-cagrisi",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "title": "Mahkeme darp edilen gazeteciyi “kamu görevlisi” kabul etti, saldırganlara hapis cezası verdi",
+          "author": "Sinan Tartanoğlu",
+          "publisher": "Journo",
+          "url": "https://journo.com.tr/mahkeme-darp-edilen-gazeteciyi-kamu-gorevlisi-kabul-etti-saldirganlara-hapis-cezasi-verdi",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "title": "The Irish News okuru abone olmaya nasıl ikna ediyor?",
+          "author": "Journo",
+          "publisher": "Journo",
+          "url": "https://journo.com.tr/the-irish-news-okuru-abone-olmaya-nasil-ikna-ediyor",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "title": "Paris Alevi dernekleri Suriye’deki Alevi katliamını protesto etti",
+          "author": "Arzu Çakır",
+          "publisher": "VOA Türkçe",
+          "url": "https://www.voaturkce.com/a/paris-alevi-dernekleri-suriye-deki-alevi-katliamini-protesto-etti/8011741.html",
+          "licence": "Public domain",
+          "licenceUrl": "https://www.voanews.com/p/5338.html"
+        },
+        {
+          "title": "Trump’tan AB’de üretilen alkollü içkilere yüzde 200 gümrük vergisi uygulama sinyali",
+          "author": "Ken Bredemeier",
+          "publisher": "VOA Türkçe",
+          "url": "https://www.voaturkce.com/a/trump-ab-uretilen-alkollu-ickilere-yuzde-200-gumruk-vergisi-uygulama-sinyali/8009894.html",
+          "licence": "Public domain",
+          "licenceUrl": "https://www.voanews.com/p/5338.html"
+        },
+        {
+          "title": "Erdoğan’dan Rusya ve Ukrayna görüşmelerine evsahipliği teklifi",
+          "author": "VOA Türkçe",
+          "publisher": "VOA Türkçe",
+          "url": "https://www.voaturkce.com/a/erdogandan-rusya-ve-ukrayna-gorusmelerine-evsahipligi-teklifi/8008585.html",
+          "licence": "Public domain",
+          "licenceUrl": "https://www.voanews.com/p/5338.html"
+        },
+        {
+          "title": "DEM Parti Nevruz öncesi Öcalan’ın çağrısını anlatmak üzere halk toplantıları düzenliyor",
+          "author": "Mahmut Bozarslan",
+          "publisher": "VOA Türkçe",
+          "url": "https://www.voaturkce.com/a/dem-parti-nevruz-oncesi-ocalan-cagrisini-anlatmak-uzere-halk-toplantilari-duzenliyor/8007125.html",
+          "licence": "Public domain",
+          "licenceUrl": "https://www.voanews.com/p/5338.html"
+        },
+        {
+          "title": "SIPRI’nin silah transferi verilerinde Türkiye: “ABD'nin Türkiye'ye yaptığı silah satışlarında bir miktar artış görebiliriz”",
+          "author": "Ezel Şahinkaya",
+          "publisher": "VOA Türkçe",
+          "url": "https://www.voaturkce.com/a/sipri-silah-transferi-verilerinde-turkiye-abd-turkiye-yaptigi-silah-satislarinda-bir-miktar-artis-gorebiliriz/8007107.html",
+          "licence": "Public domain",
+          "licenceUrl": "https://www.voanews.com/p/5338.html"
+        }
+      ],
+      "crossCheckedBy": "agent"
     },
     {
       "id": "heldout-tur-encyclopedia",
@@ -337,14 +420,121 @@
       "title": "Turkish Wikipedia, 13 articles created in November 2026",
       "format": "lines",
       "url": "https://dumps.wikimedia.org/other/incr/trwiki/",
-      "pin": "Prose of 13 articles (revision ids in the attribution), assembled 2026-12-28; the sha256 is that of the assembled text, which is not published",
+      "pin": "Prose of 13 articles (revision ids in texts), assembled 2026-12-28; the sha256 is that of the assembled text, which is not published",
       "sha256": "a9cdbc1cf85dd59e902daa9c44f00f6c00ca2dbb4d7991dafcbc5042d33f49ab",
       "licence": "CC-BY-SA-4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "attribution": "Turkish Wikipedia contributors: \"Oskeria\" https://tr.wikipedia.org/w/index.php?oldid=38851113; \"Azerbaycan halk mahnısı\" https://tr.wikipedia.org/w/index.php?oldid=38580323; \"Altın Köl Yazıtları\" https://tr.wikipedia.org/w/index.php?oldid=38770695; \"Marcus Blaze\" https://tr.wikipedia.org/w/index.php?oldid=38711419; \"Uybat Yazıtları\" https://tr.wikipedia.org/w/index.php?oldid=38787763; \"Karam Gaber\" https://tr.wikipedia.org/w/index.php?oldid=38618074; \"Ramaz Nozadze\" https://tr.wikipedia.org/w/index.php?oldid=38618073; \"TRT Nota Arşivi\" https://tr.wikipedia.org/w/index.php?oldid=38624452; \"Virtus Reggio Calabria\" https://tr.wikipedia.org/w/index.php?oldid=38626186; \"Lobolo\" https://tr.wikipedia.org/w/index.php?oldid=38649334; \"Abdülbâkî Nâsır Dede\" https://tr.wikipedia.org/w/index.php?oldid=38621233; \"Düşkün Melekler\" https://tr.wikipedia.org/w/index.php?oldid=38626182; \"Alexander Godley\" https://tr.wikipedia.org/w/index.php?oldid=38626177. Prose extracted.",
+      "attribution": "Turkish Wikipedia contributors. Prose extracted from the articles.",
       "sourceMatch": [
         "tr.wikipedia.org"
-      ]
+      ],
+      "texts": [
+        {
+          "title": "Oskeria",
+          "author": "Turkish Wikipedia contributors",
+          "publisher": "Turkish Wikipedia",
+          "url": "https://tr.wikipedia.org/w/index.php?oldid=38851113",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "title": "Azerbaycan halk mahnısı",
+          "author": "Turkish Wikipedia contributors",
+          "publisher": "Turkish Wikipedia",
+          "url": "https://tr.wikipedia.org/w/index.php?oldid=38580323",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "title": "Altın Köl Yazıtları",
+          "author": "Turkish Wikipedia contributors",
+          "publisher": "Turkish Wikipedia",
+          "url": "https://tr.wikipedia.org/w/index.php?oldid=38770695",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "title": "Marcus Blaze",
+          "author": "Turkish Wikipedia contributors",
+          "publisher": "Turkish Wikipedia",
+          "url": "https://tr.wikipedia.org/w/index.php?oldid=38711419",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "title": "Uybat Yazıtları",
+          "author": "Turkish Wikipedia contributors",
+          "publisher": "Turkish Wikipedia",
+          "url": "https://tr.wikipedia.org/w/index.php?oldid=38787763",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "title": "Karam Gaber",
+          "author": "Turkish Wikipedia contributors",
+          "publisher": "Turkish Wikipedia",
+          "url": "https://tr.wikipedia.org/w/index.php?oldid=38618074",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "title": "Ramaz Nozadze",
+          "author": "Turkish Wikipedia contributors",
+          "publisher": "Turkish Wikipedia",
+          "url": "https://tr.wikipedia.org/w/index.php?oldid=38618073",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "title": "TRT Nota Arşivi",
+          "author": "Turkish Wikipedia contributors",
+          "publisher": "Turkish Wikipedia",
+          "url": "https://tr.wikipedia.org/w/index.php?oldid=38624452",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "title": "Virtus Reggio Calabria",
+          "author": "Turkish Wikipedia contributors",
+          "publisher": "Turkish Wikipedia",
+          "url": "https://tr.wikipedia.org/w/index.php?oldid=38626186",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "title": "Lobolo",
+          "author": "Turkish Wikipedia contributors",
+          "publisher": "Turkish Wikipedia",
+          "url": "https://tr.wikipedia.org/w/index.php?oldid=38649334",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "title": "Abdülbâkî Nâsır Dede",
+          "author": "Turkish Wikipedia contributors",
+          "publisher": "Turkish Wikipedia",
+          "url": "https://tr.wikipedia.org/w/index.php?oldid=38621233",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "title": "Düşkün Melekler",
+          "author": "Turkish Wikipedia contributors",
+          "publisher": "Turkish Wikipedia",
+          "url": "https://tr.wikipedia.org/w/index.php?oldid=38626182",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "title": "Alexander Godley",
+          "author": "Turkish Wikipedia contributors",
+          "publisher": "Turkish Wikipedia",
+          "url": "https://tr.wikipedia.org/w/index.php?oldid=38626177",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ],
+      "crossCheckedBy": "agent"
     }
   ],
   "notes": {

@@ -25,6 +25,9 @@ INVISIBLE = dict.fromkeys(map(ord, "\u00ad\u200b\u200e\u200f\u2060\ufeff\u202a\u
 BREAKS = re.compile(r"[\s\u2013\u2014\u2026]+|\.{2,}")
 ENTRY_ID = re.compile(r"pgl_[A-Za-z0-9_-]{21}[AQgw]")
 CORPUS_FIELDS = ("title", "domain", "attribution", "licence", "licenceUrl", "sourceMatch")
+# A set made of several texts may list each in `texts`, and may name who cross-checked its
+# judgements in `crossCheckedBy` ("agent" or a person's name).
+TEXT_FIELDS = ("title", "author", "publisher", "url", "licence", "licenceUrl")
 
 
 class Refused(Exception):
@@ -226,6 +229,10 @@ def problems(corpora, root):
         missing = [k for k in CORPUS_FIELDS if not corpus.get(k)]
         if missing:
             found.append(f"{corpus['id']}: quality/corpora.json lacks {', '.join(missing)}")
+        if not all(isinstance(t, dict) and all(t.get(k) for k in TEXT_FIELDS) for t in corpus.get("texts", [])):
+            found.append(f"{corpus['id']}: every item of `texts` needs {', '.join(TEXT_FIELDS)}")
+        if not isinstance(corpus.get("crossCheckedBy", "agent"), str) or corpus.get("crossCheckedBy") == "":
+            found.append(f"{corpus['id']}: `crossCheckedBy` is \"agent\" or a person's name")
         used = sorted({u for u in listed_sources(corpus, root) if u in ("copied", "consulted")})
         if used:
             found.append(f"{corpus['id']}: registered as held out, but grammars/{corpus['lang']}/SOURCES.yaml "

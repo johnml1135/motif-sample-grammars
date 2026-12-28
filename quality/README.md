@@ -51,6 +51,12 @@ Registering a set says it was not used to build the grammar. The check fails if 
    [PanGloss's format](https://github.com/sillsdev/PanGloss/blob/v0.56.1/docs/formats/serve-protocol.md#op-lexicon-replace-the-sessions-added-stems)).
 4. `added-stems/<id>.judged.json`: the judgements.
 
+A set made of several texts lists each one in its `corpora.json` entry as `texts`, so the page can
+credit them one by one: `{"title", "author", "publisher", "url", "licence", "licenceUrl"}` each.
+`attribution` then only says what was done to them. If a second judge went through the judgements,
+`crossCheckedBy` names that judge (`"agent"` or a person's name), and the page says so. `url` is the
+address of the source, and `sha256` pins the assembled text whether or not it is published there.
+
 ### The state of each word
 
 Every different word of a set is in exactly one state:
@@ -231,8 +237,9 @@ has checked, so the share accepted is an upper limit on wrong acceptances, not a
 
 ## Licences of the word lists
 
-Each list is derived from one text and is shared under that text's licence, **CC BY-SA 4.0**
-(<https://creativecommons.org/licenses/by-sa/4.0/>). The change made to each text is that it was
+Each list is shared under **CC BY-SA 4.0** (<https://creativecommons.org/licenses/by-sa/4.0/>),
+the licence of its text or texts; a text in a set's `texts` list that is in the public domain says so
+there. The change made to each text is that it was
 split into words and counted; verse and sentence order are gone. Attribution and the licence
 notice of each text are in `corpora.json` (`attribution`, `licenceUrl`). The licensors do not
 endorse this project.

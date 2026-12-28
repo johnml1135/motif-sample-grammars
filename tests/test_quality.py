@@ -711,3 +711,12 @@ def test_other_lists_are_split_as_before():
     counts, tokeniser, extra = W.count_words({"group": "nt"}, ["1990'larda ve/veya"])
     assert dict(counts) == {"larda": 1, "ve": 1, "veya": 1}
     assert (tokeniser, extra) == ("letters-and-marks-1", "")
+
+
+def test_the_check_wants_every_listed_text_credited(tmp_path):
+    root = make_held_root(tmp_path)
+    [corpus] = [c for c in Q.corpora_of("xx", root) if c["group"] == "heldout"]
+    text = dict.fromkeys(Q.M.TEXT_FIELDS, "x")
+    assert Q.M.problems([{**corpus, "texts": [text], "crossCheckedBy": "agent"}], root) == []
+    said = Q.M.problems([{**corpus, "texts": [text, {**text, "licence": ""}], "crossCheckedBy": ""}], root)
+    assert [p.split(": ", 1)[1].split()[0] for p in said] == ["every", "`crossCheckedBy`"]
