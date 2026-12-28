@@ -11,6 +11,7 @@ import {
   isLetterList,
   judge,
   layoutInterlinear,
+  linkLanguages,
   liveWords,
   mapMarks,
   splitMark,
@@ -289,4 +290,57 @@ test('hover shows the short glosses, not the card', async () => {
   assert.equal(doc.querySelector('.gw-card'), null);
   word('tak').dispatchEvent(new dom.window.Event('pointerout', { bubbles: true }));
   assert.equal(doc.querySelector('.gw-tip'), null);
+});
+
+test('every form of a marked link gets the language of a marked span, and stays a link', () => {
+  const guid = '00000000-0000-4000-8000-000000000001';
+  for (const code of ['ceb', 'isl', 'tur']) {
+    const source = [
+      `[börn](/objects/${guid}){.v tool=lexiconEdit}`,
+      `[börn](/objects/${guid}){.v bold=on italic=on .name}`,
+      `[börn](https://example.org/x){.v italic=on}`,
+      `[child](/objects/${guid}){.a}`,
+      `[[börn]{.v}](/objects/${guid})`,
+      `[börn]{.v italic=on} [börn]{.v bold=on}`,
+    ].join('\n\n');
+    const body = parseAndRenderGuide(source, { vernacular: code, analysis: 'en' }).records[0].discussionHtml;
+    const span = /<span lang="[^"]*"( dir="[^"]*")?/.exec(body)[0];
+    const out = linkLanguages(body, { vernacular: code, analysis: 'en' });
+    const doc = new JSDOM(out).window.document;
+    const links = [...doc.querySelectorAll('a')];
+    assert.deepEqual(links.slice(0, 4).map((a) => a.lang), [code, code, code, 'en']);
+    assert.equal(links[0].dir, /dir="([^"]*)"/.exec(span)?.[1] ?? '');
+    assert.equal(links[0].dataset.guid, guid);
+    assert.equal(links[0].dataset.tool, 'lexiconEdit');
+    assert.equal(links[1].dataset.bold, 'on');
+    assert.equal(links[1].dataset.italic, 'on');
+    assert.ok(links[1].classList.contains('name'));
+    assert.equal(linkLanguages(out, { vernacular: code, analysis: 'en' }), out, 'a link with lang is left alone');
+
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-links-'));
+    const pack = path.join(dir, 'p');
+    fs.writeFileSync(pack, '');
+    const live = liveWords(guideHtml(body), {
+      code,
+      extracted: { ...extracted, summary: { vernacularWs: [code] } },
+      pangloss: fakePangloss(dir, 'ok'),
+      pack,
+    });
+    fs.rmSync(dir, { recursive: true, force: true });
+    const page = new JSDOM(live.html).window.document;
+    assert.equal(page.querySelector('a .lw'), null, 'no word card inside a link');
+    assert.equal(page.querySelectorAll('a[lang]').length, 4);
+    const marked = [...page.querySelectorAll('.guide-section, .guide-content span[data-italic] .lw, .guide-content span[data-bold] .lw')];
+    assert.equal(marked.length, 2, 'a marked word with bold or italic is live like any other');
+  }
+});
+
+test('the stylesheet shows the source’s bold and italic after the rules that would undo them', () => {
+  const css = fs.readFileSync(new URL('../assets/style.css', import.meta.url), 'utf8');
+  const at = (text) => {
+    assert.ok(css.includes(text), text);
+    return css.indexOf(text);
+  };
+  assert.ok(at('.guide-content [data-bold="on"] {') > at('.guide-body .fw-obj-link {'));
+  assert.ok(at('.guide-content [data-italic="on"], .guide-content .lv[data-italic="on"]') > at('.lv:lang(tam) { font-style: normal'));
 });

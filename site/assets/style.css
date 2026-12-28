@@ -627,7 +627,7 @@ code, pre { font-family: var(--font-mono); }
 .guide-body h5, .guide-body h6 { font-size: 1rem; margin: 1.1rem 0 0.3rem; font-style: italic; }
 .guide-body > :first-child { margin-top: 0; }
 /* Running text keeps to a book's line (70 to 80 characters); tables and examples may use the box. */
-.guide-body :is(p, ul, ol, blockquote, h1, h3, h4, h5, h6) { max-width: 33em; }
+.guide-body :is(p, ul, ol, blockquote, h1, h3, h4, h5, h6) { max-width: 39em; }
 .guide-body :is(td, th, li, blockquote, .interlinear) :is(p, ul, ol) { max-width: none; }
 .guide-body li :is(ul, ol) { max-width: none; }
 .guide-body pre { max-width: 100%; overflow-x: auto; }
@@ -665,8 +665,6 @@ code, pre { font-family: var(--font-mono); }
 }
 .guide-body code { font-size: 0.82em; background: var(--surface-alt); border-radius: 3px; padding: 0.05em 0.25em; overflow-wrap: anywhere; }
 .guide-body pre code { background: none; padding: 0; }
-.guide-body [data-bold="on"] { font-weight: 700; }
-.guide-body [data-italic="on"] { font-style: italic; }
 .guide-body [data-custom-style="Code"] { font-family: var(--font-mono); font-size: 0.85em; overflow-wrap: anywhere; }
 .guide-body [dir="rtl"] { unicode-bidi: isolate; }
 .guide-body .fw-obj-link {
@@ -680,7 +678,10 @@ code, pre { font-family: var(--font-mono); }
 /* Words of the language: their own colour, never italic for Tamil. */
 .guide-content .lv { color: var(--lang-ink); }
 .guide-content a .lv { color: inherit; }
-.guide-content :lang(ta), .guide-content :lang(tam) { font-style: normal; }
+.guide-content .lv:lang(ta), .guide-content .lv:lang(tam) { font-style: normal; }
+/* The source's own bold and italic, on spans and links, in every script; after the rules above. */
+.guide-content [data-bold="on"] { font-weight: 700; }
+.guide-content [data-italic="on"], .guide-content .lv[data-italic="on"], .guide-content em .lv { font-style: italic; }
 /* What PanGloss said about a word: colour and the kind of underline. */
 .guide-content .lw { text-underline-offset: 0.22em; text-decoration-skip-ink: auto; }
 .guide-content .lw-reads { color: var(--accent); text-decoration: underline dotted 2px; }
@@ -708,6 +709,7 @@ code, pre { font-family: var(--font-mono); }
 .guide-body .interlinear > p { margin: 0; white-space: pre-line; }
 .guide-body table.il-example, .guide-body table.gloss { border: none; margin: 0; }
 .guide-body .il-example th, .guide-body .il-example td, .guide-body table.gloss td { border: none; padding: 0.05rem 1rem 0.05rem 0; vertical-align: baseline; text-align: start; }
+.guide-body .il-example tr > th { border: none; }
 .guide-body .il-example th { font: 0.76rem var(--font-sans); color: var(--text-muted); }
 .guide-body .il-gloss td, .guide-body table.gloss tr.ge td, .guide-body table.gloss tr.ps td { font-size: 0.92rem; color: var(--text-muted); }
 .guide-body .il-translation td, .guide-body table.gloss tr.ft td { padding-top: 0.25rem; }

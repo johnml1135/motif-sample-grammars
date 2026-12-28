@@ -3,6 +3,7 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import { graphemes, msaIdsOf, readingsFromParse, slotsByMsa } from '../assets/card-core.js';
+import { createFwmdRenderer } from './fwmd-guide.mjs';
 import { esc } from './html.mjs';
 
 const WORD_TIMEOUT_MS = 5000;
@@ -120,6 +121,23 @@ export function mapMarks(html, langs, onText) {
       return part && open.includes(true) && !inLink && !inCode ? onText(part) : part;
     })
     .join('');
+}
+
+// ---- Marked links ----
+
+// markdown-it-fwmd 0.8.1 gives a marked span its language but not a marked link, `[x](url){.v}`.
+// Remove this once the renderer does it itself; until then it leaves a link that has `lang` alone.
+export function linkLanguages(html, { vernacular, analysis }) {
+  const attributes = {};
+  const attributesOf = (mark) =>
+    (attributes[mark] ??= /<span ([^>]*)>/.exec(
+      createFwmdRenderer().render(`---\nfwmd: 1\nvernacular: ${JSON.stringify(vernacular)}\nanalysis: ${JSON.stringify(analysis)}\n---\n\n[x]{.${mark}}`),
+    )[1]);
+  return html.replace(/<a\b[^>]*>/g, (tag) => {
+    const classes = /\sclass="([^"]*)"/.exec(tag)?.[1].split(/\s+/) ?? [];
+    const mark = ['v', 'a'].find((m) => classes.includes(m));
+    return mark && !/\slang="/.test(tag) ? `${tag.slice(0, -1)} ${attributesOf(mark)}>` : tag;
+  });
 }
 
 // ---- Interlinear examples written as "label: text" lines ----
@@ -285,7 +303,7 @@ export function liveWords(html, { code, extracted, pangloss, pack, warn = consol
     for (const [from, to] of [...ranges].reverse()) out = out.slice(0, from) + part(out.slice(from, to)) + out.slice(to);
     return out;
   };
-  const laidOut = rewrite(html, layoutInterlinear);
+  const laidOut = rewrite(html, (panel) => layoutInterlinear(linkLanguages(panel, { vernacular: code, analysis: 'en' })));
   ranges.splice(0, ranges.length, ...panelRanges(laidOut));
 
   const marked = new Set();

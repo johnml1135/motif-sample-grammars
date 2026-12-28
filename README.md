@@ -64,7 +64,7 @@ python -m pytest -q
 python tools/release.py <tag> dist   # build the release assets locally
 ```
 
-To build the site locally (`node build.mjs` in `site/`), first run `pangloss import grammars/<lang>/project/<lang>.fwdata --out site/snapshots/<lang>.json` for each grammar.
+To build the site locally (`node build.mjs` in `site/`), first run `pangloss import grammars/<lang>/project/<lang>.fwdata --out site/snapshots/<lang>.json` for each grammar. Add `--pangloss <program>` (with the packs) and the Guide and issues show what PanGloss reads for each word marked as the language; without it the words are plain.
 
 The site's coverage figures come from `tools/quality.py` and the word lists in [quality/](quality/README.md).
 
