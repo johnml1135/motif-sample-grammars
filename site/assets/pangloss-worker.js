@@ -5,6 +5,8 @@ import { createSpellChecker } from './spell-check.js';
 // One word's parse must not hold up the next request for long.
 const GLOSS_TIMEOUT_MS = 2000;
 let slots = null; // affix slots and features by MSA id, read once per grammar
+let costTable = null; // optional CLDR keyboard cost table for suggest
+let loadGen = 0;
 let session = null;
 let loadedLang = null;
 let reqSeq = 0;
@@ -27,7 +29,19 @@ function formatBytes(bytes) {
   return `${Math.round(bytes / 1024)} KB`;
 }
 
-async function loadGrammar({ wasmUrl, packUrl, lang }) {
+async function fetchCostTable(costTableUrl) {
+  if (!costTableUrl) return null;
+  try {
+    const resp = await fetch(costTableUrl);
+    if (!resp.ok) return null;
+    const data = await resp.json();
+    return data && typeof data === 'object' && !Array.isArray(data) ? data : null;
+  } catch {
+    return null;
+  }
+}
+
+async function loadGrammar({ wasmUrl, packUrl, lang, costTableUrl }) {
   if (session && loadedLang === lang) {
     self.postMessage({ type: 'ready', lang, cached: true });
     return;
@@ -37,8 +51,15 @@ async function loadGrammar({ wasmUrl, packUrl, lang }) {
     session = null;
     loadedLang = null;
     slots = null;
+    costTable = null;
     spelling.clear();
   }
+
+  const myGen = ++loadGen;
+  costTable = null;
+  fetchCostTable(costTableUrl).then((ct) => {
+    if (myGen === loadGen && ct) costTable = ct;
+  });
 
   self.postMessage({ type: 'status', message: 'Loading PanGloss WASM engine…' });
   const mod = await import(wasmUrl);
@@ -200,13 +221,15 @@ self.addEventListener('message', async (ev) => {
   if (msg.type === 'suggest') {
     try {
       const t0 = performance.now();
-      const res = invoke({
+      const req = {
         op: 'suggest',
         word: msg.word,
         maxSuggestions: msg.maxSuggestions || 8,
         maxEdits: msg.maxEdits,
         timeoutMs: msg.timeoutMs,
-      });
+      };
+      if (costTable) req.costTable = costTable;
+      const res = invoke(req);
       self.postMessage({
         type: 'suggest-result',
         reqId: msg.reqId,

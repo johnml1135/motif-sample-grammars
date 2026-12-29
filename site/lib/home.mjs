@@ -1,6 +1,7 @@
 import MarkdownIt from 'markdown-it';
 import yaml from 'js-yaml';
 import { esc } from './html.mjs';
+import { renderSpellerScoreboard } from './speller-bench.mjs';
 
 // The home page's words are in content/home.md. `{{grammars}}` becomes the number of grammars and
 // a paragraph holding only `{{cards}}` becomes the grammar cards; that section gets id="grammars".
@@ -38,24 +39,27 @@ md.core.ruler.push('table_headers', (state) => {
 
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-export function renderHome(source, { grammarCount, cardsHtml }) {
+export function renderHome(source, { grammarCount, cardsHtml, spellerEntries = [] }) {
   const [, front, body] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(source.replace(/\r\n/g, '\n'));
   const { title, description } = yaml.load(front);
   const count = `${grammarCount} ${grammarCount === 1 ? 'grammar' : 'grammars'}`;
   const [intro, ...sections] = body.replaceAll('{{grammars}}', count).split(/^(?=## )/m);
+  const scoreboardHtml = renderSpellerScoreboard(spellerEntries);
 
-  const sectionsHtml = sections.map((text) => {
+  const sectionsHtml = [];
+  for (const text of sections) {
     const [, heading, rest] = /^## (.+)\n([\s\S]*)$/.exec(text);
     const inner = md.render(rest);
     const hasCards = inner.includes(CARDS);
     const id = hasCards ? 'grammars' : slug(heading);
-    return (
+    sectionsHtml.push(
       `<section id="${id}" class="home-section${hasCards ? '' : ' panel home-text'}" aria-labelledby="${id}-heading">\n` +
       `<h2 id="${id}-heading">${md.renderInline(heading)}</h2>\n` +
       inner.replace(CARDS, () => `<div class="grammar-grid">\n${cardsHtml}\n</div>`) +
-      `</section>`
+      `</section>`,
     );
-  });
+    if (hasCards && scoreboardHtml) sectionsHtml.push(scoreboardHtml);
+  }
 
   return {
     head: `<title>${esc(title)}</title>\n  <meta name="description" content="${esc(description)}">`,

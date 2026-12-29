@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { esc, extLink } from './html.mjs';
+import { renderSpellerPanel } from './speller-bench.mjs';
 
 // Which share the letter is given for: 'types' (distinct words) or 'tokens' (running words).
 export const GRADE_BASIS = 'tokens';
@@ -448,9 +449,10 @@ export function renderQualityCard(quality, href) {
   return `<div class="card-quality"><a href="${esc(href)}">Quality</a>${body}</div>`;
 }
 
-export function renderQualityPanel(quality) {
+export function renderQualityPanel(quality, { spellerBench = null, langName = '' } = {}) {
+  const spellerHtml = renderSpellerPanel(spellerBench, langName);
   if (!quality.data) {
-    return `<div class="panel"><h2 style="margin-top:0">Quality</h2><p>${NOT_MEASURED}.</p></div>`;
+    return `<div class="panel"><h2 style="margin-top:0">Quality</h2><p>${NOT_MEASURED}.</p>${spellerHtml}</div>`;
   }
   const { data } = quality;
   const headlines = groupsOf(quality)
@@ -506,7 +508,7 @@ export function renderQualityPanel(quality) {
     `Some are therefore real words, or well-formed words that nobody has checked, above all where a language builds many words from affixes. ` +
     `Read the figure as an upper limit on wrong acceptances, not as an error rate.</p>` +
     tables +
-    // A table of spelling-correction results goes here.
+    spellerHtml +
     `<p class="muted">Grades: A 99% or more, B 95%, C 90%, D 80%, below that Unusable. Text the grammar was built from gets no grade.</p>` +
     `<p class="muted">A word is not covered if its search stopped at a limit or timed out, or if the grammar’s letters cannot spell it. ` +
     `Capital letters are treated as on this site: the word as written, then in lower case. ` +

@@ -15,7 +15,8 @@ import { readIssues } from './lib/issues.mjs';
 import { renderIssuesSection } from './lib/issues-section.mjs';
 import { makeProjectZip, readChanged, readReleases, renderDownloads, zipFooter } from './lib/download.mjs';
 import { loadPanGloss, renderPanGlossMain } from './lib/pangloss.mjs';
-import { loadQuality, renderQualityCard, renderQualityPanel } from './lib/quality.mjs';
+import { loadQuality, inputsOf, renderQualityCard, renderQualityPanel } from './lib/quality.mjs';
+import { readSpellerBench } from './lib/speller-bench.mjs';
 import { renderHome } from './lib/home.mjs';
 import { renderBanner, statusBadge } from './lib/banner.mjs';
 import { buildPhonology } from './lib/phonology.mjs';
@@ -41,6 +42,7 @@ function parseArgs(argv) {
     packs: path.join(__dirname, 'packs'),
     wasm: path.join(__dirname, 'wasm'),
     quality: path.join(__dirname, 'quality-results'),
+    speller: path.join(REPO_ROOT, 'quality', 'speller'),
     snapshots: path.join(__dirname, 'snapshots'),
     langs: null,
     pangloss: '',
@@ -52,12 +54,13 @@ function parseArgs(argv) {
     else if (a === '--packs' && argv[i + 1]) args.packs = path.resolve(argv[++i]);
     else if (a === '--wasm' && argv[i + 1]) args.wasm = path.resolve(argv[++i]);
     else if (a === '--quality' && argv[i + 1]) args.quality = path.resolve(argv[++i]);
+    else if (a === '--speller' && argv[i + 1]) args.speller = path.resolve(argv[++i]);
     else if (a === '--invented-quality') args.inventedQuality = true;
     else if (a === '--snapshots' && argv[i + 1]) args.snapshots = path.resolve(argv[++i]);
     else if (a === '--pangloss' && argv[i + 1]) args.pangloss = path.resolve(argv[++i]);
     else if (a === '--langs' && argv[i + 1]) args.langs = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--help' || a === '-h') {
-      console.log('Usage: node build.mjs [--out DIR] [--grammars DIR] [--packs DIR] [--wasm DIR] [--quality DIR] [--invented-quality] [--snapshots DIR] [--pangloss FILE] [--langs a,b,...]');
+      console.log('Usage: node build.mjs [--out DIR] [--grammars DIR] [--packs DIR] [--wasm DIR] [--quality DIR] [--speller DIR] [--invented-quality] [--snapshots DIR] [--pangloss FILE] [--langs a,b,...]');
       process.exit(0);
     }
   }
@@ -116,7 +119,7 @@ const DEMO_NOTE = 'This is a demo. Everything runs on your device, and nothing y
 
 const readText = (file) => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '');
 
-function renderGrammarPage({ code, name, sources, guide, extracted, examples, sentences, hasPack, hasWasm, packBytes, readme, guideReadme, issues, quality, phonology, downloads }) {
+function renderGrammarPage({ code, name, sources, guide, extracted, examples, sentences, hasPack, hasWasm, hasCostTable, packBytes, readme, guideReadme, issues, quality, spellerBench, phonology, downloads }) {
   const sum = extracted.summary;
   const outLic = sources.outgoing_licence;
   const licDisplay = LICENCE_DISPLAY[outLic] || outLic;
@@ -178,7 +181,7 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
     </div>
   </header>
 
-  <main class="container" id="explorer-root" data-lang="${esc(code)}" data-has-pack="${hasPack}" data-has-wasm="${hasWasm}" data-pack-bytes="${packBytes || 0}">
+  <main class="container" id="explorer-root" data-lang="${esc(code)}" data-has-pack="${hasPack}" data-has-wasm="${hasWasm}" data-has-cost-table="${Boolean(hasCostTable)}" data-pack-bytes="${packBytes || 0}">
     ${renderBanner({
       code,
       name,
@@ -275,7 +278,7 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
     </section>
 
     <section class="tab-panel" data-tab-panel="quality" role="tabpanel">
-      ${renderQualityPanel(quality)}
+      ${renderQualityPanel(quality, { spellerBench, langName: name })}
     </section>
 
     <section class="tab-panel" data-tab-panel="guide" role="tabpanel">
@@ -376,7 +379,10 @@ function renderIndexPage(grammars) {
     })
     .join('\n');
 
-  const home = renderHome(fs.readFileSync(HOME_PATH, 'utf8'), { grammarCount: grammars.length, cardsHtml });
+  const spellerEntries = grammars
+    .filter((g) => g.spellerBench)
+    .map((g) => ({ code: g.code, name: g.name, bench: g.spellerBench }));
+  const home = renderHome(fs.readFileSync(HOME_PATH, 'utf8'), { grammarCount: grammars.length, cardsHtml, spellerEntries });
 
   return `<!doctype html>
 <html lang="en">
@@ -482,7 +488,11 @@ async function main() {
   // Copy optional WASM bundle and .pgpack files
   const wasmFiles = copyDirFiles(args.wasm, path.join(args.out, 'wasm'));
   const hasWasm = wasmFiles.includes('pg_wasm.js') && wasmFiles.some((f) => f.endsWith('.wasm'));
-  const packFiles = copyDirFiles(args.packs, path.join(args.out, 'packs'), (f) => f.endsWith('.pgpack'));
+  const packFiles = copyDirFiles(
+    args.packs,
+    path.join(args.out, 'packs'),
+    (f) => f.endsWith('.pgpack') || f.endsWith('.cost-table.json'),
+  );
   const packSet = new Set(packFiles);
 
   // Discover non-.example grammar directories
@@ -572,6 +582,7 @@ async function main() {
 
     const packName = `${code}.pgpack`;
     const hasPack = packSet.has(packName);
+    const hasCostTable = packSet.has(`${code}.cost-table.json`);
     const packBytes = hasPack ? fs.statSync(path.join(args.packs, packName)).size : 0;
 
     // Write per-grammar output directory
@@ -620,6 +631,20 @@ async function main() {
       warn(`${code}: quality not measured (${quality.reason})`);
     }
 
+    const spellerFile = path.join(args.speller, `${code}.json`);
+    let spellerBench = null;
+    if (fs.existsSync(spellerFile)) {
+      const expectedGrammarSha =
+        quality.data?.inputs?.grammarSha256 ||
+        (version ? inputsOf(REPO_ROOT, code, version, args.grammars).grammarSha256 : undefined);
+      const spellerRes = readSpellerBench(spellerFile, code, {
+        expectedGrammarSha,
+        expectedPanglossVersion: version || undefined,
+      });
+      if (spellerRes.data) spellerBench = spellerRes.data;
+      else warn(`${code}: speller benchmark ignored (${spellerRes.reason})`);
+    }
+
     const zip = makeProjectZip(gDir, langOut, code);
     const html = renderGrammarPage({
       code,
@@ -631,11 +656,13 @@ async function main() {
       sentences,
       hasPack,
       hasWasm,
+      hasCostTable,
       packBytes,
       readme: readText(path.join(gDir, 'README.md')),
       guideReadme: readText(path.join(gDir, 'guide', `README-guide-${code}.md`)),
       issues,
       quality,
+      spellerBench,
       phonology,
       downloads: renderDownloads({ code, zip, pack: hasPack ? { size: packBytes } : null, changed: await readChanged(remote, code), releases }),
     });
@@ -664,6 +691,7 @@ async function main() {
       hasPack,
       hasZip: Boolean(zip),
       quality,
+      spellerBench,
     });
   }
 

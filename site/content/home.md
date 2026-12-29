@@ -13,7 +13,7 @@ Many languages pack a whole phrase into one word. Turkish [<i lang="tr">evlerimi
 
 ## What a grammar gives you
 
-- Now: spell checking, spelling correction, and analysis of words and texts.
+- Now: live spell checking and spelling correction in the Scratchpad (using keyboard-aware edits where available), word and text analysis, and benchmarks comparing PanGloss against maintained Hunspell or incumbent dictionaries where they exist.
 - Researching: predicting the next word from its context.
 - Exploring: help for translation.
 

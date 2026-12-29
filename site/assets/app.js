@@ -10,6 +10,7 @@ if (!root) throw new Error('Missing #explorer-root');
 const LANG = root.dataset.lang;
 const HAS_PACK = root.dataset.hasPack === 'true';
 const HAS_WASM = root.dataset.hasWasm === 'true';
+const HAS_COST_TABLE = root.dataset.hasCostTable === 'true';
 const SUGGESTION_LIMIT = 8;
 
 const cache = {
@@ -475,6 +476,9 @@ function initWorker() {
   const workerUrl = new URL('../assets/pangloss-worker.js', location.href).href;
   const wasmUrl = new URL('../wasm/pg_wasm.js', location.href).href;
   const packUrl = new URL(`../packs/${LANG}.pgpack`, location.href).href;
+  const costTableUrl = HAS_COST_TABLE
+    ? new URL(`../packs/${LANG}.cost-table.json`, location.href).href
+    : '';
 
   worker = new Worker(workerUrl, { type: 'module' });
   worker.addEventListener('message', async (ev) => {
@@ -529,7 +533,7 @@ function initWorker() {
     workerLoading = false;
     showEngineError(`Worker error: ${err.message || 'failed to load worker'}`);
   });
-  worker.postMessage({ type: 'init', wasmUrl, packUrl, lang: LANG });
+  worker.postMessage({ type: 'init', wasmUrl, packUrl, lang: LANG, ...(costTableUrl ? { costTableUrl } : {}) });
 }
 
 let pendingWord = null;
