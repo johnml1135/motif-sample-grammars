@@ -206,19 +206,23 @@ function isSafeHref(href) {
   return true;
 }
 
-/**
- * A screen reader knows these languages by their two-letter codes only. For a finished page: the
- * build itself looks for the grammar's own codes.
- */
-export const screenReaderLanguages = (html) =>
-  html.replace(/(<[^>]*\slang=")(tam|isl|tur)(?=")/g, (m, tag, code) => tag + { tam: 'ta', isl: 'is', tur: 'tr' }[code]);
+// The code a browser knows the language by: the two letters of `ta` for `tam`. A code it cannot read
+// is left as it is.
+function canonicalLanguage(code) {
+  try {
+    return Intl.getCanonicalLocales(code)[0] ?? code;
+  } catch {
+    return code;
+  }
+}
 
 /**
- * Post-process rendered record HTML:
- * 1. Rewrite `/objects/<guid>` links into interactive object inspector triggers and collect GUIDs.
- * 2. Prefix footnote/example IDs & internal fragment links to prevent collisions across records.
- * 3. Strip unsafe attributes (inline style, event handlers, silfw:// URLs, unknown attrs).
+ * A screen reader knows a language by its canonical code only. For a finished page: the build itself
+ * looks for the grammar's own codes, and `data-lang` keeps them.
  */
+export const screenReaderLanguages = (html) =>
+  html.replace(/(<[^>]*\slang=")([^"]*)(?=")/g, (m, tag, code) => tag + canonicalLanguage(code));
+
 export function postProcessRecordHtml(html, recordPrefix, referencedGuids) {
   // Rewrite /objects/<guid> anchors first so they get data-guid cleanly
   let out = html.replace(

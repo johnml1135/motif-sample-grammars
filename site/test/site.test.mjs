@@ -142,11 +142,12 @@ test('a Guide link with no words goes, and its space stays', () => {
   assert.equal(html, 'a b');
 });
 
-test('the two-letter language codes reach lang attributes and leave data-lang alone', () => {
-  assert.equal(
-    screenReaderLanguages('<main data-lang="tam"><span lang="tam">x</span> <span class="v" lang="tur">y</span>'),
-    '<main data-lang="tam"><span lang="ta">x</span> <span class="v" lang="tr">y</span>',
-  );
+test('lang attributes get the canonical language code, and data-lang keeps the grammar’s', () => {
+  const marked = (code) => screenReaderLanguages(`<main data-lang="${code}"><span class="v" lang="${code}">x</span>`);
+  const wanted = { tam: 'ta', swh: 'sw', isl: 'is', tur: 'tr', ceb: 'ceb', fra: 'fr', hin: 'hi', sme: 'se', 'qaa-x-kal': 'qaa-x-kal', pt_BR: 'pt_BR' };
+  for (const [code, canonical] of Object.entries(wanted)) {
+    assert.equal(marked(code), `<main data-lang="${code}"><span class="v" lang="${canonical}">x</span>`, code);
+  }
 });
 
 const SITE_DIR = process.env.SITE_TEST_DIR || path.join(REPO_ROOT, '_site');
