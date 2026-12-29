@@ -103,3 +103,6 @@ window.addEventListener('beforeprint', () => {
 window.addEventListener('afterprint', () => {
   for (const group of printOpened) group.open = false;
 });
+
+// Deliberate fault: a footer link that leads nowhere.
+document.querySelector('.site-footer a')?.setAttribute('href', '#');
