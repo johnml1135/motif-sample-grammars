@@ -76,7 +76,12 @@ async function suggestions(page, grammar) {
   await sp.type(`${exampleWords(grammar)[0]} ${typos(grammar).join(' ')}`);
   for (const unknown of await sp.unknownWords()) {
     await sp.openSuggestions(unknown);
-    if (await sp.tiles.count()) return sp;
+    if (await sp.tiles.count()) {
+      // The pointer stays where it clicked, and a tile that comes under it opens its card.
+      await page.mouse.move(0, 0);
+      await expect(sp.card).toHaveCount(0);
+      return sp;
+    }
     await sp.popoverClose.click();
   }
   throw new Error('no likely misspelling got a suggestion');

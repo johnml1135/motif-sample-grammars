@@ -1311,7 +1311,7 @@ function renderSpellCheckPreview(text) {
           : status === 'other-script'
             ? ` title="Other script${foreignText ? `: ${esc(foreignText)}` : ''}"`
             : status === 'misspelled'
-              ? ` title="Click for spelling suggestions"`
+              ? ` title="Spelling suggestions"`
               : '';
     if (status === 'accepted') {
       html += `<span class="${wordClassForStatus(status)}${sel}" data-sp-word="${idx}" tabindex="0">${esc(text.slice(start, end))}</span>`;
@@ -1470,7 +1470,7 @@ function renderSuggestStatus(area, problem = '', searching = false) {
   const further = searching ? ' <span class="sp-sugg-further">Looking further…</span>' : '';
   let text;
   if (shown.size) {
-    text = `Suggestions (${elapsedMs} ms) — click to replace:`;
+    text = `Suggestions (${elapsedMs} ms) — choose one to replace the word:`;
     if (!searching && timedOut) text += ' (the search reached its time limit, so the list may be incomplete)';
   } else if (searching) {
     text = 'No suggestions yet.';

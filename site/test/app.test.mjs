@@ -185,6 +185,17 @@ test('suggestions opened before the editor has loaded still get their glosses', 
   assert.equal(document.querySelectorAll('.wc-tile .wc-wait').length, 0);
 });
 
+test('the suggestions are offered in words that fit a finger as well as a mouse', async () => {
+  const page = await openScratchpad('one xtwo');
+  await page.release();
+  await page.mounted();
+  await answerCheck();
+  $('#sp-next-btn').click();
+  await suggest(worker.last('suggest').reqId, 'two');
+  assert.match($('.sp-sugg-note').textContent, /choose one to replace the word/);
+  assert.doesNotMatch($('.sp-sugg-note').textContent, /click/i);
+});
+
 test('showing the Guide tab fetches the word analyses, and its words open cards', async () => {
   document.body.innerHTML = `<div id="explorer-root" data-lang="x">
     <button class="tab-btn" data-tab="guide"></button>
