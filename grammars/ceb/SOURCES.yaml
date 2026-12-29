@@ -2,6 +2,8 @@ language:
   code: ceb
   name: Cebuano
 outgoing_licence: CC-BY-SA-4.0
+status: Demo
+owner: johnml1135
 sources:
   - name: "A Dictionary of Cebuano Visayan, John U. Wolff (1972), Project Gutenberg eBook #40074 (sha256 f80b888b; Project Gutenberg License / Public Domain in the US)"
     url: https://www.gutenberg.org/ebooks/40074

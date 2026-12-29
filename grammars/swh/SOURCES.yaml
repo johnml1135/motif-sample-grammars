@@ -2,6 +2,8 @@ language:
   code: swh
   name: Swahili
 outgoing_licence: CC-BY-SA-4.0
+status: Demo
+owner: johnml1135
 sources:
   - name: Biblica Open Kiswahili Contemporary Version (Neno, eBible swhonen), Biblica, Inc. 1984–2015 (original work by Biblica, Inc., www.biblica.com and open.bible; the Biblica trademark is not used in this derivative)
     url: https://ebible.org/swhonen/copyright.htm

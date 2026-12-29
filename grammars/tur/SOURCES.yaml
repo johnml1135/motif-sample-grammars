@@ -2,6 +2,8 @@ language:
   code: tur
   name: Turkish
 outgoing_licence: CC-BY-SA-4.0
+status: Demo
+owner: johnml1135
 sources:
   - name: Open Basic Turkish New Testament (eBible turobt), Biblica, Inc. and partners 2023 (original work by Biblica, Inc., www.biblica.com and open.bible; the Biblica trademark is not used; no verse text is included in the project, only lexical inventory and corpus-driven morphological analysis)
     url: https://ebible.org/turobt/copyright.htm
