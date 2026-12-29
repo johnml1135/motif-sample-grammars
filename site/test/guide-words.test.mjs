@@ -378,6 +378,18 @@ test('Escape hides a word’s glosses and leaves the drawer beside the page open
   assert.equal(reached, 1, 'with nothing on top, Escape goes on to the drawer');
 });
 
+test('a drawer that comes to cover the page takes the card and keeps the keyboard on its word', async () => {
+  const { dom, doc, word } = await page();
+  doc.body.insertAdjacentHTML('beforeend', '<aside class="drawer open"></aside>');
+  let wide = true;
+  dom.window.matchMedia = () => ({ matches: wide });
+  word('tak').click();
+  wide = false;
+  dom.window.dispatchEvent(new dom.window.Event('resize'));
+  assert.equal(doc.querySelector('.gw-card'), null);
+  assert.equal(doc.activeElement, word('tak'));
+});
+
 test('a tab with no live word fetches nothing', () => {
   const doc = new JSDOM('<article class="guide-section"><p>plain</p></article>').window.document;
   let fetched = 0;

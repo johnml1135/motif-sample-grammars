@@ -314,7 +314,7 @@ export function createGuideWords({ tryWord, fetchData = () => fetch('data/words.
     // A resize comes from the window, which is no node of the card.
     if (!card || (e?.target instanceof win.Node && e.type === 'scroll' && card.el.contains(e.target))) return;
     // A drawer that covers the page leaves no room for a card.
-    if (e?.type !== 'scroll' && openDrawer() && !docked()) return close();
+    if (e?.type !== 'scroll' && openDrawer() && !docked()) return close({ refocus: card.el.contains(doc.activeElement) });
     const rect = card.word.getBoundingClientRect();
     if (e?.type === 'scroll' && (rect.bottom <= 0 || rect.top >= win.innerHeight)) close();
     else place(card.el, card.word);

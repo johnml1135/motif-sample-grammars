@@ -120,6 +120,7 @@ function activateTab(tabId) {
   for (const panel of tabPanels) {
     panel.classList.toggle('active', panel.dataset.tabPanel === tabId);
   }
+  guideWords.close();
   if (tabId === 'rules') renderRulesTab();
   if (tabId === 'lexicon') renderLexiconTab();
   if (tabId === 'guide' || tabId === 'issues') guideWords.load();

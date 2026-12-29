@@ -281,6 +281,11 @@ test('showing the Guide tab fetches the word analyses, and its words open cards'
     $('.tab-btn').click();
     await until(() => $('.lw[role="button"]'), 'the word to be live');
     assert.ok(asked.includes('data/words.json'));
+    // A choice of tab with no press before it, as some assistive technology makes it.
+    $('.lw').click();
+    assert.ok($('.gw-card'));
+    $('.tab-btn').click();
+    assert.equal($('.gw-card'), null, 'changing tab closes the card');
   } finally {
     globalThis.fetch = real;
   }
