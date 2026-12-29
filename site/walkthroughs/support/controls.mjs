@@ -181,17 +181,21 @@ const snapshot = (handle) =>
     const focused = document.activeElement;
     const typed = el.matches('input, select, textarea, [contenteditable="true"]');
     const within = el.matches('a[href^="#"]');
+    // What is only read out arrives on a timer, a second after the typing that it is about, so it
+    // would pass for the work of whatever was clicked meanwhile.
+    const spoken = new Set(['', ...[...document.querySelectorAll('.sr-only[role="status"]')].map((e) => e.textContent.trim())]);
     let text = document.body.innerText;
     if (typed && el.matches('[contenteditable="true"]')) text = text.replace(el.innerText, '');
     return JSON.stringify([
       within ? location.href.split('#')[0] : location.href,
-      // A link to nothing called "#" jumps to the top: for a link, where it arrives is judged instead.
+      // A link to nothing called "#" jumps to the top: for a link, where it arrives is judged instead,
+      // and so the page's own scroll counts neither here nor below.
       within ? 0 : Math.round(window.scrollY),
       [...document.querySelectorAll('*')]
         .filter((e) => !(typed && el.contains(e)))
-        .map((e) => `${e.className?.baseVal ?? e.className}|${e.getAttribute('style') || ''}|${e.open ?? ''}|${e.hidden}|${e.scrollTop}|${e.scrollLeft}`)
+        .map((e) => `${e.className?.baseVal ?? e.className}|${e.getAttribute('style') || ''}|${e.open ?? ''}|${e.hidden}|${within && (e === document.documentElement || e === document.body) ? 0 : e.scrollTop}|${e.scrollLeft}`)
         .join(),
-      text,
+      text.split('\n').filter((line) => !spoken.has(line.trim())),
       [...document.querySelectorAll('input, select, textarea')].filter((e) => e !== el).map((e) => `${e.value}|${e.checked}`).join(),
       // Focus on nothing, or on the control itself, shows nothing was done.
       focused === document.body || focused === el ? '' : `${focused?.tagName}${focused?.id}`,
