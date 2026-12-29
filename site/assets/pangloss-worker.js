@@ -35,7 +35,9 @@ async function fetchCostTable(costTableUrl) {
     const resp = await fetch(costTableUrl);
     if (!resp.ok) return null;
     const data = await resp.json();
-    return data && typeof data === 'object' && !Array.isArray(data) ? data : null;
+    return data && typeof data === 'object' && !Array.isArray(data) && data.schema === 'pangloss.costTable/1'
+      ? data
+      : null;
   } catch {
     return null;
   }
@@ -221,15 +223,18 @@ self.addEventListener('message', async (ev) => {
   if (msg.type === 'suggest') {
     try {
       const t0 = performance.now();
-      const req = {
+      const baseReq = {
         op: 'suggest',
         word: msg.word,
         maxSuggestions: msg.maxSuggestions || 8,
         maxEdits: msg.maxEdits,
         timeoutMs: msg.timeoutMs,
       };
-      if (costTable) req.costTable = costTable;
-      const res = invoke(req);
+      let res = invoke(costTable ? { ...baseReq, costTable } : baseReq);
+      if (costTable && res?.type === 'error') {
+        costTable = null;
+        res = invoke(baseReq);
+      }
       self.postMessage({
         type: 'suggest-result',
         reqId: msg.reqId,

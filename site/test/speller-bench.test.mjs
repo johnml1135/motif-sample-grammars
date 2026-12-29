@@ -153,11 +153,23 @@ test('readSpellerBench recursively rejects local filesystem paths', (t) => {
     '/tmp/secret.txt',
     '/home/alice/project',
     '/Users/bob/dict.dic',
+    '/users/bob/dict.dic',
     '/var/log/bench.log',
     '/etc/passwd',
+    '/mnt/c/Users/alice/work',
     '~/work/grammar',
     'C:\\Users\\alice\\grammar',
     'C:\\\\Users\\\\alice\\\\grammar',
+    'C:/Users/alice/grammar',
+    'Built from /home/alice/tur.fwdata',
+    'file:///home/alice/dict.dic',
+    'FILE:///C:/Users/alice/dict.dic',
+    'silfw://localhost/proj',
+    'SILFW://localhost/proj',
+    'path=/var/log/bench.log',
+    'dir=~/work/grammar',
+    '(/tmp/secret.txt)',
+    '[/etc/passwd]',
   ];
   for (let i = 0; i < paths.length; i++) {
     const p = paths[i];
@@ -169,6 +181,171 @@ test('readSpellerBench recursively rejects local filesystem paths', (t) => {
     assert.equal(res.data, undefined, `should reject ${p}`);
     assert.match(res.reason, /local filesystem path/i);
   }
+
+  // Keys containing local paths must also be rejected.
+  const keyPayloads = [
+    { '/home/alice/secret': 'ok' },
+    { 'file:///tmp/x': 1 },
+    { 'C:/Users/alice': true },
+    { 'silfw://localhost/proj': true },
+  ];
+  for (let i = 0; i < keyPayloads.length; i++) {
+    const f = writeJson(path.join(dir, `path-key-${i}.json`), sampleBench({ notes: keyPayloads[i] }));
+    const res = readSpellerBench(f, 'swh');
+    assert.equal(res.data, undefined, `should reject key in ${JSON.stringify(keyPayloads[i])}`);
+    assert.match(res.reason, /local filesystem path/i);
+  }
+
+  // Valid https:// URLs containing path-like segments and SPDX IDs must be allowed.
+  const allowed = sampleBench({
+    incumbent: {
+      kind: 'hunspell',
+      name: 'Example Dict',
+      version: '1.0',
+      licence: 'LGPL-3.0-or-later',
+      sourceUrl: 'https://example.org/home/alice/users/bob/tmp/var/etc/mnt/dict',
+    },
+    corpus: {
+      id: 'ok',
+      name: 'Ok Corpus',
+      licence: 'CC-BY-SA-4.0',
+      url: 'https://example.org/users/corp',
+      relation: 'independent',
+    },
+    notes: {
+      see: 'https://example.org/home/info',
+      other: 'http://example.org/var/data',
+    },
+  });
+  const okFile = writeJson(path.join(dir, 'allowed-urls.json'), allowed);
+  const okRes = readSpellerBench(okFile, 'swh');
+  assert.ok(okRes.data, `valid URLs should pass: ${okRes.reason}`);
+});
+
+test('readSpellerBench allows explicit null suggest tiers and validates false_accept bounds', (t) => {
+  const dir = makeTempDir(t);
+  const nullTierFile = writeJson(
+    path.join(dir, 'tam-null-tier.json'),
+    sampleBench({
+      lang: 'tam',
+      suggest: {
+        tier0: null,
+        d1_kbd: {
+          pangloss: { top1_pct: 75.0, top5_pct: 89.0, p50_ms: 19.0, p95_ms: 70.0, complete_pct: 99.0 },
+        },
+        rare_inflected_d1: null,
+      },
+    }),
+  );
+  const nullTierRes = readSpellerBench(nullTierFile, 'tam');
+  assert.ok(nullTierRes.data, nullTierRes.reason);
+  const tamHtml = renderSpellerPanel(nullTierRes.data, 'Tamil');
+  assert.doesNotMatch(tamHtml, /Diacritic \/ case/);
+  assert.match(tamHtml, /1-edit keyboard typo/);
+  assert.doesNotMatch(tamHtml, /Out-of-dictionary inflected forms/);
+
+  const nullKbdScoreboard = renderSpellerScoreboard([
+    {
+      code: 'tam',
+      name: 'Tamil',
+      bench: sampleBench({ lang: 'tam', suggest: { d1_kbd: null } }),
+    },
+  ]);
+  assert.match(nullKbdScoreboard, /<td>—<\/td>/);
+
+  // Out-of-bounds neg_far_pct and false_accept must be rejected.
+  const badCoverage = [
+    { type_pct: 80, token_pct: 90, neg_far_pct: -0.1 },
+    { type_pct: 80, token_pct: 90, neg_far_pct: 100.1 },
+    { type_pct: 80, token_pct: 90, false_accept: -0.1 },
+    { type_pct: 80, token_pct: 90, false_accept: 100.1 },
+    { type_pct: 80, token_pct: 90, false_accept: 250 },
+  ];
+  for (let i = 0; i < badCoverage.length; i++) {
+    const f = writeJson(
+      path.join(dir, `bad-far-${i}.json`),
+      sampleBench({ coverage: { pangloss: badCoverage[i] } }),
+    );
+    const res = readSpellerBench(f, 'swh');
+    assert.equal(res.data, undefined, `should reject ${JSON.stringify(badCoverage[i])}`);
+    assert.match(res.reason, /coverage/);
+  }
+
+  // Valid numeric false_accept keeps percentage semantics without flipping at 1.
+  for (const [val, expected] of [
+    [0, '0.0%'],
+    [0.9, '0.9%'],
+    [1.0, '1.0%'],
+    [1.1, '1.1%'],
+    [100, '100.0%'],
+  ]) {
+    const f = writeJson(
+      path.join(dir, `far-${val}.json`),
+      sampleBench({ coverage: { pangloss: { type_pct: 80, token_pct: 90, false_accept: val } } }),
+    );
+    const res = readSpellerBench(f, 'swh');
+    assert.ok(res.data, `false_accept=${val} should be valid: ${res.reason}`);
+    const html = renderSpellerPanel(res.data, 'Swahili');
+    assert.match(html, new RegExp(`<th scope="row">False-accept rate</th><td>${expected.replace('.', '\\.')}</td>`));
+  }
+
+  const negFarFile = writeJson(
+    path.join(dir, 'neg-far.json'),
+    sampleBench({ coverage: { pangloss: { type_pct: 80, token_pct: 90, neg_far_pct: 3.4 } } }),
+  );
+  const negFarRes = readSpellerBench(negFarFile, 'swh');
+  assert.ok(negFarRes.data, negFarRes.reason);
+  assert.match(renderSpellerPanel(negFarRes.data, 'Swahili'), /<td>3\.4%<\/td>/);
+});
+
+test('renderSpellerPanel and scoreboard render non-http URLs as plain escaped text', () => {
+  for (const badUrl of ['javascript:alert(1)', 'ftp://example.org/dict', 'data:text/html,x', '', '   ']) {
+    const bench = sampleBench({
+      incumbent: {
+        kind: 'hunspell',
+        name: 'Dict <A&B>',
+        version: '1.0',
+        licence: 'MIT',
+        sourceUrl: badUrl,
+      },
+      corpus: {
+        id: 'c',
+        name: 'Corpus <C&D>',
+        licence: 'CC-BY-4.0',
+        url: badUrl,
+        relation: 'independent',
+      },
+    });
+    const panel = renderSpellerPanel(bench, 'Swahili');
+    assert.doesNotMatch(panel, /href="#"/, `panel must not emit dead # link for "${badUrl}"`);
+    assert.doesNotMatch(panel, /<a\b/, `panel must not emit link for "${badUrl}"`);
+    assert.match(panel, /Dict &lt;A&amp;B&gt;/);
+    assert.match(panel, /Corpus &lt;C&amp;D&gt;/);
+
+    const board = renderSpellerScoreboard([{ code: 'swh', name: 'Swahili', bench }]);
+    assert.doesNotMatch(board, /href="#"/, `scoreboard must not emit dead # link for "${badUrl}"`);
+    assert.match(board, /Dict &lt;A&amp;B&gt;/);
+  }
+
+  const httpBench = sampleBench({
+    incumbent: {
+      kind: 'hunspell',
+      name: 'HTTP Dict',
+      version: '1.0',
+      licence: 'MIT',
+      sourceUrl: 'http://example.org/dict',
+    },
+    corpus: {
+      id: 'c',
+      name: 'HTTPS Corpus',
+      licence: 'CC-BY-4.0',
+      url: 'https://example.org/corpus',
+      relation: 'independent',
+    },
+  });
+  const html = renderSpellerPanel(httpBench, 'Swahili');
+  assert.match(html, /<a href="http:\/\/example\.org\/dict" target="_blank" rel="noopener noreferrer">HTTP Dict<\/a>/);
+  assert.match(html, /<a href="https:\/\/example\.org\/corpus" target="_blank" rel="noopener noreferrer">HTTPS Corpus<\/a>/);
 });
 
 test('readSpellerBench freshness checks normalize version prefixes and honor allowUnmatched', (t) => {
@@ -291,8 +468,7 @@ test('build.mjs copies cost-table.json, sets data-has-cost-table, and renders sp
   const out = path.join(tmp, 'out');
   fs.cpSync(path.join(SITE_DIR, 'test/fixtures/issues-grammar'), grammars, { recursive: true });
   writeJson(path.join(packs, 'zzz.cost-table.json'), {
-    schema: 'pangloss.costTable',
-    schemaVersion: 1,
+    schema: 'pangloss.costTable/1',
     source: 'cldr:tr-t-k0-windows',
     defaultCosts: { sub: 1, ins: 1, del: 1, trans: 0.8 },
   });
@@ -378,7 +554,7 @@ async function createWorkerHarness({ fetchImpl, onCall }) {
 }
 
 test('pangloss-worker.js loads costTable non-fatally and passes it to op:suggest', async () => {
-  const ct = { schema: 'pangloss.costTable', schemaVersion: 1, source: 'cldr:tr-t-k0-windows' };
+  const ct = { schema: 'pangloss.costTable/1', source: 'cldr:tr-t-k0-windows' };
   const calls = [];
   const h = await createWorkerHarness({
     fetchImpl: async (url) => {
@@ -449,6 +625,130 @@ test('pangloss-worker.js does not block init on missing or stalled costTableUrl'
     } finally {
       h.cleanup();
     }
+  }
+});
+
+test('pangloss-worker.js rejects costTable schema mismatch and clears on suggest error', async () => {
+  // Mismatched or invalid JSON payloads must never be attached to op:suggest.
+  for (const bad of [
+    { schema: 'pangloss.costTable', schemaVersion: 1, source: 'cldr:tr-t-k0-windows' },
+    { schema: 'other/1' },
+    { error: 'not found' },
+    [],
+    null,
+  ]) {
+    const calls = [];
+    const h = await createWorkerHarness({
+      fetchImpl: async (url) => {
+        if (String(url).endsWith('.cost-table.json')) {
+          return { ok: true, json: async () => bad };
+        }
+        return {
+          ok: true,
+          headers: { get: () => '4' },
+          arrayBuffer: async () => new Uint8Array([1, 2, 3, 4]).buffer,
+        };
+      },
+      onCall: (req) => {
+        calls.push(req);
+        return { type: 'ok', suggestions: [] };
+      },
+    });
+    try {
+      await h.send({
+        type: 'init',
+        wasmUrl: h.wasmUrl,
+        packUrl: 'https://example.invalid/tur.pgpack',
+        costTableUrl: 'https://example.invalid/tur.cost-table.json',
+        lang: 'tur',
+      });
+      await new Promise((r) => setImmediate(r));
+      await h.send({ type: 'suggest', reqId: 1, word: 'evler', maxSuggestions: 5, maxEdits: 2 });
+      const suggestCall = calls.find((c) => c.op === 'suggest');
+      assert.equal('costTable' in suggestCall, false, `must reject costTable payload ${JSON.stringify(bad)}`);
+    } finally {
+      h.cleanup();
+    }
+  }
+
+  // If op:suggest returns type:'error' when costTable is attached, clear and retry once without it.
+  const ct = { schema: 'pangloss.costTable/1', source: 'cldr:tr-t-k0-windows' };
+  const calls = [];
+  const h = await createWorkerHarness({
+    fetchImpl: async (url) => {
+      if (String(url).endsWith('.cost-table.json')) {
+        return { ok: true, json: async () => ct };
+      }
+      return {
+        ok: true,
+        headers: { get: () => '4' },
+        arrayBuffer: async () => new Uint8Array([1, 2, 3, 4]).buffer,
+      };
+    },
+    onCall: (req) => {
+      calls.push(req);
+      if (req.costTable) return { type: 'error', message: 'costTable schema mismatch' };
+      return { type: 'ok', suggestions: [{ word: 'evler' }] };
+    },
+  });
+  try {
+    await h.send({
+      type: 'init',
+      wasmUrl: h.wasmUrl,
+      packUrl: 'https://example.invalid/tur.pgpack',
+      costTableUrl: 'https://example.invalid/tur.cost-table.json',
+      lang: 'tur',
+    });
+    await new Promise((r) => setImmediate(r));
+    await h.send({ type: 'suggest', reqId: 1, word: 'evlre', maxSuggestions: 5, maxEdits: 2 });
+    assert.equal(calls.length, 2);
+    assert.deepEqual(calls[0].costTable, ct);
+    assert.equal('costTable' in calls[1], false);
+    const res1 = h.posted.find((m) => m.type === 'suggest-result' && m.reqId === 1);
+    assert.equal(res1.response.type, 'ok');
+    assert.deepEqual(res1.response.suggestions, [{ word: 'evler' }]);
+
+    // Subsequent suggest calls omit the cleared costTable.
+    await h.send({ type: 'suggest', reqId: 2, word: 'evlre', maxSuggestions: 5, maxEdits: 2 });
+    assert.equal(calls.length, 3);
+    assert.equal('costTable' in calls[2], false);
+  } finally {
+    h.cleanup();
+  }
+
+  // If retry without costTable also returns type:'error', do not retry more than once.
+  const errCalls = [];
+  const h2 = await createWorkerHarness({
+    fetchImpl: async (url) => {
+      if (String(url).endsWith('.cost-table.json')) {
+        return { ok: true, json: async () => ct };
+      }
+      return {
+        ok: true,
+        headers: { get: () => '4' },
+        arrayBuffer: async () => new Uint8Array([1, 2, 3, 4]).buffer,
+      };
+    },
+    onCall: (req) => {
+      errCalls.push(req);
+      return { type: 'error', message: 'still failing' };
+    },
+  });
+  try {
+    await h2.send({
+      type: 'init',
+      wasmUrl: h2.wasmUrl,
+      packUrl: 'https://example.invalid/tur.pgpack',
+      costTableUrl: 'https://example.invalid/tur.cost-table.json',
+      lang: 'tur',
+    });
+    await new Promise((r) => setImmediate(r));
+    await h2.send({ type: 'suggest', reqId: 9, word: 'evlre', maxSuggestions: 5, maxEdits: 2 });
+    assert.equal(errCalls.length, 2);
+    const res9 = h2.posted.find((m) => m.type === 'suggest-result' && m.reqId === 9);
+    assert.equal(res9.response.type, 'error');
+  } finally {
+    h2.cleanup();
   }
 });
 

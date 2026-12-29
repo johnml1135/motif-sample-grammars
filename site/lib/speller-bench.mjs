@@ -1,10 +1,10 @@
 // Loader and renderer for pangloss.spellerBench/1 comparison benchmarks (#62).
 import fs from 'node:fs';
-import { esc, extLink } from './html.mjs';
+import { esc, extLink, safeExternalUrl } from './html.mjs';
 
 export const SPELLER_SCHEMA = 'pangloss.spellerBench/1';
 
-const LOCAL_PATH_RE = /^(?:\/tmp\/|\/home\/|\/Users\/|\/var\/|\/etc\/|~\/|[A-Za-z]:\\)/;
+const LOCAL_PATH_RE = /(?:file|silfw):\/\/|(?:^|[\s"'(=,:;[{])(?:(?:\/(?:tmp|home|users|var|etc|mnt)\/|~\/)|[a-z]:[\\/])/i;
 
 export const STANDARD_TIERS = [
   ['tier0', 'Diacritic / case'],
@@ -28,7 +28,7 @@ function normalizeVersion(v) {
 
 function findLocalPath(value, where = '$') {
   if (typeof value === 'string') {
-    return LOCAL_PATH_RE.test(value.trim()) ? where : null;
+    return LOCAL_PATH_RE.test(value) ? where : null;
   }
   if (Array.isArray(value)) {
     for (let i = 0; i < value.length; i++) {
@@ -39,6 +39,7 @@ function findLocalPath(value, where = '$') {
   }
   if (isPlainObject(value)) {
     for (const [k, v] of Object.entries(value)) {
+      if (LOCAL_PATH_RE.test(k)) return `${where}.${k}`;
       const hit = findLocalPath(v, `${where}.${k}`);
       if (hit) return hit;
     }
@@ -53,11 +54,12 @@ function isValidCoverageSide(side) {
   if (side.type_pct === undefined && side.token_pct === undefined) return false;
   if (side.false_accept_pct !== undefined && !isPct(side.false_accept_pct)) return false;
   if (side.far_pct !== undefined && !isPct(side.far_pct)) return false;
+  if (side.neg_far_pct !== undefined && !isPct(side.neg_far_pct)) return false;
   if (side.false_accept !== undefined) {
     if (isPlainObject(side.false_accept)) {
       if (!isNonNegInt(side.false_accept.accepted) || !isPositiveInt(side.false_accept.total)) return false;
       if (side.false_accept.accepted > side.false_accept.total) return false;
-    } else if (!isFiniteNumber(side.false_accept) || side.false_accept < 0) {
+    } else if (!isPct(side.false_accept)) {
       return false;
     }
   }
@@ -93,6 +95,7 @@ function isValidSuggestSide(side) {
 }
 
 function isValidSuggestTier(tier) {
+  if (tier === null) return true;
   if (!isPlainObject(tier)) return false;
   if (tier.n !== undefined && !isNonNegInt(tier.n)) return false;
   if (tier.pangloss === undefined && tier.incumbent === undefined) return false;
@@ -191,18 +194,21 @@ function falseAcceptPct(cov) {
   if (!isPlainObject(cov)) return undefined;
   if (isPct(cov.false_accept_pct)) return cov.false_accept_pct;
   if (isPct(cov.far_pct)) return cov.far_pct;
+  if (isPct(cov.neg_far_pct)) return cov.neg_far_pct;
   if (isPlainObject(cov.false_accept) && cov.false_accept.total > 0) {
     return (cov.false_accept.accepted * 100) / cov.false_accept.total;
   }
-  if (isFiniteNumber(cov.false_accept)) {
-    return cov.false_accept <= 1 ? cov.false_accept * 100 : cov.false_accept;
-  }
+  if (isPct(cov.false_accept)) return cov.false_accept;
   return undefined;
+}
+
+function optionalExtLink(url, label) {
+  return safeExternalUrl(url) !== '#' ? extLink(url, label) : esc(label);
 }
 
 function incumbentLabel(inc) {
   if (!inc) return '<em>No maintained Hunspell dictionary</em>';
-  const name = inc.sourceUrl ? extLink(inc.sourceUrl, inc.name) : esc(inc.name);
+  const name = optionalExtLink(inc.sourceUrl, inc.name);
   const ver = inc.version ? ` ${esc(inc.version)}` : '';
   return `${name}${ver} (${esc(inc.licence)})`;
 }
@@ -325,7 +331,7 @@ export function renderSpellerPanel(bench, langName = '') {
   if (!bench) return '';
   const { incumbent, corpus, fuzz } = bench;
   const heading = langName ? `Spelling &amp; fuzzing benchmark (${esc(langName)})` : 'Spelling &amp; fuzzing benchmark';
-  const corpusName = corpus.url ? extLink(corpus.url, corpus.name) : esc(corpus.name);
+  const corpusName = optionalExtLink(corpus.url, corpus.name);
   const sha = incumbent?.sourceSha256 ? ` · sha256 <code>${esc(incumbent.sourceSha256.slice(0, 12))}</code>` : '';
   const budget = runParamOf(bench, 'suggest_budget_ms');
   const maxCand = runParamOf(bench, 'max_candidates');
