@@ -311,8 +311,11 @@ test('a resize places the open card again, and leaving the tab closes it', async
   dom.window.dispatchEvent(new dom.window.Event('resize'));
   assert.deepEqual(errors, []);
   assert.notEqual(card.style.top, before);
-  dom.window.dispatchEvent(new dom.window.Event('hashchange'));
-  assert.equal(doc.querySelector('.gw-card'), null);
+  for (const name of ['hashchange', 'popstate']) {
+    if (!doc.querySelector('.gw-card')) word('tak').click();
+    dom.window.dispatchEvent(new dom.window.Event(name));
+    assert.equal(doc.querySelector('.gw-card'), null, name);
+  }
 });
 
 test('a press outside closes the card, and a partial reading says it reached a limit', async () => {
@@ -323,20 +326,40 @@ test('a press outside closes the card, and a partial reading says it reached a l
   assert.equal(doc.querySelector('.gw-card'), null);
 });
 
-test('a card link hands the focus to the object drawer, which gives it back to the word', async () => {
-  const { dom, doc, word } = await page();
-  doc.body.insertAdjacentHTML('beforeend', '<div id="obj-drawer"><button id="drawer-close">x</button></div>');
-  const drawer = doc.getElementById('obj-drawer');
-  const settle = () => new Promise((resolve) => dom.window.setTimeout(resolve, 0));
+test('a card link puts the focus on the word before the page opens the drawer', async () => {
+  const { doc, word } = await page();
+  let had = null;
+  doc.addEventListener('click', (e) => {
+    if (e.target.closest('.fw-obj-link')) had = doc.activeElement;
+  });
   word('tak').click();
   doc.querySelector('.gw-card .wc-link').click();
   assert.equal(doc.querySelector('.gw-card'), null);
+  assert.equal(had, word('tak'), 'the drawer records the word as what to return to');
+});
+
+test('a docked drawer keeps the card beside it, a covering one closes it, and Escape takes the card first', async () => {
+  const { dom, doc, word, key } = await page();
+  doc.body.insertAdjacentHTML('beforeend', '<aside class="drawer" id="obj-drawer"></aside>');
+  const drawer = doc.getElementById('obj-drawer');
+  let wide = true;
+  dom.window.matchMedia = () => ({ matches: wide });
+  Object.defineProperty(drawer, 'offsetLeft', { value: 400 });
+  word('tak').getClientRects = () => [{ top: 10, bottom: 26, left: 900, right: 940, width: 40, height: 16 }];
+  word('tak').click();
   drawer.classList.add('open');
-  await settle();
-  assert.equal(doc.activeElement.id, 'drawer-close');
-  drawer.classList.remove('open');
-  await settle();
-  assert.equal(doc.activeElement, word('tak'));
+  doc.dispatchEvent(new dom.window.CustomEvent('drawer-change'));
+  assert.ok(parseFloat(doc.querySelector('.gw-card').style.left) < 400);
+  let reached = false;
+  doc.addEventListener('keydown', () => (reached = true));
+  key(doc.querySelector('.gw-card'), 'Escape');
+  assert.equal(doc.querySelector('.gw-card'), null);
+  assert.equal(reached, false, 'the drawer’s Escape did not run');
+
+  word('tak').click();
+  wide = false;
+  dom.window.dispatchEvent(new dom.window.Event('resize'));
+  assert.equal(doc.querySelector('.gw-card'), null);
 });
 
 test('a tab with no live word fetches nothing', () => {

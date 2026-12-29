@@ -29,7 +29,6 @@ export function createGuideWords({ tryWord, fetchData = () => fetch('data/words.
   let tip = null; // { el, word }
   let card = null; // { el, word }
   let timer = null;
-  let drawerWatch = null;
   let quiet = false; // focus we move ourselves shows no glosses
 
   const wordOf = (target) => target?.closest?.('.lw[role="button"]') ?? null;
@@ -69,9 +68,14 @@ export function createGuideWords({ tryWord, fetchData = () => fetch('data/words.
     return loading;
   }
 
+  // From 1600 px the object drawer stands beside the page (layout.css); below that it covers it.
+  const openDrawer = () => doc.querySelector('.drawer.open');
+  const docked = () => Boolean(win.matchMedia?.('(min-width: 1600px)').matches);
+
   function place(box, anchor) {
     const rect = anchor.getClientRects()[0] || anchor.getBoundingClientRect();
-    const viewport = { width: doc.documentElement.clientWidth || win.innerWidth, height: win.innerHeight };
+    const beside = docked() && openDrawer();
+    const viewport = { width: beside ? beside.offsetLeft : doc.documentElement.clientWidth || win.innerWidth, height: win.innerHeight };
     Object.assign(box.style, { width: '', maxHeight: '', top: '0px', left: '0px' });
     const width = Math.min(box.offsetWidth, viewport.width - 16);
     if (width) box.style.width = `${width}px`;
@@ -256,11 +260,6 @@ export function createGuideWords({ tryWord, fetchData = () => fetch('data/words.
     }
     if (!card || !card.el.contains(e.target)) return;
     if (e.target.closest('.wc-close')) close({ refocus: true });
-    else if (e.target.closest('.wc-link')) {
-      const { word } = card;
-      close();
-      handToDrawer(word);
-    }
     else if (e.target.closest('.gw-try')) {
       e.preventDefault();
       const text = card.word.textContent;
@@ -268,14 +267,26 @@ export function createGuideWords({ tryWord, fetchData = () => fetch('data/words.
       tryWord(text);
     }
   });
+  // Before the page opens the drawer: the keyboard goes back to the word, so the drawer returns it there.
+  doc.addEventListener(
+    'click',
+    (e) => {
+      if (card && card.el.contains(e.target) && e.target.closest('.wc-link')) close({ refocus: true });
+    },
+    true,
+  );
+  // Ahead of the drawer's own listener: one Escape closes the card and leaves a docked drawer open.
+  doc.addEventListener(
+    'keydown',
+    (e) => {
+      if (e.key !== 'Escape') return;
+      if (!card) return hideTip();
+      e.stopPropagation();
+      close({ refocus: true });
+    },
+    true,
+  );
   doc.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (card) {
-        e.stopPropagation();
-        close({ refocus: true });
-      } else hideTip();
-      return;
-    }
     if (card && e.key === 'Tab' && card.el.contains(e.target)) {
       // The card sits at the end of the page: leaving it either way returns to its word.
       const stops = [...card.el.querySelectorAll('button, a[href]')];
@@ -294,38 +305,27 @@ export function createGuideWords({ tryWord, fetchData = () => fetch('data/words.
     } else if (move(el, e.key)) e.preventDefault();
   });
 
-  // A link in the card opens the object drawer: take the focus there, and back to the word after.
-  function handToDrawer(word) {
-    const drawer = doc.getElementById('obj-drawer');
-    if (!drawer) return;
-    drawerWatch?.disconnect();
-    let opened = false;
-    drawerWatch = new win.MutationObserver(() => {
-      if (drawer.classList.contains('open')) {
-        if (!opened) doc.getElementById('drawer-close')?.focus({ preventScroll: true });
-        opened = true;
-      } else if (opened) {
-        drawerWatch.disconnect();
-        focusQuietly(word);
-      }
-    });
-    drawerWatch.observe(drawer, { attributes: true, attributeFilter: ['class'] });
-  }
-
   const follow = (e) => {
     hideTip();
     // A resize comes from the window, which is no node of the card.
-    if (!card || (e?.target instanceof win.Node && card.el.contains(e.target))) return;
+    if (!card || (e?.target instanceof win.Node && e.type === 'scroll' && card.el.contains(e.target))) return;
+    // A drawer that covers the page leaves no room for a card.
+    if (e?.type !== 'scroll' && openDrawer() && !docked()) return close();
     const rect = card.word.getBoundingClientRect();
     if (e?.type === 'scroll' && (rect.bottom <= 0 || rect.top >= win.innerHeight)) close();
     else place(card.el, card.word);
   };
   win?.addEventListener('resize', follow);
   win?.addEventListener('scroll', follow, true);
-  win?.addEventListener('hashchange', () => {
+  // Opening or closing the drawer moves the words without a scroll or a resize.
+  doc.addEventListener('drawer-change', follow);
+  // Back and a new address leave the card behind.
+  const leave = () => {
     hideTip();
     close();
-  });
+  };
+  win?.addEventListener('hashchange', leave);
+  win?.addEventListener('popstate', leave);
 
   return { load, close };
 }
