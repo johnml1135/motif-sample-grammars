@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 import { loadGuideFile } from './lib/fwmd-guide.mjs';
+import { joinGuideSections, tocEntry } from './lib/decision-records.mjs';
 import { buildGrammar } from './lib/grammar.mjs';
 import { liveWords } from './lib/guide-words.mjs';
 import { readEntries, readSnapshot } from './lib/snapshot.mjs';
@@ -88,7 +89,7 @@ function findFirstMatching(dir, predicate) {
   return null;
 }
 
-function renderTocHtml(nodes) {
+function renderTocHtml(nodes, top = true) {
   if (!nodes || !nodes.length) return '';
   return (
     `<ul class="toc-list">` +
@@ -96,8 +97,12 @@ function renderTocHtml(nodes) {
       .map(
         (n) =>
           `<li class="toc-item" data-target="sec-${esc(n.slug)}">` +
-          `<a class="toc-link" href="#sec-${esc(n.slug)}"><span class="toc-id">${esc(n.shortId)}</span>${esc(n.title)}</a>` +
-          (n.children && n.children.length ? renderTocHtml(n.children) : '') +
+          tocEntry(
+            n,
+            top,
+            `<a class="toc-link" href="#sec-${esc(n.slug)}"><span class="toc-id">${esc(n.shortId)}</span>${esc(n.title)}</a>`,
+            n.children && n.children.length ? renderTocHtml(n.children, false) : '',
+          ) +
           `</li>`,
       )
       .join('') +
@@ -126,8 +131,7 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
         (r.descriptionHtml ? `<div class="guide-body">${r.descriptionHtml}</div>` : '') +
         (r.discussionHtml ? `<div class="guide-body">${r.discussionHtml}</div>` : '') +
         `</article>`,
-    )
-    .join('\n');
+    );
 
   const chipsHtml = examples
     .map(
@@ -284,7 +288,7 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
           ${renderTocHtml(guide.tree)}
         </aside>
         <div class="guide-content">
-          ${guideSectionsHtml || '<div class="panel"><p>No Grammar Guide found for this language.</p></div>'}
+          ${joinGuideSections(guide.records, guideSectionsHtml) || '<div class="panel"><p>No Grammar Guide found for this language.</p></div>'}
         </div>
       </div>
     </section>

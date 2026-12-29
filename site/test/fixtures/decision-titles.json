@@ -1,0 +1,32 @@
+{
+  "about": "Guide title fields, as written. site/lib/decision-records.mjs and tools/good_page.py must agree on every one.",
+  "match": [
+    ["{field=title}", "Decision records"],
+    ["{field=title}", "  DECISION records "],
+    ["{field=title}", "10\\. Decision records"],
+    ["{field=title}", "10. Decision records"],
+    ["{field=title}", "10 Decision records"],
+    ["{field=title}", "10.2 Decision records"],
+    ["{field=title}", "10) Decision records"],
+    ["{field=title}", "10\\) Decision records"],
+    ["{field=title}", "**Decision records**"],
+    ["{field=title}", "*Decision records*"],
+    ["{field=title}", "__Decision__ _records_"],
+    ["{field=title}", "10\\. **Decision records**"],
+    ["{field=title}", "# Decision records"],
+    ["{field=title}", "[Decision records]{.x}"],
+    ["{field=title}", "Decision&#32;records"],
+    ["{field=title}", "Decision records {#d}"],
+    ["{field=\"title\"}", "Decision records"],
+    ["{.c field=title}", "Decision records"],
+    ["{field=title} ", "Decision records"]
+  ],
+  "miss": [
+    ["{field=title}", "Decision records of 2025"],
+    ["{field=title}", "**Decision records** of 2025"],
+    ["{field=title}", "10. Decision records of 2025"],
+    ["{field=title}", "Old decision records"],
+    ["{field=title}", "10.Decision records"],
+    ["{field=title}", "Decision_records"]
+  ]
+}

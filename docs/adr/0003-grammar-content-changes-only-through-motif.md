@@ -10,3 +10,4 @@ At this time, a grammar's FieldWorks project is changed only by its owner workin
 
 - Somebody must answer the reports, so each grammar names an owner.
 - This should be looked at again when speakers or linguists want to maintain a grammar themselves.
+- One exception, for now: word lists used only for measuring must not be in a published project (owner decision, 2026-12-18), and Motif cannot delete a text yet (sillsdev/motif#1904). Until it can, a script takes them out, and a comparison of every object shows that nothing else changed.
