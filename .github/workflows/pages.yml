@@ -164,7 +164,7 @@ jobs:
         env:
           # Read-only in this job; used only for api.github.com, to avoid the anonymous rate limit.
           GITHUB_TOKEN: ${{ github.token }}
-        run: node build.mjs --out ../_site --packs packs --wasm wasm --quality quality-results --snapshots snapshots
+        run: node build.mjs --out ../_site --packs packs --wasm wasm --quality quality-results --snapshots snapshots --pangloss ../.bin/pangloss
 
       - name: Run site tests
         working-directory: site

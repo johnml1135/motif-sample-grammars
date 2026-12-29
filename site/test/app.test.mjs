@@ -164,3 +164,20 @@ test('an answer about text that has since changed is dropped', async () => {
   assert.deepEqual(underlined(), []);
   assert.equal($('#sp-statusbar').textContent, status);
 });
+
+test('showing the Guide tab fetches the word analyses, and its words open cards', async () => {
+  document.body.innerHTML = `<div id="explorer-root" data-lang="x">
+    <button class="tab-btn" data-tab="guide"></button>
+    <div class="tab-panel" data-tab-panel="guide"><article class="guide-section"><p><span class="lw lw-none">nok</span></p></article></div></div>`;
+  const real = globalThis.fetch;
+  const asked = [];
+  globalThis.fetch = async (url) => (asked.push(url), { ok: true, json: async () => ({ words: { nok: {} }, morphs: [], entries: [] }) });
+  try {
+    await import(`${pathToFileURL(path.join(served, 'app.js'))}?run=${++runs}`);
+    $('.tab-btn').click();
+    await until(() => $('.lw[role="button"]'), 'the word to be live');
+    assert.ok(asked.includes('data/words.json'));
+  } finally {
+    globalThis.fetch = real;
+  }
+});

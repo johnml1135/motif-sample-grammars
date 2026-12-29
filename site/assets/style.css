@@ -600,36 +600,72 @@ code, pre { font-family: var(--font-mono); }
   color: var(--text-muted);
 }
 
-/* FWMD Rendered Content & Gloss Styling */
-.guide-body {
-  font-family: var(--font-sans);
-  line-height: 1.6;
-  max-width: 78ch;
+/* ---- Reading text: the Grammar Guide and the issues ---- */
+.guide-content {
+  --lang-ink: #2f4a66;
+  --lang-affix: #4a6d93;
+  --lang-quiet: #5d6673;
+  --font-book: "Charis SIL", "Gentium Plus", "Gentium Book Plus", Georgia, "Noto Serif", "Noto Serif Tamil", "Times New Roman", serif;
+  counter-reset: example;
 }
-.guide-body h3 { font-size: 1.05rem; margin: 1.2rem 0 0.4rem; }
-.guide-body h4 { font-size: 0.96rem; margin: 1rem 0 0.3rem; }
-.guide-body p { margin: 0.55rem 0; }
+@media (prefers-color-scheme: dark) {
+  .guide-content { --lang-ink: #c3d4ea; --lang-affix: #9dbde0; --lang-quiet: #a3adbb; }
+}
+.guide-section-head h2, .guide-section-head h3 { font-family: var(--font-book); font-size: 1.55rem; line-height: 1.25; text-wrap: balance; }
+.guide-body {
+  font-family: var(--font-book);
+  font-size: 1.08rem;
+  line-height: 1.68;
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+.guide-body h1, .guide-body h3, .guide-body h4, .guide-body h5, .guide-body h6 { line-height: 1.3; text-wrap: balance; }
+.guide-body h1 { font-size: 1.4rem; margin: 1.6rem 0 0.6rem; }
+.guide-body h3 { font-size: 1.22rem; margin: 1.8rem 0 0.5rem; }
+.guide-body h4 { font-size: 1.08rem; margin: 1.3rem 0 0.4rem; }
+.guide-body h5, .guide-body h6 { font-size: 1rem; margin: 1.1rem 0 0.3rem; font-style: italic; }
+.guide-body > :first-child { margin-top: 0; }
+/* Running text keeps to a book's line (70 to 80 characters); tables and examples may use the box. */
+.guide-body :is(p, ul, ol, blockquote, h1, h3, h4, h5, h6) { max-width: 39em; }
+.guide-body :is(td, th, li, blockquote, .interlinear) :is(p, ul, ol) { max-width: none; }
+.guide-body li :is(ul, ol) { max-width: none; }
+.guide-body pre { max-width: 100%; overflow-x: auto; }
+.guide-body img { max-width: 100%; height: auto; }
+.guide-body p { margin: 0.7rem 0; }
+.guide-body ul, .guide-body ol { margin: 0.7rem 0; padding-inline-start: 1.5rem; }
+.guide-body li { margin: 0.3rem 0; }
+.guide-body li::marker { color: var(--text-muted); }
+.guide-body li > p { margin: 0.3rem 0; }
 .guide-body table {
-  border-collapse: collapse;
-  margin: 0.8rem 0;
-  width: auto;
-  max-width: 100%;
   display: block;
+  width: max-content;
+  max-width: 100%;
   overflow-x: auto;
-  font-size: 0.9rem;
+  border-collapse: collapse;
+  margin: 1.1rem 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  border-block: 2px solid var(--border-strong);
 }
 .guide-body th, .guide-body td {
-  border: 1px solid var(--border);
-  padding: 0.3rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  padding: 0.35rem 1.1rem 0.35rem 0.2rem;
   text-align: start;
+  vertical-align: top;
 }
-.guide-body th { background: var(--surface-alt); }
+.guide-body thead th, .guide-body tr:first-child > th { border-bottom: 1px solid var(--border-strong); }
+.guide-body tbody tr:last-child > * { border-bottom: none; }
 .guide-body blockquote {
   border-inline-start: 3px solid var(--border-strong);
-  margin: 0.8rem 0;
-  padding-inline-start: 0.9rem;
+  margin: 1rem 0 1rem 0.3rem;
+  padding-inline-start: 1.1rem;
   color: var(--text-muted);
 }
+.guide-body code { font-size: 0.82em; background: var(--surface-alt); border-radius: 3px; padding: 0.05em 0.25em; overflow-wrap: anywhere; }
+.guide-body pre code { background: none; padding: 0; }
+.guide-body [data-custom-style="Code"] { font-family: var(--font-mono); font-size: 0.85em; overflow-wrap: anywhere; }
 .guide-body [dir="rtl"] { unicode-bidi: isolate; }
 .guide-body .fw-obj-link {
   color: var(--accent);
@@ -637,36 +673,60 @@ code, pre { font-family: var(--font-mono); }
   text-decoration: none;
   font-weight: 500;
 }
-.guide-body .fw-obj-link:hover {
-  background: var(--accent-soft);
-  border-bottom-style: solid;
-}
+.guide-body .fw-obj-link:hover { background: var(--accent-soft); border-bottom-style: solid; }
 
-/* Interlinear Glosses from markdown-it-fwmd */
-.guide-body .example, .guide-body .fwmd-gloss {
-  margin: 0.9rem 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 0.25rem 0.75rem;
+/* Words of the language: their own colour, never italic for Tamil. */
+.guide-content .lv { color: var(--lang-ink); }
+.guide-content a .lv { color: inherit; }
+.guide-content .lv:lang(ta), .guide-content .lv:lang(tam) { font-style: normal; }
+/* The source's own bold and italic, on spans and links, in every script; after the rules above. */
+.guide-content [data-bold="on"] { font-weight: 700; }
+.guide-content [data-italic="on"], .guide-content .lv[data-italic="on"], .guide-content em .lv { font-style: italic; }
+/* What PanGloss said about a word: colour and the kind of underline. */
+.guide-content .lw { text-underline-offset: 0.22em; text-decoration-skip-ink: auto; }
+.guide-content .lw-reads { color: var(--accent); text-decoration: underline dotted 2px; }
+.guide-content .lw-stem { color: var(--lang-affix); text-decoration: underline double 1px; }
+.guide-content .lw-none, .guide-content .lw-stopped { color: var(--lang-quiet); text-decoration: underline dashed 1px var(--border-strong); }
+.guide-content .lw[role="button"] { cursor: pointer; border-radius: 2px; }
+.guide-content .lw[role="button"]:hover, .guide-content .lw[aria-expanded="true"] { background: var(--accent-soft); }
+.guide-content .lw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lw-legend { font-size: 0.86rem; color: var(--text-muted); margin: 0 0 0.8rem; max-width: 80ch; }
+.gw-tip { pointer-events: none; display: flex; flex-direction: column; gap: 0.1rem; max-width: min(22rem, calc(100vw - 16px)); }
+.gw-card .wc-card-head strong { overflow-wrap: anywhere; }
+.gw-entry { font-family: var(--font-serif); font-size: 1.1rem; }
+.gw-dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.1rem 0.7rem; margin: 0.2rem 0; }
+.gw-dl dt { color: var(--text-muted); }
+.gw-dl dd { margin: 0; }
+.gw-try { text-decoration: underline; }
+
+/* Interlinear examples: numbered, in columns. */
+.guide-body .interlinear, .guide-body .example, .guide-body .fwmd-gloss { margin: 1.1rem 0; }
+.guide-body .example, .guide-body .fwmd-gloss { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.25rem 0.75rem; }
+.guide-body .example-number, .guide-body .example-letter, .guide-body .fwmd-gloss-number { color: var(--text-muted); }
+.guide-body .interlinear { display: flex; gap: 0.8rem; align-items: baseline; counter-increment: example; }
+.guide-body .interlinear > :is(table, p) { min-width: 0; }
+.guide-body .interlinear::before { content: "(" counter(example) ")"; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.guide-body .interlinear > p { margin: 0; white-space: pre-line; }
+.guide-body table.il-example, .guide-body table.gloss { border: none; margin: 0; }
+.guide-body .il-example th, .guide-body .il-example td, .guide-body table.gloss td { border: none; padding: 0.05rem 1rem 0.05rem 0; vertical-align: baseline; text-align: start; }
+.guide-body .il-example tr > th { border: none; }
+.guide-body .il-example th { font: 0.76rem var(--font-sans); color: var(--text-muted); }
+.guide-body .il-gloss td, .guide-body table.gloss tr.ge td, .guide-body table.gloss tr.ps td { font-size: 0.92rem; color: var(--text-muted); }
+.guide-body .il-translation td, .guide-body table.gloss tr.ft td { padding-top: 0.25rem; }
+
+@media (max-width: 600px) {
+  .guide-body { font-size: 1.03rem; }
+  .guide-body .il-example th { padding-right: 0.5rem; }
 }
-.guide-body .example-number, .guide-body .example-letter, .guide-body .fwmd-gloss-number {
-  color: var(--text-muted);
-  font-size: 0.88rem;
+@media print {
+  .site-header, .site-footer, .tabs, .grammar-banner, .guide-sidebar, .lw-legend, .gw-tip, .gw-card, .drawer, .drawer-backdrop { display: none !important; }
+  .guide-layout { display: block; }
+  .guide-section { border: none; box-shadow: none; padding: 0; margin: 0 0 1.4rem; }
+  .guide-section-head { break-after: avoid; }
+  .guide-body { max-width: none; font-size: 11pt; }
+  .guide-body table { width: auto; display: table; }
+  .guide-content .lw, .guide-content .lv { color: inherit; }
 }
-.guide-body table.gloss {
-  border: none;
-  display: table;
-  margin: 0;
-}
-.guide-body table.gloss td {
-  border: none;
-  padding: 0.08rem 0.65rem 0.08rem 0;
-  vertical-align: top;
-}
-.guide-body table.gloss tr.ge td,
-.guide-body table.gloss tr.ps td { color: var(--text-muted); font-size: 0.86rem; }
-.guide-body table.gloss tr.ft td { font-style: italic; }
 
 /* Motif Query Code Fences */
 .motif-query-block {

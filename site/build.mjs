@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 import { loadGuideFile } from './lib/fwmd-guide.mjs';
 import { buildGrammar } from './lib/grammar.mjs';
+import { liveWords } from './lib/guide-words.mjs';
 import { readEntries, readSnapshot } from './lib/snapshot.mjs';
 import { readListRecords } from './lib/fwdata-guide-records.mjs';
 import { esc, extLink, newIssueUrl } from './lib/html.mjs';
@@ -40,6 +41,7 @@ function parseArgs(argv) {
     quality: path.join(__dirname, 'quality-results'),
     snapshots: path.join(__dirname, 'snapshots'),
     langs: null,
+    pangloss: '',
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -49,9 +51,10 @@ function parseArgs(argv) {
     else if (a === '--wasm' && argv[i + 1]) args.wasm = path.resolve(argv[++i]);
     else if (a === '--quality' && argv[i + 1]) args.quality = path.resolve(argv[++i]);
     else if (a === '--snapshots' && argv[i + 1]) args.snapshots = path.resolve(argv[++i]);
+    else if (a === '--pangloss' && argv[i + 1]) args.pangloss = path.resolve(argv[++i]);
     else if (a === '--langs' && argv[i + 1]) args.langs = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--help' || a === '-h') {
-      console.log('Usage: node build.mjs [--out DIR] [--grammars DIR] [--packs DIR] [--wasm DIR] [--quality DIR] [--snapshots DIR] [--langs a,b,...]');
+      console.log('Usage: node build.mjs [--out DIR] [--grammars DIR] [--packs DIR] [--wasm DIR] [--quality DIR] [--snapshots DIR] [--pangloss FILE] [--langs a,b,...]');
       process.exit(0);
     }
   }
@@ -633,7 +636,13 @@ async function main() {
       phonology,
       downloads: renderDownloads({ code, zip, changed: await readChanged(remote, code), releases }),
     });
-    fs.writeFileSync(path.join(langOut, 'index.html'), html, 'utf8');
+    const live = liveWords(html, { code, extracted, phonemes: snapshot.phonology.phonemes.flatMap((p) => (p.representations || []).map((r) => r.form)), pangloss: args.pangloss, pack: path.join(args.packs, packName), warn });
+    fs.writeFileSync(path.join(langOut, 'index.html'), live.html, 'utf8');
+    if (live.data) {
+      const json = JSON.stringify(live.data);
+      fs.writeFileSync(path.join(dataOut, 'words.json'), json, 'utf8');
+      console.log(`WORDS ${code}: ${JSON.stringify(live.counts)}, ${live.unique} unique, words.json ${Buffer.byteLength(json)} bytes in ${live.ms}ms`);
+    }
 
     const ms = Date.now() - t0;
     console.log(
