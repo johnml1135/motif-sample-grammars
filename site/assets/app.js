@@ -1748,7 +1748,7 @@ for (const btn of document.querySelectorAll('.sp-sample-btn')) {
     scheduleScratchpadRun(true);
   });
 }
-document.getElementById('sp-clear-btn')?.addEventListener('click', () => {
+document.getElementById('sp-clear-btn')?.addEventListener('pointerover', () => {
   spReadingChoice.clear();
   setScratchText('');
   scheduleScratchpadRun(true);
