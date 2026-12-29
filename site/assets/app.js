@@ -104,6 +104,8 @@ async function ensureMorphIndex() {
 }
 
 const guideWords = createGuideWords({ tryWord: (word) => sendWordToTry(word) });
+// The keyboard's way into a row that opens on click; the click reaches the row.
+const rowButton = (html) => `<button type="button" class="row-open">${html}</button>`;
 
 // ---- Tabs ----
 const tabButtons = [...document.querySelectorAll('.tab-btn')];
@@ -232,6 +234,7 @@ function showCard(card, fallbackGuid) {
       wordInput?.focus?.();
     });
   }
+  if (!drawer.contains(document.activeElement)) drawerOpener = document.activeElement;
   drawer.classList.add('open');
   backdrop.classList.add('open');
   drawer.setAttribute('aria-hidden', 'false');
@@ -739,7 +742,7 @@ async function renderRulesTab() {
           items
             .map(
               (ic) =>
-                `<tr class="clickable fw-obj-link" data-guid="${esc(ic.guid)}"><td><strong>${esc(ic.name)}</strong></td><td><code>${esc(ic.abbreviation)}</code></td><td>${esc(ic.pos)}</td>${described ? `<td>${esc(ic.description)}</td>` : ''}</tr>`,
+                `<tr class="clickable fw-obj-link" data-guid="${esc(ic.guid)}"><td>${rowButton(`<strong>${esc(ic.name)}</strong>`)}</td><td><code>${esc(ic.abbreviation)}</code></td><td>${esc(ic.pos)}</td>${described ? `<td>${esc(ic.description)}</td>` : ''}</tr>`,
             )
             .join('') +
           `</tbody></table></div>`
@@ -752,7 +755,7 @@ async function renderRulesTab() {
             .map(
               (ah) =>
                 `<tr class="clickable fw-obj-link" data-guid="${esc(ah.guid)}">` +
-                `<td class="vern-cell">${esc(ah.first.label)}${ah.first.gloss ? `<br><span style="font-weight:400;font-size:0.8rem;color:var(--text-muted)">${esc(ah.first.gloss)}</span>` : ''}</td>` +
+                `<td class="vern-cell">${rowButton(esc(ah.first.label))}${ah.first.gloss ? `<br><span style="font-weight:400;font-size:0.8rem;color:var(--text-muted)">${esc(ah.first.gloss)}</span>` : ''}</td>` +
                 `<td>${ah.rest.map((r) => `<span class="vern-cell">${esc(r.label)}</span>${r.gloss ? ` (${esc(r.gloss)})` : ''}`).join(', ')}</td>` +
                 `<td>${esc(ah.adjacency)}</td>` +
                 `<td>${ah.disabled ? '<span class="badge badge-warn">disabled</span>' : '<span class="badge badge-ok">active</span>'}</td>` +
@@ -863,7 +866,7 @@ async function renderLexiconTab() {
     tbody.innerHTML = slice
       .map(
         ([g, f, gl, p, t]) =>
-          `<tr class="clickable" data-guid="${esc(g)}"><td class="vern-cell">${esc(f)}</td><td>${esc(gl)}</td><td><code>${esc(p)}</code></td><td>${esc(t)}</td></tr>`,
+          `<tr class="clickable" data-guid="${esc(g)}"><td class="vern-cell">${rowButton(esc(f) || '(no form)')}</td><td>${esc(gl)}</td><td><code>${esc(p)}</code></td><td>${esc(t)}</td></tr>`,
       )
       .join('');
 

@@ -914,6 +914,7 @@ code, pre { font-family: var(--font-mono); }
   flex-direction: column;
 }
 .drawer.open { transform: translateX(0); }
+.row-open { border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
 
 .drawer-header {
   padding: 1rem 1.2rem;
