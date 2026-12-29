@@ -1,6 +1,6 @@
 // Every control on every page and tab, at four screen sizes. Nothing is compared as a picture.
 import { test, expect } from './support/walk.mjs';
-import { GRAMMARS, HAS_LAYOUT, SMALL, data, exampleWords, tabIds, typos } from './support/site.mjs';
+import { GRAMMARS, SMALL, data, exampleWords, hasWords, tabIds, typos } from './support/site.mjs';
 import { VIEWPORTS } from './support/viewports.mjs';
 import { expectClicksDoSomething, expectControlsUsable, expectNoSidewaysScroll } from './support/controls.mjs';
 import { grammarPage } from './pages/grammar.mjs';
@@ -9,17 +9,24 @@ import { scratchpad } from './pages/scratchpad.mjs';
 // The grammar walked in full: the one with the most tabs, the smallest of those.
 const FULL = [...SMALL].sort((a, b) => a.packBytes - b.packBytes)[0];
 
-// Known layout faults, cured by the layout stylesheet (assets/layout.css). Until a site is built
-// with it, they are expected failures; with it they are ordinary tests. Delete them when it is in.
-const SIDEWAYS = HAS_LAYOUT ? {} : { swh: { guide: ['normal', 'half', 'phone'] } };
-const known = (code, tab, size) => SIDEWAYS[code]?.[tab]?.includes(size);
-const COVERS_GUIDE = /covered by (a\.toc-link|span\.toc-id)/;
+/** Half way down a Guide or Issues page, the contents list and the text do not lie over each other. */
+async function expectContentsClearOfText(page, where) {
+  const overlap = await page.locator('.tab-panel.active .guide-layout').evaluate((layout) => {
+    window.scrollTo(0, (document.documentElement.scrollHeight - window.innerHeight) / 2);
+    const list = layout.querySelector('.guide-sidebar').getBoundingClientRect();
+    const text = layout.querySelector('.guide-content').getBoundingClientRect();
+    const width = Math.min(list.right, text.right) - Math.max(list.left, text.left);
+    const height = Math.min(list.bottom, text.bottom) - Math.max(list.top, text.top);
+    window.scrollTo(0, 0);
+    return width > 1 && height > 1 ? `${Math.round(width)}x${Math.round(height)}px` : '';
+  });
+  expect(overlap, `${where}: the contents list lies over the text`).toBe('');
+}
 
 for (const { name: size, ...screen } of VIEWPORTS) {
   test.describe(`${size} screen`, () => {
     test.use(screen);
     const touch = Boolean(screen.hasTouch);
-    const narrow = screen.viewport.width <= 880;
 
     test('home and About PanGloss: every control can be used', async ({ page }) => {
       for (const address of ['./', 'pangloss/']) {
@@ -52,37 +59,18 @@ for (const { name: size, ...screen } of VIEWPORTS) {
           await g.showTab(id);
           await g.expectContent(id);
           // The page's own header and footer are checked with each tab.
-          if (!known(code, id, size)) {
-            const ignore = !HAS_LAYOUT && narrow && id === 'guide' ? COVERS_GUIDE : undefined;
-            await expectControlsUsable(page, `${code} ${id}`, 'body', { ignore });
-            await expectNoSidewaysScroll(page, `${code} ${id}`);
-          }
+          await expectControlsUsable(page, `${code} ${id}`);
+          await expectNoSidewaysScroll(page, `${code} ${id}`);
+          if (!(await g.panel(id).locator('.guide-layout').count())) continue;
+          await expectContentsClearOfText(page, `${code} ${id}`);
+          // Where the contents list folds, it is checked unfolded as well.
+          const unfold = g.panel(id).locator('.toc-toggle:visible');
+          if (!(await unfold.count())) continue;
+          await unfold.click();
+          await expectControlsUsable(page, `${code} ${id}, contents unfolded`);
+          await expectNoSidewaysScroll(page, `${code} ${id}, contents unfolded`);
+          await unfold.click();
         }
-      });
-
-      for (const tab of Object.keys(SIDEWAYS[code] || {})) {
-        if (!known(code, tab, size)) continue;
-        test(`${name}: the ${tab} tab fits the ${size} screen`, async ({ page }) => {
-          test.fail(true, 'known: the page scrolls sideways; assets/layout.css cures it');
-          const g = grammarPage(page, code);
-          await g.open(tab);
-          await g.expectContent(tab);
-          await expectNoSidewaysScroll(page, `${code} ${tab}`);
-        });
-      }
-    }
-
-    if (narrow) {
-      test(`${FULL.name}: the Guide contents list leaves the Guide text clear`, async ({ page }) => {
-        test.fail(!HAS_LAYOUT, 'known: the sticky contents list lies over the text in one column; assets/layout.css cures it');
-        const g = grammarPage(page, FULL.code);
-        await g.open('guide');
-        await g.expectContent('guide');
-        await expectControlsUsable(page, `${FULL.code} guide`);
-        if (!HAS_LAYOUT) return;
-        await page.locator('.toc-toggle:visible').first().click();
-        await expectControlsUsable(page, `${FULL.code} guide, contents unfolded`, '.guide-sidebar:visible');
-        await expectNoSidewaysScroll(page, `${FULL.code} guide, contents unfolded`);
       });
     }
 
@@ -98,9 +86,6 @@ for (const { name: size, ...screen } of VIEWPORTS) {
             await page.goto('about:blank');
             await g.open(id);
             await g.expectContent(id);
-            // Without assets/layout.css the contents list lies over the text here (the test above
-            // says so); set it aside so that the links under it can still be clicked.
-            if (!HAS_LAYOUT && narrow && id === 'guide') await page.addStyleTag({ content: '.guide-sidebar { position: static; }' });
             if (id === 'try') {
               await g.ready();
               await g.parse(exampleWords(FULL)[0]);
@@ -129,6 +114,13 @@ for (const { name: size, ...screen } of VIEWPORTS) {
       });
     const [word, second = word] = exampleWords(FULL);
 
+    if (hasWords(FULL.code)) {
+      opened('Guide word card', '.gw-card', async ({ g, page, fresh }) => {
+        await fresh('guide');
+        await g.panel('guide').locator('.lw[role="button"][tabindex="0"]').first().click();
+        await expect(page.locator('.gw-card')).toBeVisible();
+      });
+    }
     opened('drawer', '#obj-drawer', async ({ g, fresh }) => {
       await fresh('try');
       await g.ready();
@@ -176,8 +168,7 @@ for (const { name: size, ...screen } of VIEWPORTS) {
         const folded = g.panel(id).locator('details:not([open])');
         if (!(await folded.count())) continue;
         await folded.evaluateAll((all) => all.forEach((d) => (d.open = true)));
-        const ignore = !HAS_LAYOUT && narrow && id === 'guide' ? COVERS_GUIDE : undefined;
-        await expectControlsUsable(page, `${FULL.code} ${id}, unfolded`, 'body', { ignore });
+        await expectControlsUsable(page, `${FULL.code} ${id}, unfolded`);
       }
     });
   });

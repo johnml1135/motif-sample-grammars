@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 const CI = Boolean(process.env.CI);
 // Firefox and WebKit walk the parts that lean most on the browser: the parser, the Scratchpad and a
 // large grammar. Chromium walks everything.
-const CORE = /(try-a-word|scratchpad|large-grammar)\.walk\.mjs$/;
+const CORE = /(try-a-word|scratchpad|large-grammar|guide-words)\.walk\.mjs$/;
 
 export default defineConfig({
   testDir: '.',

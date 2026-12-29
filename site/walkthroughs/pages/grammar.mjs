@@ -28,6 +28,8 @@ export function grammarPage(page, code) {
     async expectContent(id) {
       const panel = self.panel(id);
       await expect(panel).not.toContainText(/Open this tab to load|Loading (rules|lexicon)/);
+      // Words of the language become controls once their analyses have arrived.
+      if (await panel.locator('.guide-section .lw').count()) await expect(panel.locator('.guide-section .lw[role="button"]').first()).toBeAttached();
       await expect.poll(async () => (await panel.innerText()).trim().length, { message: `${id} has no content` }).toBeGreaterThan(20);
     },
     ready: () => expect(self.status).toHaveClass(/\bready\b/, { timeout: 60_000 }),

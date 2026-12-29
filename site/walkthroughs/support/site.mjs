@@ -14,8 +14,8 @@ if (!fs.existsSync(path.join(SITE_DIR, 'index.html'))) {
 
 export const readText = (relative) => fs.readFileSync(path.join(SITE_DIR, relative), 'utf8');
 export const exists = (relative) => fs.existsSync(path.join(SITE_DIR, relative));
-// The layout stylesheet folds the contents list on narrow screens; faults it cures are expected until then.
-export const HAS_LAYOUT = exists('assets/layout.css');
+/** Whether the grammar's Guide and Issues mark words of the language that open a card. */
+export const hasWords = (code) => exists(`${code}/data/words.json`);
 
 /** The tabs a grammar's page was built with. */
 export const tabIds = (code) => [...new Set([...readText(`${code}/index.html`).matchAll(/class="tab-btn[^"]*"[^>]*data-tab="([^"]+)"/g)].map((m) => m[1]))];

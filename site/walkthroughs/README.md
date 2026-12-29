@@ -30,19 +30,23 @@ in `walkthroughs/results/`; open the trace with `npx playwright show-trace <trac
 | `4-scratchpad` | Marked words, suggestions, replacing, cards by mouse, keyboard and touch, Interlinear, samples, Clear. |
 | `5-large-grammar` | A grammar over the size limit asks first, loads, and keeps the keyboard where it was. |
 | `6-guide-lexicon-phonology` | Guide links, lexicon search, Phonology, Quality, licence and README. |
+| `10-guide-words` | A marked word in the Guide opens its card by mouse, touch and keyboard; the card's entry link and the way back; a link to another section and Back. No grammar has a closed section yet, so that is left to `npm test`. |
 | `7-when-things-fail` | Missing pack, engine or data file, and a pack the engine refuses. |
 | `8-keyboard-and-accessibility` | The keyboard alone, and axe on every tab. |
 | `9-every-control` | Every control at four screen sizes (`support/viewports.mjs`): visible, on screen, on top, named; a click does something. No sideways scroll. |
 
-Chromium runs everything; Firefox and WebKit run files 3, 4 and 5.
+Chromium runs everything; Firefox and WebKit run files 3, 4, 5 and 10.
 
 `9-every-control` finds controls itself, so a new button needs no entry anywhere. It checks every
 control on every tab of every grammar, and on the smallest grammar clicks the first, middle and last
 of each repeated kind, tab by tab, and in the drawer, cards, suggestions, Interlinear and phoneme
 details. Its exceptions are short commented lists in `support/controls.mjs`.
 
-A known fault is marked `test.fail` with its reason. The marks for narrow-screen layout faults apply
-only to a site built without `assets/layout.css`; delete them once it is in.
+On the Guide and Issues it also checks that the contents list does not lie over the text, and, where
+the list folds, checks it unfolded.
+
+A known fault is marked `test.fail` with its reason; remove the mark when the test reports that it
+passed unexpectedly.
 
 ## Add one
 

@@ -37,7 +37,7 @@ const MAY_BE_DISABLED = ['#lex-prev', '#lex-next'];
  * Every control under `scope` that is not put away is visible once scrolled to, inside the screen,
  * topmost at its own centre, named, and enabled unless it is meant not to be.
  */
-export async function expectControlsUsable(page, where, scope = 'body', { ignore } = {}) {
+export async function expectControlsUsable(page, where, scope = 'body') {
   // A drawer still sliding in is not yet where it will be.
   await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
   const { faults, count } = await page.locator(scope).evaluate(
@@ -95,8 +95,7 @@ export async function expectControlsUsable(page, where, scope = 'body', { ignore
     },
     { controls: CONTROLS, putAway: await putAwayOn(page), mayBeDisabled: MAY_BE_DISABLED },
   );
-  const found = ignore ? faults.filter((f) => !ignore.test(f)) : faults;
-  expect(found.slice(0, 15), `controls that cannot be used (${where}; ${found.length} of ${count})`).toEqual([]);
+  expect(faults.slice(0, 15), `controls that cannot be used (${where}; ${faults.length} of ${count})`).toEqual([]);
   return count;
 }
 
