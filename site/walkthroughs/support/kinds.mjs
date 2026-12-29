@@ -101,7 +101,7 @@ export const KINDS = [
   // ---- Phonology ----
   each('phonology columns', '[data-show-view]', { in: ['phonology tab'], when: /data-show-view=/ }),
   each('highlight list', '[data-highlight]', { act: 'choose', in: ['phonology tab'], when: /data-highlight=/ }),
-  each('show more columns', '[data-show-aside]', { act: 'tick', in: ['phonology tab'], when: /data-show-aside/ }),
+  each('show more columns', '[data-show-aside]', { act: 'tick', in: ['phonology tab', 'phonology with columns to show'], when: /data-show-aside/ }),
   sample('sound or class to choose', '.ph-pick', 'one for each row and column head', { in: ['phonology tab', 'phonology classes view'], when: /class="ph-pick"/ }),
   sample('column head link', '.ph-col', 'one for each column', { in: ['phonology tab'], when: /class="ph-col"/ }),
   sample('sound in a list', '.ph-seg', 'one for each sound named', { in: ['phonology tab'], when: /class="ph-seg"/ }),

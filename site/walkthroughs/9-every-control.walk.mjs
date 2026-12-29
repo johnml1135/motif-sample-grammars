@@ -201,7 +201,8 @@ const OPENED = [
     lacking: 'no grammar has a word with several readings in its Guide',
     async arrange(page, grammar) {
       const sp = await onScratchpad(page, grammar);
-      await sp.type(ambiguousWord(grammar));
+      // A second word, so that choosing the other one does something.
+      await sp.type(`${ambiguousWord(grammar)} ${exampleWords(grammar)[0]}`);
       await sp.mode('interlinear');
       // Chosen first: a click on the reading button that only reached the word would then change nothing.
       await sp.interlinear.first().locator('.il-w-surface').click();
@@ -254,6 +255,20 @@ const OPENED = [
       await onTab(page, grammar, 'phonology');
       await page.locator('[data-show-view="classes"]').click();
       await expect(page.locator('.ph-view[data-view="classes"]')).toBeVisible();
+    },
+  },
+  {
+    name: 'phonology with columns to show',
+    scope: '[data-tab-panel="phonology"] .ph-view:not([hidden]) .ph-toggle',
+    // It needs no parser, so a large grammar will do.
+    from: [...GRAMMARS].sort((a, b) => a.packBytes - b.packBytes),
+    has: (g) => HTML.get(g.code).includes('data-show-aside'),
+    lacking: 'no Phonology tab keeps columns out of the way',
+    async arrange(page, grammar) {
+      await onTab(page, grammar, 'phonology');
+      const view = await page.locator('.ph-view:has([data-show-aside])').first().getAttribute('data-view');
+      if (view !== 'features') await page.locator(`[data-show-view="${view}"]`).click();
+      await expect(page.locator('.ph-view:not([hidden]) [data-show-aside]')).toBeVisible();
     },
   },
   {
