@@ -30,11 +30,13 @@ test('no page of the site has a dead link or a link to a missing anchor', async 
     const links = [];
     const external = new Set();
     const queue = [start];
+    // Asking for the head only is enough for a download. A body nobody reads keeps its connection,
+    // and after six of those the browser answers nothing more.
     const read = async (url) => {
-      const res = await fetch(url);
-      if (!res.ok) return null;
-      const html = (res.headers.get('content-type') || '').startsWith('text/html');
-      return html ? new DOMParser().parseFromString(await res.text(), 'text/html') : {};
+      const head = await fetch(url, { method: 'HEAD' });
+      if (!head.ok) return null;
+      if (!(head.headers.get('content-type') || '').startsWith('text/html')) return {};
+      return new DOMParser().parseFromString(await (await fetch(url)).text(), 'text/html');
     };
     while (queue.length) {
       const url = queue.shift();
