@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  createFwmdRenderer,
   normalizeGuid,
   splitFwmdRecords,
   extractRecordFields,
@@ -120,27 +121,119 @@ find rules where disabled = false
   assert.match(html, /rel="noopener noreferrer"/);
 });
 
-test('postProcessRecordHtml namespaces footnote IDs per record', () => {
-  const refs = new Set();
-  const h1 = postProcessRecordHtml('<a href="#fn1" id="fnref1">1</a><li id="fn1"><a href="#fnref1">back</a></li>', 'aaaa1111', refs);
-  const h2 = postProcessRecordHtml('<a href="#fn1" id="fnref1">1</a><li id="fn1"><a href="#fnref1">back</a></li>', 'bbbb2222', refs);
-  assert.match(h1, /id="fn-aaaa1111-1"/);
-  assert.match(h1, /href="#fn-aaaa1111-1"/);
-  assert.match(h2, /id="fn-bbbb2222-1"/);
-  assert.notEqual(h1, h2);
+test('parseAndRenderGuide scopes footnote, heading, and gloss IDs per record via idPrefix', () => {
+  const sample = `---
+fwmd: 1
+record: "/lists/GDR/GDR-1"
+guid: aaaa1111-1111-1111-1111-111111111111
+parent: ""
+position: 1
+---
+
+::: {field=title}
+One
+:::
+
+::: {field=discussion}
+## Intro {#intro}
+
+See [Intro](#intro), example [ex](#ex-one), and note.[^a]
+
+\`\`\`gloss {#ex-one}
+\\tx salamat
+\\ge thanks
+\`\`\`
+
+[^a]: First note.
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-2"
+guid: bbbb2222-2222-2222-2222-222222222222
+parent: ""
+position: 2
+---
+
+::: {field=title}
+Two
+:::
+
+::: {field=discussion}
+## Intro {#intro}
+
+See [Intro](#intro), example [ex](#ex-one), and note.[^a]
+
+\`\`\`gloss {#ex-one}
+\\tx maayo
+\\ge good
+\`\`\`
+
+[^a]: Second note.
+:::
+`;
+  const parsed = parseAndRenderGuide(sample, { vernacular: 'ceb', analysis: 'en' });
+  const h1 = parsed.records[0].discussionHtml;
+  const h2 = parsed.records[1].discussionHtml;
+  assert.match(h1, /id="aaaa1111-intro"/);
+  assert.match(h1, /href="#aaaa1111-intro"/);
+  assert.match(h1, /id="aaaa1111-ex-one"/);
+  assert.match(h1, /href="#aaaa1111-ex-one"/);
+  assert.match(h1, /id="aaaa1111-fn1"/);
+  assert.match(h1, /href="#aaaa1111-fn1"/);
+  assert.match(h1, /id="aaaa1111-fnref1"/);
+  assert.match(h1, /id="aaaa1111-footnotes"/);
+  assert.match(h2, /id="bbbb2222-intro"/);
+  assert.match(h2, /id="bbbb2222-ex-one"/);
+  assert.match(h2, /id="bbbb2222-fn1"/);
+  assert.match(h2, /id="bbbb2222-footnotes"/);
+});
+
+test('parseAndRenderGuide canonicalizes BCP-47 case and preserves hostWs without leaking front matter', () => {
+  const md = createFwmdRenderer({
+    canonicalizeLang: true,
+    hostWs: { 'zh-hans-cn': { font: 'Host Font', direction: 'ltr' } },
+  });
+  const env = {};
+  const withFm = md.render('---\nfwmd: 1\nvernacular: zh-hans-cn\nwriting-systems:\n  zh-hans-cn:\n    font: Doc Font\n---\n\n[字]{.v}', env);
+  assert.match(withFm, /lang="zh-Hans-CN"/);
+  assert.match(withFm, /font-family: 'Doc Font'/);
+  const withoutFm = md.render('[字]{lang=zh-hans-cn}', env);
+  assert.match(withoutFm, /lang="zh-Hans-CN"/);
+  assert.match(withoutFm, /font-family: 'Host Font'/);
+
+  const sample = `---
+fwmd: 1
+record: "/lists/GDR/GDR-1"
+guid: cccc3333-3333-3333-3333-333333333333
+parent: ""
+position: 1
+---
+
+::: {field=title}
+Tag case
+:::
+
+::: {field=discussion}
+[hi](https://example.com){lang=en-us} [字]{.v}
+:::
+`;
+  const parsed = parseAndRenderGuide(sample, { vernacular: 'zh-hans-cn', analysis: 'en' });
+  const html = parsed.records[0].discussionHtml;
+  assert.match(html, /lang="en-US"/);
+  assert.match(html, /lang="zh-Hans-CN"/);
+  assert.match(html, /dir="ltr"/);
 });
 
 test('a Guide link to a file the site does not publish keeps its words and loses the link', () => {
   const html = postProcessRecordHtml(
     '<a href="eval/notes.tsv">decisions</a> <a href="../x.json">controls</a> <a href="https://example.com/a">out</a> <a href="#sec-1">here</a>',
-    'aaaa1111',
-    new Set(),
   );
   assert.match(html, /^decisions controls <a href="https:\/\/example\.com\/a"[^>]*>out<\/a> <a href="#sec-1">here<\/a>$/);
 });
 
 test('a Guide link with no words goes, and its space stays', () => {
-  const html = postProcessRecordHtml('a<a href="#sec-1"> </a><a href="https://example.com/a"></a>b', 'aaaa1111', new Set());
+  const html = postProcessRecordHtml('a<a href="#sec-1"> </a><a href="https://example.com/a"></a>b');
   assert.equal(html, 'a b');
 });
 
@@ -198,7 +291,7 @@ test('postProcessRecordHtml blocks unsafe href schemes and attribute forms', () 
     '<a href="https://example.com/ok">ok</a>',
   ];
   for (const input of vectors) {
-    const out = postProcessRecordHtml(input, 'aaaa1111', new Set());
+    const out = postProcessRecordHtml(input);
     if (input.includes('example.com/ok')) {
       assert.match(out, /href="https:\/\/example\.com\/ok"/);
     } else {

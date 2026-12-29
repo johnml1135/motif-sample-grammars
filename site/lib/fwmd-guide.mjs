@@ -4,6 +4,7 @@ import MarkdownIt from 'markdown-it';
 import fwmd from 'markdown-it-fwmd';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const OBJECT_LINK_RE = /^\/objects\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
 const B64_GUID_RE = /^[A-Za-z0-9+/_-]{22}={0,2}$/;
 
 /**
@@ -131,18 +132,14 @@ function escapeHtml(str) {
 /**
  * Create a configured markdown-it + markdown-it-fwmd renderer.
  */
-export function createFwmdRenderer() {
+export function createFwmdRenderer(options) {
   const md = new MarkdownIt({
     html: false,
     linkify: false,
     typographer: false,
   });
 
-  // Load markdown-it-fwmd plugin (works across 0.2.x, 0.8.x, and 0.9.x exports)
-  const plugin = typeof fwmd === 'function' ? fwmd : fwmd?.default;
-  if (typeof plugin === 'function') {
-    md.use(plugin);
-  }
+  md.use(fwmd, options);
 
   const defaultFence = md.renderer.rules.fence?.bind(md.renderer.rules);
   md.renderer.rules.fence = (tokens, idx, options, env, self) => {
@@ -225,37 +222,19 @@ export const screenReaderLanguages = (html) =>
 
 /**
  * Post-process rendered record HTML:
- * 1. Rewrite `/objects/<guid>` links into interactive object inspector triggers and collect GUIDs.
- * 2. Prefix footnote/example IDs & internal fragment links to prevent collisions across records.
- * 3. Strip unsafe attributes (inline style, event handlers, silfw:// URLs, unknown attrs).
+ * 1. Decorate object links rewritten by `rewriteLink` with `fw-obj-link` and `data-guid`.
+ * 2. Strip unsafe attributes (inline style, event handlers, silfw:// URLs, unknown attrs).
+ * 3. Unwrap unpublished local file links, drop empty links, and mark external links.
  */
-export function postProcessRecordHtml(html, recordPrefix, referencedGuids) {
-  // Rewrite /objects/<guid> anchors first so they get data-guid cleanly
+export function postProcessRecordHtml(html, rewrittenObjectGuids = new Set()) {
   let out = html.replace(
-    /<a\b([^>]*?)\bhref="\/objects\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"([^>]*)>/gi,
-    (_match, before, guid, after) => {
+    /<a\b([^>]*?)\bhref="#obj-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"([^>]*)>/gi,
+    (match, before, guid, after) => {
       const id = guid.toLowerCase();
-      referencedGuids.add(id);
+      if (!rewrittenObjectGuids.has(id)) return match;
       return `<a${before}href="#obj-${id}" class="fw-obj-link" data-guid="${id}"${after}>`;
     },
   );
-
-  // Prefix footnote and example anchor IDs so records never collide on one page
-  if (recordPrefix) {
-    out = out.replace(
-      /\b(id|href)="(#?)(fnref|fn|ex)-?([A-Za-z0-9_.:-]+)"/g,
-      (_m, attr, hash, kind, rest) => {
-        if (rest.startsWith(`${recordPrefix}-`)) return _m;
-        return `${attr}="${hash}${kind}-${recordPrefix}-${rest}"`;
-      },
-    );
-    // Also handle colon-style markdown-it-footnote IDs (`fn1`, `fnref1`) and section id="footnotes"
-    out = out.replace(
-      /\b(id|href)="(#?)(fnref|fn)(\d+)"/g,
-      (_m, attr, hash, kind, num) => `${attr}="${hash}${kind}-${recordPrefix}-${num}"`,
-    );
-    out = out.replace(/\bid="footnotes"/g, `id="footnotes-${recordPrefix}"`);
-  }
 
   // Attribute allow-list sanitizer on opening HTML tags
   out = out.replace(/<([a-z][a-z0-9-]*)\b([^>]*)>/gi, (full, tag, rawAttrs) => {
@@ -350,9 +329,21 @@ export function parseAndRenderGuide(source, options = {}) {
     const fields = extractRecordFields(raw.body);
     const prefix = buildRecordPrefix(guid, index);
 
-    // Per-record front matter injection so markdown-it-fwmd always resolves WS tags cleanly
+    const rewrittenObjectGuids = new Set();
     const env = {
-      fwmd: hostWs ? { hostWs } : undefined,
+      fwmdOptions: {
+        idPrefix: `${prefix}-`,
+        canonicalizeLang: true,
+        ...(hostWs ? { hostWs } : {}),
+        rewriteLink: (href) => {
+          const m = OBJECT_LINK_RE.exec(href);
+          if (!m) return undefined;
+          const id = m[1].toLowerCase();
+          referencedGuids.add(id);
+          rewrittenObjectGuids.add(id);
+          return `#obj-${id}`;
+        },
+      },
     };
     const renderPart = (text) => {
       if (!text) return '';
@@ -361,7 +352,7 @@ export function parseAndRenderGuide(source, options = {}) {
         ? `---\nfwmd: 1\n${vernacular ? `vernacular: ${JSON.stringify(vernacular)}\n` : ''}${analysis ? `analysis: ${JSON.stringify(analysis)}\n` : ''}---\n\n`
         : '';
       const rendered = md.render(fm + text, env);
-      return postProcessRecordHtml(rendered, prefix, referencedGuids);
+      return postProcessRecordHtml(rendered, rewrittenObjectGuids);
     };
 
     // Fallback: if a record had no `::: {field=...}` wrappers at all, treat the body as discussion
