@@ -1,7 +1,7 @@
 // Every control on every page and tab, and in every state that shows more of them, at four screen
 // sizes. support/kinds.mjs says what each kind of control is. Nothing is compared as a picture.
 import { test, expect } from './support/walk.mjs';
-import { GRAMMARS, SMALL, data, exampleWords, hasExamples, hasGuide, hasPhonemes, hasWords, nonsense, notWalked, readText, smallest, tabIds, typos } from './support/site.mjs';
+import { GRAMMARS, LARGE, SMALL, data, exampleWords, hasExamples, hasGuide, hasPhonemes, hasWords, nonsense, notWalked, readText, smallest, tabIds, typos } from './support/site.mjs';
 import { KINDS, required } from './support/kinds.mjs';
 import { VIEWPORTS } from './support/viewports.mjs';
 import { expectClicksDoSomething, expectControlsUsable, expectNoSidewaysScroll } from './support/controls.mjs';
@@ -30,6 +30,28 @@ function linkToSound(grammar) {
   const html = HTML.get(grammar.code);
   const sounds = new Set([...html.matchAll(/id="ph-([^"]+)"/g)].map((m) => m[1]));
   return [...html.matchAll(/class="fw-obj-link[^"]*" data-guid="([^"]+)"/g)].map((m) => m[1]).find((guid) => sounds.has(guid));
+}
+
+/** A word of the Guides' word list that the parser reads in more than one way. */
+function ambiguousWord(grammar) {
+  if (!hasWords(grammar.code)) return undefined;
+  return Object.entries(data(grammar.code, 'words').words).find(([word, item]) => item.r?.length > 1 && !/[-\s]/.test(word))?.[0];
+}
+
+/** A link of the Guide whose object names other objects, which the drawer then links. */
+function linkWithRelated(grammar) {
+  if (!hasGuide(grammar)) return undefined;
+  const objects = data(grammar.code, 'objects');
+  return [...HTML.get(grammar.code).matchAll(/class="fw-obj-link[^"]*" data-guid="([^"]+)"/g)]
+    .map((m) => m[1])
+    .find((guid) => objects[guid]?.links?.some(([, links]) => links.length));
+}
+
+/** Open the drawer from the Guide's link to `guid`. */
+async function drawerFromGuide(page, grammar, guid) {
+  const g = await onTab(page, grammar, 'guide');
+  await g.panel('guide').locator(`.guide-section .fw-obj-link[data-guid="${guid}"]`).first().click();
+  await g.expectDrawer(true);
 }
 
 /** Wait for the parts of the page that a state is about. */
@@ -86,14 +108,14 @@ const OPENED = [
       const g = await onTab(page, grammar, 'guide');
       const words = g.panel('guide').locator('.lw[role="button"][tabindex="0"]');
       const card = page.locator('.gw-card');
-      // The first word whose card leads on to an entry or slot.
+      // The first word whose card leads on both to an entry or slot and to Try a Word.
       for (let i = 0; i < 20; i++) {
         await words.nth(i).click();
         await expect(card).toBeVisible();
-        if (await card.locator('.wc-link').count()) return;
+        if ((await card.locator('.wc-link').count()) && (await card.locator('.gw-try').count())) return;
         await card.locator('.wc-close').click();
       }
-      throw new Error('none of the first twenty marked words has a card with a link');
+      throw new Error('none of the first twenty marked words has a card that links to an entry and to Try a Word');
     },
   },
   {
@@ -114,11 +136,14 @@ const OPENED = [
     scope: '#obj-drawer',
     has: (g) => Boolean(linkToSound(g)),
     lacking: 'no Guide links a sound, class or rule of its Phonology tab',
-    async arrange(page, grammar) {
-      const g = await onTab(page, grammar, 'guide');
-      await g.panel('guide').locator(`.guide-section .fw-obj-link[data-guid="${linkToSound(grammar)}"]`).first().click();
-      await g.expectDrawer(true);
-    },
+    arrange: (page, grammar) => drawerFromGuide(page, grammar, linkToSound(grammar)),
+  },
+  {
+    name: 'drawer with related objects',
+    scope: '#obj-drawer',
+    has: (g) => Boolean(linkWithRelated(g)),
+    lacking: 'no Guide links an object that names others',
+    arrange: (page, grammar) => drawerFromGuide(page, grammar, linkWithRelated(grammar)),
   },
   {
     name: 'word card',
@@ -157,6 +182,58 @@ const OPENED = [
       await expect(sp.analysis).toBeVisible();
     },
   },
+  {
+    name: 'a word nothing is like',
+    scope: '#sp-popover',
+    has: hasExamples,
+    lacking: 'no grammar has example words to take letters from',
+    async arrange(page, grammar) {
+      const sp = await onScratchpad(page, grammar);
+      await sp.type(nonsense(grammar));
+      await sp.openSuggestions(nonsense(grammar));
+      await expect(page.locator('.sp-look-further')).toBeVisible();
+    },
+  },
+  {
+    name: 'a word with several readings',
+    scope: '#sp-interlinear-view',
+    has: (g) => Boolean(ambiguousWord(g)),
+    lacking: 'no grammar has a word with several readings in its Guide',
+    async arrange(page, grammar) {
+      const sp = await onScratchpad(page, grammar);
+      await sp.type(ambiguousWord(grammar));
+      await sp.mode('interlinear');
+      // Chosen first: a click on the reading button that only reached the word would then change nothing.
+      await sp.interlinear.first().locator('.il-w-surface').click();
+      await expect(sp.analysis).toBeVisible();
+      await expect(page.locator('.il-reading-btn')).toBeVisible();
+    },
+  },
+  ...['templates', 'inflClasses', 'adHocRules', 'compounds', 'stemNames'].map((view) => ({
+    name: `rules view ${view}`,
+    scope: '#rules-list',
+    has: (g) => data(g.code, 'rules')[view].length > 0,
+    lacking: 'no grammar has anything in this view',
+    async arrange(page, grammar) {
+      await onTab(page, grammar, 'rules');
+      await page.locator(`.subtab-btn[data-view="${view}"]`).click();
+      await expect(page.locator('#rules-list > *').first()).toBeVisible();
+    },
+  })),
+  ...[
+    ['try', 'Try a Word'],
+    ['scratchpad', 'the Scratchpad'],
+  ].map(([id, tab]) => ({
+    name: `large parser on ${tab}`,
+    scope: `[data-tab-panel="${id}"] [data-load-engine]`,
+    from: LARGE,
+    has: () => true,
+    lacking: 'no grammar is large enough to ask before loading',
+    async arrange(page, grammar) {
+      await onTab(page, grammar, id);
+      await expect(page.locator(`[data-tab-panel="${id}"] [data-load-engine]`)).toBeVisible();
+    },
+  })),
   {
     name: 'lexicon page 2',
     scope: '.pagination',
@@ -215,7 +292,9 @@ const OPENED = [
   },
 ];
 
-const STATES = ['home', 'pangloss/', ...GRAMMARS.flatMap((g) => tabIds(g.code).map((id) => `${id} tab`)), ...OPENED.map((s) => s.name)];
+/** The grammar a state is walked on: the smallest that has what it needs. */
+const grammarFor = (state) => (state.from || BY_SIZE).find(state.has);
+
 const PAGES = [
   ['home', './', 'index.html'],
   ['pangloss/', 'pangloss/', 'pangloss/index.html'],
@@ -324,7 +403,7 @@ for (const { name: size, ...screen } of VIEWPORTS) {
 
     for (const state of OPENED) {
       if (state.screens && !state.screens.includes(size)) continue;
-      const grammar = BY_SIZE.find(state.has);
+      const grammar = grammarFor(state);
       test(`${grammar?.name || 'no grammar'}: controls in the state "${state.name}"`, async ({ page }) => {
         test.skip(!grammar, state.lacking);
         test.setTimeout(180_000);
@@ -353,17 +432,29 @@ for (const { name: size, ...screen } of VIEWPORTS) {
   });
 }
 
-test('every kind of control is used in some state, or says why not', () => {
+test('every kind of control is used in some state, or says why it is skipped', () => {
+  // What the walks above require, and so click: each page, tab and state on its grammar.
+  const clicked = new Set();
+  const add = (names) => names.forEach((name) => clicked.add(name));
+  for (const { name: size } of VIEWPORTS) {
+    for (const [state, , file] of PAGES) add(required(state, readText(file), size));
+    for (const id of new Set(SMALL.flatMap((g) => tabIds(g.code)))) {
+      const grammar = richest(id, size);
+      add(required(`${id} tab`, HTML.get(grammar.code), size, grammar));
+    }
+    for (const state of OPENED) {
+      const grammar = !state.screens || state.screens.includes(size) ? grammarFor(state) : undefined;
+      if (grammar) add(required(state.name, HTML.get(grammar.code), size, grammar));
+    }
+  }
   const faults = [];
   for (const kind of KINDS) {
-    const states = [...(kind.in || []), ...(kind.wideIn || [])];
     if (kind.click !== 'each' && !kind.why) faults.push(`${kind.name}: ${kind.click} without a reason`);
-    if (kind.click === 'skip') continue;
-    if (!states.length && !kind.optional) faults.push(`${kind.name}: in no state, and not said to be optional`);
-    const unknown = states.filter((s) => !STATES.includes(s) && !/ tab$/.test(s));
-    if (unknown.length) faults.push(`${kind.name}: no such state: ${unknown.join(', ')}`);
+    if (kind.click === 'skip' || clicked.has(kind.name)) continue;
     // What no grammar of this build has is not walked, and the run says so.
-    if (kind.needs && !SMALL.some(kind.needs)) notWalked(test, kind.name, 'no grammar of this build has it');
+    const had = GRAMMARS.some((g) => (!kind.needs || kind.needs(g)) && (!kind.when || kind.when.test(HTML.get(g.code))));
+    if ((kind.in || kind.wideIn) && (kind.needs || kind.when) && !had) notWalked(test, kind.name, 'no grammar of this build has it');
+    else faults.push(`${kind.name}: no walk clicks it`);
   }
   for (const state of OPENED) if (!KINDS.some((k) => k.in?.includes(state.name))) faults.push(`${state.name}: no kind is expected there`);
   expect(faults).toEqual([]);

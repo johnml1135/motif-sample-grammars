@@ -59,8 +59,10 @@ middle and last of many drawn by the same code) and why, which are skipped and w
 that show each. A control of a kind that is not listed fails the walk, and so does a listed kind that
 a state should show and does not. `9-every-control` looks at every tab and view of every grammar, and
 uses the controls tab by tab and in the states a fresh tab does not show: word cards, drawer,
-suggestions, after a replacement, Interlinear, the lexicon's second page, the Phonology views and
-details, the unfolded contents list and the scrolled tabs.
+suggestions (also with "Look further"), after a replacement, Interlinear (also a word with several
+readings), each Rules view, the lexicon's second page, the Phonology views and details, a large
+grammar's parser before it is loaded, the unfolded contents list and the scrolled tabs. Every kind
+that is not skipped must be clicked in one of these, or the run fails.
 
 A control is used by sending the click to it, so that hovering on the way cannot pass for the click's
 work; a link within the page passes only if something else changes or what it names is on screen.

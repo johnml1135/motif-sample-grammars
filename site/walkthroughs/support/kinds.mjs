@@ -5,6 +5,7 @@
 //   click   'each'    every one of them is clicked
 //           'sample'  the first, the middle and the last: many of one kind, drawn by the same code
 //           'skip'    none; `why` says who tests it instead, or why nothing would show
+// Every kind that is not skipped is shown, and so clicked, by at least one state.
 //   act     how it is used: 'click' (default), 'type' (text and Enter), 'choose' (a list),
 //           'tick' (a checkbox)
 //   in      the states of 9-every-control that must show it (and, unless skipped, click it)
@@ -12,10 +13,11 @@
 //   screens its `in` states need show it only on these sizes
 //   when    it need be shown only if the page's HTML matches
 //   needs   it need be shown only if the grammar's data says it has what the control is for
-//   optional why no state can count on showing it
 //   chrome  the frame round every tab: clicked once on each size, not on every tab
-import { data, hasExamples, hasGuide, hasWords } from './site.mjs';
+import { sizeToConfirm } from '../../assets/pack-size.js';
+import { data, hasExamples, hasGuide, hasGuideLinks, hasWords } from './site.mjs';
 
+const large = (g) => Boolean(sizeToConfirm(g.packBytes));
 const many = (g) => data(g.code, 'lexicon').rows.length > 100; // more than one page of the lexicon
 const sentences = (g) => g.sentences.length > 0;
 const words = (g) => hasGuide(g) && hasWords(g.code);
@@ -27,9 +29,9 @@ const chrome = { chrome: true, in: ['try tab'] };
 
 export const KINDS = [
   // ---- Nothing to see when clicked ----
-  skip('scrolling box', '[role="group"][tabindex="0"], [role="region"][tabindex="0"], pre[tabindex="0"]', 'takes focus only so that the keyboard can scroll a wide table or block', { optional: 'only wide content has one' }),
-  skip('mail address', 'a[href^="mailto:"]', 'opens the visitor’s mail program, outside the page', { optional: 'only where an address is written' }),
-  skip('load a large parser', '[data-load-engine]', 'walked by 5-large-grammar, which also counts the download', { optional: 'large grammars only' }),
+  skip('scrolling box', '[role="group"][tabindex="0"], [role="region"][tabindex="0"], pre[tabindex="0"]', 'takes focus only so that the keyboard can scroll a wide table or block'),
+  skip('mail address', 'a[href^="mailto:"]', 'opens the visitor’s mail program, outside the page'),
+  each('load a large parser', '[data-load-engine]', { in: ['large parser on Try a Word', 'large parser on the Scratchpad'], needs: large }),
 
   // ---- The frame round every page ----
   each('site name', '.site-header .brand', chrome),
@@ -63,9 +65,9 @@ export const KINDS = [
   each('close suggestions', '#sp-pop-close', { in: ['suggestions'] }),
   sample('suggestion', '.wc-pick', 'one for each suggestion', { in: ['suggestions'] }),
   sample('suggestion details', '.wc-details', 'one for each suggestion', { in: ['suggestions'], screens: ['phone'] }),
-  each('look further', '.sp-look-further', { optional: 'offered only when the first search found few' }),
+  each('look further', '.sp-look-further', { in: ['a word nothing is like'] }),
   each('interlinear lines', '.il-display-btn', { in: ['interlinear view'] }),
-  sample('reading of a word', '.il-reading-btn', 'one for each word with several readings', { optional: 'only an ambiguous word has one' }),
+  sample('reading of a word', '.il-reading-btn', 'one for each word with several readings', { in: ['a word with several readings'] }),
   sample('interlinear word', '.il-word-card', 'one for each word of the text', { in: ['interlinear view'] }),
   each('close analysis', '#il-panel-close', { in: ['interlinear view'] }),
   sample('morpheme of an analysis', '.flex-cell-btn', 'one for each morpheme of each reading', { in: ['interlinear view'] }),
@@ -73,22 +75,28 @@ export const KINDS = [
   // ---- Word cards, of the Scratchpad and the Guide ----
   each('close card', '.wc-close', { in: ['word card', 'Guide word card'] }),
   sample('entry or slot of a card', '.wc-link', 'one for each morpheme and slot of a reading', { in: ['word card', 'Guide word card'] }),
-  each('try the card’s word', '.gw-try', { optional: 'a card of lexicon entries has none' }),
-  sample('note link of a card', '.wc-card a[href]', 'links to the same tracker', { optional: 'only some cards carry a note' }),
+  each('try the card’s word', '.gw-try', { in: ['Guide word card'] }),
+  sample('note link of a card', '.wc-card a[href]', 'links to the same tracker', { in: ['word card'] }),
 
   // ---- Guide and Issues ----
   each('section search', '.guide-search', { act: 'type', in: ['guide tab'], needs: hasGuide }),
   each('contents button', '.toc-toggle', { in: ['guide tab'], screens: ['half', 'phone'], needs: hasGuide }),
   sample('contents link', '.toc-link', 'one for each section or issue', { wideIn: ['guide tab'], in: ['contents unfolded'], screens: ['half', 'phone'], needs: hasGuide }),
   sample('marked word', '.lw[role="button"]', 'one for each word of the language in the text', { in: ['guide tab'], needs: words }),
-  sample('drawer link in text', '.tab-panel .fw-obj-link:not(.slot-box)', 'one for each object or section named in text and tables', { optional: 'a Guide or table may name none' }),
-  each('folded part', 'summary', { optional: 'only pages with folded parts' }),
-
   // ---- Rules ----
   each('rules view', '.subtab-btn', { in: ['rules tab'] }),
   each('rules filter', '#rules-filter', { act: 'type', in: ['rules tab'] }),
-  sample('slot of a template', '.slot-box', 'one for each slot of each template', { in: ['rules tab'], needs: (g) => g.summary.templates > 0 }),
-  sample('row of a list', '.row-open', 'one for each row, the same code for every table', { in: ['lexicon tab'] }),
+  sample('slot of a template', '.slot-box', 'one for each slot of each template', { in: ['rules tab', 'rules view templates'], needs: (g) => g.summary.templates > 0 }),
+  sample('object named in a rules list', '#rules-list a.fw-obj-link', 'one for each card of a view, drawn by that view’s code; each view is its own state', {
+    in: ['rules view templates', 'rules view compounds', 'rules view stemNames'],
+  }),
+  sample('row of a rules table', '#rules-list .row-open', 'one for each row of a view, drawn by that view’s code; each view is its own state', {
+    in: ['rules view inflClasses', 'rules view adHocRules'],
+  }),
+
+  // ---- Text of any tab ----
+  sample('drawer link in text', '.tab-panel .fw-obj-link:not(.slot-box)', 'one for each object or section named in text and tables', { in: ['guide tab'], needs: hasGuideLinks }),
+  each('folded part', 'summary', { in: ['sources tab'], when: /About the Grammar Guide export<\/summary>/ }),
 
   // ---- Phonology ----
   each('phonology columns', '[data-show-view]', { in: ['phonology tab'], when: /data-show-view=/ }),
@@ -96,11 +104,12 @@ export const KINDS = [
   each('show more columns', '[data-show-aside]', { act: 'tick', in: ['phonology tab'], when: /data-show-aside/ }),
   sample('sound or class to choose', '.ph-pick', 'one for each row and column head', { in: ['phonology tab', 'phonology classes view'], when: /class="ph-pick"/ }),
   sample('column head link', '.ph-col', 'one for each column', { in: ['phonology tab'], when: /class="ph-col"/ }),
-  sample('sound in a list', '.ph-seg', 'one for each sound named', { optional: 'only rules and classes name them' }),
-  sample('class in a formula', '.ph-cls', 'one for each class named', { optional: 'only some rules name one' }),
+  sample('sound in a list', '.ph-seg', 'one for each sound named', { in: ['phonology tab'], when: /class="ph-seg"/ }),
+  sample('class in a formula', '.ph-cls', 'one for each class named', { in: ['phonology tab'], when: /class="ph-cls"/ }),
   each('close phoneme details', '.ph-detail button:not(.ph-pick)', { in: ['phoneme details'], when: /class="ph-pick"/ }),
 
   // ---- Lexicon ----
+  sample('row of the lexicon', '#lex-tbody .row-open', 'one for each entry on the page, each given its listener by the same code', { in: ['lexicon tab'] }),
   each('lexicon search', '#lex-search', { act: 'type', in: ['lexicon tab'] }),
   each('part of speech', '#lex-pos', { act: 'choose', in: ['lexicon tab'] }),
   each('previous page', '#lex-prev', { in: ['lexicon page 2'] }),
@@ -110,11 +119,11 @@ export const KINDS = [
   each('close drawer', '#drawer-close', { in: ['drawer'] }),
   each('show in Phonology', '.drawer-goto', { in: ['drawer of a sound'] }),
   each('try in the parser', '#drawer-try-btn', { in: ['drawer'] }),
-  sample('link in the drawer', '.drawer a[href]', 'one for each related object', { optional: 'only some objects name others' }),
+  sample('link in the drawer', '.drawer a[href]', 'one for each related object', { in: ['drawer with related objects'] }),
 
   // ---- Plain links ----
   sample('button link in a tab', 'main .tab-panel a.btn', 'the licence and other files', { byText: true, in: ['sources tab'] }),
-  sample('link in text', 'main a[href]:not([class]), main a.v, main a.a', 'links written in the text; 1-links follows every one', { optional: 'text need not link' }),
+  sample('link in text', 'main a[href]:not([class]), main a.v, main a.a', 'links written in the text; 1-links follows every one', { in: ['pangloss/'] }),
 ];
 
 /** What the browser needs of an entry. */
