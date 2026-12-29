@@ -21,7 +21,7 @@ This part says how Cebuano sounds are spelled and which sound rules the grammar 
 
 A *sound rule* changes the sounds of a word after its pieces are put together. For example, [hibyaan]{.v} "be left behind" is made of [hi-]{.v}, [biyà]{.v} and [-an]{.v}, and a sound rule drops the *i* of the root (Wolff, lines 591 to 592).
 
-This part documents all 38 phonological rules in the grammar across its subsections (GDR-1, GDR-3, and GDR-15 through GDR-22). For the inventory of word classes, slots, phonemes, and glosses see **Frame**; for templates and inflection classes see **Word classes and templates**; for reduplication and circumfix processes see **Affix processes and productive derivations**; and for productive restrictions see **Exception features and stem classes**. A *root* is the basic word, and a *suffix* or *prefix* is added after or before it.
+This part documents all 31 phonological rules in the grammar across its subsections (GDR-1, GDR-3, and GDR-15 through GDR-22). For the inventory of word classes, slots, phonemes, and glosses see **Frame**; for templates and inflection classes see **Word classes and templates**; for reduplication and circumfix processes see **Affix processes and productive derivations**; and for productive restrictions see **Exception features and stem classes**. A *root* is the basic word, and a *suffix* or *prefix* is added after or before it.
 
 ### Sources
 
@@ -844,6 +844,7 @@ The slot S-DEIC holds the particular-one suffix of nouns.
 - Adjective (word class)
 - Adverb (word class)
 - Article (word class)
+- Compound Left Member (word class)
 - Connective (word class)
 - Demonstrative (word class)
 - Interjection (word class)
@@ -959,7 +960,7 @@ Word classes and templates
 ::: {field=discussion}
 ### How it works
 
-Cebuano words are assigned to fourteen parts of speech based on their syntactic distribution and inflectional behaviour. Open classes hold content roots (`Noun`, `Proper Noun`, `Verb`, `Adjective`, `Adverb`); closed classes hold grammatical words (`Preposition`, `Connective`, `Article`, `Demonstrative`, `Particle`, `Interjection`, `Pronoun`, `Numeral`); and `Letter or note` holds single letters and textual notes.
+Cebuano words are assigned to fifteen parts of speech based on their syntactic distribution and inflectional behaviour. Open classes hold content roots (`Noun`, `Proper Noun`, `Verb`, `Adjective`, `Adverb`); closed classes hold grammatical words (`Preposition`, `Connective`, `Article`, `Demonstrative`, `Particle`, `Interjection`, `Pronoun`, `Numeral`); `Letter or note` holds single letters and textual notes; and `Compound Left Member` holds only attested hyphenated first members of endocentric compounds.
 
 Four affix templates govern slot-based inflection, and one inflection class (`ma-adj`) groups derived [ma-]{.v} adjectives that share a restricted verbal prefix pattern.
 
@@ -982,7 +983,12 @@ Four affix templates govern slot-based inflection, and one inflection class (`ma
 - `Adjective`: stative and quality words; stems in `ma-adj` enter `ma-adj inflection`.
 - `Adverb`: temporal, manner, and locative adverbs (including [dihà]{.v} "when", which takes [-ng]{.v}).
 - `Preposition`, `Connective`, `Article`, `Demonstrative`, `Particle`, `Interjection`, `Pronoun`, `Numeral`: closed grammatical classes (see GDR-2 for function-word classification and linker attachment).
+- `Compound Left Member` (`cmpL`): closed helper class holding only the eight attested hyphenated compass first members ([amihanan-]{.v}, [amihanang-]{.v}, [habagatan-]{.v}, [habagatang-]{.v}, [sidlakan-]{.v}, [sidlakang-]{.v}, [kasadpan-]{.v}, [kasadpang-]{.v}) so that compounding never splits internal glottal-stop hyphens.
 - `Letter or note`: single-letter abbreviations and textual markers.
+
+### Compound rules
+
+- [Compass hyphen compound](/objects/83f9bcbb-03c7-87f1-81be-e3aff62a7fc2) (endocentric, right-headed): joins `Compound Left Member` + `Noun` into `Noun`, parsing attested compass pairs such as [amihanan-kasadpan]{.v}, [amihanang-kasadpan]{.v}, [habagatan-sidlakan]{.v}, [habagatang-sidlakan]{.v}, and [=ng]{.v}-linked forms such as [amihanan-kasadpang]{.v} and [habagatan-sidlakang]{.v} without affecting internal glottal-stop hyphens.
 
 ### In the grammar
 
@@ -1069,13 +1075,13 @@ These five entries occupy the `Voice-aspect prefix` slot of `Verb inflection` an
 
 ### Additional productive derivations
 
-Alongside the affix processes above, the live grammar includes productive regular derivations added: [magma-]{.v} / [nagma-]{.v} / [pagma-]{.v} on `ma-adj` stems, reciprocal [-anay]{.v} (with `INVBASE` stems), [magaka-]{.v} / [nagaka-]{.v}, [mai-]{.v} / [nagkig-]{.v}, [pagka-]{.v} on proper nouns and selected non-doubling [pagka-in-]{.v} nouns, [dili-]{.v} / [pagkadili-]{.v} on adjectives and nouns, [kada-]{.v}, [panga]{.v} [ka-]{.v}, [maki-]{.v}, [gi- -un]{.v} (`Adjective` to `Noun` degree/measure nominalizer, such as [gihabogon]{.v}, [giiniton]{.v}, [gilay-on]{.v}, alongside [ginsakupan]{.v}), [-unun]{.v} (`Verb` to `Noun`, such as [anihonon]{.v}, [laglagonon]{.v}, [kamatyunon]{.v}), [pagkama-]{.v} on selected [ma-]{.v} adjectives, [kina- -an]{.v} and [kina- -han]{.v} (`Adjective` to `Noun` and `Noun` to `Noun`, with [kina- -han]{.v} on vowel-final stems not preceded by *h*, and conditioned syncopated/full stem allomorphs on [gamay]{.v}, [kusug]{.v}, [duul]{.v}, [una]{.v}, and [layù]{.v}), [pang-]{.v} (`Noun` to `Adjective` and `Adjective` to `Adjective`, "used for / pertaining to", with unhyphenated [pang]{.v} before consonants; Wolff labels forms such as [pang-adlaw]{.v} "used during daytime" line 2406 as nominal modifiers, and the `Adjective`-to-`Adjective` analysis here is our own analysis to capture attributive compounds), and [-un]{.v} (`Noun` carrying `GENT` to `Adjective` after [-an]{.v}, such as [kasadpanon]{.v}, [habagatanon]{.v}, [sidlakanon]{.v}, [amihananon]{.v}, keeping [-anun]{.v} / [-hun]{.v} untouched for proper nouns such as [Canaanhon]{.v}). Nouns do not take verbal prefixes through a general `Noun`-to-`Verb` rule; verbal uses of nominal stems are recorded lexically on the stem with source tags. See GDR-23 for examples and known limits.
+Alongside the affix processes above, the live grammar includes productive regular derivations added: [magma-]{.v} / [nagma-]{.v} / [pagma-]{.v} on `ma-adj` stems, reciprocal [-anay]{.v} (with `INVBASE` stems), [magaka-]{.v} / [nagaka-]{.v}, [mai-]{.v} / [nagkig-]{.v}, [pagka-]{.v} on proper nouns and selected non-doubling [pagka-in-]{.v} nouns, [dili-]{.v} / [pagkadili-]{.v} on adjectives and nouns, [kada-]{.v}, [panga]{.v} [ka-]{.v}, [maki-]{.v}, [gi- -un]{.v} (`Adjective` to `Noun` degree/measure nominalizer, such as [gihabogon]{.v}, [giiniton]{.v}, [gilay-on]{.v}, alongside [ginsakupan]{.v}), [-unun]{.v} (`Verb` to `Noun`, such as [anihonon]{.v}, [laglagonon]{.v}, [kamatyunon]{.v}), [pagkama-]{.v} on selected [ma-]{.v} adjectives, [kina- -an]{.v} and [kina- -han]{.v} (`Adjective` to `Noun` and `Noun` to `Noun`, with [kina- -han]{.v} on vowel-final stems not preceded by *h*, and conditioned syncopated/full stem allomorphs on [gamay]{.v}, [kusug]{.v}, [duul]{.v}, [una]{.v}, and [layù]{.v}), [pang-]{.v} (`Noun` to `Adjective` and `Adjective` to `Adjective`, "used for / pertaining to", with unhyphenated [pang]{.v} before consonants; Wolff labels forms such as [pang-adlaw]{.v} "used during daytime" line 2406 as nominal modifiers, and the `Adjective`-to-`Adjective` analysis here is our own analysis to capture attributive compounds), and [-un]{.v} (`Noun` carrying `GENT` to `Adjective` after [-an]{.v}, such as [kasadpanon]{.v}, [habagatanon]{.v}, [sidlakanon]{.v}, [amihananon]{.v}, keeping [-anun]{.v} / [-hun]{.v} untouched for proper nouns such as [Canaanhon]{.v}). Hyphenated derivational prefixes require an explicit trailing hyphen so bare homographs never attach: [bise-](/objects/34c3ff2c-a744-8316-80fc-3e5468033c4d){.v} (`Noun` to `Noun`, "vice-, deputy-", such as [bise-presidente]{.v} and [bise-gobernador]{.v}, compare Wolff [bísi]{.v}), [anti-](/objects/a7ee25e4-3790-88e7-879b-b55e77858b58){.v} (`Noun` to `Noun` and `Adjective` to `Adjective`, "anti-, against", such as [anti-cristo]{.v} and [anti-komunista]{.v}, Wolff line 6139), and [di-](/objects/977df8c3-f3ca-82d4-a25f-5a07ee7d2c27){.v} (`Adjective` to `Adjective` and `Noun` to `Noun`, "non-, un-", short form of [dili-]{.v}, such as [di-permanenteng]{.v}, [di-organikong]{.v}, [di-gama]{.v}, [di-kasaligang]{.v}, and [di-maayong]{.v}). The prefix [manag-](/objects/01a19676-2dbb-ee0f-74c8-6371235424e4){.v} (and unhyphenated [manag]{.v}) carries a `Verb` to `Verb` `ACT.PLUR` (plural active/stative) analysis parallel to [nanag-]{.v} (`PAST.PLURAL`, Wolff 1962 9.936) alongside its existing `Verb` to `Noun` `NMLZ.AGT` reciprocal-relationship sense (examples: [manag-iya]{.v}, [managsama]{.v}, [managsoon]{.v}, [managtigom]{.v}, [managtubo]{.v}, [managkaon]{.v}, [managsulti]{.v}). Nouns do not take verbal prefixes through a general `Noun`-to-`Verb` rule; verbal uses of nominal stems are recorded lexically on the stem with source tags. See GDR-23 for examples and known limits.
 
 ### Morpheme co-occurrence prohibitions
 
 Fourteen ad hoc rules are active. Thirteen keep two morphemes apart and one keeps two forms apart.
 
-Five of the morpheme rules block ungrammatical derivational stacking (here [pagka-]{.v} is the `Verb`-to-`Noun` `NMLZ.PERF` prefix and [-an]{.v} is the homonym carrying `NMLZ.PLACE` and `ADJ.CHAR`):
+Five of the morpheme rules block ungrammatical derivational stacking (here [pagka-]{.v} is the `Verb`-to-`Noun` `NMLZ.PERF` prefix and [-an]{.v} is the homonym carrying `NMLZ.PLACE` and `ADJ.CHAR`). The two [pagka-]{.v} + [-an]{.v} rules (`6e846006`, `e36d198d`) remain `anywhere` because prefix and suffix sit on opposite sides of the stem:
 
 - [pagka-](/objects/6e846006-bb8b-8c05-a431-b84a666b521f){.v}[&#x20;(V->N) +&#x20;](/objects/6e846006-bb8b-8c05-a431-b84a666b521f)[-an](/objects/6e846006-bb8b-8c05-a431-b84a666b521f){.v}[&#x20;(NMLZ.PLACE, anywhere)](/objects/6e846006-bb8b-8c05-a431-b84a666b521f): blocks [pagka-]{.v} (`NMLZ.PERF`, `Verb` to `Noun`) from co-occurring anywhere with [-an]{.v} (`NMLZ.PLACE`, `Noun` to `Noun`), preventing double-nominalized parses such as [Pagkahuman]{.v}.
 - [pagka-](/objects/e36d198d-c9a6-8249-8693-8447f4a1560a){.v}[&#x20;(V->N) +&#x20;](/objects/e36d198d-c9a6-8249-8693-8447f4a1560a)[-an](/objects/e36d198d-c9a6-8249-8693-8447f4a1560a){.v}[&#x20;(ADJ.CHAR, anywhere)](/objects/e36d198d-c9a6-8249-8693-8447f4a1560a): blocks [pagka-]{.v} (`NMLZ.PERF`, `Verb` to `Noun`) from co-occurring anywhere with [-an]{.v} (`ADJ.CHAR`, `Noun` to `Adjective`).
@@ -1083,16 +1089,16 @@ Five of the morpheme rules block ungrammatical derivational stacking (here [pagk
 - [-an](/objects/547c68f0-abea-88e9-8e70-e4000839d92d){.v}[&#x20;(V->N) +&#x20;](/objects/547c68f0-abea-88e9-8e70-e4000839d92d)[-an](/objects/547c68f0-abea-88e9-8e70-e4000839d92d){.v}[&#x20;(ADJ.CHAR, adjacent-to-left)](/objects/547c68f0-abea-88e9-8e70-e4000839d92d): blocks [-an]{.v} (`NMLZ.PLACE`, `Verb` to `Noun`) immediately to the left of [-an]{.v} (`ADJ.CHAR`, `Noun` to `Adjective`).
 - [pang-](/objects/80ad1a90-b0b8-81ae-8fa1-919998401bd3){.v}[&#x20;(Adj->Adj) +&#x20;](/objects/80ad1a90-b0b8-81ae-8fa1-919998401bd3)[pang-](/objects/80ad1a90-b0b8-81ae-8fa1-919998401bd3){.v}[&#x20;(N->Adj, adjacent-to-left)](/objects/80ad1a90-b0b8-81ae-8fa1-919998401bd3): blocks [pang-]{.v} (`Adjective` to `Adjective`) immediately to the left of [pang-]{.v} (`Noun` to `Adjective`), preventing recursive [pang-]{.v} stacking.
 
-The other eight morpheme rules keep [inig-]{.v} and [tinag-]{.v} off words that are already distributive. Each of the two prefixes is blocked with [tag-]{.v}, [tagurha]{.v}, [tagutlu]{.v} and [tinagurha]{.v} (see "Numbers and their prefixes").
+The other eight morpheme rules keep [inig-]{.v} and [tinag-]{.v} off words that are already distributive. Each of the two prefixes is blocked immediately to the left (`adjacent-to-left`) of [tag-]{.v}, [tagurha]{.v}, [tagutlu]{.v} and [tinagurha]{.v} (see "Numbers and their prefixes").
 
-- [inig-](/objects/5bf7424f-6e29-889d-8dde-c61e78fd2039){.v}[&#x20;with&#x20;](/objects/5bf7424f-6e29-889d-8dde-c61e78fd2039)[tagutlu](/objects/5bf7424f-6e29-889d-8dde-c61e78fd2039){.v}
-- [inig-](/objects/6d715707-c9e9-868f-910f-b3333b12a2bb){.v}[&#x20;with&#x20;](/objects/6d715707-c9e9-868f-910f-b3333b12a2bb)[tag-](/objects/6d715707-c9e9-868f-910f-b3333b12a2bb){.v}
-- [inig-](/objects/bafedd67-c029-811e-bb14-2302043ca18b){.v}[&#x20;with&#x20;](/objects/bafedd67-c029-811e-bb14-2302043ca18b)[tagurha](/objects/bafedd67-c029-811e-bb14-2302043ca18b){.v}
-- [inig-](/objects/c7d71a86-918e-8733-a85b-b36d61ae784d){.v}[&#x20;with&#x20;](/objects/c7d71a86-918e-8733-a85b-b36d61ae784d)[tinagurha](/objects/c7d71a86-918e-8733-a85b-b36d61ae784d){.v}
-- [tinag-](/objects/097a1a4d-3f78-8f60-be58-e48e6e9fb383){.v}[&#x20;with&#x20;](/objects/097a1a4d-3f78-8f60-be58-e48e6e9fb383)[tagutlu](/objects/097a1a4d-3f78-8f60-be58-e48e6e9fb383){.v}
-- [tinag-](/objects/7f07c552-a5ff-8636-967b-118988d7325c){.v}[&#x20;with&#x20;](/objects/7f07c552-a5ff-8636-967b-118988d7325c)[tag-](/objects/7f07c552-a5ff-8636-967b-118988d7325c){.v}
-- [tinag-](/objects/df575383-1466-8b10-b908-83dafa1176c8){.v}[&#x20;with&#x20;](/objects/df575383-1466-8b10-b908-83dafa1176c8)[tagurha](/objects/df575383-1466-8b10-b908-83dafa1176c8){.v}
-- [tinag-](/objects/3ed1ac48-f357-88ea-9758-7afc9dae44fa){.v}[&#x20;with&#x20;](/objects/3ed1ac48-f357-88ea-9758-7afc9dae44fa)[tinagurha](/objects/3ed1ac48-f357-88ea-9758-7afc9dae44fa){.v}
+- [inig-](/objects/bbe31575-e4f4-8a04-b74c-38cb3c6d5d17){.v}[&#x20;with&#x20;](/objects/bbe31575-e4f4-8a04-b74c-38cb3c6d5d17)[tagutlu](/objects/bbe31575-e4f4-8a04-b74c-38cb3c6d5d17){.v}[&#x20;(adjacent-to-left)](/objects/bbe31575-e4f4-8a04-b74c-38cb3c6d5d17)
+- [inig-](/objects/600d4b5b-f098-82e0-bebd-78b4f5ff821b){.v}[&#x20;with&#x20;](/objects/600d4b5b-f098-82e0-bebd-78b4f5ff821b)[tag-](/objects/600d4b5b-f098-82e0-bebd-78b4f5ff821b){.v}[&#x20;(adjacent-to-left)](/objects/600d4b5b-f098-82e0-bebd-78b4f5ff821b)
+- [inig-](/objects/2a94143e-e3d7-8617-8c0c-e1b87baf5ad0){.v}[&#x20;with&#x20;](/objects/2a94143e-e3d7-8617-8c0c-e1b87baf5ad0)[tagurha](/objects/2a94143e-e3d7-8617-8c0c-e1b87baf5ad0){.v}[&#x20;(adjacent-to-left)](/objects/2a94143e-e3d7-8617-8c0c-e1b87baf5ad0)
+- [inig-](/objects/ad10d070-8566-8f37-bb4f-a3879e442edb){.v}[&#x20;with&#x20;](/objects/ad10d070-8566-8f37-bb4f-a3879e442edb)[tinagurha](/objects/ad10d070-8566-8f37-bb4f-a3879e442edb){.v}[&#x20;(adjacent-to-left)](/objects/ad10d070-8566-8f37-bb4f-a3879e442edb)
+- [tinag-](/objects/cb9d0132-76a1-8b8f-acbe-ba40e3864bef){.v}[&#x20;with&#x20;](/objects/cb9d0132-76a1-8b8f-acbe-ba40e3864bef)[tagutlu](/objects/cb9d0132-76a1-8b8f-acbe-ba40e3864bef){.v}[&#x20;(adjacent-to-left)](/objects/cb9d0132-76a1-8b8f-acbe-ba40e3864bef)
+- [tinag-](/objects/b20b55c4-e8d0-81e7-a531-1ee6f8b886e5){.v}[&#x20;with&#x20;](/objects/b20b55c4-e8d0-81e7-a531-1ee6f8b886e5)[tag-](/objects/b20b55c4-e8d0-81e7-a531-1ee6f8b886e5){.v}[&#x20;(adjacent-to-left)](/objects/b20b55c4-e8d0-81e7-a531-1ee6f8b886e5)
+- [tinag-](/objects/6494f2db-a0bb-8d54-bcf5-aad1f3dd9827){.v}[&#x20;with&#x20;](/objects/6494f2db-a0bb-8d54-bcf5-aad1f3dd9827)[tagurha](/objects/6494f2db-a0bb-8d54-bcf5-aad1f3dd9827){.v}[&#x20;(adjacent-to-left)](/objects/6494f2db-a0bb-8d54-bcf5-aad1f3dd9827)
+- [tinag-](/objects/9eb9db1d-910c-8c8e-8a4a-d6fe21e06c81){.v}[&#x20;with&#x20;](/objects/9eb9db1d-910c-8c8e-8a4a-d6fe21e06c81)[tinagurha](/objects/9eb9db1d-910c-8c8e-8a4a-d6fe21e06c81){.v}[&#x20;(adjacent-to-left)](/objects/9eb9db1d-910c-8c8e-8a4a-d6fe21e06c81)
 
 The remaining rule keeps the forms ['y]{.v} and [y]{.v} from both occurring in one word (see "Apostrophes, short forms and words written together").
 
