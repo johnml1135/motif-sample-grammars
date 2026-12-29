@@ -17,15 +17,17 @@ const watchChecks = () => {
 };
 
 export function scratchpad(page, code) {
-  const editor = page.locator('#sp-editor .fwmd-pm');
+  const editor = page.locator('#sp-editor .cm-content');
   const statusBar = page.locator('#sp-statusbar');
   const popover = page.locator('#sp-popover');
   const card = page.locator('.wc-card');
 
   /** Where `word` stands in the editor: a point on it, and how many letters come before its second. */
   const spot = (word, occurrence = 0) =>
-    editor.locator('code').evaluate((code, { pattern, occurrence }) => {
-      const text = code.textContent;
+    editor.evaluate((root, { pattern, occurrence }) => {
+      const lineText = (line) => (line.querySelector('.cm-placeholder') ? '' : line.textContent);
+      const lines = [...root.querySelectorAll('.cm-line')];
+      const text = lines.map(lineText).join('\n');
       const re = new RegExp(`(?<![\\p{L}\\p{M}])${pattern}(?![\\p{L}\\p{M}])`, 'gu');
       let match;
       let start;
@@ -38,17 +40,29 @@ export function scratchpad(page, code) {
       if (start === undefined) throw new Error(`no word /${pattern}/ occurrence ${occurrence} in the text`);
       const firstGrapheme = [...new Intl.Segmenter().segment(text.slice(start))][0]?.segment ?? text.slice(start, start + 1);
       const end = start + firstGrapheme.length;
+      let lineOffset = 0;
+      let lineEl = lines[0];
+      for (const line of lines) {
+        const len = lineText(line).length;
+        if (start <= lineOffset + len) {
+          lineEl = line;
+          break;
+        }
+        lineOffset += len + 1;
+      }
+      const localStart = start - lineOffset;
+      const localEnd = end - lineOffset;
       const range = document.createRange();
-      const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+      const walker = document.createTreeWalker(lineEl, NodeFilter.SHOW_TEXT);
       let seen = 0;
       let startSet = false;
       for (let node = walker.nextNode(); node; seen += node.length, node = walker.nextNode()) {
-        if (!startSet && start < seen + node.length) {
-          range.setStart(node, start - seen);
+        if (!startSet && localStart < seen + node.length) {
+          range.setStart(node, localStart - seen);
           startSet = true;
         }
-        if (startSet && end <= seen + node.length) {
-          range.setEnd(node, end - seen);
+        if (startSet && localEnd <= seen + node.length) {
+          range.setEnd(node, localEnd - seen);
           break;
         }
       }
@@ -91,7 +105,7 @@ export function scratchpad(page, code) {
       await expect(self.engineStatus).toHaveClass(/\bready\b/, { timeout: 60_000 });
     },
 
-    text: async () => (await editor.locator('code').textContent()).replace(/\n$/, ''),
+    text: () => editor.evaluate((el) => [...el.querySelectorAll('.cm-line')].map((line) => (line.querySelector('.cm-placeholder') ? '' : line.textContent)).join('\n')),
     expectText: (text) => expect.poll(() => self.text()).toBe(text),
     expectEmpty: () => self.expectText(''),
 
@@ -114,7 +128,7 @@ export function scratchpad(page, code) {
     },
 
     /** The words marked as not recognised, in order. */
-    unknownWords: () => editor.locator('.fwmd-ext-deco-underline').allTextContents(),
+    unknownWords: () => editor.locator('.sp-deco-underline').allTextContents(),
     async expectUnknown(word, is = true) {
       await expect.poll(async () => (await self.unknownWords()).includes(word), { message: `${word} marked as unknown` }).toBe(is);
     },

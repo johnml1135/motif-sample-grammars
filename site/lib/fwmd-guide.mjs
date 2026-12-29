@@ -138,7 +138,7 @@ export function createFwmdRenderer() {
     typographer: false,
   });
 
-  // Load markdown-it-fwmd plugin (works across 0.2.x and 0.8.x exports)
+  // Load markdown-it-fwmd plugin (works across 0.2.x, 0.8.x, and 0.9.x exports)
   const plugin = typeof fwmd === 'function' ? fwmd : fwmd?.default;
   if (typeof plugin === 'function') {
     md.use(plugin);

@@ -393,7 +393,8 @@ test('built grammars (when present) have something in every view', (t) => {
 test('the built site serves the editor itself, with its licences', (t) => {
   if (!builtSite(t)) return;
   const asset = (name) => path.join(SITE_DIR, 'assets', name);
-  for (const name of ['editor.js', 'editor.css', 'scratch-text.js']) assert.ok(fs.existsSync(asset(name)), name);
+  for (const name of ['editor.js', 'scratch-text.js']) assert.ok(fs.existsSync(asset(name)), name);
+  assert.equal(fs.existsSync(asset('editor.css')), false, 'no editor.css');
   const licences = fs.readFileSync(asset('editor.LICENSE.txt'), 'utf8');
-  for (const name of ['@fwmd/editor', 'prosemirror-view', 'dompurify']) assert.ok(licences.includes(name), name);
+  for (const name of ['@codemirror/state', '@codemirror/view', '@codemirror/commands']) assert.ok(licences.includes(name), name);
 });

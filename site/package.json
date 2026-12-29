@@ -13,10 +13,12 @@
     "walkthroughs": "playwright test -c walkthroughs"
   },
   "dependencies": {
-    "@fwmd/editor": "https://github.com/johnml1135/Fieldworks-Markdown/releases/download/v0.8.0/fwmd-editor-0.8.0.tgz",
+    "@codemirror/commands": "^6.8.0",
+    "@codemirror/state": "^6.5.0",
+    "@codemirror/view": "^6.36.0",
     "js-yaml": "^4.1.0",
     "markdown-it": "^14.1.0",
-    "markdown-it-fwmd": "https://github.com/johnml1135/Fieldworks-Markdown/releases/download/v0.8.0/markdown-it-fwmd-0.8.1.tgz"
+    "markdown-it-fwmd": "^0.9.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

@@ -54,9 +54,13 @@ async function until(condition, what) {
 
 const $ = (selector) => document.querySelector(selector);
 const textbox = () => $('#sp-textarea');
-const editorText = () => $('#sp-editor code')?.textContent;
-const underlined = () => [...document.querySelectorAll('.fwmd-ext-deco-underline')].map((el) => el.textContent);
-const press = (key, more) => $('.fwmd-pm').dispatchEvent(new window.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...more }));
+const editorText = () => {
+  const el = $('#sp-editor .cm-content');
+  if (!el) return undefined;
+  return [...el.querySelectorAll('.cm-line')].map((l) => (l.querySelector('.cm-placeholder') ? '' : l.textContent)).join('\n');
+};
+const underlined = () => [...document.querySelectorAll('.sp-deco-underline')].map((el) => el.textContent);
+const press = (key, more) => $('.cm-content').dispatchEvent(new window.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...more }));
 
 /** Answer the latest check: words that start with x are not recognised. */
 function answerCheck() {
@@ -87,14 +91,21 @@ async function openScratchpad(text) {
     </div></div>
     <div id="drawer-backdrop"></div>
     <aside id="obj-drawer" class="drawer"><button id="drawer-close"></button><div id="drawer-kind"></div><div id="drawer-title"></div><div id="drawer-subtitle"></div><div id="drawer-body"></div></aside>`;
-  await import(`${pathToFileURL(path.join(served, 'app.js'))}?run=${++runs}`);
+  const runId = ++runs;
+  const runDir = path.join(served, `r${runId}`);
+  fs.mkdirSync(runDir);
+  for (const name of fs.readdirSync(served)) {
+    if (!name.endsWith('.js') || name === 'editor.js') continue;
+    fs.copyFileSync(path.join(served, name), path.join(runDir, name));
+  }
+  let release;
+  (globalThis.__editorGates ||= {})[runId] = new Promise((r) => (release = r));
+  fs.writeFileSync(path.join(runDir, 'editor.js'), `await globalThis.__editorGates[${runId}];\nexport * from "../editor.js";\n`);
+  await import(pathToFileURL(path.join(runDir, 'app.js')).href);
   $('.tab-btn').click();
   await worker.reply({ type: 'ready' });
   return {
-    async release() {
-      await until(() => $('link[href$="editor.css"]'), 'the editor stylesheet');
-      $('link[href$="editor.css"]').onload();
-    },
+    release: () => release(),
     async mounted() {
       await until(() => textbox().hidden, 'the editor');
     },
@@ -151,7 +162,7 @@ test('the editor takes over the text and the caret of someone already typing', a
   await page.release();
   await page.mounted();
   assert.equal(editorText(), 'one AB two');
-  assert.equal(document.activeElement, $('.fwmd-pm'));
+  assert.equal(document.activeElement, $('.cm-content'));
   press('Enter', { shiftKey: true });
   assert.equal(editorText(), 'one AB\n two');
 });
@@ -244,7 +255,7 @@ test('Escape in the suggestions closes them and leaves a drawer beside the page 
   await page.release();
   await page.mounted();
   await answerCheck();
-  for (const from of ['#sp-popover', '.fwmd-pm']) {
+  for (const from of ['#sp-popover', '.cm-content']) {
     $('#sp-next-btn').click();
     $('#obj-drawer').classList.add('open');
     escapeOn($(from));
@@ -267,6 +278,41 @@ test('Escape closes a suggestion’s card and keeps the suggestions', async () =
   escapeOn($('.wc-details'));
   assert.equal($('.wc-card'), null);
   assert.equal($('#sp-popover').style.display, 'block');
+});
+
+test('replacing a scrolled text box restores scroll on .cm-scroller, not .cm-content', async () => {
+  const observed = [];
+  const origRO = globalThis.ResizeObserver;
+  globalThis.ResizeObserver = class {
+    constructor(cb) {
+      this.cb = cb;
+      this.disconnected = false;
+    }
+    observe(el) {
+      observed.push({ el, observer: this });
+    }
+    disconnect() {
+      this.disconnected = true;
+    }
+  };
+  try {
+    const page = await openScratchpad('one two three');
+    Object.defineProperty(textbox(), 'scrollHeight', { value: 200, configurable: true });
+    Object.defineProperty(textbox(), 'scrollTop', { value: 50, configurable: true });
+    await page.release();
+    await page.mounted();
+    // scrollWhenDrawn runs after createTextEditor mounts, so its observer is the last one registered.
+    const last = observed.at(-1);
+    assert.ok(last);
+    assert.equal(last.el, $('.cm-scroller'));
+    Object.defineProperty(last.el, 'scrollHeight', { value: 400, configurable: true });
+    Object.defineProperty(last.el, 'clientHeight', { value: 100, configurable: true });
+    last.observer.cb();
+    assert.equal(last.el.scrollTop, 100);
+    assert.equal(last.observer.disconnected, true);
+  } finally {
+    globalThis.ResizeObserver = origRO;
+  }
 });
 
 test('showing the Guide tab fetches the word analyses, and its words open cards', async () => {

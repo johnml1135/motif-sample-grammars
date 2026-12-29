@@ -1,192 +1,202 @@
-// The FWMD Rich Text Editor holding plain text, with the few things the Scratchpad asks of it.
-import { createFwmdEditor } from '@fwmd/editor';
-import { editorKeyAction, unwrapText, wrapText } from '../assets/scratch-text.js';
+// A minimal CodeMirror 6 plain-text editor with the few things the Scratchpad asks of it.
+import { EditorState, Prec, StateEffect, StateField } from '@codemirror/state';
+import { Decoration, EditorView, keymap, placeholder as cmPlaceholder } from '@codemirror/view';
+import { history, historyKeymap, insertNewline, isolateHistory, standardKeymap } from '@codemirror/commands';
 
-const OWNER = 'spell';
-const SELECTED = 'selected';
+const setMarksEffect = StateEffect.define();
+
+function buildDecorations(docLength, marks, selected) {
+  const ranges = [];
+  for (const m of marks || []) {
+    const from = Math.max(0, Math.min(m.start, docLength));
+    const to = Math.max(0, Math.min(m.end, docLength));
+    if (from >= to) continue;
+    ranges.push(
+      Decoration.mark({
+        class: 'sp-deco-underline',
+        ...(m.color ? { attributes: { style: `--sp-deco-color: ${m.color}` } } : {}),
+      }).range(from, to),
+    );
+  }
+  if (selected) {
+    const from = Math.max(0, Math.min(selected.start, docLength));
+    const to = Math.max(0, Math.min(selected.end, docLength));
+    if (from < to) ranges.push(Decoration.mark({ class: 'sp-deco-box' }).range(from, to));
+  }
+  return Decoration.set(ranges, true);
+}
+
+const marksField = StateField.define({
+  create: () => Decoration.none,
+  update(decorations, tr) {
+    let next = tr.docChanged ? decorations.map(tr.changes) : decorations;
+    for (const effect of tr.effects) {
+      if (effect.is(setMarksEffect)) {
+        next = buildDecorations(tr.state.doc.length, effect.value.marks, effect.value.selected);
+      }
+    }
+    return next;
+  },
+  provide: (field) => EditorView.decorations.from(field),
+});
+
+const editorTheme = EditorView.theme({
+  '&': {
+    color: 'var(--text)',
+    backgroundColor: 'var(--surface)',
+  },
+  '.cm-content': {
+    caretColor: 'var(--text)',
+  },
+  '.cm-cursor, .cm-dropCursor': {
+    borderLeftColor: 'var(--text)',
+  },
+  '&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection': {
+    backgroundColor: 'var(--accent-soft)',
+  },
+  '.cm-placeholder': {
+    color: 'var(--text-muted)',
+  },
+});
 
 /**
- * Mount an editor for `text` in `container`. `onChange(text)` follows every change of the text;
- * `onLookup()` is the key that asks about the word at the caret.
+ * Mount a plain-text editor for `text` in `container`. `onChange(text)` follows every change of
+ * the text; `onLookup()` is the key that asks about the word at the caret.
  */
-export function createTextEditor(container, text, { onChange, onLookup, label = 'Text', placeholder = '' } = {}) {
+export function createTextEditor(
+  container,
+  text,
+  { onChange, onLookup, label = 'Text', placeholder = '', lang = '', dir = '' } = {},
+) {
   const doc = container.ownerDocument;
-  let failed = null;
   let last = text;
-  const editor = createFwmdEditor(container, wrapText(text), {
-    toolbar: 'none',
-    spellcheck: false,
-    onError: (error) => { failed = error; },
-    onChange({ text: markdown }) {
-      const plain = unwrapText(markdown);
-      if (plain === null) queueMicrotask(repair);
-      else report(plain);
-    },
-  });
-  const content = () => container.querySelector('.fwmd-pm');
-  if (failed || !content()) {
-    editor.destroy();
-    throw new Error(failed?.message || 'The editor could not start.');
-  }
-  const element = content();
-  for (const [name, value] of Object.entries({
-    role: 'textbox',
-    'aria-multiline': 'true',
-    'aria-label': label,
-    autocorrect: 'off',
-    autocapitalize: 'off',
-    autocomplete: 'off',
-    translate: 'no',
-    'data-placeholder': placeholder,
-  })) element.setAttribute(name, value);
 
   function report(plain) {
-    container.classList.toggle('is-empty', plain === '');
     if (plain === last) return;
     last = plain;
     onChange?.(plain);
   }
-  report(text);
-  container.classList.toggle('is-empty', text === '');
 
+  const contentAttrs = {
+    'aria-label': label,
+    'aria-multiline': 'true',
+    autocorrect: 'off',
+    autocapitalize: 'off',
+    autocomplete: 'off',
+    spellcheck: 'false',
+    translate: 'no',
+    ...(lang ? { lang } : {}),
+    ...(dir ? { dir } : {}),
+  };
+
+  const view = new EditorView({
+    parent: container,
+    state: EditorState.create({
+      doc: text,
+      extensions: [
+        history(),
+        EditorView.lineWrapping,
+        EditorView.contentAttributes.of(contentAttrs),
+        ...(placeholder ? [cmPlaceholder(placeholder)] : []),
+        marksField,
+        editorTheme,
+        Prec.highest(
+          keymap.of([
+            { key: 'Ctrl-.', run: () => (onLookup?.(), true) },
+            { key: 'Cmd-.', run: () => (onLookup?.(), true) },
+            { key: 'Alt-Enter', run: () => (onLookup?.(), true) },
+            { key: 'Enter', run: insertNewline },
+            { key: 'Shift-Enter', run: insertNewline },
+            { key: 'Mod-Enter', run: insertNewline },
+          ]),
+        ),
+        keymap.of([...standardKeymap, ...historyKeymap]),
+        EditorView.updateListener.of((update) => {
+          if (update.docChanged) report(update.state.doc.toString());
+        }),
+      ],
+    }),
+  });
+
+  const element = view.contentDOM;
+  const scrollElement = view.scrollDOM;
   let painted = '';
+
   /** Note that the marks now on the page are `marks`, without drawing them. */
   const marksMoved = (marks, selected = null) => {
     painted = JSON.stringify([marks, selected && [selected.start, selected.end]]);
   };
-  const code = () => element.querySelector('code');
-  const markdownStart = () => editor.getText().indexOf('\n') + 1;
-  const getText = () => unwrapText(editor.getText()) ?? last;
+
+  const getText = () => view.state.doc.toString();
 
   function setText(next) {
-    const markdown = editor.getText();
-    editor.applyEdits([{ from: 0, to: markdown.length, insert: wrapText(next) }]);
-  }
-
-  // An edit that left the code block, such as a drop: keep what is on screen, as plain text again.
-  function repair() {
-    if (unwrapText(editor.getText()) !== null) return;
-    setText(element.innerText.replace(/\n$/, ''));
+    const cur = getText();
+    if (cur === next) return;
+    view.dispatch({
+      changes: { from: 0, to: cur.length, insert: next },
+      annotations: isolateHistory.of('full'),
+      userEvent: 'input',
+    });
   }
 
   /** The DOM range over `start` to `end` of the text, or null while it is not on the page. */
   function rangeOf(start, end) {
-    const root = code();
-    if (!root) return null;
+    const len = view.state.doc.length;
+    if (start < 0 || end < start || end > len) return null;
+    if (start < view.viewport.from || end > view.viewport.to) return null;
+    const from = view.domAtPos(start, 1);
+    const to = view.domAtPos(end, -1);
     const range = doc.createRange();
-    const walker = doc.createTreeWalker(root, 4 /* text nodes */);
-    let seen = 0;
-    let started = false;
-    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      const next = seen + node.length;
-      if (!started && start < next) {
-        range.setStart(node, start - seen);
-        started = true;
-      }
-      if (started && end <= next) {
-        range.setEnd(node, end - seen);
-        return range;
-      }
-      seen = next;
-    }
-    return null;
+    range.setStart(from.node, from.offset);
+    range.setEnd(to.node, to.offset);
+    return range;
   }
 
   /** The offset in the text of the character boundary under a screen point, or null. */
   function offsetAtPoint(x, y) {
-    const at = doc.caretPositionFromPoint?.(x, y);
-    const fallback = at ? null : doc.caretRangeFromPoint?.(x, y);
-    const node = at ? at.offsetNode : fallback?.startContainer;
-    const offset = at ? at.offset : fallback?.startOffset;
-    const root = code();
-    if (!node || !root?.contains(node)) return null;
-    const before = doc.createRange();
-    before.setStart(root, 0);
-    before.setEnd(node, offset);
-    return before.toString().length;
+    return view.posAtCoords({ x, y }, false);
   }
-
-  function onKeyDown(event) {
-    const action = editorKeyAction({
-      key: event.key,
-      code: event.code,
-      ctrlKey: event.ctrlKey,
-      metaKey: event.metaKey,
-      altKey: event.altKey,
-      shiftKey: event.shiftKey,
-      altGraph: Boolean(event.getModifierState?.('AltGraph')),
-    });
-    if (action === 'pass') return;
-    event.stopPropagation();
-    if (action === 'native') return;
-    event.preventDefault();
-    if (action === 'newline') insertAtSelection('\n');
-    else if (action === 'lookup') onLookup?.();
-  }
-  container.addEventListener('keydown', onKeyDown, true);
-  const onBeforeInput = (event) => {
-    if (event.inputType?.startsWith('format')) event.preventDefault();
-    // Dictation and input methods can send several lines at once, of which the editor keeps the first.
-    else if (event.data?.includes('\n') && /^insert(Text|ReplacementText)$/.test(event.inputType)) {
-      event.preventDefault();
-      insertAtSelection(event.data.replace(/\r\n?/g, '\n'));
-    }
-  };
-
-  function insertAtSelection(inserted) {
-    const view = editor.getViewState();
-    if (!view) return;
-    const head = markdownStart();
-    const [from, to] = [view.anchor, view.head].map((at) => Math.max(0, at - head)).sort((a, b) => a - b);
-    const plain = getText();
-    setText(plain.slice(0, from) + inserted + plain.slice(to));
-    const caret = markdownStart() + from + inserted.length;
-    editor.revealRange(caret, caret);
-  }
-  container.addEventListener('beforeinput', onBeforeInput, true);
-
-  const decoration = (start, end, style, color) => ({ start, end, style, ...(color && { color }) });
 
   return {
     element,
+    scrollElement,
     getText,
     setText,
     /** Replace one stretch of the text; the caret stays with the text around it, and undo takes it back. */
     replace(start, end, replacement) {
-      const plain = getText();
-      setText(plain.slice(0, start) + replacement + plain.slice(end));
+      const len = view.state.doc.length;
+      const from = Math.max(0, Math.min(start, len));
+      const to = Math.max(from, Math.min(end, len));
+      view.dispatch({
+        changes: { from, to, insert: replacement },
+        annotations: isolateHistory.of('full'),
+        userEvent: 'input',
+      });
     },
     /** Underline `marks` (`{ start, end, color }`) and box the word at `selected`. */
     setMarks(marks, selected = null) {
-      // The editor moves its marks along with edits, and drawing many again is slow.
       const next = JSON.stringify([marks, selected && [selected.start, selected.end]]);
-      if (next === painted && element.querySelectorAll('.fwmd-ext-deco-underline').length >= marks.length) return;
+      if (next === painted && element.querySelectorAll('.sp-deco-underline').length >= marks.length) return;
       painted = next;
-      const head = markdownStart();
-      editor.setDecorations(OWNER, marks.map((m) => decoration(head + m.start, head + m.end, 'underline', m.color)));
-      editor.setDecorations(SELECTED, selected ? [decoration(head + selected.start, head + selected.end, 'box')] : []);
+      view.dispatch({ effects: setMarksEffect.of({ marks, selected }) });
     },
-    caretOffset() {
-      const head = editor.getViewState()?.head;
-      return head === undefined ? null : Math.max(0, head - markdownStart());
-    },
+    caretOffset: () => view.state.selection.main.head,
     setCaret(offset) {
-      const at = markdownStart() + offset;
-      editor.revealRange(at, at, { focus: false });
+      const at = Math.max(0, Math.min(offset, view.state.doc.length));
+      view.dispatch({ selection: { anchor: at, head: at }, scrollIntoView: true });
     },
     /** Select from `start` to `end` of the text and take the keyboard focus. */
     select(start, end) {
-      const at = markdownStart();
-      editor.revealRange(at + start, at + end);
+      const len = view.state.doc.length;
+      const anchor = Math.max(0, Math.min(start, len));
+      const head = Math.max(0, Math.min(end, len));
+      view.dispatch({ selection: { anchor, head }, scrollIntoView: true });
+      view.focus();
     },
-    focus: () => editor.focus(),
+    focus: () => view.focus(),
     rangeOf,
     offsetAtPoint,
     marksMoved,
-    destroy() {
-      container.removeEventListener('keydown', onKeyDown, true);
-      container.removeEventListener('beforeinput', onBeforeInput, true);
-      editor.destroy();
-    },
+    destroy: () => view.destroy(),
   };
 }

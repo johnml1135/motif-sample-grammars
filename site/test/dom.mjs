@@ -3,7 +3,7 @@ import { JSDOM } from 'jsdom';
 
 export function makePage(body = '', options = {}) {
   const { window } = new JSDOM(`<!DOCTYPE html><body>${body}</body>`, { pretendToBeVisual: true, ...options });
-  for (const name of ['window', 'document', 'navigator', 'Node', 'Element', 'HTMLElement', 'DOMParser', 'MutationObserver', 'getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame', 'DOMRect', 'location', 'history', 'Event', 'CustomEvent', 'KeyboardEvent', 'MouseEvent', 'DocumentFragment', 'Text', 'Range', 'ShadowRoot', 'SVGElement', 'HTMLAnchorElement', 'HTMLInputElement', 'HTMLTextAreaElement']) {
+  for (const name of ['window', 'Window', 'document', 'navigator', 'Node', 'Element', 'HTMLElement', 'DOMParser', 'MutationObserver', 'getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame', 'DOMRect', 'location', 'history', 'Event', 'CustomEvent', 'KeyboardEvent', 'MouseEvent', 'DocumentFragment', 'Text', 'Range', 'ShadowRoot', 'SVGElement', 'HTMLAnchorElement', 'HTMLInputElement', 'HTMLTextAreaElement']) {
     Object.defineProperty(globalThis, name, { value: name === 'window' ? window : window[name], configurable: true, writable: true });
   }
   // jsdom lays nothing out, and scrolls nothing.

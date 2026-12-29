@@ -25,7 +25,7 @@ export function licenceOf(dir) {
   return `${name} ${version} (${license})\n\n${texts.join('\n\n')}\n`;
 }
 
-/** Write editor.js, editor.css and editor.LICENSE.txt into `outDir`. */
+/** Write editor.js and editor.LICENSE.txt into `outDir`. */
 export async function bundleEditor(outDir) {
   const { metafile } = await esbuild.build({
     absWorkingDir: SITE,
@@ -36,15 +36,10 @@ export async function bundleEditor(outDir) {
     target: 'es2022',
     minify: true,
     legalComments: 'none',
-    // The text rules are served once, beside the other assets.
-    external: ['../assets/scratch-text.js'],
     outdir: outDir,
     metafile: true,
     logLevel: 'warning',
   });
   const licences = packagesIn(metafile).map((dir) => licenceOf(path.join(SITE, dir)));
   fs.writeFileSync(path.join(outDir, 'editor.LICENSE.txt'), licences.join(`\n${'-'.repeat(72)}\n\n`));
-  // The import is written relative to the source; the bundle sits beside the file it names.
-  const js = path.join(outDir, 'editor.js');
-  fs.writeFileSync(js, fs.readFileSync(js, 'utf8').replaceAll('../assets/scratch-text.js', './scratch-text.js'));
 }
