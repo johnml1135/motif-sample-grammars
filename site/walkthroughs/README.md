@@ -10,7 +10,7 @@ Build the site first. In `site/`, with a PanGloss release's `pangloss` program i
 `web/pg_wasm.js` and `web/pg_wasm_bg.wasm` in `wasm/` (`.github/workflows/pages.yml` names the release):
 
 ```sh
-export PANGLOSS_VERSION=v0.56.1   # as pages.yml has it
+export PANGLOSS_VERSION=v0.58.0   # as pages.yml has it
 mkdir -p packs snapshots
 for g in ceb isl swh tam tur; do
   ../.bin/pangloss import ../grammars/$g/project/*.fwdata --out snapshots/$g.json
