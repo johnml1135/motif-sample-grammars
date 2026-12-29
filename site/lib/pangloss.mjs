@@ -193,6 +193,7 @@ export function renderPanGlossMain({ version, readme, assets }) {
     `<p>${version ? `This page describes release <strong>${extLink(releaseUrl, version)}</strong>, the release this site uses.` : ''} ` +
     `${doc('docs/pitch/dist/PanGloss-in-Brief.pdf', 'PanGloss in Brief (PDF)')}</p></section>` +
     missing +
+    `<button type="button" class="surprise">Surprise</button>` +
     `<nav class="page-toc" aria-label="On this page"><ul>${blocks.map(([id, h]) => `<li><a href="#${id}">${esc(h)}</a></li>`).join('')}</ul></nav>` +
     blocks.map(([id, h, body]) => block(id, h, body)).join('\n')
   );
