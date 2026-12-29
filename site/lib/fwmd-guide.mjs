@@ -289,6 +289,9 @@ export function postProcessRecordHtml(html, recordPrefix, referencedGuids) {
   // publish, so its words stay and the dead link goes.
   out = out.replace(/<a\b[^>]*\bhref="(?!#|https?:|mailto:)[^"]*"[^>]*>([\s\S]*?)<\/a>/gi, '$1');
 
+  // A link with no words cannot be seen, and the keyboard stops on it: keep only its space.
+  out = out.replace(/<a\b[^>]*>(\s*)<\/a>/gi, '$1');
+
   // Add rel="noopener noreferrer" to external links
   out = out.replace(/<a\b([^>]*\bhref="https?:\/\/[^"]*"[^>]*)>/gi, (m, attrs) => {
     if (/\btarget=/i.test(attrs)) return m;

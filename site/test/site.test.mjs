@@ -8,7 +8,7 @@ import {
   splitFwmdRecords,
   extractRecordFields,
   parseAndRenderGuide,
-  postProcessRecordHtml,
+  postProcessRecordHtml, screenReaderLanguages,
 } from '../lib/fwmd-guide.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -135,6 +135,18 @@ test('a Guide link to a file the site does not publish keeps its words and loses
     new Set(),
   );
   assert.match(html, /^decisions controls <a href="https:\/\/example\.com\/a"[^>]*>out<\/a> <a href="#sec-1">here<\/a>$/);
+});
+
+test('a Guide link with no words goes, and its space stays', () => {
+  const html = postProcessRecordHtml('a<a href="#sec-1"> </a><a href="https://example.com/a"></a>b', 'aaaa1111', new Set());
+  assert.equal(html, 'a b');
+});
+
+test('the two-letter language codes reach lang attributes and leave data-lang alone', () => {
+  assert.equal(
+    screenReaderLanguages('<main data-lang="tam"><span lang="tam">x</span> <span class="v" lang="tur">y</span>'),
+    '<main data-lang="tam"><span lang="ta">x</span> <span class="v" lang="tr">y</span>',
+  );
 });
 
 const SITE_DIR = process.env.SITE_TEST_DIR || path.join(REPO_ROOT, '_site');
