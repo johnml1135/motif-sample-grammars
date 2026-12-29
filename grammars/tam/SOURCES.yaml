@@ -7,17 +7,17 @@ sources:
     url: https://ebible.org/tam2017/copyright.htm
     licence: CC-BY-SA-4.0
     use: copied
-    copied: individual words in a 300-word frequency-ordered list Text (no sentences); 4 proper-name entries; corpus frequency was used to choose lemma forms
+    copied: 4 proper-name entries; corpus frequency was used to choose lemma forms (no sentences copied; the 300-word list was a sample used for measuring and is no longer in the project)
   - name: Biblica Open Indian Tamil Contemporary Version (eBible tamtcv), Biblica, Inc. 2005, 2020, 2022 (original work by Biblica, Inc., www.biblica.com and open.bible; the Biblica trademark is not used)
     url: https://ebible.org/tamtcv/copyright.htm
     licence: CC-BY-SA-4.0
     use: copied
-    copied: individual words in the 300-word frequency list Text; corpus frequency used to choose lemma forms
+    copied: corpus frequency used to choose lemma forms
   - name: Tamil Wikipedia (tawiki pages-articles dump of 2026-10-01; text is also under GFDL, the CC BY-SA option is taken; text contributed before June 2023 was CC BY-SA 3.0, tagged 4.0 on Wikimedia's current terms)
     url: https://en.wikipedia.org/wiki/Tamil_Wikipedia
     licence: CC-BY-SA-4.0
     use: copied
-    copied: corpus frequency used to choose lemma forms; a few individual words in the 300-word Text
+    copied: corpus frequency used to choose lemma forms
   - name: Wiktionary via kaikki.org Wiktextract (entries tagged kaikki@14277cb7 and, for the older download, kaikki@6c34b416 (that pin is inferred from entry creation dates, the old file was not kept); text also under GFDL, the CC BY-SA option is taken; cite Ylonen, LREC 2022)
     url: https://kaikki.org/
     licence: CC-BY-SA-4.0
