@@ -1603,6 +1603,32 @@ details.prose > summary { cursor: pointer; font-weight: 600; }
   .quality-table td[data-label]::before { content: attr(data-label) ": "; color: var(--text-muted); }
 }
 
+/* Speller & fuzzing benchmark (#62) */
+.speller-panel { margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--border); }
+.speller-panel h3 { margin: 0 0 0.4rem; }
+.speller-panel h4 { margin: 1.1rem 0 0.45rem; font-size: 0.98rem; }
+.speller-vs { margin: 0 0 0.75rem; font-size: 0.94rem; }
+.speller-table { margin-bottom: 0.65rem; font-variant-numeric: tabular-nums; }
+.speller-note { margin: 0.6rem 0; font-size: 0.88rem; }
+.speller-rare {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.8rem;
+}
+.speller-fuzz {
+  margin: 0.75rem 0 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.speller-meta { margin: 0.55rem 0 0; font-size: 0.84rem; }
+.speller-scoreboard { font-variant-numeric: tabular-nums; }
+
 /* Home page text */
 .home-text { overflow-wrap: break-word; }
 .home-text p, .home-text li, .home-text table, .home-text .notice { max-width: 68ch; }

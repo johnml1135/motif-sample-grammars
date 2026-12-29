@@ -44,6 +44,28 @@ runs:
             echo "${lang}.pgpack with SCRN is ${size_bytes} bytes (>12 MiB); repacking with --no-screen..."
             .bin/pangloss pack "$fwdata" --out "$out" --compress --no-screen
           fi
+          case "$lang" in
+            tur) bcp47="tr" ;;
+            tam) bcp47="ta" ;;
+            sme) bcp47="se" ;;
+            swh) bcp47="sw" ;;
+            ceb) bcp47="ceb" ;;
+            isl) bcp47="is" ;;
+            *) bcp47="$lang" ;;
+          esac
+          ct_out="site/packs/${lang}.cost-table.json"
+          if .bin/pangloss keyboard-cost-table --language "$bcp47" --out "$ct_out"; then
+            ct_source="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8")).get("source") or "")' "$ct_out" 2>/dev/null || true)"
+            if [ -z "$ct_source" ] || [ "$ct_source" = "cldr:en-windows" ] || [ "$ct_source" = "cldr:en-t-k0-windows" ]; then
+              echo "${lang}: keyboard cost table fell back to '${ct_source}'; omitting."
+              rm -f "$ct_out"
+            else
+              echo "${lang}: keeping keyboard cost table (${ct_source})."
+            fi
+          else
+            echo "${lang}: keyboard-cost-table unavailable (non-fatal); omitting."
+            rm -f "$ct_out"
+          fi
         done
         ls -lh site/packs/
 
