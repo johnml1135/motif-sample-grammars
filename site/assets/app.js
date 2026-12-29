@@ -1149,8 +1149,16 @@ function wireEditor() {
   });
   el.addEventListener('pointerleave', () => wordCards.hoverWord(null));
   el.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && spSugg) dismissPopover();
+    if (e.key !== 'Escape' || !spSugg) return;
+    claimEscape(e);
+    dismissPopover();
   });
+}
+
+// One Escape closes one thing: a drawer beside the page stays open.
+function claimEscape(e) {
+  e.preventDefault();
+  e.stopPropagation();
 }
 
 function dismissPopover() {
@@ -1160,7 +1168,8 @@ function dismissPopover() {
 }
 
 spPopover?.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
+  if (e.key !== 'Escape' || !spSugg) return;
+  claimEscape(e);
   dismissPopover();
   focusScratchText();
 });

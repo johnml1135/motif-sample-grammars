@@ -333,12 +333,14 @@ export function createWordCards({ post, esc, linkable }) {
     delete target.dataset.wcQuiet;
   }
 
+  // On the way down, so that one Escape closes the card and nothing under it.
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && card) {
+      e.preventDefault();
       e.stopPropagation();
       dismiss();
     }
-  });
+  }, true);
   document.addEventListener('pointerdown', (e) => {
     if (card && !card.host.contains(e.target) && !card.el.contains(e.target)) close();
   });

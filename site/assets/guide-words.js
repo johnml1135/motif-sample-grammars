@@ -83,12 +83,14 @@ export function createGuideWords({ tryWord, fetchData = () => fetch('data/words.
     Object.assign(box.style, { top: `${at.top}px`, left: `${at.left}px`, maxHeight: `${at.maxHeight}px` });
   }
 
+  /** Returns whether any glosses were showing. */
   function hideTip() {
     win.clearTimeout(timer);
-    if (!tip) return;
+    if (!tip) return false;
     tip.word.removeAttribute('aria-describedby');
     tip.el.remove();
     tip = null;
+    return true;
   }
 
   function glosses(item, state) {
@@ -275,12 +277,14 @@ export function createGuideWords({ tryWord, fetchData = () => fetch('data/words.
     },
     true,
   );
-  // Ahead of the drawer's own listener: one Escape closes the card and leaves a docked drawer open.
+  // Ahead of the drawer's own listener: one Escape closes the card, or the glosses, and leaves a
+  // docked drawer open.
   doc.addEventListener(
     'keydown',
     (e) => {
       if (e.key !== 'Escape') return;
-      if (!card) return hideTip();
+      if (!card && !hideTip()) return;
+      e.preventDefault();
       e.stopPropagation();
       close({ refocus: true });
     },

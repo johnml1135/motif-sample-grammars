@@ -169,6 +169,7 @@ test('an answer about text that has since changed is dropped', async () => {
 
 const suggest = (reqId, ...words) =>
   worker.reply({ type: 'suggest-result', reqId, maxEdits: 1, elapsedMs: 1, response: { results: [{ suggestions: words.map((word) => ({ word })) }] } });
+const escapeOn = (el) => el.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
 
 test('suggestions opened before the editor has loaded still get their glosses', async () => {
   const page = await openScratchpad('one xtwo');
@@ -194,6 +195,36 @@ test('the suggestions are offered in words that fit a finger as well as a mouse'
   await suggest(worker.last('suggest').reqId, 'two');
   assert.match($('.sp-sugg-note').textContent, /choose one to replace the word/);
   assert.doesNotMatch($('.sp-sugg-note').textContent, /click/i);
+});
+
+test('Escape in the suggestions closes them and leaves a drawer beside the page open', async () => {
+  const page = await openScratchpad('one xtwo');
+  await page.release();
+  await page.mounted();
+  await answerCheck();
+  for (const from of ['#sp-popover', '.fwmd-pm']) {
+    $('#sp-next-btn').click();
+    $('#obj-drawer').classList.add('open');
+    escapeOn($(from));
+    assert.equal($('#sp-popover').style.display, 'none', from);
+    assert.ok($('#obj-drawer').classList.contains('open'), `the drawer stayed open (${from})`);
+    escapeOn($(from));
+    assert.ok(!$('#obj-drawer').classList.contains('open'), `the next Escape closed the drawer (${from})`);
+  }
+});
+
+test('Escape closes a suggestion’s card and keeps the suggestions', async () => {
+  const page = await openScratchpad('one xtwo');
+  await page.release();
+  await page.mounted();
+  await answerCheck();
+  $('#sp-next-btn').click();
+  await suggest(worker.last('suggest').reqId, 'two');
+  $('.wc-details').click();
+  assert.ok($('.wc-card'));
+  escapeOn($('.wc-details'));
+  assert.equal($('.wc-card'), null);
+  assert.equal($('#sp-popover').style.display, 'block');
 });
 
 test('showing the Guide tab fetches the word analyses, and its words open cards', async () => {
