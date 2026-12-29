@@ -152,7 +152,8 @@ test('lang attributes get the canonical language code, and data-lang keeps the g
   }
 });
 
-test('parseAndRenderGuide keeps records involved in a parent cycle', () => {
+// Skipped until PanGloss#1877 lands (ADR 0009): 2-node parent cycle handling belongs in PanGloss.
+test.skip('parseAndRenderGuide keeps records involved in a parent cycle', () => {
   const sample = `---
 fwmd: 1
 record: "/lists/GDR/GDR-1"
@@ -206,27 +207,32 @@ test('postProcessRecordHtml blocks unsafe href schemes and attribute forms', () 
   }
 });
 
-test('build omits LICENSE.txt links when a grammar has no LICENSE file', () => {
+test('build fails loudly when a grammar has no LICENSE file', () => {
   const siteDir = path.join(REPO_ROOT, 'site');
-  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'site-nolicense-'));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'site-nolicense-'));
+  const grammars = path.join(tmp, 'grammars');
+  const out = path.join(tmp, 'out');
   try {
-    execFileSync(
-      process.execPath,
-      [
-        path.join(siteDir, 'build.mjs'),
-        '--out', out,
-        '--grammars', path.join(siteDir, 'test/fixtures/issues-grammar'),
-        '--packs', path.join(out, 'none'),
-        '--wasm', path.join(out, 'none'),
-        '--snapshots', path.join(siteDir, 'test/fixtures/issues-snapshots'),
-      ],
-      { env: { ...process.env, PANGLOSS_VERSION: '' }, stdio: 'pipe' },
+    fs.cpSync(path.join(siteDir, 'test/fixtures/issues-grammar'), grammars, { recursive: true });
+    fs.rmSync(path.join(grammars, 'zzz', 'LICENSE'));
+    assert.throws(
+      () =>
+        execFileSync(
+          process.execPath,
+          [
+            path.join(siteDir, 'build.mjs'),
+            '--out', out,
+            '--grammars', grammars,
+            '--packs', path.join(tmp, 'none'),
+            '--wasm', path.join(tmp, 'none'),
+            '--snapshots', path.join(siteDir, 'test/fixtures/issues-snapshots'),
+          ],
+          { env: { ...process.env, PANGLOSS_VERSION: '' }, stdio: 'pipe' },
+        ),
+      (err) => err.status !== 0 && /Missing LICENSE file for grammar "zzz"/.test(String(err.stderr)),
     );
-    assert.equal(fs.existsSync(path.join(out, 'zzz', 'LICENSE.txt')), false);
-    const html = fs.readFileSync(path.join(out, 'zzz', 'index.html'), 'utf8');
-    assert.doesNotMatch(html, /href="LICENSE\.txt"/);
   } finally {
-    fs.rmSync(out, { recursive: true, force: true });
+    fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
 

@@ -584,9 +584,10 @@ async function main() {
     ensureDir(dataOut);
 
     const licenseSrc = path.join(gDir, 'LICENSE');
-    if (fs.existsSync(licenseSrc)) {
-      fs.copyFileSync(licenseSrc, path.join(langOut, 'LICENSE.txt'));
+    if (!fs.existsSync(licenseSrc)) {
+      throw new Error(`Missing LICENSE file for grammar "${code}"`);
     }
+    fs.copyFileSync(licenseSrc, path.join(langOut, 'LICENSE.txt'));
 
     const meta = {
       code,

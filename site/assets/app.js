@@ -47,6 +47,11 @@ let spPendingRun = false;
 const spParseCache = new Map(); // unique word -> parse response
 const spReadingChoice = new Map(); // word occurrence index -> reading index
 
+// Pre-WASM fallback normalization until canonical live search moves to PanGloss.
+function foldSearch(s, locale = LANG) {
+  return String(s ?? '').normalize('NFC').toLocaleLowerCase(locale || undefined);
+}
+
 function esc(s) {
   return String(s ?? '')
     .replace(/&/g, '&amp;')
@@ -191,6 +196,31 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
 });
 
+function openDrawer() {
+  if (!drawer.contains(document.activeElement)) drawerOpener = document.activeElement;
+  drawer.classList.add('open');
+  backdrop.classList.add('open');
+  drawer.setAttribute('aria-hidden', 'false');
+  if (!drawerBack && window.CloseWatcher && drawerOnPhone()) {
+    drawerBack = new window.CloseWatcher();
+    drawerBack.onclose = () => closeDrawer();
+  }
+  if (!drawer.contains?.(document.activeElement)) drawerClose?.focus?.({ preventScroll: true });
+  drawerChanged();
+}
+
+function showDrawerError(id, message) {
+  drawerKind.textContent = 'Error';
+  drawerTitle.textContent = 'Could not load details';
+  drawerSub.textContent = '';
+  drawerBody.innerHTML =
+    `<p class="notice">${esc(message)}</p>` +
+    `<p><button type="button" class="btn btn-sm" id="drawer-retry-btn">Try again</button></p>` +
+    `<div class="drawer-guid">GUID: ${esc(id)}</div>`;
+  document.getElementById('drawer-retry-btn')?.addEventListener('click', () => openObject(id));
+  openDrawer();
+}
+
 function showCard(card, fallbackGuid) {
   drawerKind.textContent = card.kind || 'Object';
   drawerTitle.textContent = card.name || fallbackGuid || 'Object';
@@ -241,16 +271,7 @@ function showCard(card, fallbackGuid) {
       wordInput?.focus?.();
     });
   }
-  if (!drawer.contains(document.activeElement)) drawerOpener = document.activeElement;
-  drawer.classList.add('open');
-  backdrop.classList.add('open');
-  drawer.setAttribute('aria-hidden', 'false');
-  if (!drawerBack && window.CloseWatcher && drawerOnPhone()) {
-    drawerBack = new window.CloseWatcher();
-    drawerBack.onclose = () => closeDrawer();
-  }
-  if (!drawer.contains?.(document.activeElement)) drawerClose?.focus?.({ preventScroll: true });
-  drawerChanged();
+  openDrawer();
 }
 
 async function openObject(guid) {
@@ -258,13 +279,24 @@ async function openObject(guid) {
   const id = guid.toLowerCase();
   const from = document.activeElement;
   if (from && !drawer.contains?.(from)) drawerOpener = from;
-  const objects = await ensureObjects();
+  let objects;
+  try {
+    objects = await ensureObjects();
+  } catch {
+    showDrawerError(id, 'Object details could not be loaded. Check your connection and try again.');
+    return;
+  }
   if (objects[id]) {
     showCard(objects[id], id);
     return;
   }
   // Fallback: look up stem in lexicon.json
-  const lex = await ensureLexicon();
+  try {
+    await ensureLexicon();
+  } catch {
+    showDrawerError(id, 'Lexicon details could not be loaded. Check your connection and try again.');
+    return;
+  }
   const row = cache.lexByGuid?.get(id);
   if (row) {
     const [g, form, gloss, pos, morphType] = row;
@@ -352,10 +384,10 @@ for (const layout of document.querySelectorAll('.guide-layout')) {
   const sections = [...layout.querySelectorAll('.guide-section')];
   const tocItems = [...layout.querySelectorAll('.toc-item')];
   search?.addEventListener('input', () => {
-    const q = search.value.trim().toLowerCase();
+    const q = foldSearch(search.value.trim());
     const visible = new Set();
     for (const sec of sections) {
-      const match = !q || sec.dataset.search.includes(q);
+      const match = !q || foldSearch(sec.dataset.search).includes(q);
       sec.classList.toggle('hidden', !match);
       if (match) visible.add(sec.id);
     }
@@ -721,10 +753,10 @@ async function renderRulesTab() {
 
   const filterEl = document.getElementById('rules-filter');
   const draw = () => {
-    const q = (filterEl?.value || '').trim().toLowerCase();
+    const q = foldSearch((filterEl?.value || '').trim());
     const listEl = document.getElementById('rules-list');
     if (activeRuleView === 'templates') {
-      const items = rules.templates.filter((t) => !q || `${t.name} ${t.pos} ${t.prefixSlots.map((s) => s.name).join(' ')} ${t.suffixSlots.map((s) => s.name).join(' ')}`.toLowerCase().includes(q));
+      const items = rules.templates.filter((t) => !q || foldSearch(`${t.name} ${t.pos} ${t.prefixSlots.map((s) => s.name).join(' ')} ${t.suffixSlots.map((s) => s.name).join(' ')}`).includes(q));
       listEl.innerHTML = items.length
         ? items
             .map((t) => {
@@ -745,7 +777,7 @@ async function renderRulesTab() {
             .join('')
         : '<p style="color:var(--text-muted)">No matching affix templates.</p>';
     } else if (activeRuleView === 'inflClasses') {
-      const items = rules.inflClasses.filter((ic) => !q || `${ic.name} ${ic.abbreviation} ${ic.pos} ${ic.description}`.toLowerCase().includes(q));
+      const items = rules.inflClasses.filter((ic) => !q || foldSearch(`${ic.name} ${ic.abbreviation} ${ic.pos} ${ic.description}`).includes(q));
       // No column that is empty for every class.
       const described = rules.inflClasses.some((ic) => ic.description);
       listEl.innerHTML = items.length
@@ -759,7 +791,7 @@ async function renderRulesTab() {
           `</tbody></table></div>`
         : '<p style="color:var(--text-muted)">No matching inflection classes.</p>';
     } else if (activeRuleView === 'adHocRules') {
-      const items = rules.adHocRules.filter((ah) => !q || `${ah.first.label} ${ah.first.gloss} ${ah.rest.map((r) => `${r.label} ${r.gloss}`).join(' ')} ${ah.adjacency}`.toLowerCase().includes(q));
+      const items = rules.adHocRules.filter((ah) => !q || foldSearch(`${ah.first.label} ${ah.first.gloss} ${ah.rest.map((r) => `${r.label} ${r.gloss}`).join(' ')} ${ah.adjacency}`).includes(q));
       listEl.innerHTML = items.length
         ? `<div class="data-table-wrap"><table class="data-table"><thead><tr><th>First morpheme</th><th>Blocked with</th><th>Adjacency</th><th>Status</th></tr></thead><tbody>` +
           items
@@ -776,7 +808,7 @@ async function renderRulesTab() {
           `</tbody></table></div>`
         : '<p style="color:var(--text-muted)">No matching ad hoc prohibitions.</p>';
     } else if (activeRuleView === 'compounds') {
-      const items = rules.compounds.filter((c) => !q || `${c.name} ${c.leftPos} ${c.rightPos} ${c.resultPos}`.toLowerCase().includes(q));
+      const items = rules.compounds.filter((c) => !q || foldSearch(`${c.name} ${c.leftPos} ${c.rightPos} ${c.resultPos}`).includes(q));
       listEl.innerHTML = items.length
         ? items
             .map(
@@ -792,7 +824,7 @@ async function renderRulesTab() {
             .join('')
         : '<p style="color:var(--text-muted)">No compound rules defined in this grammar.</p>';
     } else if (activeRuleView === 'stemNames') {
-      const items = rules.stemNames.filter((sn) => !q || `${sn.name} ${sn.pos} ${sn.regions.join(' ')}`.toLowerCase().includes(q));
+      const items = rules.stemNames.filter((sn) => !q || foldSearch(`${sn.name} ${sn.pos} ${sn.regions.join(' ')}`).includes(q));
       listEl.innerHTML = items.length
         ? items
             .map(
@@ -857,12 +889,14 @@ async function renderLexiconTab() {
   const nextBtn = document.getElementById('lex-next');
 
   const draw = () => {
-    const q = lexState.query.trim().toLowerCase();
+    const rawQ = lexState.query.trim();
+    const qVern = foldSearch(rawQ, LANG);
+    const qGloss = foldSearch(rawQ, 'en');
     const pos = lexState.pos;
     const filtered = lex.rows.filter((r) => {
       if (pos && r[3] !== pos) return false;
-      if (!q) return true;
-      return r[1].toLowerCase().includes(q) || r[2].toLowerCase().includes(q);
+      if (!rawQ) return true;
+      return foldSearch(r[1], LANG).includes(qVern) || foldSearch(r[2], 'en').includes(qGloss);
     });
     const totalPages = Math.max(1, Math.ceil(filtered.length / lexState.pageSize));
     if (lexState.page >= totalPages) lexState.page = totalPages - 1;
@@ -1801,32 +1835,45 @@ document.addEventListener('click', (e) => {
   const link = e.target.closest('a[href^="#ph-"], a[href^="#sec-"]');
   if (link && link.getAttribute('href') === location.hash) showSection(location.hash.slice(1));
 });
+const validTabs = new Set(tabButtons.map((b) => b.dataset.tab));
+
+function routeHash(rawHash, { onBoot = false } = {}) {
+  const id = (rawHash || '').replace(/^#/, '');
+  // A Guide link to another section reads `#obj-<its record>`: it shows the section.
+  const linkedRecord = id.startsWith('obj-')
+    ? document.querySelector(`.guide-section[data-record="${CSS.escape(id.slice('obj-'.length).toLowerCase())}"]`)
+    : null;
+  if (showSection(linkedRecord?.id ?? id)) return true;
+  if (id.startsWith('obj-')) {
+    // A link from the Rules tab, opened on its own: that tab, with the object in the drawer.
+    if (onBoot) {
+      activateTab('rules');
+      try {
+        history.replaceState(history.state, '', `#${id}`);
+      } catch { /* ignore */ }
+    }
+    openObject(id.slice('obj-'.length));
+    return true;
+  }
+  if (validTabs.has(id)) {
+    activateTab(id);
+    return true;
+  }
+  // Not every grammar has issues; an old link then shows the first tab.
+  if (id === 'issues' && tabButtons.length) {
+    activateTab(tabButtons[0].dataset.tab);
+    return true;
+  }
+  return false;
+}
+
 window.addEventListener('hashchange', () => {
   // Back to where a link was followed from: popstate has already put the page there.
   if (history.state?.at) return;
-  const id = location.hash.slice(1);
-  if (showSection(id)) return;
-  if (tabButtons.some((b) => b.dataset.tab === id)) activateTab(id);
-  // Not every grammar has issues; an old link then shows the first tab.
-  else if (id === 'issues') activateTab(tabButtons[0].dataset.tab);
+  routeHash(location.hash);
 });
 
 // ---- Boot ----
-const initialHash = (location.hash || '').replace(/^#/, '');
-const validTabs = new Set(tabButtons.map((b) => b.dataset.tab));
-// A Guide link to another section reads `#obj-<its record>`: opened on its own it shows the section.
-const linkedRecord = initialHash.startsWith('obj-')
-  ? document.querySelector(`.guide-section[data-record="${CSS.escape(initialHash.slice('obj-'.length).toLowerCase())}"]`)
-  : null;
-if (showSection(linkedRecord?.id ?? initialHash)) {
-  // A shared link to one section.
-} else if (initialHash.startsWith('obj-')) {
-  // A link from the Rules tab, opened on its own: that tab, with the object in the drawer.
-  activateTab('rules');
-  history.replaceState(null, '', `#${initialHash}`);
-  openObject(initialHash.slice('obj-'.length));
-} else if (validTabs.has(initialHash)) {
-  activateTab(initialHash);
-} else if (HAS_PACK && HAS_WASM) {
+if (!routeHash(location.hash, { onBoot: true }) && HAS_PACK && HAS_WASM) {
   initWorker();
 }
