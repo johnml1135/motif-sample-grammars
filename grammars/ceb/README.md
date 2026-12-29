@@ -1,9 +1,9 @@
 <!-- Generated from SOURCES.yaml by tools/readme_gen.py. Do not edit by hand. -->
 # Cebuano (ceb) sample grammar
 
-Licence of the rest of this grammar: CC BY-SA 4.0 (`CC-BY-SA-4.0`).
+Licence of the rest of this grammar: unknown (not currently published; pending verification of the original import).
 
-Material copied from the sources listed in SOURCES keeps its original licence, and those terms govern that material. The rest of this grammar is under CC BY-SA 4.0. It was AI-generated with Motif from these sources. If you find a provenance or licensing mistake, open an issue and we will correct it.
+This grammar is not currently published on the website. Its outgoing licence is currently unknown pending verification of the original import. Material copied from the sources listed in SOURCES keeps its original licence, and those terms govern that material. It was AI-generated with Motif from these sources. If you find a provenance or licensing mistake, open an issue and we will correct it.
 
 ## Sources copied
 

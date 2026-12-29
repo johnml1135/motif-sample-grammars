@@ -485,22 +485,19 @@ async function main() {
   copyDirFiles(ASSETS_DIR, path.join(args.out, 'assets'));
   await bundleEditor(path.join(args.out, 'assets'));
 
-  // Copy optional WASM bundle and .pgpack files
-  const wasmFiles = copyDirFiles(args.wasm, path.join(args.out, 'wasm'));
-  const hasWasm = wasmFiles.includes('pg_wasm.js') && wasmFiles.some((f) => f.endsWith('.wasm'));
-  const packFiles = copyDirFiles(
-    args.packs,
-    path.join(args.out, 'packs'),
-    (f) => f.endsWith('.pgpack') || f.endsWith('.cost-table.json'),
-  );
-  const packSet = new Set(packFiles);
+  const readSources = (code) => yaml.load(fs.readFileSync(path.join(args.grammars, code, 'SOURCES.yaml'), 'utf8'));
 
-  // Discover non-.example grammar directories
+  // Discover non-.example grammar directories that are published
   let langDirs = fs
     .readdirSync(args.grammars, { withFileTypes: true })
     .filter((d) => d.isDirectory())
     .map((d) => d.name)
     .filter((name) => !fs.existsSync(path.join(args.grammars, name, '.example')))
+    .filter((name) => {
+      const sp = path.join(args.grammars, name, 'SOURCES.yaml');
+      if (!fs.existsSync(sp)) return true;
+      return readSources(name)?.published !== false;
+    })
     .sort();
 
   if (args.langs && args.langs.length) {
@@ -508,10 +505,24 @@ async function main() {
     langDirs = langDirs.filter((n) => want.has(n));
   }
 
+  // Copy optional WASM bundle and .pgpack files (only for published grammars)
+  const wasmFiles = copyDirFiles(args.wasm, path.join(args.out, 'wasm'));
+  const hasWasm = wasmFiles.includes('pg_wasm.js') && wasmFiles.some((f) => f.endsWith('.wasm'));
+  const allowedLangs = new Set(langDirs);
+  const packFiles = copyDirFiles(
+    args.packs,
+    path.join(args.out, 'packs'),
+    (f) => {
+      if (f.endsWith('.pgpack')) return allowedLangs.has(f.slice(0, -'.pgpack'.length));
+      if (f.endsWith('.cost-table.json')) return allowedLangs.has(f.slice(0, -'.cost-table.json'.length));
+      return false;
+    },
+  );
+  const packSet = new Set(packFiles);
+
   const remote = createRemote({ token: process.env.GITHUB_TOKEN || '' });
   const version = (process.env.PANGLOSS_VERSION || '').trim();
   if (!version) warn('PANGLOSS_VERSION is not set; the PanGloss page will link to GitHub only');
-  const readSources = (code) => yaml.load(fs.readFileSync(path.join(args.grammars, code, 'SOURCES.yaml'), 'utf8'));
   const pangloss = await loadPanGloss(remote, version);
   ensureDir(path.join(args.out, 'pangloss'));
   fs.writeFileSync(

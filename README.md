@@ -8,11 +8,12 @@ Open public grammars for PanGloss, built with Motif from openly licensed sources
 
 | Grammar | Grammar Guide | How well it does | Sources and licence |
 | --- | --- | --- | --- |
-| [Cebuano](https://johnml1135.github.io/pangloss-public-grammars/ceb/) | [Guide](https://johnml1135.github.io/pangloss-public-grammars/ceb/#guide) | [Quality](https://johnml1135.github.io/pangloss-public-grammars/ceb/#quality) | [README](grammars/ceb/README.md) |
 | [Icelandic](https://johnml1135.github.io/pangloss-public-grammars/isl/) | [Guide](https://johnml1135.github.io/pangloss-public-grammars/isl/#guide) | [Quality](https://johnml1135.github.io/pangloss-public-grammars/isl/#quality) | [README](grammars/isl/README.md) |
 | [Swahili](https://johnml1135.github.io/pangloss-public-grammars/swh/) | [Guide](https://johnml1135.github.io/pangloss-public-grammars/swh/#guide) | [Quality](https://johnml1135.github.io/pangloss-public-grammars/swh/#quality) | [README](grammars/swh/README.md) |
 | [Tamil](https://johnml1135.github.io/pangloss-public-grammars/tam/) | [Guide](https://johnml1135.github.io/pangloss-public-grammars/tam/#guide) | [Quality](https://johnml1135.github.io/pangloss-public-grammars/tam/#quality) | [README](grammars/tam/README.md) |
 | [Turkish](https://johnml1135.github.io/pangloss-public-grammars/tur/) | [Guide](https://johnml1135.github.io/pangloss-public-grammars/tur/#guide) | [Quality](https://johnml1135.github.io/pangloss-public-grammars/tur/#quality) | [README](grammars/tur/README.md) |
+
+Cebuano (`ceb`) is kept in git under [`grammars/ceb/`](grammars/ceb/README.md) but is not currently published on the website; its outgoing licence is `unknown` pending verification of the original import.
 
 In this repository: [what a good grammar page shows](docs/good-page.md), [how quality is measured](quality/README.md), [decisions](docs/adr/) and [terms](GLOSSARY.md).
 

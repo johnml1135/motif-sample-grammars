@@ -15,10 +15,15 @@
         "name": {"type": "string", "minLength": 1}
       }
     },
+    "published": {
+      "type": "boolean",
+      "default": true,
+      "description": "Set to false to keep the grammar in git without publishing it on the website."
+    },
     "outgoing_licence": {
       "type": "string",
-      "enum": ["CC-BY-4.0", "CC-BY-SA-4.0", "GPL-3.0-only"],
-      "description": "SPDX id of the licence for the rest of the grammar. CI recomputes it from the sources and fails on a mismatch."
+      "enum": ["CC-BY-4.0", "CC-BY-SA-4.0", "GPL-3.0-only", "unknown"],
+      "description": "SPDX id of the licence for the rest of the grammar, or unknown when published is false. CI recomputes it from the sources and fails on a mismatch."
     },
     "status": {
       "enum": ["Demo", "Reviewed", "Maintained"],
@@ -61,5 +66,7 @@
         "then": {"required": ["copied"]}
       }
     }
-  }
+  },
+  "if": {"properties": {"outgoing_licence": {"const": "unknown"}}, "required": ["outgoing_licence"]},
+  "then": {"properties": {"published": {"const": false}}, "required": ["published"]}
 }

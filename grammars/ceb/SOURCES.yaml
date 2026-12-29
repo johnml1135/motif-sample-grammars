@@ -1,7 +1,8 @@
 language:
   code: ceb
   name: Cebuano
-outgoing_licence: CC-BY-SA-4.0
+published: false
+outgoing_licence: unknown
 status: Demo
 owner: johnml1135
 sources:

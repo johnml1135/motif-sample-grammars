@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import yaml from 'js-yaml';
 import {
   createFwmdRenderer,
   normalizeGuid,
@@ -370,7 +371,11 @@ test('built _site (when present) has relative paths, no .fwdata, and no local ho
     );
   }
 
-  for (const lang of ['ceb', 'isl', 'swh', 'tam', 'tur']) {
+  assert.equal(fs.existsSync(path.join(siteDir, 'ceb')), false, 'unpublished grammar ceb must not be built');
+  assert.equal(fs.existsSync(path.join(siteDir, 'packs', 'ceb.pgpack')), false, 'unpublished grammar ceb pack must not be shipped');
+  assert.equal(fs.existsSync(path.join(siteDir, 'quality', 'ceb.json')), false, 'unpublished grammar ceb quality must not be shipped');
+
+  for (const lang of ['isl', 'swh', 'tam', 'tur']) {
     if (!fs.existsSync(path.join(REPO_ROOT, 'grammars', lang, 'project'))) continue;
     assert.ok(fs.existsSync(path.join(siteDir, lang, 'index.html')), `${lang}/index.html missing`);
     assert.ok(fs.existsSync(path.join(siteDir, lang, 'LICENSE.txt')), `${lang}/LICENSE.txt missing`);
@@ -457,7 +462,13 @@ test('built home page (when present): every relative link resolves and each gram
 test('built grammars (when present) have something in every view', (t) => {
   if (!builtSite(t)) return;
   const grammars = path.join(REPO_ROOT, 'grammars');
-  const langs = fs.readdirSync(grammars).filter((l) => !fs.existsSync(path.join(grammars, l, '.example')) && fs.existsSync(path.join(grammars, l, 'project')));
+  const isPublished = (l) => {
+    const sp = path.join(grammars, l, 'SOURCES.yaml');
+    return !fs.existsSync(sp) || yaml.load(fs.readFileSync(sp, 'utf8'))?.published !== false;
+  };
+  const langs = fs
+    .readdirSync(grammars)
+    .filter((l) => !fs.existsSync(path.join(grammars, l, '.example')) && fs.existsSync(path.join(grammars, l, 'project')) && isPublished(l));
   const built = langs.filter((l) => fs.existsSync(path.join(SITE_DIR, l, 'data', 'meta.json')));
   if (process.env.SITE_TEST_DIR) assert.deepEqual(built, langs, 'every grammar is built');
   const read = (lang, file) => JSON.parse(fs.readFileSync(path.join(SITE_DIR, lang, 'data', `${file}.json`), 'utf8'));
@@ -490,4 +501,58 @@ test('the built site serves the editor itself, with its licences', (t) => {
   assert.equal(fs.existsSync(asset('editor.css')), false, 'no editor.css');
   const licences = fs.readFileSync(asset('editor.LICENSE.txt'), 'utf8');
   for (const name of ['@codemirror/state', '@codemirror/view', '@codemirror/commands']) assert.ok(licences.includes(name), name);
+});
+
+test('build skips grammars with published: false including their packs and home card', () => {
+  const siteDir = path.join(REPO_ROOT, 'site');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'site-unpublished-'));
+  const grammars = path.join(tmp, 'grammars');
+  const packs = path.join(tmp, 'packs');
+  const out = path.join(tmp, 'out');
+  try {
+    fs.cpSync(path.join(siteDir, 'test/fixtures/issues-grammar'), grammars, { recursive: true });
+    fs.cpSync(path.join(grammars, 'zzz'), path.join(grammars, 'hid'), { recursive: true });
+    const hidSourcesPath = path.join(grammars, 'hid', 'SOURCES.yaml');
+    const hidSources = yaml.load(fs.readFileSync(hidSourcesPath, 'utf8'));
+    hidSources.language = { code: 'hid', name: 'HiddenLang' };
+    hidSources.published = false;
+    hidSources.outgoing_licence = 'unknown';
+    fs.writeFileSync(hidSourcesPath, yaml.dump(hidSources), 'utf8');
+    fs.writeFileSync(path.join(grammars, 'hid', 'LICENSE'), 'Licence status: unknown.\n', 'utf8');
+
+    const snapshots = path.join(tmp, 'snapshots');
+    fs.mkdirSync(snapshots, { recursive: true });
+    fs.copyFileSync(path.join(siteDir, 'test/fixtures/issues-snapshots/zzz.json'), path.join(snapshots, 'zzz.json'));
+    fs.copyFileSync(path.join(siteDir, 'test/fixtures/issues-snapshots/zzz.json'), path.join(snapshots, 'hid.json'));
+
+    fs.mkdirSync(packs, { recursive: true });
+    fs.writeFileSync(path.join(packs, 'zzz.pgpack'), 'z');
+    fs.writeFileSync(path.join(packs, 'hid.pgpack'), 'h');
+    fs.writeFileSync(path.join(packs, 'hid.cost-table.json'), '{}');
+
+    execFileSync(
+      process.execPath,
+      [
+        path.join(siteDir, 'build.mjs'),
+        '--out', out,
+        '--grammars', grammars,
+        '--packs', packs,
+        '--wasm', path.join(tmp, 'none'),
+        '--snapshots', snapshots,
+      ],
+      { env: { ...process.env, PANGLOSS_VERSION: '' }, stdio: 'pipe' },
+    );
+
+    assert.ok(fs.existsSync(path.join(out, 'zzz', 'index.html')));
+    assert.ok(fs.existsSync(path.join(out, 'packs', 'zzz.pgpack')));
+    assert.equal(fs.existsSync(path.join(out, 'hid')), false);
+    assert.equal(fs.existsSync(path.join(out, 'packs', 'hid.pgpack')), false);
+    assert.equal(fs.existsSync(path.join(out, 'packs', 'hid.cost-table.json')), false);
+    assert.equal(fs.existsSync(path.join(out, 'quality', 'hid.json')), false);
+    const home = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+    assert.match(home, /href="zzz\/"/);
+    assert.doesNotMatch(home, /HiddenLang|href="hid\/"/);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 });

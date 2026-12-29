@@ -473,12 +473,17 @@ test('a set without figures of its own reads being measured and costs no other f
   }
 });
 
-test('the Pages workflow measures every grammar', () => {
+test('the Pages workflow measures every published grammar', () => {
   const workflow = fs.readFileSync(path.join(REPO_ROOT, '.github/workflows/pages.yml'), 'utf8');
   const listed = workflow.match(/lang: \[(.*)\]/)[1].split(',').map((s) => s.trim());
+  const grammarsDir = path.join(REPO_ROOT, 'grammars');
   const grammars = fs
-    .readdirSync(path.join(REPO_ROOT, 'grammars'))
-    .filter((n) => !n.startsWith('_'));
+    .readdirSync(grammarsDir)
+    .filter((n) => !n.startsWith('_'))
+    .filter((n) => {
+      const sp = path.join(grammarsDir, n, 'SOURCES.yaml');
+      return !fs.existsSync(sp) || yaml.load(fs.readFileSync(sp, 'utf8'))?.published !== false;
+    });
   assert.deepEqual(listed.sort(), grammars.sort());
 });
 

@@ -252,3 +252,47 @@ def test_other_statuses_and_owners_fail(tmp_path, monkeypatch, changes):
     g = make_grammar(tmp_path, monkeypatch, [("CC-BY-4.0", "copied")], "CC-BY-4.0")
     edit_sources(g, **changes)
     assert any("schema" in e for e in check.check_grammar(g, write=True))
+
+
+def test_unpublished_unknown_licence_passes_and_renders_notice(tmp_path, monkeypatch):
+    g = make_grammar(tmp_path, monkeypatch, [("CC-BY-SA-4.0", "copied")], "CC-BY-SA-4.0")
+    edit_sources(g, published=False, outgoing_licence="unknown")
+    (g / "LICENSE").write_text("Licence status: unknown pending verification of the original import.\n")
+    assert check.check_grammar(g, write=True) == []
+    assert check.check_grammar(g) == []
+    readme = (g / "README.md").read_text()
+    assert "unknown (not currently published; pending verification of the original import)" in readme
+    assert "The rest of this grammar is under" not in readme
+
+
+@pytest.mark.parametrize("published", [None, True])
+def test_unknown_licence_requires_published_false(tmp_path, monkeypatch, published):
+    g = make_grammar(tmp_path, monkeypatch, [("CC-BY-SA-4.0", "copied")], "CC-BY-SA-4.0")
+    edit_sources(g, published=published, outgoing_licence="unknown")
+    (g / "LICENSE").write_text("Licence status: unknown.\n")
+    assert any("schema" in e for e in check.check_grammar(g, write=True))
+
+
+@pytest.mark.parametrize("spdx", ["CC-BY-4.0", "CC-BY-SA-4.0", "GPL-3.0-only"])
+def test_unknown_licence_rejects_full_public_licence_text(tmp_path, monkeypatch, spdx):
+    g = make_grammar(tmp_path, monkeypatch, [("CC-BY-SA-4.0", "copied")], "CC-BY-SA-4.0")
+    edit_sources(g, published=False, outgoing_licence="unknown")
+    (g / "LICENSE").write_text(full_licence(spdx) + "\nunknown\n")
+    errs = check.check_grammar(g, write=True)
+    assert any("must not contain a full public licence text" in e for e in errs)
+
+
+@pytest.mark.parametrize("content", ["", "   \n", "Pending review.\n"])
+def test_unknown_licence_requires_unknown_notice(tmp_path, monkeypatch, content):
+    g = make_grammar(tmp_path, monkeypatch, [("CC-BY-SA-4.0", "copied")], "CC-BY-SA-4.0")
+    edit_sources(g, published=False, outgoing_licence="unknown")
+    (g / "LICENSE").write_text(content)
+    errs = check.check_grammar(g, write=True)
+    assert any("LICENSE" in e for e in errs)
+
+
+def test_unpublished_known_licence_still_checks_sources_and_license(tmp_path, monkeypatch):
+    g = make_grammar(tmp_path, monkeypatch, [("CC-BY-SA-4.0", "copied")], "CC-BY-4.0")
+    edit_sources(g, published=False)
+    errs = check.check_grammar(g, write=True)
+    assert any("requires" in e or "require" in e for e in errs)
