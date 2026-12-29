@@ -26,7 +26,7 @@ def row(guid=STORY, title="Story &amp; song", purpose="read", source="s0"):
 NOTES_ROW = row(NOTES, "Notes", "evidence", None)
 
 
-def errors(tmp_path, monkeypatch, texts, records=None, url="https://x.org"):
+def errors(tmp_path, monkeypatch, texts, records=None, url="https://x.org", extra=None):
     """The errors of a grammar whose project holds `records` and whose SOURCES.yaml lists `texts`."""
     g = make_grammar(tmp_path, monkeypatch, [("CC-BY-4.0", "copied"), ("CC-BY-4.0", "consulted")], "CC-BY-4.0")
     data = yaml.safe_load((g / "SOURCES.yaml").read_text())
@@ -41,6 +41,9 @@ def errors(tmp_path, monkeypatch, texts, records=None, url="https://x.org"):
     (g / "project/xx.fwdata").write_text(
         "<languageproject>\n<Uni>&lt;x&gt;</Uni>\n<ParserParameters>\n<Uni>&lt;ActiveParser&gt;HC&lt;/ActiveParser&gt;"
         "</Uni>\n</ParserParameters>\n" + records + "</languageproject>\n", encoding="utf-8")
+    if extra:
+        (g / "project" / extra).parent.mkdir(exist_ok=True)
+        (g / "project" / extra).write_text(record(ABSENT, "Unlisted"), encoding="utf-8")
     return check.check_grammar(g, write=True)
 
 
@@ -76,7 +79,64 @@ def test_unknown_purpose_fails_the_schema(tmp_path, monkeypatch):
     ("xx News: Two Articles", "https://x.org"),
     ("Story", "http://news.example"),
     ("Story", "https://news.example/an-article/"),
+    ("an ARTICLE", "https://x.org"),
 ])
 def test_a_held_out_set_cannot_be_read(tmp_path, monkeypatch, title, url):
     [error] = errors(tmp_path, monkeypatch, [row(title=title)], record(STORY, title), url)
     assert "held-out set heldout-xx-news" in error and "unseen" in error
+
+
+@pytest.mark.parametrize("opening", [
+    f'<rt guid="{ABSENT}" class="Text">',
+    f"<rt class='Text' guid='{ABSENT}'>",
+    f'<rt  class="Text"  guid="{ABSENT}">',
+    f'<rt\n\tguid = "{ABSENT}"\n\tclass = "Text"\n>',
+    f'<rt ownerguid="{STORY}" class="Text" guid="{ABSENT}">',
+])
+def test_a_text_is_found_however_its_tag_is_written(tmp_path, monkeypatch, opening):
+    records = opening + '<Name><AUni ws="xx">Hidden</AUni></Name></rt>'
+    [error] = errors(tmp_path, monkeypatch, None, records)
+    assert f"'Hidden' ({ABSENT}) is in the project and not listed" in error
+
+
+def test_the_words_class_text_outside_a_record_tag_are_no_text(tmp_path, monkeypatch):
+    records = f'<rt class="StTxtPara" guid="{ABSENT}">\n<Run>write class="Text" here</Run>\n</rt>'
+    assert errors(tmp_path, monkeypatch, None, records) == []
+
+
+def test_a_self_closing_text_is_found(tmp_path, monkeypatch):
+    [error] = errors(tmp_path, monkeypatch, None, f'<rt class="Text" guid="{ABSENT}" />' + record(STORY, "x", "StText"))
+    assert f"'' ({ABSENT}) is in the project and not listed" in error
+
+
+def test_guids_match_whatever_their_case(tmp_path, monkeypatch):
+    guid = "0abcdef0-0000-0000-0000-00000000000a"
+    assert errors(tmp_path, monkeypatch, [row(guid.upper()), NOTES_ROW],
+                  record(guid, "Story &amp; song") + record(NOTES, "Notes")) == []
+    (tmp_path / "again").mkdir()
+    assert errors(tmp_path / "again", monkeypatch, [row(guid), NOTES_ROW],
+                  record(guid.upper(), "Story &amp; song") + record(NOTES, "Notes")) == []
+
+
+def test_titles_match_whatever_their_unicode_form_and_outer_space(tmp_path, monkeypatch):
+    assert errors(tmp_path, monkeypatch, [row(title="Caf\u00e9")], record(STORY, " Cafe\u0301 ")) == []
+
+
+def two_names(first, second):
+    return record(STORY, first).replace("</AUni>", f'</AUni>\n<AUni ws="yy">{second}</AUni>')
+
+
+def test_any_writing_system_gives_the_title_and_an_empty_one_none(tmp_path, monkeypatch):
+    records = two_names("First", "Second").replace('<AUni ws="xx">', '<AUni ws="en" />\n<AUni ws="xx">')
+    assert errors(tmp_path, monkeypatch, [row(title="Second")], records) == []
+
+
+def test_a_held_out_name_in_another_writing_system_cannot_be_read(tmp_path, monkeypatch):
+    [error] = errors(tmp_path, monkeypatch, [row(title="Story")], two_names("Story", "An article"))
+    assert "held-out set heldout-xx-news" in error
+
+
+@pytest.mark.parametrize("extra", ["sub/xx.fwdata", "xx.FWDATA", "xx.fwbackup", "xx.fwdata.bak"])
+def test_a_project_file_that_is_not_read_is_an_error(tmp_path, monkeypatch, extra):
+    [error] = errors(tmp_path, monkeypatch, [row(), NOTES_ROW], extra=extra)
+    assert f"project/{extra} is not checked" in error

@@ -29,13 +29,23 @@ NO_PARSER_SET = set()
 ROOT = Path(__file__).resolve().parent.parent
 
 
-# FieldWorks writes `class` first in a record. A Text is class Text only, so StText records do not match.
-TEXT_RECORD = re.compile(r'<rt class="Text"([^>]*?)(?:/>|>(.*?)</rt>)', re.S)
+# A Text is class Text only, so StText records do not match. The pattern starts with a literal, which keeps
+# the scan of a large project fast, and allows any quote style and spacing.
+TEXT_CLASS = re.compile(r"""class\s*=\s*(["'])Text\1""")
+GUID = re.compile(r"""\sguid\s*=\s*(["'])(.*?)\1""")
+ALTERNATIVE = re.compile(r"<AUni\b[^>]*?(?:/>|>(.*?)</AUni\s*>)", re.S)
 
 
 def read_projects(gdir):
     """(path, content) of each FieldWorks project of a grammar, read once for every check."""
     return [(p, p.read_text(encoding="utf-8")) for p in sorted((gdir / "project").glob("*.fwdata"))]
+
+
+def unread_projects(gdir):
+    """Files under project/ that look like a project and that read_projects does not read."""
+    top = gdir / "project"
+    return [p for p in sorted(top.rglob("*")) if p.is_file() and re.search(r"\.fw(data|backup)", p.name, re.I)
+            and not (p.parent == top and p.name.endswith(".fwdata"))]
 
 
 def names_hermitcrab(text):
@@ -63,15 +73,26 @@ def _plain(title):
     return unicodedata.normalize("NFC", title).strip()
 
 
+def text_records(content):
+    """(opening tag, body) of each record of class Text, wherever `class` stands in the tag."""
+    for m in TEXT_CLASS.finditer(content):
+        start = content.rfind("<", 0, m.start())
+        if not (content[m.start() - 1].isspace() and re.fullmatch(r"<rt\s[^>]*", content[start:m.start()])):
+            continue
+        end = content.find(">", m.end())
+        tag = content[start:end + 1]
+        yield tag, "" if tag.endswith("/>") else content[end + 1:content.find("</rt", end)]
+
+
 def project_texts(projects):
     """{guid: names of the Text, one per writing system} for the Texts in the projects."""
     found = {}
     for _, content in projects:
-        for m in TEXT_RECORD.finditer(content):
-            guid = re.search(r'\bguid="([^"]+)"', m.group(1)).group(1).lower()
-            name = re.search(r"<Name>(.*?)</Name>", m.group(2) or "", re.S)
-            names = re.findall(r"<AUni\b[^>]*>(.*?)</AUni>", name.group(1), re.S) if name else []
-            found[guid] = [_plain(html.unescape(n)) for n in names]
+        for tag, body in text_records(content):
+            guid = GUID.search(tag)
+            name = re.search(r"<Name>(.*?)</Name>", body, re.S)
+            names = [_plain(html.unescape(n)) for n in ALTERNATIVE.findall(name.group(1))] if name else []
+            found[guid.group(2).lower() if guid else ""] = [n for n in names if n]
     return found
 
 
@@ -86,12 +107,14 @@ def _address(url):
 
 
 def held_out_matches(titles, url):
-    """The ids of the held-out sets that have one of the titles as id or title, or the URL."""
+    """The ids of the held-out sets that have one of the titles (of the set or an article) or the URL."""
     wanted = {_plain(t).casefold() for t in titles}
     found = []
     for s in held_out_sets():
-        urls = [s.get("url")] + [t.get("url") for t in s.get("texts", [])]
-        if (wanted & {_plain(s["id"]).casefold(), _plain(s["title"]).casefold()}
+        articles = s.get("texts", [])
+        names = [s["id"], s["title"], *(t.get("title") for t in articles)]
+        urls = [s.get("url"), *(t.get("url") for t in articles)]
+        if (wanted & {_plain(n).casefold() for n in names if n}
                 or _address(url) in {_address(u) for u in urls if u}):
             found.append(s["id"])
     return found
@@ -168,6 +191,8 @@ def check_grammar(gdir, write=False):
                 errs.append(f"{gdir.name}: {sub}/ missing or empty")
         projects = read_projects(gdir)
         errs += check_parser(gdir, projects)
+        errs += [f"{gdir.name}: {p.relative_to(gdir)} is not checked: keep only project/*.fwdata, "
+                 "and remove other copies and backups" for p in unread_projects(gdir)]
         errs += check_texts(gdir, data, projects)
         lic = gdir / "LICENSE"
         text = lic.read_text(encoding="utf-8") if lic.is_file() else ""
