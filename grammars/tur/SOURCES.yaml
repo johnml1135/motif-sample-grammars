@@ -9,27 +9,32 @@ sources:
     url: https://ebible.org/turobt/copyright.htm
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "451 lexical entries (mostly proper names), each tagged ebible-turobt@2026-12-08 CC-BY-SA-4.0 in its Bibliography; the word list of the 260 chapters also decided which words to include (no sentences or Bible text in the project)"
+    copied: "486 lexical entries (mostly proper names), each tagged ebible-turobt@2026-12-08 CC-BY-SA-4.0 in its Bibliography; the word list of the 260 chapters also decided which words to include (no sentences or Bible text in the project)"
   - name: Wiktionary (English edition) via kaikki.org Wiktextract Turkish extract (text also under GFDL; the CC BY-SA 4.0 option is elected; cite Ylonen, LREC 2022)
     url: https://kaikki.org/dictionary/Turkish/
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "4,513 lexical entries (lemma, part of speech, English gloss), each tagged kaikki@2026-10-30 CC-BY-SA-4.0 in its Bibliography; the stems are ones that occur in the New Testament, news and Wikipedia texts"
+    copied: "7,000 lexical entries (lemma, part of speech, English gloss), each tagged kaikki@2026-10-30 CC-BY-SA-4.0 in its Bibliography; the stems are ones that occur in the New Testament, news and Wikipedia texts"
   - name: Wiktionary (Turkish edition, trwiktionary dump of 2026-10-30) via kaikki.org Wiktextract (text also under GFDL; the CC BY-SA 4.0 option is elected; cite Ylonen, LREC 2022)
     url: https://kaikki.org/trwiktionary/
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "354 lexical entries (stem, inflected forms, part of speech; meanings translated into English by the lane), each tagged kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0 in its Bibliography"
+    copied: "533 lexical entries (stem, inflected forms, part of speech; meanings translated into English by the lane), each tagged kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0 in its Bibliography"
+  - name: Wikidata (Turkish and language-independent labels and aliases via the QLever endpoint, retrieved 2026-12-29)
+    url: https://www.wikidata.org/wiki/Wikidata:Licensing
+    licence: CC0-1.0
+    use: copied
+    copied: "6,501 lexical entries (proper names and title nouns with English label as meaning), each tagged wikidata@2026-12-29 CC0-1.0 in its Bibliography"
   - name: World English Bible (eBible engwebp, via BibleNLP/ebible at commit 7c76696c); "World English Bible" is a trademark of eBible.org
     url: https://ebible.org/engwebp/copyright.htm
     licence: LicenseRef-PublicDomain
     use: copied
-    copied: "English spellings of names and a few meanings on 78 entries, each tagged ebible-engwebp@7c76696c Public-Domain in its Bibliography (85 entries carry two or three source tags); also used as the aligned English text for glossing and audits (no verse text in the project)"
+    copied: "English spellings of names and a few meanings on 128 entries, each tagged ebible-engwebp@7c76696c Public-Domain in its Bibliography (142 entries carry two or three source tags); also used as the aligned English text for glossing and audits (no verse text in the project)"
   - name: Lane-authored entries, glosses, rules and Grammar Guide (Motif tur lane)
     url: https://github.com/johnml1135/pangloss-public-grammars
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "200 lane-written entries without a source tag (99 of the 100 affixes and 101 stems), and the phonological rules, affix templates, stem names, ad hoc prohibitions and Grammar Guide prose; released by the lane under the outgoing licence. A further 143 stems also have no tag, because the lane's records do not say which source their meaning or spelling came from (62 names, 81 other stems); their meanings will be taken again from a named source"
+    copied: "144 of the 145 affixes without a source tag, 2,373 lane-authored / agent-glossed stems verified to carry no copied dictionary text (1,837 audited in s82-tags, 356 in s78, 5 in s83, 22 in s84, 3 in s87, 146 in s91, 4 in s100), plus the phonological rules, affix templates, stem names, ad hoc prohibitions and Grammar Guide prose; released by the lane under the outgoing licence"
   - name: Tatoeba Turkish-English parallel sentences (OPUS Tatoeba v2026-07-08), used only for gloss and collocation verification outside the project
     url: https://tatoeba.org/
     licence: CC-BY-2.0-FR
@@ -54,6 +59,10 @@ sources:
     url: https://github.com/coltekin/TRmorph
     licence: MIT
     use: consulted
+  - name: Hunspell Turkish dictionary (wooorm/dictionaries, rev. 8cfea406, Copyright 2014 Harun Resit Zafer), consulted as an independent coverage checker; nothing copied
+    url: https://github.com/wooorm/dictionaries/tree/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/tr
+    licence: MIT
+    use: consulted
   - name: Goksel and Kerslake 2005, Turkish - A Comprehensive Grammar (Routledge), public preview consulted for chapter outline and phonology facts; nothing copied
     url: https://openlibrary.org/search?q=goksel+kerslake+turkish+comprehensive+grammar
     licence: LicenseRef-Restricted
@@ -61,6 +70,10 @@ sources:
   - name: Turkish Language Association (TDK), Yazim Kurallari (Turkish orthography rules), consulted for apostrophe and spelling conventions; nothing copied
     url: https://tdk.gov.tr/icerik/yazim-kurallari/
     licence: LicenseRef-Unknown
+    use: consulted
+  - name: Turkish Language Association (TDK), Guncel Turkce Sozluk (sozluk.gov.tr), consulted only for whether a word is a headword, its spelling (spacing, circumflex) and its word class; no definition or example copied
+    url: https://sozluk.gov.tr/
+    licence: LicenseRef-Restricted
     use: consulted
   - name: Wikipedia, Turkish grammar (rev. 1389966452) and Turkish language (rev. 1391351843), consulted for outline only; nothing copied
     url: https://en.wikipedia.org/wiki/Turkish_grammar
