@@ -93,7 +93,11 @@ test.describe('with a finger', () => {
     await expect(sp.card).toHaveCount(0);
 
     await sp.openCard(word, { by: 'touch' });
-    await page.getByRole('heading', { level: 1 }).tap();
+    // Tap the plain status line on the side of the editor the card leaves free, without scrolling.
+    const [cardBox, engineBox] = await Promise.all([sp.card.boundingBox(), sp.engineStatus.boundingBox()]);
+    const outside =
+      engineBox && cardBox && engineBox.y >= 0 && engineBox.y + engineBox.height <= cardBox.y ? sp.engineStatus : sp.statusBar;
+    await outside.tap();
     await expect(sp.card).toHaveCount(0);
 
     const [unknown] = await sp.unknownWords();
