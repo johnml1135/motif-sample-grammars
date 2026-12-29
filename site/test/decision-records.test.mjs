@@ -1,8 +1,14 @@
 // The Guide's "Decision records" section: closed at first, and opened by every way into it.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { isDecisionRecords, joinGuideSections, tocEntry } from '../lib/decision-records.mjs';
 import { parseAndRenderGuide } from '../lib/fwmd-guide.mjs';
+import { JSDOM } from 'jsdom';
 import { makePage } from './dom.mjs';
 
 const node = (slug, title, children = []) => ({ slug, title, children });
@@ -87,6 +93,32 @@ test('a section number may stand before the title, and nothing else may', () => 
   }
   for (const title of ['Decision records of 2025', '10. Decision records of 2025', 'Old decision records', '10.Decision records']) {
     assert.ok(!isDecisionRecords(title), title);
+  }
+});
+
+test('the built page has the section closed, in the text and in the contents list', () => {
+  const site = fileURLToPath(new URL('..', import.meta.url));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-records-'));
+  try {
+    const grammars = path.join(dir, 'grammars');
+    fs.cpSync(path.join(site, 'test/fixtures/issues-grammar'), grammars, { recursive: true });
+    const part = (guid, parent, position, title) =>
+      `---\nfwmd: 1\nrecord: "/lists/GDR/GDR-${position}"\nguid: ${guid}\nparent: "${parent}"\nposition: ${position}\n---\n\n::: {field=title}\n${title}\n:::\n\n`;
+    fs.mkdirSync(path.join(grammars, 'zzz/guide'));
+    fs.writeFileSync(path.join(grammars, 'zzz/guide/guide-zzz.fwmd'), part('a1', '', 1, 'Sounds') + part('b2', '', 2, 'Decision records') + part('c3', 'b2', 3, 'Why'));
+    execFileSync(process.execPath, [
+      path.join(site, 'build.mjs'), '--out', path.join(dir, 'out'), '--grammars', grammars,
+      '--packs', path.join(dir, 'none'), '--wasm', path.join(dir, 'none'),
+      '--snapshots', path.join(site, 'test/fixtures/issues-snapshots'),
+    ], { env: { ...process.env, PANGLOSS_VERSION: '' }, stdio: 'pipe' });
+    const page = new JSDOM(fs.readFileSync(path.join(dir, 'out/zzz/index.html'), 'utf8')).window.document;
+    const panel = page.querySelector('[data-tab-panel="guide"]');
+    const ids = (selector, name) => [...panel.querySelectorAll(selector)].map((e) => e.getAttribute(name));
+    assert.deepEqual(ids('details.guide-records:not([open]) > .guide-section', 'id'), ['sec-gdr-2', 'sec-gdr-3']);
+    assert.deepEqual(ids('details.toc-records:not([open]) .toc-link', 'href'), ['#sec-gdr-2', '#sec-gdr-3']);
+    assert.deepEqual(ids('.guide-section', 'id'), ['sec-gdr-1', 'sec-gdr-2', 'sec-gdr-3']);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
   }
 });
 
