@@ -528,6 +528,9 @@ test('invented figures are measured by nobody and published by nothing', (t) => 
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const langs = inventQuality(dir, { version: 'v1.2.3' });
   assert.ok(langs.length);
+  assert.ok(!langs.includes('ceb'), 'must not invent quality for unpublished grammar ceb');
+  const publishedWithCorpora = ['isl', 'swh', 'tam', 'tur'];
+  assert.equal(publishedWithCorpora.filter((l) => !langs.includes(l)).length, 1, 'one published grammar should stay unmeasured');
   for (const lang of langs) {
     const load = (invented) =>
       loadQuality({ root: REPO_ROOT, grammarsDir: path.join(REPO_ROOT, 'grammars'), lang, sources: {}, version: 'v1.2.3', resultsDir: dir, invented });

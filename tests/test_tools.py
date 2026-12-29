@@ -296,3 +296,26 @@ def test_unpublished_known_licence_still_checks_sources_and_license(tmp_path, mo
     edit_sources(g, published=False)
     errs = check.check_grammar(g, write=True)
     assert any("requires" in e or "require" in e for e in errs)
+
+
+def test_release_refuses_unpublished_and_unknown_licence(tmp_path, monkeypatch):
+    g = make_grammar(tmp_path, monkeypatch, [("CC-BY-SA-4.0", "copied")], "CC-BY-SA-4.0")
+    monkeypatch.setattr(release, "ROOT", tmp_path)
+    edit_sources(g, published=False)
+    check.check_grammar(g, write=True)
+    with pytest.raises(ValueError, match="published: false"):
+        release.build("xx-v0.1.0", tmp_path / "dist")
+    edit_sources(g, published=False, outgoing_licence="unknown")
+    (g / "LICENSE").write_text("Licence status: unknown.\n")
+    check.check_grammar(g, write=True)
+    with pytest.raises(ValueError, match="published: false|unknown"):
+        release.build("xx-v0.1.0", tmp_path / "dist")
+    # Even if published were somehow omitted with outgoing_licence: unknown, release still refuses.
+    edit_sources(g, published=None, outgoing_licence="unknown")
+    with pytest.raises(ValueError, match="outgoing_licence: unknown"):
+        release.build("xx-v0.1.0", tmp_path / "dist")
+
+
+def test_release_refuses_ceb(tmp_path):
+    with pytest.raises(ValueError, match="published: false"):
+        release.build("ceb-v0.1.0", tmp_path / "dist")

@@ -496,7 +496,8 @@ async function main() {
     .filter((name) => {
       const sp = path.join(args.grammars, name, 'SOURCES.yaml');
       if (!fs.existsSync(sp)) return true;
-      return readSources(name)?.published !== false;
+      const sources = readSources(name);
+      return sources?.published !== false && sources?.outgoing_licence !== 'unknown';
     })
     .sort();
 

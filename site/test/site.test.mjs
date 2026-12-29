@@ -373,6 +373,7 @@ test('built _site (when present) has relative paths, no .fwdata, and no local ho
 
   assert.equal(fs.existsSync(path.join(siteDir, 'ceb')), false, 'unpublished grammar ceb must not be built');
   assert.equal(fs.existsSync(path.join(siteDir, 'packs', 'ceb.pgpack')), false, 'unpublished grammar ceb pack must not be shipped');
+  assert.equal(fs.existsSync(path.join(siteDir, 'packs', 'ceb.cost-table.json')), false, 'unpublished grammar ceb cost table must not be shipped');
   assert.equal(fs.existsSync(path.join(siteDir, 'quality', 'ceb.json')), false, 'unpublished grammar ceb quality must not be shipped');
 
   for (const lang of ['isl', 'swh', 'tam', 'tur']) {
@@ -464,7 +465,9 @@ test('built grammars (when present) have something in every view', (t) => {
   const grammars = path.join(REPO_ROOT, 'grammars');
   const isPublished = (l) => {
     const sp = path.join(grammars, l, 'SOURCES.yaml');
-    return !fs.existsSync(sp) || yaml.load(fs.readFileSync(sp, 'utf8'))?.published !== false;
+    if (!fs.existsSync(sp)) return true;
+    const sources = yaml.load(fs.readFileSync(sp, 'utf8'));
+    return sources?.published !== false && sources?.outgoing_licence !== 'unknown';
   };
   const langs = fs
     .readdirSync(grammars)
@@ -488,7 +491,7 @@ test('built grammars (when present) have something in every view', (t) => {
     totals.templateSlots = (totals.templateSlots || 0) + rules.templates.flatMap((x) => [...x.prefixSlots, ...x.suffixSlots]).length;
     totals.stemNameRegions = (totals.stemNameRegions || 0) + rules.stemNames.flatMap((x) => x.regions).length;
   }
-  // No one grammar need have each of these, but together the five do.
+  // No one grammar need have each of these, but together the published grammars do.
   if (built.length === langs.length) {
     for (const [key, count] of Object.entries(totals)) assert.ok(count > 0, `no grammar has any ${key}`);
   }
