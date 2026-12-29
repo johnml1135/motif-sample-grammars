@@ -1794,7 +1794,11 @@ window.addEventListener('hashchange', () => {
 // ---- Boot ----
 const initialHash = (location.hash || '').replace(/^#/, '');
 const validTabs = new Set(tabButtons.map((b) => b.dataset.tab));
-if (showSection(initialHash)) {
+// A Guide link to another section reads `#obj-<its record>`: opened on its own it shows the section.
+const linkedRecord = initialHash.startsWith('obj-')
+  ? document.querySelector(`.guide-section[data-record="${CSS.escape(initialHash.slice('obj-'.length).toLowerCase())}"]`)
+  : null;
+if (showSection(linkedRecord?.id ?? initialHash)) {
   // A shared link to one section.
 } else if (initialHash.startsWith('obj-')) {
   // A link from the Rules tab, opened on its own: that tab, with the object in the drawer.
