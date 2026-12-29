@@ -24,9 +24,9 @@ concurrency:
 env:
   # The one place the PanGloss release is chosen: the packs, the WASM engine and the About page use it.
   # The checksums are the sha256 digests of that release's assets; change all three together.
-  PANGLOSS_VERSION: v0.58.0
-  PANGLOSS_CLI_SHA256: c3ca3b519e980ea1832c0411f996a79022dc0fe3a5f3e84dde6efb5e70f1ecf9
-  PANGLOSS_WASM_SHA256: d79dd78dd226d5ce7e1cad08301b0318f381868e903e9abe2fd51495e15f7d8c
+  PANGLOSS_VERSION: v0.59.0
+  PANGLOSS_CLI_SHA256: ede81a8da9033f0027d647b3f375c9bbcaa4b56c4bf38f5f2948142ecf6c6aaa
+  PANGLOSS_WASM_SHA256: 276ebd01522976d2b597225417b4ee6cfd87c183761778c0b0d7dfddbc906cb7
 
 jobs:
   # Coverage figures for each grammar. A failure here never blocks the deploy: that grammar's
