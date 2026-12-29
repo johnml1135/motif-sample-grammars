@@ -13,7 +13,6 @@ import {
   isLetterList,
   judge,
   layoutInterlinear,
-  linkLanguages,
   liveWords,
   mapMarks,
   splitMark,
@@ -110,7 +109,7 @@ test('a mark in a link stays a link to the object, however the Guide writes it',
   const guide = parseAndRenderGuide(source, { vernacular: 'qq', analysis: 'en' });
   const body = guide.records[0].discussionHtml;
   assert.match(body, /<a [^>]*class="fw-obj-link"[^>]*><span lang="qq"/, 'the mark is inside the link');
-  assert.match(body, /class="fw-obj-link v"/, 'the attribute on a link gives no language');
+  assert.match(body, /<a [^>]*class="fw-obj-link"[^>]*lang="qq"[^>]*>tak<\/a>/, 'the attribute on a link gives the language');
   const live = liveWords(guideHtml(body), { code: 'qq', extracted, pangloss: '', pack: '' });
   const marked = mapMarks(body, langs, (t) => {
     assert.ok(!t.includes('tak'), `a word in a link was offered: ${t}`);
@@ -464,8 +463,7 @@ test('every form of a marked link gets the language of a marked span, and stays 
     ].join('\n\n');
     const body = parseAndRenderGuide(source, { vernacular: code, analysis: 'en' }).records[0].discussionHtml;
     const span = /<span lang="[^"]*"( dir="[^"]*")?/.exec(body)[0];
-    const out = linkLanguages(body, { vernacular: code, analysis: 'en' });
-    const doc = new JSDOM(out).window.document;
+    const doc = new JSDOM(body).window.document;
     const links = [...doc.querySelectorAll('a')];
     assert.deepEqual(links.slice(0, 4).map((a) => a.lang), [code, code, code, 'en']);
     assert.equal(links[0].dir, /dir="([^"]*)"/.exec(span)?.[1] ?? '');
@@ -474,7 +472,6 @@ test('every form of a marked link gets the language of a marked span, and stays 
     assert.equal(links[1].dataset.bold, 'on');
     assert.equal(links[1].dataset.italic, 'on');
     assert.ok(links[1].classList.contains('name'));
-    assert.equal(linkLanguages(out, { vernacular: code, analysis: 'en' }), out, 'a link with lang is left alone');
 
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-links-'));
     const pack = path.join(dir, 'p');
