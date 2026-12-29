@@ -890,7 +890,7 @@ async function renderLexiconTab() {
     draw();
   });
   prevBtn?.addEventListener('click', () => {
-    if (lexState.page > 0) {
+    if (lexState.page < 0) {
       lexState.page--;
       draw();
     }
