@@ -1000,8 +1000,8 @@ function replaceTextBox(createTextEditor) {
   // Someone typing is taken to the caret; someone reading stays at the same place in the text.
   if (hadFocus) spEditor.select(selectionStart, selectionEnd);
   else if (scrolled) scrollWhenDrawn(spEditor.element, scrolled);
-  // A card opened from the preview has lost its word.
-  wordCards.reset();
+  // A card opened from the preview has lost its word. Suggestions already offered keep their glosses.
+  wordCards.close();
   paintSpelling();
 }
 

@@ -84,7 +84,9 @@ async function openScratchpad(text) {
       <div id="sp-editor" hidden></div><div id="sp-card-host"></div>
       <p id="sp-announce" role="status"></p><div id="sp-statusbar"></div>
       <div id="sp-spell-view"><div id="sp-preview"></div><div id="sp-popover" style="display:none"></div></div>
-    </div></div>`;
+    </div></div>
+    <div id="drawer-backdrop"></div>
+    <aside id="obj-drawer" class="drawer"><button id="drawer-close"></button><div id="drawer-kind"></div><div id="drawer-title"></div><div id="drawer-subtitle"></div><div id="drawer-body"></div></aside>`;
   await import(`${pathToFileURL(path.join(served, 'app.js'))}?run=${++runs}`);
   $('.tab-btn').click();
   await worker.reply({ type: 'ready' });
@@ -163,6 +165,24 @@ test('an answer about text that has since changed is dropped', async () => {
   await answerCheck(); // for 'one xtwo': the check of the new text is not sent yet
   assert.deepEqual(underlined(), []);
   assert.equal($('#sp-statusbar').textContent, status);
+});
+
+const suggest = (reqId, ...words) =>
+  worker.reply({ type: 'suggest-result', reqId, maxEdits: 1, elapsedMs: 1, response: { results: [{ suggestions: words.map((word) => ({ word })) }] } });
+
+test('suggestions opened before the editor has loaded still get their glosses', async () => {
+  const page = await openScratchpad('one xtwo');
+  await answerCheck();
+  $('#sp-preview [data-sp-idx]').click();
+  await suggest(worker.last('suggest').reqId, 'two', 'tow');
+  await page.release();
+  await page.mounted();
+  for (const word of ['two', 'tow']) {
+    assert.equal(worker.last('gloss')?.word, word);
+    await worker.reply({ type: 'gloss-result', word, status: 'ok', readings: [] });
+  }
+  assert.equal(document.querySelectorAll('.wc-tile').length, 2);
+  assert.equal(document.querySelectorAll('.wc-tile .wc-wait').length, 0);
 });
 
 test('showing the Guide tab fetches the word analyses, and its words open cards', async () => {
