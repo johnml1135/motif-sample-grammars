@@ -55,6 +55,10 @@ only to a site built without `assets/layout.css`; delete them once it is in.
 
 ## In CI
 
-`pages.yml` builds the site and `walkthroughs.yml` runs them on it in four parallel parts; only a
-site that passes is published. `site.yml` does the same on pull requests, without publishing.
+`pages.yml` builds the site and `walkthroughs.yml` runs them on it in parallel parts; only a site
+that passes is published. `site.yml` does the same on pull requests, without publishing. The parts
+are listed in `parts.mjs` (run one with `node walkthroughs/parts.mjs phone-clicks`): the stories,
+each screen size's controls and its clicks, and Firefox with WebKit. All run on every pull request,
+since side by side the other browsers add no time. The build job fails if a walkthrough is in no
+part, or in two.
 A test is retried once; one that needed it is named in the run summary.

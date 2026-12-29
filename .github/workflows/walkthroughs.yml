@@ -1,5 +1,6 @@
 name: walkthroughs
-# Walk through the artifact "site" of the calling run in headless browsers, in parallel parts.
+# Walk through the artifact "site" of the calling run in headless browsers, in parallel parts
+# (site/walkthroughs/parts.mjs). Each part is meant to take about five minutes.
 on:
   workflow_call:
 permissions:
@@ -11,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4]
+        part: [stories, wide-controls, wide-clicks, normal-controls, normal-clicks, half-controls, half-clicks, phone-controls, phone-clicks, firefox-webkit]
     steps:
       - uses: actions/checkout@v4
 
@@ -38,17 +39,17 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-${{ matrix.part == 'firefox-webkit' && 'other' || 'chromium' }}
 
       - name: Install browsers and their system libraries
         working-directory: site
-        run: npx playwright install --with-deps chromium firefox webkit
+        run: npx playwright install --with-deps ${{ matrix.part == 'firefox-webkit' && 'firefox webkit' || 'chromium' }}
 
       - name: Walk through the built site
         working-directory: site
         env:
           SITE_TEST_DIR: ${{ github.workspace }}/_site
-        run: npm run walkthroughs -- --shard=${{ matrix.part }}/4
+        run: node walkthroughs/parts.mjs ${{ matrix.part }}
 
       - name: Keep the traces and screenshots of a failure
         if: failure()

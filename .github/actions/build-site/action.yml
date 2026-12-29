@@ -79,6 +79,13 @@ runs:
         SITE_TEST_DIR: ${{ github.workspace }}/_site
       run: npm test
 
+    - name: Check that the walkthrough parts cover every walkthrough
+      shell: bash
+      working-directory: site
+      env:
+        SITE_TEST_DIR: ${{ github.workspace }}/_site
+      run: node walkthroughs/parts.mjs --check
+
     - name: Keep the built site for the walkthroughs
       uses: actions/upload-artifact@v4
       with:
