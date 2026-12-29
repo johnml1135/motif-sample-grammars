@@ -2,7 +2,7 @@
 
 The site takes everything it shows about a grammar from PanGloss's own reading of the project. It does not parse the `.fwdata` file itself. The Guide and the open issues are an exception until PanGloss can write them. This way the site shows what the engine really uses, and FieldWorks' file format is understood in one place. When PanGloss does not expose something the site needs, we open an issue there and do not read it from the file.
 
-PanGloss is to write the Guide, the issues and the texts as FieldWorks Markdown, with the links between them (sillsdev/PanGloss#1877). Motif and vern call the same converter. The site then draws those documents and its own reader of the Guide and the issues is deleted. The site never reads texts from the project itself. PanGloss also parses the words of a text that have no stored analysis. `tools/check.py` does look in the `.fwdata` for Text records, but only to check that each is listed; the site shows nothing from that reading.
+PanGloss is to write the Guide, the issues and the texts as FieldWorks Markdown, with the links between them (sillsdev/PanGloss#1877). Motif and vern are to call the same converter. The site then draws those documents and its own reader of the Guide and the issues is deleted. The site never reads texts from the project itself. PanGloss is also to parse the words of a text that have no stored analysis. `tools/check.py` does look in the `.fwdata` for Text records, but only to check that each is listed; the site shows nothing from that reading.
 
 ## Considered Options
 

@@ -33,7 +33,7 @@ SOURCES.yaml also lists every Text in the project under `texts`. CI fails on a T
 texts:
   - guid: 00000000-0000-0000-0000-000000000000   # guid of the Text
     title: A short story                          # its name in the project
-    purpose: read                                 # read: shown on the site; evidence: never shown
+    purpose: read                                 # read: to be shown on the site; evidence: never shown
     source: Example wiki                          # a source with use: copied; required for read
 ```
 
