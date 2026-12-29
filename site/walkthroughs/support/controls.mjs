@@ -1,9 +1,12 @@
-// Finds every control on the page, so that a new button is checked without anybody listing it here.
+// Finds every control on the page, so that a new button is checked without anybody listing it in a
+// walkthrough; kinds.mjs says what each kind of control is and how it is used.
 import { expect } from '@playwright/test';
+import { FOR_PAGE, KINDS } from './kinds.mjs';
 
 export const CONTROLS = 'a[href], button, input:not([type="hidden"]), select, textarea, summary, [role="button"], [role="tab"], [tabindex="0"], [contenteditable="true"]';
 
-// Controls that are not on screen because the page has put them away, not because of a fault.
+// Controls that are not on screen because the page has put them away, not because of a fault. Each
+// kind put away here is required by a state of 9-every-control that shows it (kinds.mjs).
 const PUT_AWAY = [
   '[hidden]', // script-only controls before the script, the phonology view not chosen
   '.tab-panel:not(.active)',
@@ -34,16 +37,19 @@ const putAwayOn = (page) =>
 const MAY_BE_DISABLED = ['#lex-prev', '#lex-next'];
 
 /**
- * Every control under `scope` that is not put away is visible once scrolled to, inside the screen,
- * topmost at its own centre, named, and enabled unless it is meant not to be.
+ * Every control under `scope` that is not put away is of a known kind, visible once scrolled to,
+ * inside the screen, topmost at its own centre, named, and enabled unless it is meant not to be;
+ * and each kind named in `expected` is among them. Returns how many there are.
  */
-export async function expectControlsUsable(page, where, scope = 'body') {
+export async function expectControlsUsable(page, where, scope = 'body', expected = []) {
   // A drawer still sliding in is not yet where it will be.
   await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
-  const { faults, count } = await page.locator(scope).evaluate(
-    async (root, { controls, putAway, mayBeDisabled }) => {
+  const { faults, count, seen } = await page.locator(scope).evaluate(
+    async (root, { controls, putAway, mayBeDisabled, kinds }) => {
       const faults = [];
-      const found = [...root.querySelectorAll(controls)].filter((el) => !el.closest(putAway.join(',')));
+      const seen = new Set();
+      const found = [...(root.matches(controls) ? [root] : []), ...root.querySelectorAll(controls)].filter((el) => !el.closest(putAway.join(',')));
+      const frames = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
       const describe = (el) => {
         const cls = typeof el.className === 'string' && el.className ? `.${el.className.trim().split(/\s+/)[0]}` : '';
         const text = (el.textContent || el.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 30);
@@ -66,12 +72,15 @@ export async function expectControlsUsable(page, where, scope = 'body') {
       };
       for (const el of found) {
         const problem = (text) => faults.push(`${describe(el)}: ${text}`);
+        const kind = kinds.find((k) => el.matches(k.match));
+        if (kind) seen.add(kind.name);
+        else problem('a kind of control that support/kinds.mjs does not list');
         el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
         // A tab arrow shows only while there is more that way: put the tabs where there is.
         if (el.matches('.tabs-more')) {
           const tabs = el.parentElement.querySelector('.tabs');
           tabs.scrollLeft = el.matches('.tabs-more-left') ? tabs.scrollWidth : 0;
-          await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+          await frames();
         }
         if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) {
           problem('not visible');
@@ -94,7 +103,7 @@ export async function expectControlsUsable(page, where, scope = 'body') {
         let hit = document.elementFromPoint(x, y);
         // The page hears of a scroll a frame later, and only then puts away what it showed for the old place.
         if (!owns(hit)) {
-          await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+          await frames();
           hit = document.elementFromPoint(x, y);
         }
         const own = owns(hit);
@@ -103,11 +112,12 @@ export async function expectControlsUsable(page, where, scope = 'body') {
         if (!name(el)) problem('has no accessible name');
       }
       window.scrollTo(0, 0);
-      return { faults: [...new Set(faults)], count: found.length };
+      return { faults: [...new Set(faults)], count: found.length, seen: [...seen] };
     },
-    { controls: CONTROLS, putAway: await putAwayOn(page), mayBeDisabled: MAY_BE_DISABLED },
+    { controls: CONTROLS, putAway: await putAwayOn(page), mayBeDisabled: MAY_BE_DISABLED, kinds: FOR_PAGE },
   );
   expect(faults.slice(0, 15), `controls that cannot be used (${where}; ${faults.length} of ${count})`).toEqual([]);
+  expect(expected.filter((name) => !seen.includes(name)), `controls that should be there (${where})`).toEqual([]);
   return count;
 }
 
@@ -116,38 +126,38 @@ export async function expectNoSidewaysScroll(page, where) {
   expect(over, `${where} scrolls sideways by ${over}px`).toBeLessThanOrEqual(0);
 }
 
-// ---- Clicking each control ----
+// ---- Using each control ----
 
-// Clicks that rightly change nothing anyone can see.
-const NO_EFFECT_ALLOWED = [
-  // A wide table or code block takes focus only so that the keyboard can scroll it.
-  '[role="group"][tabindex="0"], [role="region"][tabindex="0"], pre[tabindex="0"]',
-  // Opens the visitor's mail program, outside the page.
-  'a[href^="mailto:"]',
-];
-
-/** Mark the first, middle and last control of each kind under `scope`, and return how many are marked. */
-async function markSample(page, scope) {
+/**
+ * Mark the controls under `scope` that are to be used and describe them: every one of an 'each'
+ * kind, and the first, middle and last of a 'sample' kind.
+ */
+async function markSample(page, scope, frame) {
   return page.locator(scope).evaluate(
-    (root, { controls, putAway }) => {
+    (root, { controls, putAway, kinds, frame }) => {
       document.querySelectorAll('[data-walk]').forEach((el) => el.removeAttribute('data-walk'));
-      const kinds = new Map();
-      for (const el of root.querySelectorAll(controls)) {
+      const groups = new Map();
+      for (const el of [...(root.matches(controls) ? [root] : []), ...root.querySelectorAll(controls)]) {
         if (el.closest(putAway.join(',')) || el.disabled) continue;
-        const cls = [...el.classList].filter((c) => !/^(active|open|ph-hit|ph-current|sp-word-selected|is-selected)$/.test(c)).join('.');
-        const parent = el.parentElement;
-        const kind = `${el.tagName}.${cls} in ${parent.tagName}.${parent.classList[0] || ''} ${el.closest('[data-tab-panel]')?.dataset.tabPanel || ''}`;
-        if (!kinds.has(kind)) kinds.set(kind, []);
-        kinds.get(kind).push(el);
+        const kind = kinds.find((k) => el.matches(k.match));
+        if (!kind || (kind.chrome && !frame)) continue;
+        const where = `${el.closest('[data-view]')?.dataset.view || ''} ${el.parentElement.classList[0] || el.parentElement.tagName}`;
+        const key = `${kind.name}|${where}|${kind.byText ? el.textContent.trim() : ''}`;
+        if (!groups.has(key)) groups.set(key, { kind, list: [] });
+        groups.get(key).list.push(el);
       }
-      let n = 0;
-      for (const list of kinds.values()) {
-        const picked = new Set([list[0], list[Math.floor(list.length / 2)], list.at(-1)]);
-        for (const el of picked) el.setAttribute('data-walk', String(n++));
+      const marked = [];
+      for (const { kind, list } of groups.values()) {
+        const picked = kind.click === 'each' ? list : kind.click === 'skip' ? [list[0]] : new Set([list[0], list[Math.floor(list.length / 2)], list.at(-1)]);
+        for (const el of picked) {
+          el.setAttribute('data-walk', String(marked.length));
+          const text = (el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 30);
+          marked.push({ kind: kind.name, label: `${kind.name} "${text}"` });
+        }
       }
-      return n;
+      return marked;
     },
-    { controls: CONTROLS, putAway: await putAwayOn(page) },
+    { controls: CONTROLS, putAway: await putAwayOn(page), kinds: FOR_PAGE, frame },
   );
 }
 
@@ -161,29 +171,72 @@ async function unchoose(target) {
 
 /**
  * What a visitor could notice: the page's content and state, the address, the focus and the scroll.
- * It is read through a handle, which still works when the click has removed the control; once the
- * page has been left it fails, which is an effect too.
+ * What the control shows of its own use (the text typed in it, its tick, its chosen line) does not
+ * count. A link within the page changes the address even when nothing answers it, so its address
+ * does not count either. It is read through a handle, which still works when the click has removed
+ * the control; once the page has been left it fails, which is an effect too.
  */
 const snapshot = (handle) =>
   handle.evaluate((el) => {
     const focused = document.activeElement;
+    const typed = el.matches('input, select, textarea, [contenteditable="true"]');
+    const within = el.matches('a[href^="#"]');
+    let text = document.body.innerText;
+    if (typed && el.matches('[contenteditable="true"]')) text = text.replace(el.innerText, '');
     return JSON.stringify([
-      location.href,
+      within ? location.href.split('#')[0] : location.href,
       Math.round(window.scrollY),
-      [...document.querySelectorAll('*')].map((e) => `${e.className?.baseVal ?? e.className}|${e.getAttribute('style') || ''}|${e.open ?? ''}|${e.hidden}|${e.scrollTop}|${e.scrollLeft}`).join(),
-      document.body.innerText,
-      [...document.querySelectorAll('input, select, textarea')].map((e) => `${e.value}|${e.checked}`).join(),
-      // Focus on nothing, or on the control itself unless it is one to type or choose in, shows
-      // nothing was done: a click focuses its button whether or not anything listens.
-      focused === document.body || (focused === el && !el.matches('input, select, textarea, [contenteditable]')) ? '' : `${focused?.tagName}${focused?.id}`,
+      [...document.querySelectorAll('*')]
+        .filter((e) => !(typed && el.contains(e)))
+        .map((e) => `${e.className?.baseVal ?? e.className}|${e.getAttribute('style') || ''}|${e.open ?? ''}|${e.hidden}|${e.scrollTop}|${e.scrollLeft}`)
+        .join(),
+      text,
+      [...document.querySelectorAll('input, select, textarea')].filter((e) => e !== el).map((e) => `${e.value}|${e.checked}`).join(),
+      // Focus on nothing, or on the control itself, shows nothing was done.
+      focused === document.body || focused === el ? '' : `${focused?.tagName}${focused?.id}`,
     ]);
   });
 
+/** The snapshot once the page has stopped answering what was done before. */
+async function settled(handle) {
+  let last = await snapshot(handle);
+  await expect
+    .poll(async () => {
+      const before = last;
+      last = await snapshot(handle);
+      return last === before;
+    }, { intervals: [100, 100, 200, 400], timeout: 10_000, message: 'the page does not come to rest' })
+    .toBe(true);
+  return last;
+}
+
+/** Whether a link within the page names something that is now on the screen. */
+const arrived = (page, href) =>
+  page.evaluate((id) => {
+    const box = document.getElementById(id)?.getBoundingClientRect();
+    return Boolean(box && box.width && box.bottom > 0 && box.top < window.innerHeight);
+  }, decodeURIComponent(href.slice(1)));
+
 /**
- * Click a sample of every kind of control under `scope` and see that each does something.
- * `restore` puts the page back before each click.
+ * Use a control as its kind says. A click goes to the control itself, so that nothing a pointer
+ * does on the way there counts as the click's work; whether a pointer can reach the control is
+ * expectControlsUsable's job.
  */
-export async function expectClicksDoSomething(page, { where, scope = 'body', restore: go, touch = false }) {
+async function use(page, target, kind) {
+  if (kind.act === 'choose') return target.selectOption({ index: 1 });
+  if (kind.act === 'type') {
+    await target.fill('zzqxv');
+    return target.press('Enter');
+  }
+  return target.evaluate((el) => el.click());
+}
+
+/**
+ * Use every control under `scope` that its kind says to, and see that each does something.
+ * `restore` puts the page back before each one. `frame` includes the header, tabs and footer.
+ * `expected` names the kinds that must be there.
+ */
+export async function expectClicksDoSomething(page, { where, scope = 'body', restore: go, frame = false, expected = [] }) {
   // A link clicked just before may still be on its way, and then interrupts the next page load.
   const restore = async () => {
     for (let attempt = 1; ; attempt++) {
@@ -196,35 +249,48 @@ export async function expectClicksDoSomething(page, { where, scope = 'body', res
     }
   };
   await restore();
-  const total = await markSample(page, scope);
+  const marked = await markSample(page, scope, frame);
+  const seen = new Set(marked.map((m) => m.kind));
+  expect(expected.filter((name) => !seen.has(name)), `controls that should be there (${where})`).toEqual([]);
   const dead = [];
-  for (let n = 0; n < total; n++) {
+  for (const [n, { kind: name, label }] of marked.entries()) {
+    const kind = KINDS.find((k) => k.name === name);
+    if (kind.click === 'skip') continue;
     await restore();
-    await markSample(page, scope);
+    await markSample(page, scope, frame);
     const target = page.locator(`[data-walk="${n}"]`);
-    if (!(await target.count())) continue;
-    if (await target.evaluate((el, allowed) => el.matches(allowed), NO_EFFECT_ALLOWED.join(', '))) continue;
-    const label = await target.evaluate((el) => `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ''}.${el.className} "${(el.textContent || '').trim().slice(0, 30)}"`);
+    if (!(await target.count())) {
+      dead.push(`${label}: not there the second time`);
+      continue;
+    }
     await unchoose(target);
     // Choosing something else may have drawn the controls anew.
-    await markSample(page, scope);
+    await markSample(page, scope, frame);
     await target.scrollIntoViewIfNeeded();
-    // A click in a box already being typed in would show nothing.
+    // What a button draws again as it was would show nothing.
+    if (kind.fresh) await page.locator(kind.fresh).evaluate((el) => (el.innerHTML = ''));
     await page.evaluate(() => document.activeElement?.blur?.());
     const handle = await target.elementHandle();
-    const before = await snapshot(handle);
+    const href = await handle.getAttribute('href');
+    const before = await settled(handle);
     let happened = false;
     const note = () => (happened = true);
     page.on('popup', note);
     page.on('download', note);
+    const within = href?.startsWith('#');
     const url = page.url();
-    // A select opens a list the page cannot see; choosing from it is its effect.
-    if (await target.evaluate((el) => el.matches('select'))) {
-      await target.selectOption({ index: 1 });
-    } else if (touch) await target.tap();
-    else await target.click();
+    await use(page, target, kind);
+    // A setting of the next parse shows nothing until there is one.
+    if (kind.then === 'parse') await page.locator('#word-input').press('Enter');
     await expect
-      .poll(async () => happened || page.url() !== url || (await snapshot(handle).catch(() => 'left')) !== before, { timeout: 5_000, intervals: [20, 50, 100, 250] })
+      .poll(
+        async () =>
+          happened ||
+          (!within && page.url() !== url) ||
+          (await snapshot(handle).catch(() => 'left')) !== before ||
+          (within && (await arrived(page, href).catch(() => false))),
+        { timeout: 5_000, intervals: [20, 50, 100, 250] },
+      )
       .toBe(true)
       .catch(() => dead.push(label));
     // A followed link finishes arriving before the next page is asked for.
@@ -233,6 +299,6 @@ export async function expectClicksDoSomething(page, { where, scope = 'body', res
     page.off('download', note);
     for (const other of page.context().pages()) if (other !== page) await other.close();
   }
-  expect(dead, `controls that did nothing when clicked (${where})`).toEqual([]);
-  return total;
+  expect(dead, `controls that did nothing when used (${where})`).toEqual([]);
+  expect(marked.length, `no control at all (${where})`).toBeGreaterThan(0);
 }

@@ -1,5 +1,5 @@
 import { test, expect } from './support/walk.mjs';
-import { SMALL, data, exampleWords, lexiconRows, nonsense, smallest } from './support/site.mjs';
+import { SMALL, data, exampleWords, hasExamples, lexiconRows, nonsense, smallest } from './support/site.mjs';
 import { grammarPage } from './pages/grammar.mjs';
 
 for (const grammar of SMALL) {
@@ -7,6 +7,7 @@ for (const grammar of SMALL) {
 
   test(`${name}: a known word gives readings with glosses, an impossible one says so`, async ({ page, browserName }) => {
     test.skip(browserName !== 'chromium' && code !== smallest().code, 'one grammar is enough outside Chromium');
+    test.skip(!hasExamples(grammar), 'the grammar has no example words to parse');
     const g = grammarPage(page, code);
     const rows = lexiconRows(code);
     const objects = data(code, 'objects');

@@ -19,7 +19,7 @@ export default defineConfig({
   expect: { timeout: 20_000 },
   reporter: CI
     ? [['list'], ['github'], ['html', { outputFolder: './results/report', open: 'never' }], ['./support/flaky-reporter.mjs']]
-    : [['list']],
+    : [['list'], ['./support/flaky-reporter.mjs']],
   use: {
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',

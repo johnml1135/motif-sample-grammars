@@ -1,17 +1,17 @@
 import { test, expect } from './support/walk.mjs';
-import { LARGE, exampleWords, smallest } from './support/site.mjs';
+import { LARGE, exampleWords, hasExamples, smallest } from './support/site.mjs';
 import { grammarPage } from './pages/grammar.mjs';
 import { scratchpad } from './pages/scratchpad.mjs';
 
 // If no grammar is over the limit any more, the smallest one is served as if it were.
-const grammar = LARGE[0] || smallest();
+const grammar = LARGE.find(hasExamples) || smallest();
 
 test.describe(`${grammar.name}, too large to load without asking`, () => {
   let packs;
   test.beforeEach(({ page, server }) => {
     packs = [];
     page.context().on('request', (r) => r.url().endsWith('.pgpack') && packs.push(r.url()));
-    if (!LARGE.length) {
+    if (!LARGE.includes(grammar)) {
       server.faults.rewrite = (path, body) =>
         path.endsWith(`/${grammar.code}/`) || path.endsWith(`/${grammar.code}/index.html`)
           ? Buffer.from(body.toString().replace(/data-pack-bytes="\d+"/, 'data-pack-bytes="17000000"'))

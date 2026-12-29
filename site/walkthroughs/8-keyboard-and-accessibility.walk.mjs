@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from './support/walk.mjs';
-import { GRAMMARS, SMALL, exampleWords, smallest } from './support/site.mjs';
+import { GRAMMARS, SMALL, exampleWords, hasExamples, smallest } from './support/site.mjs';
 import { grammarPage } from './pages/grammar.mjs';
 
 test('with the keyboard alone: tabs, a morpheme, the lexicon and the drawer', async ({ page }) => {
@@ -57,7 +57,7 @@ test.describe('automated accessibility check', () => {
       await g.showTab(id);
       await g.expectContent(id);
       const live = SMALL.find((s) => s.code === grammar.code);
-      if (id === 'try' && live) {
+      if (id === 'try' && live && hasExamples(live)) {
         await g.ready();
         await g.parse(exampleWords(live)[0]);
       }

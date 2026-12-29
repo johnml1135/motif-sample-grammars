@@ -34,20 +34,48 @@ if (!LIVE.length) throw new Error(`${SITE_DIR} was built without packs or WASM, 
 /** Grammars whose parser loads by itself, and those whose page asks first. */
 export const SMALL = LIVE.filter((g) => !sizeToConfirm(g.packBytes));
 export const LARGE = LIVE.filter((g) => sizeToConfirm(g.packBytes));
-export const smallest = () => [...SMALL].sort((a, b) => a.packBytes - b.packBytes)[0];
+/** The grammar that walkthroughs of one grammar use: the smallest pack among those with example words. */
+export const smallest = () => [...SMALL].filter((g) => g.examples.length).sort((a, b) => a.packBytes - b.packBytes)[0];
+
+// What a grammar has is read from its own data. A walkthrough of something it does not have says so
+// (`notWalked`); something its data says it has, and the page does not show, is a failure.
+export const hasGuide = (g) => g.guideStats.totalRecords > 0;
+export const hasGuideLinks = (g) => g.guideStats.resolvedLinks > 0;
+export const hasPhonemes = (g) => g.summary.phonemes > 0;
+export const hasExamples = (g) => g.examples.length > 0;
+/** Whether the grammar's folder holds a Guide, whatever the build made of it. */
+export const hasGuideSource = (code) => fs.existsSync(path.join(REPO_ROOT, 'grammars', code, 'guide', `guide-${code}.fwmd`));
+
+/** Put in the run's report, for the reporter to print: `what` was not walked, and why. */
+export const notWalked = (test, what, why) => test.info().annotations.push({ type: 'not walked', description: `${what}: ${why}` });
 
 export const lexiconRows = (code) => new Map(data(code, 'lexicon').rows.map((r) => [r[0].toLowerCase(), r]));
 
 const letters = (word) => [...new Intl.Segmenter().segment(word)].map((s) => s.segment);
-export const exampleWords = (grammar) => grammar.examples.map((e) => e.word);
+/** The grammar's example words; a single one stands twice, for the walkthroughs that need two. */
+export const exampleWords = (grammar) => {
+  const words = grammar.examples.map((e) => e.word);
+  return words.length === 1 ? [words[0], words[0]] : words;
+};
 
 /** A string in the grammar's own letters that no grammar should read as a word. */
 export const nonsense = (grammar) => letters(exampleWords(grammar)[0])[0].repeat(9);
 
-/** Likely misspellings of the grammar's own examples: one letter left out, or two changed round. */
+/** Stems of five letters or more, taken from all through the lexicon. */
+function longStems(code, count) {
+  const forms = data(code, 'lexicon')
+    .rows.map((r) => r[1])
+    .filter((form) => /^[\p{L}\p{M}]+$/u.test(form) && letters(form).length >= 5);
+  return Array.from({ length: Math.min(count, forms.length) }, (_, i) => forms[Math.floor((i * forms.length) / count)]);
+}
+
+/**
+ * Likely misspellings: one letter left out, or two changed round, of the grammar's own examples, and
+ * of lexicon stems where the examples are too short or too few.
+ */
 export function typos(grammar) {
   const made = [];
-  for (const word of exampleWords(grammar)) {
+  for (const word of [...exampleWords(grammar), ...longStems(grammar.code, 4)]) {
     const g = letters(word);
     if (g.length < 5) continue;
     const mid = Math.floor(g.length / 2);

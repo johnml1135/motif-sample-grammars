@@ -47,17 +47,29 @@ folder is the run's artifact `walkthrough-results-<part>`.
 | `10-guide-words` | A marked word in the Guide opens its card by mouse, touch and keyboard; the card's entry link and the way back; a link to another section and Back. No grammar has a closed section yet, so that is left to `npm test`. |
 | `7-when-things-fail` | Missing pack, engine or data file, and a pack the engine refuses. |
 | `8-keyboard-and-accessibility` | The keyboard alone, and axe on every tab. |
-| `9-every-control` | Every control at four screen sizes (`support/viewports.mjs`): visible, on screen, on top, named; a click does something. No sideways scroll. |
+| `9-every-control` | Every control at four screen sizes (`support/viewports.mjs`): visible, on screen, on top, named; using it does something. No sideways scroll. |
 
 Chromium runs everything; Firefox and WebKit run files 3, 4, 5 and 10.
 
-`9-every-control` finds controls itself, so a new button needs no entry anywhere. It checks every
-control on every tab of every grammar, and on the smallest grammar clicks the first, middle and last
-of each repeated kind, tab by tab, and in the drawer, cards, suggestions, Interlinear and phoneme
-details. Its exceptions are short commented lists in `support/controls.mjs`.
+`support/kinds.mjs` lists every kind of control: which are used one by one, which are sampled (first,
+middle and last of many drawn by the same code) and why, which are skipped and why, and the states
+that show each. A control of a kind that is not listed fails the walk, and so does a listed kind that
+a state should show and does not. `9-every-control` looks at every tab and view of every grammar, and
+uses the controls tab by tab and in the states a fresh tab does not show: word cards, drawer,
+suggestions, after a replacement, Interlinear, the lexicon's second page, the Phonology views and
+details, the unfolded contents list and the scrolled tabs.
 
-On the Guide and Issues it also checks that the contents list does not lie over the text, and, where
-the list folds, checks it unfolded.
+A control is used by sending the click to it, so that hovering on the way cannot pass for the click's
+work; a link within the page passes only if something else changes or what it names is on screen.
+
+On the Guide and Issues it also checks that the contents list does not lie over the text.
+
+## A grammar that lacks something
+
+What a grammar has is read from its own data (`data/meta.json`, the page's HTML, `support/site.mjs`).
+What it does not have is not walked, and the run prints `not walked:` with the reason. What its data
+says it has, and the page does not show, fails; so does a Guide file in `grammars/` with no Guide on
+the page.
 
 A known fault is marked `test.fail` with its reason; remove the mark when the test reports that it
 passed unexpectedly.

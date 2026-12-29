@@ -1,13 +1,23 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { test, expect } from './support/walk.mjs';
-import { GRAMMARS, REPO_ROOT, data, exists, lexiconRows } from './support/site.mjs';
+import { GRAMMARS, REPO_ROOT, data, exists, hasGuide, hasGuideLinks, hasGuideSource, hasPhonemes, lexiconRows, notWalked } from './support/site.mjs';
 import { grammarPage } from './pages/grammar.mjs';
 
 for (const grammar of GRAMMARS) {
   const { code, name, summary } = grammar;
 
+  test(`${name}: the Guide the grammar has is in the page`, async ({ page }) => {
+    test.skip(!hasGuide(grammar) && !hasGuideSource(code), 'the grammar has no Guide');
+    expect(hasGuide(grammar), 'the grammar has a Guide file, and its page has no Guide section').toBe(true);
+    const g = grammarPage(page, code);
+    await g.open('guide');
+    await expect(g.panel('guide').locator('.guide-section')).toHaveCount(grammar.guideStats.totalRecords);
+    await expect(g.panel('guide').locator('.toc-link')).toHaveCount(grammar.guideStats.totalRecords);
+  });
+
   test(`${name}: links in the Guide open their objects`, async ({ page }) => {
+    test.skip(!hasGuideLinks(grammar), 'the Guide links no object of the grammar');
     const g = grammarPage(page, code);
     const objects = data(code, 'objects');
     const rows = lexiconRows(code);
@@ -17,7 +27,8 @@ for (const grammar of GRAMMARS) {
     // A link to another section of the Guide goes there instead (10-guide-words walks those).
     const sections = new Set(await page.locator('.guide-section[data-record]').evaluateAll((all) => all.map((s) => s.dataset.record.toLowerCase())));
     const known = guids.flatMap((id, i) => (!sections.has(id) && (objects[id] || rows.has(id)) ? [{ id, i }] : []));
-    expect(known.length, 'no link in the Guide leads anywhere').toBeGreaterThan(0);
+    expect(guids.length, 'the data counts links, and the Guide shows none').toBeGreaterThan(0);
+    if (!known.length) return notWalked(test, 'a Guide link to an object', 'every link of the Guide goes to another section');
     // The first, one from the middle and the last.
     for (const { id, i } of [known[0], known[Math.floor(known.length / 2)], known.at(-1)]) {
       await links.nth(i).click();
@@ -54,6 +65,7 @@ for (const grammar of GRAMMARS) {
     await g.open('phonology');
     const panel = g.panel('phonology');
     await expect(panel.locator('.ph-rule')).toHaveCount(summary.phonRules);
+    if (!hasPhonemes(grammar)) return notWalked(test, 'choosing a sound', 'the grammar has no phonemes');
     const pick = panel.locator('.ph-view:visible .ph-pick').first();
     await pick.click();
     await expect(panel.locator('.ph-detail')).toBeVisible();

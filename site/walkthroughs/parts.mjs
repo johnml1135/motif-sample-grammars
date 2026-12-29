@@ -8,12 +8,15 @@ import yaml from 'js-yaml';
 
 const SIZE = /(wide|normal|half|phone) screen/.source;
 
+// The controls walkthroughs that use each control, as against those that only look at them.
+const USING = '(using each control|controls in the state)';
+
 const PARTS = {
   stories: ['--project=chromium', '--grep-invert', SIZE],
   ...Object.fromEntries(
     ['wide', 'normal', 'half', 'phone'].flatMap((size) => [
-      [`${size}-controls`, ['--project=chromium', '--grep', `${size} screen`, '--grep-invert', 'clicking does something']],
-      [`${size}-clicks`, ['--project=chromium', '--grep', `${size} screen .*clicking does something`]],
+      [`${size}-controls`, ['--project=chromium', '--grep', `${size} screen`, '--grep-invert', USING]],
+      [`${size}-clicks`, ['--project=chromium', '--grep', `${size} screen .*${USING}`]],
     ]),
   ),
   'firefox-webkit': ['--project=firefox', '--project=webkit'],

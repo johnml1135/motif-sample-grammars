@@ -1,5 +1,5 @@
 import { test, expect } from './support/walk.mjs';
-import { SMALL, exampleWords, lexiconRows, smallest, typos } from './support/site.mjs';
+import { SMALL, exampleWords, hasExamples, lexiconRows, smallest, typos } from './support/site.mjs';
 import { scratchpad } from './pages/scratchpad.mjs';
 
 /** Type two good words around the grammar's likely misspellings, and pick one with suggestions. */
@@ -17,8 +17,10 @@ async function misspelled(sp, grammar) {
 
 for (const grammar of SMALL) {
   const { code, name } = grammar;
-  const only = (browserName) =>
+  const only = (browserName) => {
     test.skip(browserName !== 'chromium' && code !== smallest().code, 'one grammar is enough outside Chromium');
+    test.skip(!hasExamples(grammar), 'the grammar has no example words to type');
+  };
 
   test(`${name}: type, see the marked word, take a suggestion, and the rest is unchanged`, async ({ page, browserName }) => {
     only(browserName);
