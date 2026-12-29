@@ -1,5 +1,5 @@
 import { test, expect } from './support/walk.mjs';
-import { LARGE, exampleWords, hasExamples, smallest } from './support/site.mjs';
+import { LARGE, exampleWords, hasExamples, smallest, typos } from './support/site.mjs';
 import { grammarPage } from './pages/grammar.mjs';
 import { scratchpad } from './pages/scratchpad.mjs';
 
@@ -60,5 +60,25 @@ test.describe(`${grammar.name}, too large to load without asking`, () => {
     await sp.openCard(exampleWords(grammar)[0]);
     await sp.cardClose.click();
     await expect(sp.card).toHaveCount(0);
+
+    // On a --no-screen pack (e.g. ceb), suggestions do not offer "Look further".
+    const typo = typos(grammar)[0];
+    await sp.type(`${exampleWords(grammar)[0]} ${typo}`);
+    await sp.openSuggestions(typo);
+    if (LARGE.includes(grammar)) {
+      await expect(sp.popover.locator('.sp-look-further')).toHaveCount(0);
+    }
+    await sp.popoverClose.click();
+
+    await sp.mode('interlinear');
+    await sp.type(exampleWords(grammar)[0]);
+    await expect(sp.interlinear).toHaveCount(1);
+    await expect(sp.interlinear.first().locator('.il-w-gloss')).not.toHaveText('…');
+
+    const g = grammarPage(page, grammar.code);
+    await g.showTab('try');
+    await page.getByLabel('Rule trace').check();
+    await g.parse(exampleWords(grammar)[0]);
+    await expect(g.output.locator('.trace-details')).toBeVisible();
   });
 });

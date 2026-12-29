@@ -77,39 +77,45 @@ export async function expectControlsUsable(page, where, scope = 'body', expected
         else problem('a kind of control that support/kinds.mjs does not list');
         el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
         // A tab arrow shows only while there is more that way: put the tabs where there is.
+        let savedTabs = null;
         if (el.matches('.tabs-more')) {
           const tabs = el.parentElement.querySelector('.tabs');
+          savedTabs = [tabs, tabs.scrollLeft];
           tabs.scrollLeft = el.matches('.tabs-more-left') ? tabs.scrollWidth : 0;
           await frames();
         }
-        if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) {
-          problem('not visible');
-          continue;
+        try {
+          if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) {
+            problem('not visible');
+            continue;
+          }
+          // A link that wraps has a box per line; the first is enough to hit.
+          const box = [...el.getClientRects()].find((r) => r.width >= 1 && r.height >= 1);
+          if (!box) {
+            problem('has no size');
+            continue;
+          }
+          const x = box.left + box.width / 2;
+          const y = box.top + box.height / 2;
+          const width = document.documentElement.clientWidth;
+          if (x < 0 || x > width || y < 0 || y > window.innerHeight) {
+            problem(`outside the screen at ${Math.round(x)},${Math.round(y)}`);
+            continue;
+          }
+          const owns = (hit) => hit && (el.contains(hit) || [...(el.labels || [])].some((l) => l.contains(hit)));
+          let hit = document.elementFromPoint(x, y);
+          // The page hears of a scroll a frame later, and only then puts away what it showed for the old place.
+          if (!owns(hit)) {
+            await frames();
+            hit = document.elementFromPoint(x, y);
+          }
+          const own = owns(hit);
+          if (!own) problem(`covered by ${hit ? describe(hit) : 'nothing'}`);
+          if ((el.disabled || el.getAttribute('aria-disabled') === 'true') && !mayBeDisabled.some((s) => el.matches(s))) problem('disabled');
+          if (!name(el)) problem('has no accessible name');
+        } finally {
+          if (savedTabs) savedTabs[0].scrollLeft = savedTabs[1];
         }
-        // A link that wraps has a box per line; the first is enough to hit.
-        const box = [...el.getClientRects()].find((r) => r.width >= 1 && r.height >= 1);
-        if (!box) {
-          problem('has no size');
-          continue;
-        }
-        const x = box.left + box.width / 2;
-        const y = box.top + box.height / 2;
-        const width = document.documentElement.clientWidth;
-        if (x < 0 || x > width || y < 0 || y > window.innerHeight) {
-          problem(`outside the screen at ${Math.round(x)},${Math.round(y)}`);
-          continue;
-        }
-        const owns = (hit) => hit && (el.contains(hit) || [...(el.labels || [])].some((l) => l.contains(hit)));
-        let hit = document.elementFromPoint(x, y);
-        // The page hears of a scroll a frame later, and only then puts away what it showed for the old place.
-        if (!owns(hit)) {
-          await frames();
-          hit = document.elementFromPoint(x, y);
-        }
-        const own = owns(hit);
-        if (!own) problem(`covered by ${hit ? describe(hit) : 'nothing'}`);
-        if ((el.disabled || el.getAttribute('aria-disabled') === 'true') && !mayBeDisabled.some((s) => el.matches(s))) problem('disabled');
-        if (!name(el)) problem('has no accessible name');
       }
       window.scrollTo(0, 0);
       return { faults: [...new Set(faults)], count: found.length, seen: [...seen] };

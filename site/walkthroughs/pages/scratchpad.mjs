@@ -11,7 +11,7 @@ const watchChecks = () => {
   new MutationObserver((changes) => {
     for (const { target } of changes) {
       const bar = (target.nodeType === 1 ? target : target.parentElement)?.closest('#sp-statusbar');
-      if (bar && /^\d+ words? · /.test(bar.textContent)) window.walkChecked = true;
+      if (bar && /^\d+ words? · /.test(bar.textContent) && !/checking \d+ more/.test(bar.textContent)) window.walkChecked = true;
     }
   }).observe(document, { subtree: true, childList: true, characterData: true });
 };
@@ -23,28 +23,43 @@ export function scratchpad(page, code) {
   const card = page.locator('.wc-card');
 
   /** Where `word` stands in the editor: a point on it, and how many letters come before its second. */
-  const spot = (word) =>
-    editor.locator('code').evaluate((code, pattern) => {
+  const spot = (word, occurrence = 0) =>
+    editor.locator('code').evaluate((code, { pattern, occurrence }) => {
       const text = code.textContent;
-      const start = new RegExp(`(?<![\\p{L}\\p{M}])${pattern}(?![\\p{L}\\p{M}])`, 'u').exec(text)?.index;
-      if (start === undefined) throw new Error(`no word /${pattern}/ in the text`);
+      const re = new RegExp(`(?<![\\p{L}\\p{M}])${pattern}(?![\\p{L}\\p{M}])`, 'gu');
+      let match;
+      let start;
+      for (let i = 0; (match = re.exec(text)); i++) {
+        if (i === occurrence) {
+          start = match.index;
+          break;
+        }
+      }
+      if (start === undefined) throw new Error(`no word /${pattern}/ occurrence ${occurrence} in the text`);
+      const firstGrapheme = [...new Intl.Segmenter().segment(text.slice(start))][0]?.segment ?? text.slice(start, start + 1);
+      const end = start + firstGrapheme.length;
       const range = document.createRange();
       const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
       let seen = 0;
+      let startSet = false;
       for (let node = walker.nextNode(); node; seen += node.length, node = walker.nextNode()) {
-        if (start >= seen + node.length) continue;
-        range.setStart(node, start - seen);
-        range.setEnd(node, start - seen + 1);
-        break;
+        if (!startSet && start < seen + node.length) {
+          range.setStart(node, start - seen);
+          startSet = true;
+        }
+        if (startSet && end <= seen + node.length) {
+          range.setEnd(node, end - seen);
+          break;
+        }
       }
       range.startContainer.parentElement.scrollIntoView({ block: 'center', behavior: 'instant' });
       const rect = range.getClientRects()[0];
       return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, before: [...new Intl.Segmenter().segment(text.slice(0, start))].length };
-    }, literal(word));
+    }, { pattern: literal(word), occurrence });
 
   /** Point at, tap or reach by keyboard `word` in the editor, and ask about it. */
-  async function ask(word, by) {
-    const { x, y, before } = await spot(word);
+  async function ask(word, by, occurrence = 0) {
+    const { x, y, before } = await spot(word, occurrence);
     if (by === 'touch') return page.touchscreen.tap(x, y);
     if (by === 'mouse') return page.mouse.click(x, y);
     await editor.focus();
@@ -95,6 +110,7 @@ export function scratchpad(page, code) {
       await self.expectText(text);
       await expect.poll(() => page.evaluate(() => window.walkChecked), { message: 'the text is not checked' }).toBe(true);
       await expect(statusBar).toHaveText(/^\d+ words? · /);
+      await expect(statusBar).not.toContainText(/checking \d+ more/);
     },
 
     /** The words marked as not recognised, in order. */
@@ -104,8 +120,8 @@ export function scratchpad(page, code) {
     },
 
     /** Ask about a marked word by mouse or finger, and wait for its suggestions. */
-    async openSuggestions(word, { touch = false } = {}) {
-      await ask(word, touch ? 'touch' : 'mouse');
+    async openSuggestions(word, { touch = false, occurrence = 0 } = {}) {
+      await ask(word, touch ? 'touch' : 'mouse', occurrence);
       await self.expectSuggestionsAnswered(word);
     },
     async openSuggestionsByKeyboard(word) {

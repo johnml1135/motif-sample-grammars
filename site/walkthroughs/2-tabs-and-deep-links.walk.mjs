@@ -93,3 +93,45 @@ test('a link to a rules object, opened in a new page, shows that object', async 
   await g.expectDrawer(true);
   await expect(g.drawerTitle).toHaveText(title);
 });
+
+test('a cold link to a Guide record opens that section', async ({ page }) => {
+  const withGuide = GRAMMARS.find(hasGuide);
+  test.skip(!withGuide, 'no grammar has a Guide');
+  const html = readText(`${withGuide.code}/index.html`);
+  const section = [...html.matchAll(/<article\b[^>]*>/g)]
+    .map(([tag]) => ({
+      id: /\bid="(sec-[^"]+)"/.exec(tag)?.[1],
+      record: /\bdata-record="([^"]+)"/.exec(tag)?.[1],
+    }))
+    .find((s) => s.id && s.record);
+  expect(section, 'a Guide section with a record GUID').toBeTruthy();
+  const g = grammarPage(page, withGuide.code);
+  await g.open(`obj-${section.record}`);
+  await g.expectTab('guide');
+  await expect(page.locator(`[id="${section.id}"]`)).toBeInViewport();
+});
+
+test('#issues falls back to the first tab when a grammar has no issues', async ({ page }) => {
+  const withoutIssues = GRAMMARS.find((gr) => !readText(`${gr.code}/index.html`).includes('data-tab="issues"'));
+  test.skip(!withoutIssues, 'every grammar has an Issues tab');
+  const g = grammarPage(page, withoutIssues.code);
+  await g.open('issues');
+  const firstTab = await g.tabs.first().getAttribute('data-tab');
+  await g.expectTab(firstTab);
+});
+
+test('changing the hash in-page to #obj-<template> opens the object drawer', async ({ page }) => {
+  const withTemplates = GRAMMARS.find((g) => g.summary.templates > 0);
+  test.skip(!withTemplates, 'no grammar has an affix template');
+  const g = grammarPage(page, withTemplates.code);
+  await g.open('rules');
+  await g.expectContent('rules');
+  const link = g.panel('rules').locator('a[href^="#obj-"]').first();
+  await expect(link, 'a template with an address').toBeVisible();
+  const href = await link.getAttribute('href');
+  const title = await link.innerText();
+  await g.showTab('sources');
+  await page.evaluate((h) => { location.hash = h; }, href);
+  await g.expectDrawer(true);
+  await expect(g.drawerTitle).toHaveText(title);
+});

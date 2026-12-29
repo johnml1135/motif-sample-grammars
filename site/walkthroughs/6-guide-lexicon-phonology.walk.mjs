@@ -102,4 +102,121 @@ for (const grammar of GRAMMARS) {
     expect(response.ok()).toBe(true);
     expect((await response.text()).length).toBeGreaterThan(200);
   });
+
+  test(`${name}: search, filters, Phonology highlights, and Quality details work`, async ({ page }) => {
+    const g = grammarPage(page, code);
+    await g.open('guide');
+    if (hasGuide(grammar) && grammar.guideStats.totalRecords > 1) {
+      const search = g.panel('guide').locator('.guide-search');
+      const targetId = (await g.panel('guide').locator('.guide-section .guide-section-id').last().innerText()).trim();
+      await search.fill(targetId);
+      await expect(g.panel('guide').locator('.guide-section:not(.hidden)')).not.toHaveCount(0);
+      await expect(g.panel('guide').locator('.guide-section:not(.hidden)').first()).toContainText(targetId);
+      await search.fill('zzqxv-no-match');
+      await expect(g.panel('guide').locator('.guide-section:not(.hidden)')).toHaveCount(0);
+      await search.fill('');
+      await expect(g.panel('guide').locator('.guide-section')).toHaveCount(grammar.guideStats.totalRecords);
+    }
+
+    await g.showTab('rules');
+    await g.expectContent('rules');
+    const rulesFilter = g.panel('rules').locator('#rules-filter');
+    await rulesFilter.fill('zzqxv-no-match');
+    await expect(g.panel('rules').locator('#rules-list')).toContainText(/No (matching|compound|stem)/i);
+    await rulesFilter.fill('');
+    await expect(g.panel('rules').locator('#rules-list')).not.toContainText(/No matching/i);
+
+    await g.showTab('lexicon');
+    await g.expectContent('lexicon');
+    const rows = data(code, 'lexicon').rows;
+    const withGlossAndPos = rows.find((r) => r[2] && r[2].length >= 4 && r[3] && /^[\p{L}\p{N}]+$/u.test(r[2].split(/\s+/)[0]));
+    if (withGlossAndPos) {
+      if (await page.locator('#lex-next').isEnabled()) {
+        await page.locator('#lex-next').click();
+        await expect(page.locator('#lex-page-info')).toContainText('Page 2 of');
+      }
+      const word = withGlossAndPos[2].split(/\s+/)[0];
+      await page.locator('#lex-pos').selectOption(withGlossAndPos[3]);
+      await page.locator('#lex-search').fill(word);
+      await expect(page.locator('#lex-page-info')).toContainText('Page 1 of');
+      await expect(page.locator('#lex-tbody')).toContainText(withGlossAndPos[3]);
+      await page.locator('#lex-pos').selectOption('');
+      await page.locator('#lex-search').fill('');
+    }
+    // Check Unicode normalization and Turkish dotted-I case folding in search.
+    const dottedRow = rows.find((r) => r[1].includes('İ') || r[2].includes('İ'));
+    if (dottedRow) {
+      const target = (dottedRow[2].includes('İ') ? dottedRow[2] : dottedRow[1]).split(/\s+/)[0];
+      const asciiFolded = target.replace(/İ/g, 'i').toLowerCase();
+      await page.locator('#lex-search').fill(asciiFolded);
+      await expect(page.locator(`#lex-tbody tr[data-guid="${dottedRow[0]}"]`), `${code}: "${asciiFolded}" should match "${target}"`).toBeVisible();
+      await page.locator('#lex-search').fill('');
+    }
+    const accentedRow = rows.find((r) => r[1] && r[1] !== r[1].normalize('NFD') && !r[1].includes('İ') && !r[1].startsWith('('));
+    if (accentedRow) {
+      const nfdQuery = accentedRow[1].normalize('NFD');
+      await page.locator('#lex-search').fill(nfdQuery);
+      await expect(page.locator('#lex-tbody tr').first()).toBeVisible();
+      await expect(page.locator('#lex-summary')).not.toContainText(/^0 of /);
+      await page.locator('#lex-search').fill('');
+    }
+
+    await g.showTab('phonology');
+    const panel = g.panel('phonology');
+    if (hasPhonemes(grammar)) {
+      const valueSelect = panel.locator('[data-highlight="value"]');
+      if (await valueSelect.count()) {
+        await valueSelect.selectOption({ index: 1 });
+        await expect(panel.locator('.ph-status')).toContainText(/of \d+ phonemes/);
+        await expect(panel.locator('tr.ph-hit').first()).toBeVisible();
+      }
+      const classSelect = panel.locator('[data-highlight="class"]');
+      if (await classSelect.count()) {
+        await classSelect.selectOption({ index: 1 });
+        await expect(panel.locator('.ph-status')).toContainText(/phoneme|output/i);
+      }
+      const cell = panel.locator('td[data-value]:visible').first();
+      if (await cell.count()) {
+        await cell.click();
+        await expect(panel.locator('.ph-status')).toContainText(/of \d+ phonemes/);
+      }
+      const asideBox = panel.locator('[data-show-aside]').first();
+      if (await asideBox.count()) {
+        await asideBox.check();
+        await expect(asideBox.locator('xpath=ancestor::*[contains(@class,"ph-view")]')).toHaveClass(/\bph-show-aside\b/);
+        const asideOption = await valueSelect.locator('optgroup[data-aside] option').first().getAttribute('value');
+        if (asideOption) {
+          await valueSelect.selectOption(asideOption);
+          await expect(panel.locator('.ph-status')).toContainText(/of \d+ phonemes/);
+        }
+        await asideBox.uncheck();
+        await expect(asideBox.locator('xpath=ancestor::*[contains(@class,"ph-view")]')).not.toHaveClass(/\bph-show-aside\b/);
+        if (asideOption) await expect(valueSelect).toHaveValue('');
+      }
+      const pick = panel.locator('.ph-view:visible .ph-pick').first();
+      await pick.click();
+      const detailLink = panel.locator('.ph-detail ul li a[href^="#ph-"]').first();
+      if (await detailLink.count()) {
+        const href = await detailLink.getAttribute('href');
+        await detailLink.click();
+        await expect(page.locator(`[id="${href.slice(1)}"]`)).toBeAttached();
+        await expect(page.locator(`[id="${href.slice(1)}"]`)).toHaveClass(/\bph-current\b/);
+      }
+    }
+
+    if (exists(`quality/${code}.json`)) {
+      await g.showTab('quality');
+      const quality = g.panel('quality');
+      const how = quality.locator('details').filter({ has: page.locator('summary', { hasText: 'How this is counted' }) }).first();
+      if (await how.count()) {
+        await how.locator('summary').click();
+        await expect(how).toHaveAttribute('open', '');
+      }
+      const articles = quality.locator('details').filter({ has: page.locator('summary', { hasText: /articles?:/i }) }).first();
+      if (await articles.count()) {
+        await articles.locator('summary').click();
+        await expect(articles).toHaveAttribute('open', '');
+      }
+    }
+  });
 }
