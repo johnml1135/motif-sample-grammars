@@ -185,7 +185,8 @@ const snapshot = (handle) =>
     if (typed && el.matches('[contenteditable="true"]')) text = text.replace(el.innerText, '');
     return JSON.stringify([
       within ? location.href.split('#')[0] : location.href,
-      Math.round(window.scrollY),
+      // A link to nothing called "#" jumps to the top: for a link, where it arrives is judged instead.
+      within ? 0 : Math.round(window.scrollY),
       [...document.querySelectorAll('*')]
         .filter((e) => !(typed && el.contains(e)))
         .map((e) => `${e.className?.baseVal ?? e.className}|${e.getAttribute('style') || ''}|${e.open ?? ''}|${e.hidden}|${e.scrollTop}|${e.scrollLeft}`)
@@ -288,7 +289,7 @@ export async function expectClicksDoSomething(page, { where, scope = 'body', res
           happened ||
           (!within && page.url() !== url) ||
           (await snapshot(handle).catch(() => 'left')) !== before ||
-          (within && (await arrived(page, href).catch(() => false))),
+          (within && page.url().endsWith(href) && (await arrived(page, href).catch(() => false))),
         { timeout: 5_000, intervals: [20, 50, 100, 250] },
       )
       .toBe(true)
