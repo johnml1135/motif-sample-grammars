@@ -2,6 +2,8 @@ language:
   code: _example
   name: Example placeholder
 outgoing_licence: CC-BY-SA-4.0
+status: Demo
+owner: johnml1135
 sources:
   - name: Example permissive dictionary
     url: https://example.org/dictionary

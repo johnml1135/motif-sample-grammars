@@ -22,10 +22,12 @@ In this repository: [what a good grammar page shows](docs/good-page.md), [how qu
 grammars/<lang>/
   project/       the FieldWorks project
   guide/         the Grammar Guide export
-  SOURCES.yaml   every source: name, URL, SPDX licence, use (copied|consulted), what was copied
+  SOURCES.yaml   every source: name, URL, SPDX licence, use (copied|consulted), what was copied; status and owner
   README.md      generated from SOURCES.yaml; never edited by hand
   LICENSE        full text of the outgoing licence
 ```
+
+SOURCES.yaml states the grammar's `status` (Demo, Reviewed or Maintained; see `GLOSSARY.md`) and its `owner`, a GitHub name that the site shows as Maintainer. CI requires both.
 
 SOURCES.yaml also lists every Text in the project under `texts`. CI fails on a Text that is not listed.
 

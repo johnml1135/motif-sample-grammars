@@ -66,7 +66,7 @@ def make_grammar(tmp_path, monkeypatch, licences, outgoing):
         (Path(__file__).resolve().parent.parent / "schema/sources.schema.json").read_text())
     g = tmp_path / "grammars" / "xx"
     g.mkdir(parents=True)
-    data = {"language": {"code": "xx", "name": "Xx"}, "outgoing_licence": outgoing,
+    data = {"language": {"code": "xx", "name": "Xx"}, "outgoing_licence": outgoing, "status": "Demo", "owner": "someone",
             "sources": [{"name": f"s{i}", "url": "https://x.org", "licence": lic, "use": use,
                          "copied": "x"} for i, (lic, use) in enumerate(licences)]}
     (g / "SOURCES.yaml").write_text(yaml.safe_dump(data))
@@ -220,3 +220,35 @@ def test_project_must_name_hermitcrab(tmp_path, monkeypatch, code, chosen, wante
         "</ParserParameters>", encoding="utf-8")
     errs = check.check_parser(tmp_path / code)
     assert not errs if wanted is None else len(errs) == 1 and wanted in errs[0]
+
+
+def edit_sources(g, **changes):
+    """Set each key of SOURCES.yaml, or drop it when the value is None."""
+    d = yaml.safe_load((g / "SOURCES.yaml").read_text())
+    for key, value in changes.items():
+        d.pop(key, None)
+        if value is not None:
+            d[key] = value
+    (g / "SOURCES.yaml").write_text(yaml.safe_dump(d))
+
+
+@pytest.mark.parametrize("key", ["status", "owner"])
+def test_status_and_owner_are_required(tmp_path, monkeypatch, key):
+    g = make_grammar(tmp_path, monkeypatch, [("CC-BY-4.0", "copied")], "CC-BY-4.0")
+    edit_sources(g, **{key: None})
+    assert any("schema" in e and repr(key) in e for e in check.check_grammar(g, write=True))
+
+
+@pytest.mark.parametrize("status", ["Demo", "Reviewed", "Maintained"])
+def test_the_three_statuses_pass(tmp_path, monkeypatch, status):
+    g = make_grammar(tmp_path, monkeypatch, [("CC-BY-4.0", "copied")], "CC-BY-4.0")
+    edit_sources(g, status=status)
+    assert check.check_grammar(g, write=True) == []
+
+
+@pytest.mark.parametrize("changes", [{"status": "demo"}, {"status": "Draft"}, {"status": ""}, {"owner": ""},
+                                     {"owner": "two words"}])
+def test_other_statuses_and_owners_fail(tmp_path, monkeypatch, changes):
+    g = make_grammar(tmp_path, monkeypatch, [("CC-BY-4.0", "copied")], "CC-BY-4.0")
+    edit_sources(g, **changes)
+    assert any("schema" in e for e in check.check_grammar(g, write=True))

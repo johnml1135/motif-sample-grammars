@@ -4,7 +4,7 @@
   "title": "SOURCES.yaml for one sample grammar",
   "type": "object",
   "additionalProperties": false,
-  "required": ["language", "outgoing_licence", "sources"],
+  "required": ["language", "outgoing_licence", "status", "owner", "sources"],
   "properties": {
     "language": {
       "type": "object",
@@ -19,6 +19,15 @@
       "type": "string",
       "enum": ["CC-BY-4.0", "CC-BY-SA-4.0", "GPL-3.0-only"],
       "description": "SPDX id of the licence for the rest of the grammar. CI recomputes it from the sources and fails on a mismatch."
+    },
+    "status": {
+      "enum": ["Demo", "Reviewed", "Maintained"],
+      "description": "How far the grammar has been checked by people (GLOSSARY.md, docs/adr/0005). The site shows it."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$",
+      "description": "GitHub name of the person or organization responsible for the grammar. The site shows it as Maintainer."
     },
     "texts": {
       "type": "array",

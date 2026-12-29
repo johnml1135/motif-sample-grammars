@@ -2,6 +2,8 @@ language:
   code: tam
   name: Tamil
 outgoing_licence: CC-BY-SA-4.0
+status: Demo
+owner: johnml1135
 sources:
   - name: 'Tamil Indian Revised Version Bible (eBible tam2017), Bridge Connectivity Solutions 2017, 2019'
     url: https://ebible.org/tam2017/copyright.htm

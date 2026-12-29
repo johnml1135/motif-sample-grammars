@@ -129,23 +129,41 @@ const release = (tag_name, published_at, draft = false) => ({
 });
 const api = (answer) => ({ api: async () => answer });
 
-test('the zip is offered with its size and date, beside only the latest release', async () => {
+/** The menu's items as [title, facts], in the order shown. */
+const menu = (html) => [...html.matchAll(/<b>([^<]+)<\/b> <small>(.*?)<\/small>/g)].map((m) => [m[1], m[2].replace(/<[^>]+>/g, '')]);
+const titles = (html) => menu(html).map(([title]) => title);
+
+test('the menu offers the zip with its size and date, the pack, only the latest release, and the source', async () => {
   const releases = await readReleases(
     api([release('xx-v1.0.0', '2001-01-01'), release('xx-v1.1.0', '2002-01-01'), release('yy-v1.0.0', '2003-01-01'), release('xx-v2.0.0', '2004-01-01', true)]),
   );
   const zip = { name: 'xx-fieldworks.zip', size: 3 * 1024 * 1024 };
+  const pack = { size: 1.5 * 1024 * 1024 };
   const changed = await readChanged(api([{ commit: { committer: { date: '2005-06-07T08:09:10Z' } } }]), 'xx');
-  const html = renderDownloads({ code: 'xx', zip, changed, releases });
-  assert.match(html, /href="xx-fieldworks\.zip" download>Download the FieldWorks project \(zip, 3\.0 MB, 2005-06-07\)</);
-  assert.deepEqual([...html.matchAll(/>Latest release \(([^)]+)\)</g)].map((m) => m[1]), ['xx-v1.1.0']);
+  const html = renderDownloads({ code: 'xx', zip, pack, changed, releases });
+  assert.match(html, /^<details class="pop pop-download"><summary[^>]*>Download<\/summary>/);
+  assert.deepEqual(menu(html), [
+    ['FieldWorks project', 'zip, 3.0 MB, 2005-06-07'],
+    ['PanGloss pack', '.pgpack, 1.5 MB'],
+    ['Latest release', 'xx-v1.1.0'],
+    ['Source files', 'on GitHub'],
+  ]);
+  assert.match(html, /href="xx-fieldworks\.zip" download>/);
+  assert.match(html, /href="\.\.\/packs\/xx\.pgpack" download>/);
+  assert.match(html, /href="[^"]*\/tree\/main\/grammars\/xx" target="_blank"/);
+  assert.match(html, /<span>2005-06-07<\/span>/);
   assert.ok(html.includes('<code>Projects/xx/xx.fwdata</code>. If you already have a project named xx, rename or back it up first.'));
   assert.match(html, /Unzip it directly into your FieldWorks Projects folder/);
-  // The instruction belongs to the zip's button, so the release comes after it.
-  assert.ok(html.indexOf('download-note') < html.indexOf('Latest release'));
-  assert.doesNotMatch(renderDownloads({ code: 'zz', zip, changed, releases }), /release/i);
-  const offline = renderDownloads({ code: 'xx', zip, changed: await readChanged(api(null), 'xx'), releases: await readReleases(api(null)) });
-  assert.match(offline, /\(zip, 3\.0 MB\)/);
-  assert.match(offline, /\/releases"[^>]*>Releases</);
+  // The instruction belongs to the zip, so the other downloads come after it.
+  assert.ok(html.indexOf('download-note') < html.indexOf('PanGloss pack'));
+
+  const bare = renderDownloads({ code: 'zz', zip: null, pack: null, changed, releases });
+  assert.deepEqual(titles(bare), ['Source files']);
+  assert.doesNotMatch(bare, /download-note|\.pgpack/);
+  assert.deepEqual(titles(renderDownloads({ code: 'xx', zip: null, pack, changed, releases })), ['PanGloss pack', 'Latest release', 'Source files']);
+
+  const offline = renderDownloads({ code: 'xx', zip, pack: null, changed: await readChanged(api(null), 'xx'), releases: await readReleases(api(null)) });
+  assert.deepEqual(menu(offline).slice(0, 2), [['FieldWorks project', 'zip, 3.0 MB'], ['Releases', 'on GitHub']]);
 });
 
 test('the build writes the zip, and goes on without a download when there is no Python', () => {
@@ -156,7 +174,7 @@ test('the build writes the zip, and goes on without a download when there is no 
   const zip = makeProjectZip(grammar, dir, 'xx');
   assert.equal(zip.size, fs.statSync(path.join(dir, 'xx-fieldworks.zip')).size);
   assert.equal(makeProjectZip(grammar, dir, 'xx', ['no-such-python']), null);
-  assert.doesNotMatch(renderDownloads({ code: 'xx', zip: null, changed: '', releases: [] }), /Download/);
+  assert.doesNotMatch(renderDownloads({ code: 'xx', zip: null, pack: null, changed: '', releases: [] }), /FieldWorks/);
   fs.rmSync(dir, { recursive: true });
 });
 

@@ -2,6 +2,8 @@ language:
   code: isl
   name: Icelandic
 outgoing_licence: CC-BY-SA-4.0
+status: Demo
+owner: johnml1135
 sources:
   - name: Kaikki English Wiktionary Icelandic extract (kaikki.org/dictionary/Icelandic/, enwiktionary 2026-10-01 dump, extracted 2026-10-30; dual CC BY-SA 4.0 / GFDL, CC BY-SA 4.0 elected; cite Tatu Ylonen, LREC 2022)
     url: https://kaikki.org/dictionary/Icelandic/
