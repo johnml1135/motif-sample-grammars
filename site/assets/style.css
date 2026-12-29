@@ -1725,7 +1725,6 @@ details.prose > summary { cursor: pointer; font-weight: 600; }
   box-sizing: border-box;
   min-height: 6.5rem;
   padding: 0.7rem 0.85rem;
-  white-space: pre-wrap;
   overflow-wrap: anywhere;
   caret-color: var(--text);
 }

@@ -96,8 +96,7 @@ async function openScratchpad(text) {
   fs.mkdirSync(runDir);
   for (const name of fs.readdirSync(served)) {
     if (!name.endsWith('.js') || name === 'editor.js') continue;
-    if (name === 'app.js') fs.copyFileSync(path.join(served, name), path.join(runDir, name));
-    else fs.symlinkSync(path.join(served, name), path.join(runDir, name));
+    fs.copyFileSync(path.join(served, name), path.join(runDir, name));
   }
   let release;
   (globalThis.__editorGates ||= {})[runId] = new Promise((r) => (release = r));
@@ -279,6 +278,41 @@ test('Escape closes a suggestion’s card and keeps the suggestions', async () =
   escapeOn($('.wc-details'));
   assert.equal($('.wc-card'), null);
   assert.equal($('#sp-popover').style.display, 'block');
+});
+
+test('replacing a scrolled text box restores scroll on .cm-scroller, not .cm-content', async () => {
+  const observed = [];
+  const origRO = globalThis.ResizeObserver;
+  globalThis.ResizeObserver = class {
+    constructor(cb) {
+      this.cb = cb;
+      this.disconnected = false;
+    }
+    observe(el) {
+      observed.push({ el, observer: this });
+    }
+    disconnect() {
+      this.disconnected = true;
+    }
+  };
+  try {
+    const page = await openScratchpad('one two three');
+    Object.defineProperty(textbox(), 'scrollHeight', { value: 200, configurable: true });
+    Object.defineProperty(textbox(), 'scrollTop', { value: 50, configurable: true });
+    await page.release();
+    await page.mounted();
+    // scrollWhenDrawn runs after createTextEditor mounts, so its observer is the last one registered.
+    const last = observed.at(-1);
+    assert.ok(last);
+    assert.equal(last.el, $('.cm-scroller'));
+    Object.defineProperty(last.el, 'scrollHeight', { value: 400, configurable: true });
+    Object.defineProperty(last.el, 'clientHeight', { value: 100, configurable: true });
+    last.observer.cb();
+    assert.equal(last.el.scrollTop, 100);
+    assert.equal(last.observer.disconnected, true);
+  } finally {
+    globalThis.ResizeObserver = origRO;
+  }
 });
 
 test('showing the Guide tab fetches the word analyses, and its words open cards', async () => {

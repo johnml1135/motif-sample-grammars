@@ -1,7 +1,7 @@
 // A minimal CodeMirror 6 plain-text editor with the few things the Scratchpad asks of it.
 import { EditorState, Prec, StateEffect, StateField } from '@codemirror/state';
 import { Decoration, EditorView, keymap, placeholder as cmPlaceholder } from '@codemirror/view';
-import { history, historyKeymap, insertNewline, standardKeymap } from '@codemirror/commands';
+import { history, historyKeymap, insertNewline, isolateHistory, standardKeymap } from '@codemirror/commands';
 
 const setMarksEffect = StateEffect.define();
 
@@ -119,6 +119,7 @@ export function createTextEditor(
   });
 
   const element = view.contentDOM;
+  const scrollElement = view.scrollDOM;
   let painted = '';
 
   /** Note that the marks now on the page are `marks`, without drawing them. */
@@ -133,6 +134,7 @@ export function createTextEditor(
     if (cur === next) return;
     view.dispatch({
       changes: { from: 0, to: cur.length, insert: next },
+      annotations: isolateHistory.of('full'),
       userEvent: 'input',
     });
   }
@@ -157,6 +159,7 @@ export function createTextEditor(
 
   return {
     element,
+    scrollElement,
     getText,
     setText,
     /** Replace one stretch of the text; the caret stays with the text around it, and undo takes it back. */
@@ -166,6 +169,7 @@ export function createTextEditor(
       const to = Math.max(from, Math.min(end, len));
       view.dispatch({
         changes: { from, to, insert: replacement },
+        annotations: isolateHistory.of('full'),
         userEvent: 'input',
       });
     },

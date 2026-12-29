@@ -30,6 +30,8 @@ test('the editor shows the text as typed and configures accessibility attributes
   assert.equal(editor.element.getAttribute('dir'), 'auto');
   assert.equal(editor.element.getAttribute('autocorrect'), 'off');
   assert.equal(editor.element.getAttribute('spellcheck'), 'false');
+  assert.equal(editor.scrollElement, box.querySelector('.cm-scroller'));
+  assert.notEqual(editor.scrollElement, editor.element);
 });
 
 test('a replacement changes only its own stretch, marks move with the text, and selected word is boxed', () => {
@@ -63,6 +65,20 @@ test('undo and redo revert and reapply edits', () => {
   assert.equal(editor.getText(), before);
   press('y', { ctrlKey: true });
   assert.equal(editor.getText(), 'ZZ\n *fourteen*\nthree');
+});
+
+test('programmatic edits remain separate undo steps', () => {
+  editor.setText('one two three');
+  editor.setCaret(0);
+  editor.replace(0, 3, 'ONE');
+  const afterReplace = editor.getText();
+  assert.equal(afterReplace, 'ONE two three');
+  press('Delete');
+  assert.equal(editor.getText(), 'NE two three');
+  press('z', { ctrlKey: true });
+  assert.equal(editor.getText(), afterReplace);
+  press('z', { ctrlKey: true });
+  assert.equal(editor.getText(), 'one two three');
 });
 
 test('setting literal Markdown, fences, empty text, and RTL preserves exact text', () => {

@@ -981,7 +981,7 @@ const spCardHost = document.getElementById('sp-card-host');
 const spNextBtn = document.getElementById('sp-next-btn');
 const spUndoBtn = document.getElementById('sp-undo-btn');
 
-let spEditor = null; // the rich text editor, once loaded; the plain text box stands in until then
+let spEditor = null; // the text editor, once loaded; the plain text box stands in until then
 let spEditorLoading = null;
 let spByTouch = false;
 let spComposing = false; // an input method is composing in the plain text box
@@ -1060,7 +1060,7 @@ function replaceTextBox(createTextEditor) {
   wireEditor();
   // Someone typing is taken to the caret; someone reading stays at the same place in the text.
   if (hadFocus) spEditor.select(selectionStart, selectionEnd);
-  else if (scrolled) scrollWhenDrawn(spEditor.element, scrolled);
+  else if (scrolled) scrollWhenDrawn(spEditor.scrollElement, scrolled);
   // A card opened from the preview has lost its word. Suggestions already offered keep their glosses.
   wordCards.close();
   paintSpelling();
@@ -1137,7 +1137,7 @@ function cardTarget(idx) {
   const anchor = {
     getClientRects: () => {
       const rects = [...(spEditor.rangeOf(start, end)?.getClientRects() || [])];
-      const box = spEditor.element.getBoundingClientRect();
+      const box = spEditor.scrollElement.getBoundingClientRect();
       return rects.filter((r) => r.bottom > box.top && r.top < box.bottom);
     },
     getBoundingClientRect: () => new DOMRect(),

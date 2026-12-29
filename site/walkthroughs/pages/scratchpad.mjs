@@ -25,8 +25,9 @@ export function scratchpad(page, code) {
   /** Where `word` stands in the editor: a point on it, and how many letters come before its second. */
   const spot = (word, occurrence = 0) =>
     editor.evaluate((root, { pattern, occurrence }) => {
+      const lineText = (line) => (line.querySelector('.cm-placeholder') ? '' : line.textContent);
       const lines = [...root.querySelectorAll('.cm-line')];
-      const text = lines.map((line) => line.textContent).join('\n');
+      const text = lines.map(lineText).join('\n');
       const re = new RegExp(`(?<![\\p{L}\\p{M}])${pattern}(?![\\p{L}\\p{M}])`, 'gu');
       let match;
       let start;
@@ -42,7 +43,7 @@ export function scratchpad(page, code) {
       let lineOffset = 0;
       let lineEl = lines[0];
       for (const line of lines) {
-        const len = line.textContent.length;
+        const len = lineText(line).length;
         if (start <= lineOffset + len) {
           lineEl = line;
           break;
