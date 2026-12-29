@@ -104,6 +104,8 @@ async function ensureMorphIndex() {
 }
 
 const guideWords = createGuideWords({ tryWord: (word) => sendWordToTry(word) });
+// The keyboard's way into a row that opens on click; the click reaches the row.
+const rowButton = (html) => `<button type="button" class="row-open">${html}</button>`;
 
 // ---- Tabs ----
 const tabButtons = [...document.querySelectorAll('.tab-btn')];
@@ -232,6 +234,7 @@ function showCard(card, fallbackGuid) {
       wordInput?.focus?.();
     });
   }
+  if (!drawer.contains(document.activeElement)) drawerOpener = document.activeElement;
   drawer.classList.add('open');
   backdrop.classList.add('open');
   drawer.setAttribute('aria-hidden', 'false');
@@ -682,7 +685,14 @@ async function renderRulesTab() {
   if (!container || rulesRendered) return;
   rulesRendered = true;
   container.innerHTML = `<p style="color:var(--text-muted)">Loading rules and morphology…</p>`;
-  const rules = await ensureRules();
+  let rules;
+  try {
+    rules = await ensureRules();
+  } catch {
+    rulesRendered = false;
+    container.innerHTML = `<p class="notice">The rules and morphology could not be loaded. Open the tab again to retry.</p>`;
+    return;
+  }
 
   const views = [
     ['templates', `Affix templates (${rules.templates.length})`],
@@ -732,7 +742,7 @@ async function renderRulesTab() {
           items
             .map(
               (ic) =>
-                `<tr class="clickable fw-obj-link" data-guid="${esc(ic.guid)}"><td><strong>${esc(ic.name)}</strong></td><td><code>${esc(ic.abbreviation)}</code></td><td>${esc(ic.pos)}</td>${described ? `<td>${esc(ic.description)}</td>` : ''}</tr>`,
+                `<tr class="clickable fw-obj-link" data-guid="${esc(ic.guid)}"><td>${rowButton(`<strong>${esc(ic.name)}</strong>`)}</td><td><code>${esc(ic.abbreviation)}</code></td><td>${esc(ic.pos)}</td>${described ? `<td>${esc(ic.description)}</td>` : ''}</tr>`,
             )
             .join('') +
           `</tbody></table></div>`
@@ -745,7 +755,7 @@ async function renderRulesTab() {
             .map(
               (ah) =>
                 `<tr class="clickable fw-obj-link" data-guid="${esc(ah.guid)}">` +
-                `<td class="vern-cell">${esc(ah.first.label)}${ah.first.gloss ? `<br><span style="font-weight:400;font-size:0.8rem;color:var(--text-muted)">${esc(ah.first.gloss)}</span>` : ''}</td>` +
+                `<td class="vern-cell">${rowButton(esc(ah.first.label))}${ah.first.gloss ? `<br><span style="font-weight:400;font-size:0.8rem;color:var(--text-muted)">${esc(ah.first.gloss)}</span>` : ''}</td>` +
                 `<td>${ah.rest.map((r) => `<span class="vern-cell">${esc(r.label)}</span>${r.gloss ? ` (${esc(r.gloss)})` : ''}`).join(', ')}</td>` +
                 `<td>${esc(ah.adjacency)}</td>` +
                 `<td>${ah.disabled ? '<span class="badge badge-warn">disabled</span>' : '<span class="badge badge-ok">active</span>'}</td>` +
@@ -808,13 +818,20 @@ async function renderLexiconTab() {
   if (!container || lexRendered) return;
   lexRendered = true;
   container.innerHTML = `<p style="color:var(--text-muted)">Loading lexicon…</p>`;
-  const lex = await ensureLexicon();
+  let lex;
+  try {
+    lex = await ensureLexicon();
+  } catch {
+    lexRendered = false;
+    container.innerHTML = `<p class="notice">The lexicon could not be loaded. Open the tab again to retry.</p>`;
+    return;
+  }
   const posValues = [...new Set(lex.rows.map((r) => r[3]).filter(Boolean))].sort();
 
   container.innerHTML =
     `<div class="filter-bar">` +
     `<input type="search" id="lex-search" class="filter-input" spellcheck="false" autocomplete="off" placeholder="Search vernacular form or English gloss…">` +
-    `<select id="lex-pos" class="filter-select"><option value="">All parts of speech (${posValues.length})</option>${posValues.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select>` +
+    `<select id="lex-pos" class="filter-select" aria-label="Part of speech"><option value="">All parts of speech (${posValues.length})</option>${posValues.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select>` +
     `</div>` +
     `<div id="lex-summary" style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.55rem"></div>` +
     `<div class="data-table-wrap"><table class="data-table"><thead><tr><th>Form</th><th>Gloss</th><th>POS</th><th>Type</th></tr></thead><tbody id="lex-tbody"></tbody></table></div>` +
@@ -849,7 +866,7 @@ async function renderLexiconTab() {
     tbody.innerHTML = slice
       .map(
         ([g, f, gl, p, t]) =>
-          `<tr class="clickable" data-guid="${esc(g)}"><td class="vern-cell">${esc(f)}</td><td>${esc(gl)}</td><td><code>${esc(p)}</code></td><td>${esc(t)}</td></tr>`,
+          `<tr class="clickable" data-guid="${esc(g)}"><td class="vern-cell">${rowButton(esc(f) || '(no form)')}</td><td>${esc(gl)}</td><td><code>${esc(p)}</code></td><td>${esc(t)}</td></tr>`,
       )
       .join('');
 
@@ -1777,8 +1794,17 @@ window.addEventListener('hashchange', () => {
 // ---- Boot ----
 const initialHash = (location.hash || '').replace(/^#/, '');
 const validTabs = new Set(tabButtons.map((b) => b.dataset.tab));
-if (showSection(initialHash)) {
+// A Guide link to another section reads `#obj-<its record>`: opened on its own it shows the section.
+const linkedRecord = initialHash.startsWith('obj-')
+  ? document.querySelector(`.guide-section[data-record="${CSS.escape(initialHash.slice('obj-'.length).toLowerCase())}"]`)
+  : null;
+if (showSection(linkedRecord?.id ?? initialHash)) {
   // A shared link to one section.
+} else if (initialHash.startsWith('obj-')) {
+  // A link from the Rules tab, opened on its own: that tab, with the object in the drawer.
+  activateTab('rules');
+  history.replaceState(null, '', `#${initialHash}`);
+  openObject(initialHash.slice('obj-'.length));
 } else if (validTabs.has(initialHash)) {
   activateTab(initialHash);
 } else if (HAS_PACK && HAS_WASM) {

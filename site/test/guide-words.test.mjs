@@ -371,7 +371,8 @@ test('a tab with no live word fetches nothing', () => {
 });
 
 test('the Pages build gives the site build the PanGloss program it downloaded', () => {
-  const yml = fs.readFileSync(new URL('../../.github/workflows/pages.yml', import.meta.url), 'utf8');
+  const read = (name) => fs.readFileSync(new URL(`../../.github/${name}`, import.meta.url), 'utf8');
+  const yml = read('actions/build-site/action.yml');
   const build = yml.split('\n').find((line) => line.includes('node build.mjs'));
   assert.match(build, / --pangloss \.\.\/\.bin\/pangloss\b/);
   assert.match(yml, /-o \.bin\/pangloss/);

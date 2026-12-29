@@ -9,7 +9,8 @@
   --accent: #1d5fa7;
   --accent-hover: #164b86;
   --accent-soft: #e8f1fb;
-  --ok: #1b7f4b;
+  --on-accent: #ffffff;
+  --ok: #17703f;
   --ok-soft: #e7f6ee;
   --warn: #a05a00;
   --warn-soft: #fef4e3;
@@ -37,6 +38,7 @@
     --accent: #6aa9f8;
     --accent-hover: #8fc0ff;
     --accent-soft: #1a2d47;
+    --on-accent: #0f141b;
     --ok: #5dd39e;
     --ok-soft: #153126;
     --warn: #f5b961;
@@ -63,6 +65,8 @@ html, body {
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
+/* In running text a link is told apart by more than its colour. */
+p a, .prose li a, .guide-body li a { text-decoration: underline; }
 
 code, pre { font-family: var(--font-mono); }
 
@@ -263,9 +267,9 @@ code, pre { font-family: var(--font-mono); }
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent);
 }
-.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #ffffff; }
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
 .btn-sm { padding: 0.3rem 0.65rem; font-size: 0.82rem; }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
@@ -774,7 +778,7 @@ code, pre { font-family: var(--font-mono); }
 .subtab-btn.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 .filter-bar {
@@ -840,6 +844,7 @@ code, pre { font-family: var(--font-mono); }
   padding: 0.25rem 0.55rem;
   font-size: 0.82rem;
   background: var(--surface);
+  color: var(--text);
   cursor: pointer;
 }
 .slot-box.optional { border-style: dashed; color: var(--text-muted); }
@@ -914,6 +919,7 @@ code, pre { font-family: var(--font-mono); }
   flex-direction: column;
 }
 .drawer.open { transform: translateX(0); }
+.row-open { border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
 
 .drawer-header {
   padding: 1rem 1.2rem;
@@ -1007,7 +1013,7 @@ code, pre { font-family: var(--font-mono); }
 .sp-mode-btn:hover { color: var(--text); background: var(--surface); }
 .sp-mode-btn.active {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 .sp-samples {
@@ -1296,7 +1302,7 @@ code, pre { font-family: var(--font-mono); }
 .il-display-btn:hover { background: var(--surface-alt); color: var(--text); }
 .il-display-btn[aria-pressed="true"] {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 .il-surface-area {

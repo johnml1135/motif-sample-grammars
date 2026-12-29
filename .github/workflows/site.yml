@@ -1,0 +1,32 @@
+name: site
+# On pull requests, build the real site as pages.yml would and walk through it. Nothing is published.
+on:
+  pull_request:
+    paths:
+      - "site/**"
+      - "grammars/**"
+      - "quality/**"
+      - "tools/**"
+      - ".github/actions/**"
+      - ".github/workflows/site.yml"
+      - ".github/workflows/walkthroughs.yml"
+      - ".github/workflows/pages.yml"
+permissions:
+  contents: read
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and check the site
+        uses: ./.github/actions/build-site
+        with:
+          github-token: ${{ github.token }}
+          invented-quality: "true"
+  walkthroughs:
+    needs: build
+    uses: ./.github/workflows/walkthroughs.yml

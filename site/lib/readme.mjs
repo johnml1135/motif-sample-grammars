@@ -24,7 +24,7 @@ function render(source, baseUrl) {
     }
   });
   md.renderer.rules.table_open = () =>
-    '<div class="data-table-wrap" role="region" aria-label="Table" tabindex="0"><table class="data-table">\n';
+    '<div class="data-table-wrap" role="group" aria-label="Table" tabindex="0"><table class="data-table">\n';
   md.renderer.rules.table_close = () => '</table></div>\n';
   return md.render(source.replace(/<!--[\s\S]*?-->/g, ''));
 }

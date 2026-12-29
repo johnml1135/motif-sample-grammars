@@ -480,9 +480,21 @@ def step(job, start):
 
 
 def test_the_deploy_never_measures_or_waits_for_held_out_sets():
-    pages = workflow("pages.yml")
-    assert set(pages["jobs"]) == {"quality", "build", "deploy"} and pages["jobs"]["build"]["needs"] == "quality"
-    assert "quality.py held" not in str(pages)  # no job here measures or lists them
+    pages, walk = workflow("pages.yml"), workflow("walkthroughs.yml")
+    action = yaml.safe_load((Path(__file__).resolve().parent.parent / ".github/actions/build-site/action.yml").read_text("utf-8"))
+    jobs = pages["jobs"]
+    assert set(jobs) == {"quality", "build", "walkthroughs", "deploy"} and jobs["build"]["needs"] == "quality"
+    # What publishing runs besides its own steps, so that the checks below see all of it.
+    assert jobs["walkthroughs"]["needs"] == "build" and jobs["walkthroughs"]["uses"] == "./.github/workflows/walkthroughs.yml"
+    assert jobs["deploy"]["needs"] == ["build", "walkthroughs"]
+    steps = [s for job in [*jobs.values(), *walk["jobs"].values()] for s in job.get("steps", [])] + action["runs"]["steps"]
+    assert {s["uses"] for s in steps if s.get("uses", "").startswith(".")} == {"./.github/actions/build-site"}
+    assert set(walk["jobs"]) == {"walk"} and not {"needs", "uses"} & set(walk["jobs"]["walk"])
+    for ran in (str(pages), str(walk), str(action)):
+        for measures_or_waits in ("quality.py held", "gh workflow run", "gh run ", "workflow_run"):
+            assert measures_or_waits not in ran
+    # Only the quality job reads the held-out figures, from the cache, and a miss does not stop it.
+    assert "quality-heldout" not in str(walk) + str(action)
 
 
 def test_held_out_sets_are_measured_in_a_run_that_is_not_cancelled_and_cannot_start_itself():

@@ -8,7 +8,7 @@ import {
   splitFwmdRecords,
   extractRecordFields,
   parseAndRenderGuide,
-  postProcessRecordHtml,
+  postProcessRecordHtml, screenReaderLanguages,
 } from '../lib/fwmd-guide.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -126,6 +126,28 @@ test('postProcessRecordHtml namespaces footnote IDs per record', () => {
   assert.match(h1, /href="#fn-aaaa1111-1"/);
   assert.match(h2, /id="fn-bbbb2222-1"/);
   assert.notEqual(h1, h2);
+});
+
+test('a Guide link to a file the site does not publish keeps its words and loses the link', () => {
+  const html = postProcessRecordHtml(
+    '<a href="eval/notes.tsv">decisions</a> <a href="../x.json">controls</a> <a href="https://example.com/a">out</a> <a href="#sec-1">here</a>',
+    'aaaa1111',
+    new Set(),
+  );
+  assert.match(html, /^decisions controls <a href="https:\/\/example\.com\/a"[^>]*>out<\/a> <a href="#sec-1">here<\/a>$/);
+});
+
+test('a Guide link with no words goes, and its space stays', () => {
+  const html = postProcessRecordHtml('a<a href="#sec-1"> </a><a href="https://example.com/a"></a>b', 'aaaa1111', new Set());
+  assert.equal(html, 'a b');
+});
+
+test('lang attributes get the canonical language code, and data-lang keeps the grammar’s', () => {
+  const marked = (code) => screenReaderLanguages(`<main data-lang="${code}"><span class="v" lang="${code}">x</span>`);
+  const wanted = { tam: 'ta', swh: 'sw', isl: 'is', tur: 'tr', ceb: 'ceb', fra: 'fr', hin: 'hi', sme: 'se', 'qaa-x-kal': 'qaa-x-kal', pt_BR: 'pt_BR' };
+  for (const [code, canonical] of Object.entries(wanted)) {
+    assert.equal(marked(code), `<main data-lang="${code}"><span class="v" lang="${canonical}">x</span>`, code);
+  }
 });
 
 const SITE_DIR = process.env.SITE_TEST_DIR || path.join(REPO_ROOT, '_site');

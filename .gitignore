@@ -6,5 +6,7 @@ site/packs/
 site/wasm/
 _site/
 site/quality-results/
+site/quality-invented/
 site/snapshots/
 quality/local/
+site/walkthroughs/results/

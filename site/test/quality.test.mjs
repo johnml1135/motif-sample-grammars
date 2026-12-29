@@ -16,6 +16,7 @@ import {
   renderQualityCard,
   renderQualityPanel,
 } from '../lib/quality.mjs';
+import { inventQuality } from '../walkthroughs/support/invent-quality.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -487,7 +488,10 @@ test('a failed measurement warns and never blocks the deploy', () => {
   assert.equal(jobs.quality.strategy['fail-fast'], false);
   assert.equal(jobs.build.needs, 'quality');
   assert.equal(jobs.build.if, '${{ !cancelled() }}');
-  assert.equal(jobs.deploy.if, "${{ !cancelled() && needs.build.result == 'success' }}");
+  assert.equal(
+    jobs.deploy.if,
+    "${{ !cancelled() && needs.build.result == 'success' && (needs.walkthroughs.result == 'success' || (inputs.publish_without_walkthroughs == true && needs.walkthroughs.result == 'skipped')) }}",
+  );
   const download = jobs.build.steps.find((s) => s.uses?.startsWith('actions/download-artifact'));
   assert.equal(download['continue-on-error'], true);
   const warning = jobs.quality.steps.find((s) => s.run?.includes('::warning'));
@@ -505,4 +509,30 @@ test('the held-out job checks the binary and keeps only decided results', () => 
   assert.match(steps.find((s) => s.id === 'keep').run, /quality\.py cacheable/);
   assert.match(steps.find((s) => s.uses?.startsWith('actions/cache/save')).if, /steps\.keep\.outcome == 'success'/);
   assert.ok(!steps.some((s) => /^actions\/cache@/.test(s.uses || '')));
+});
+
+test('publishing without the walkthroughs is off unless a person asks for it', () => {
+  const read = (name) => yaml.load(fs.readFileSync(path.join(REPO_ROOT, '.github/workflows', name), 'utf8'));
+  const { inputs } = read('pages.yml').on.workflow_dispatch;
+  assert.equal(inputs.publish_without_walkthroughs.default, false);
+  assert.doesNotMatch(fs.readFileSync(path.join(REPO_ROOT, '.github/workflows/held-out.yml'), 'utf8'), /publish_without_walkthroughs/);
+});
+
+test('invented figures are measured by nobody and published by nothing', (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'invented-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const langs = inventQuality(dir, { version: 'v1.2.3' });
+  assert.ok(langs.length);
+  for (const lang of langs) {
+    const load = (invented) =>
+      loadQuality({ root: REPO_ROOT, grammarsDir: path.join(REPO_ROOT, 'grammars'), lang, sources: {}, version: 'v1.2.3', resultsDir: dir, invented });
+    const walked = load(true);
+    assert.ok(walked.data, `${lang}: ${walked.reason}`);
+    assert.match(renderQualityPanel(walked), /quality-main/);
+    assert.ok(walked.heldOut.every((set) => set.result), `${lang}: a held-out set has no invented figures`);
+    const published = load(false);
+    assert.equal(published.data, null);
+    assert.ok(published.heldOut.every((set) => !set.result));
+  }
+  assert.doesNotMatch(fs.readFileSync(path.join(REPO_ROOT, '.github/workflows/pages.yml'), 'utf8'), /invented/);
 });

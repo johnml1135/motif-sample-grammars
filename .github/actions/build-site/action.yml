@@ -1,0 +1,116 @@
+name: Build and check the site
+description: Build the grammar site into _site with the chosen PanGloss release, then run its tests. The built site is kept as the artifact "site".
+
+inputs:
+  github-token:
+    description: Read-only token for api.github.com, to avoid the anonymous rate limit.
+    required: true
+  invented-quality:
+    description: For pull requests only. Build with quality figures nobody measured, so that the measured pages are walked.
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Choose the PanGloss release
+      shell: bash
+      # pages.yml's env is the one place the release is named; other workflows read it from there.
+      run: |
+        grep -E '^  PANGLOSS_[A-Z0-9_]+: ' .github/workflows/pages.yml | sed 's/^  //; s/: /=/' >> "$GITHUB_ENV"
+
+    - name: Download PanGloss CLI, then build .pgpack files and import snapshots
+      shell: bash
+      run: |
+        mkdir -p .bin site/packs site/snapshots
+        curl -fSL "https://github.com/sillsdev/PanGloss/releases/download/${PANGLOSS_VERSION}/pangloss-linux-x64" -o .bin/pangloss
+        echo "${PANGLOSS_CLI_SHA256}  .bin/pangloss" | sha256sum --check --strict -
+        chmod +x .bin/pangloss
+        for gdir in grammars/*/; do
+          [ -e "${gdir}.example" ] && continue
+          lang="$(basename "$gdir")"
+          fwdata="$(ls "${gdir}project/"*.fwdata 2>/dev/null | head -n 1 || true)"
+          [ -z "$fwdata" ] && continue
+          echo "Importing ${lang} from ${fwdata}..."
+          if ! .bin/pangloss import "$fwdata" --out "site/snapshots/${lang}.json"; then
+            echo "::error title=PanGloss import failed::${lang} could not be imported; the site is not built."
+            exit 1
+          fi
+          echo "Packing ${lang} from ${fwdata}..."
+          out="site/packs/${lang}.pgpack"
+          .bin/pangloss pack "$fwdata" --out "$out" --compress
+          size_bytes="$(stat -c%s "$out")"
+          # Keep SCRN for fast edit-2 suggest on compact packs (<=12 MiB); fall back to --no-screen for huge lexicons (e.g. ceb: 24 MiB -> 16 MiB).
+          if [ "$size_bytes" -gt 12582912 ]; then
+            echo "${lang}.pgpack with SCRN is ${size_bytes} bytes (>12 MiB); repacking with --no-screen..."
+            .bin/pangloss pack "$fwdata" --out "$out" --compress --no-screen
+          fi
+        done
+        ls -lh site/packs/
+
+    - name: Download the PanGloss browser package
+      shell: bash
+      run: |
+        mkdir -p .bin/wasm site/wasm
+        curl -fSL "https://github.com/sillsdev/PanGloss/releases/download/${PANGLOSS_VERSION}/pangloss-wasm-web.tar.gz" -o .bin/pangloss-wasm-web.tar.gz
+        echo "${PANGLOSS_WASM_SHA256}  .bin/pangloss-wasm-web.tar.gz" | sha256sum --check --strict -
+        tar -xzf .bin/pangloss-wasm-web.tar.gz -C .bin/wasm web/pg_wasm.js web/pg_wasm_bg.wasm
+        cp .bin/wasm/web/pg_wasm.js .bin/wasm/web/pg_wasm_bg.wasm site/wasm/
+        ls -lh site/wasm/
+
+    - name: Setup Node.js 22
+      uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+
+    - name: Install site dependencies
+      shell: bash
+      working-directory: site
+      run: npm ci --no-audit --no-fund
+
+    - name: Invent quality results for a pull request
+      if: inputs.invented-quality == 'true'
+      shell: bash
+      working-directory: site
+      run: |
+        if [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then
+          echo "::error title=Invented figures::Invented quality results are for pull requests only."
+          exit 1
+        fi
+        node walkthroughs/support/invent-quality.mjs quality-invented
+
+    - name: Build static site
+      shell: bash
+      working-directory: site
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        QUALITY_DIR: ${{ inputs.invented-quality == 'true' && 'quality-invented' || 'quality-results' }}
+        QUALITY_FLAG: ${{ inputs.invented-quality == 'true' && '--invented-quality' || '' }}
+      run: |
+        node build.mjs --out ../_site --packs packs --wasm wasm --quality "$QUALITY_DIR" $QUALITY_FLAG --snapshots snapshots --pangloss ../.bin/pangloss
+        if [ -n "$QUALITY_FLAG" ] && ! ls ../_site/quality/*.json >/dev/null; then
+          echo "::error title=Invented figures::The build used none of the invented results."
+          exit 1
+        fi
+
+    - name: Run site tests
+      shell: bash
+      working-directory: site
+      env:
+        # Makes the built-site tests fail, not skip, if the site is missing.
+        SITE_TEST_DIR: ${{ github.workspace }}/_site
+      run: npm test
+
+    - name: Check that the walkthrough parts cover every walkthrough
+      shell: bash
+      working-directory: site
+      env:
+        SITE_TEST_DIR: ${{ github.workspace }}/_site
+      run: node walkthroughs/parts.mjs --check
+
+    - name: Keep the built site for the walkthroughs
+      uses: actions/upload-artifact@v4
+      with:
+        name: site
+        path: _site
+        # Long enough to run failed jobs again the next day.
+        retention-days: 3

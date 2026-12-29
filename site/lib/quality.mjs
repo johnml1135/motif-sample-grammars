@@ -125,7 +125,7 @@ const isHeldRow = (row) =>
 
 // The held-out sets' figures come from their own workflow; without a current, complete file each set
 // reads as being measured and nothing else changes.
-export function readHeld(file, lang, expected, held) {
+export function readHeld(file, lang, expected, held, { invented = false } = {}) {
   if (!fs.existsSync(file)) return [];
   let data;
   try {
@@ -135,6 +135,7 @@ export function readHeld(file, lang, expected, held) {
   }
   const current =
     data?.schema === 1 &&
+    (invented || !data.invented) &&
     data.language === lang &&
     Object.keys(expected).every((k) => data.inputs?.[k] === expected[k]) &&
     typeof data.date === 'string' &&
@@ -147,7 +148,7 @@ export function readHeld(file, lang, expected, held) {
 }
 
 // Returns { data } when the file is a complete result for these inputs, else { reason }.
-export function readResult(file, lang, expected, corpora) {
+export function readResult(file, lang, expected, corpora, { invented = false } = {}) {
   if (!fs.existsSync(file)) return { reason: 'no result file' };
   let data;
   try {
@@ -156,6 +157,8 @@ export function readResult(file, lang, expected, corpora) {
     return { reason: 'the result file is not JSON' };
   }
   if (data?.schema !== 1 || data.language !== lang) return { reason: 'the result file is for something else' };
+  // Figures nobody measured are for walking a pull request's build, never for publishing.
+  if (data.invented && !invented) return { reason: 'the result file is invented' };
   const stale = Object.keys(expected).filter((k) => data.inputs?.[k] !== expected[k]);
   if (stale.length) return { reason: `made from other inputs (${stale.join(', ')})` };
   const ids = (list) => list.map((c) => c.id).sort().join();
@@ -189,12 +192,12 @@ export function relationOf(corpus, sources, corpora) {
 const isBuilt = (relation) => relation === 'built' || relation === 'built-revision';
 
 // Everything a page needs for one grammar; `data` is null when there is no current result.
-export function loadQuality({ root, grammarsDir, lang, sources, version, resultsDir }) {
+export function loadQuality({ root, grammarsDir, lang, sources, version, resultsDir, invented = false }) {
   const corpora = loadCorpora(root).filter((c) => c.lang === lang);
   if (!corpora.length || !version) return { data: null, reason: 'no word lists or no PanGloss version', rows: [], notes: [] };
   const file = path.join(resultsDir, `quality-${lang}.json`);
   const expected = inputsOf(root, lang, version, grammarsDir);
-  const { data = null, reason } = readResult(file, lang, expected, corpora);
+  const { data = null, reason } = readResult(file, lang, expected, corpora, { invented });
   const all = loadCorpora(root);
   const withResult = (c, results) => ({
     ...c,
@@ -203,7 +206,7 @@ export function loadQuality({ root, grammarsDir, lang, sources, version, results
   });
   const rows = corpora.filter((c) => !isHeldOut(c)).map((c) => withResult(c, data?.sources));
   const sets = corpora.filter(isHeldOut);
-  const measured = readHeld(path.join(resultsDir, `quality-heldout-${lang}.json`), lang, expected, sets);
+  const measured = readHeld(path.join(resultsDir, `quality-heldout-${lang}.json`), lang, expected, sets, { invented });
   const heldOut = sets.map((c) => withResult(c, measured.filter(Boolean)));
   return { data, reason, rows, heldOut, notes: loadNotes(root, lang) };
 }

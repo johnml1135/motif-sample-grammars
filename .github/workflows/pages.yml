@@ -4,6 +4,15 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish_without_walkthroughs:
+        description: Publish without waiting for the walkthroughs, when they are wrong or cannot pass
+        type: boolean
+        default: false
+      reason:
+        description: Why the walkthroughs are skipped (required with the box above)
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -102,54 +111,21 @@ jobs:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
+      - name: Record why the walkthroughs are skipped
+        if: inputs.publish_without_walkthroughs
+        env:
+          REASON: ${{ inputs.reason }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          if [ -z "${REASON//[[:space:]]/}" ]; then
+            echo "::error title=No reason::Publishing without the walkthroughs needs a reason."
+            exit 1
+          fi
+          printf '## Published without the walkthroughs\n\nAsked by %s. Reason:\n\n> %s\n' "$ACTOR" "$REASON" >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning title=Walkthroughs skipped::This run publishes without them."
+
       - name: Checkout pangloss-public-grammars
         uses: actions/checkout@v4
-
-      - name: Download PanGloss CLI, then build .pgpack files and import snapshots
-        run: |
-          mkdir -p .bin site/packs site/snapshots
-          curl -fSL "https://github.com/sillsdev/PanGloss/releases/download/${PANGLOSS_VERSION}/pangloss-linux-x64" -o .bin/pangloss
-          echo "${PANGLOSS_CLI_SHA256}  .bin/pangloss" | sha256sum --check --strict -
-          chmod +x .bin/pangloss
-          for gdir in grammars/*/; do
-            [ -e "${gdir}.example" ] && continue
-            lang="$(basename "$gdir")"
-            fwdata="$(ls "${gdir}project/"*.fwdata 2>/dev/null | head -n 1 || true)"
-            [ -z "$fwdata" ] && continue
-            echo "Importing ${lang} from ${fwdata}..."
-            if ! .bin/pangloss import "$fwdata" --out "site/snapshots/${lang}.json"; then
-              echo "::error title=PanGloss import failed::${lang} could not be imported; the site is not built."
-              exit 1
-            fi
-            echo "Packing ${lang} from ${fwdata}..."
-            out="site/packs/${lang}.pgpack"
-            .bin/pangloss pack "$fwdata" --out "$out" --compress
-            size_bytes="$(stat -c%s "$out")"
-            # Keep SCRN for fast edit-2 suggest on compact packs (<=12 MiB); fall back to --no-screen for huge lexicons (e.g. ceb: 24 MiB -> 16 MiB).
-            if [ "$size_bytes" -gt 12582912 ]; then
-              echo "${lang}.pgpack with SCRN is ${size_bytes} bytes (>12 MiB); repacking with --no-screen..."
-              .bin/pangloss pack "$fwdata" --out "$out" --compress --no-screen
-            fi
-          done
-          ls -lh site/packs/
-
-      - name: Download the PanGloss browser package
-        run: |
-          mkdir -p .bin/wasm site/wasm
-          curl -fSL "https://github.com/sillsdev/PanGloss/releases/download/${PANGLOSS_VERSION}/pangloss-wasm-web.tar.gz" -o .bin/pangloss-wasm-web.tar.gz
-          echo "${PANGLOSS_WASM_SHA256}  .bin/pangloss-wasm-web.tar.gz" | sha256sum --check --strict -
-          tar -xzf .bin/pangloss-wasm-web.tar.gz -C .bin/wasm web/pg_wasm.js web/pg_wasm_bg.wasm
-          cp .bin/wasm/web/pg_wasm.js .bin/wasm/web/pg_wasm_bg.wasm site/wasm/
-          ls -lh site/wasm/
-
-      - name: Setup Node.js 22
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
-      - name: Install site dependencies
-        working-directory: site
-        run: npm ci --no-audit --no-fund
 
       - name: Collect the quality results
         continue-on-error: true
@@ -159,28 +135,30 @@ jobs:
           path: site/quality-results
           merge-multiple: true
 
-      - name: Build static site
-        working-directory: site
-        env:
+      - name: Build and check the site
+        uses: ./.github/actions/build-site
+        with:
           # Read-only in this job; used only for api.github.com, to avoid the anonymous rate limit.
-          GITHUB_TOKEN: ${{ github.token }}
-        run: node build.mjs --out ../_site --packs packs --wasm wasm --quality quality-results --snapshots snapshots --pangloss ../.bin/pangloss
-
-      - name: Run site tests
-        working-directory: site
-        env:
-          # Makes the built-site tests fail, not skip, if the site is missing.
-          SITE_TEST_DIR: ${{ github.workspace }}/_site
-        run: npm test
+          github-token: ${{ github.token }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+          # Long enough to run a failed deploy again the next day.
+          retention-days: 3
+
+  # A site that fails here is not published, unless a person says why in a run started by hand.
+  walkthroughs:
+    needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' && inputs.publish_without_walkthroughs != true }}
+    uses: ./.github/workflows/walkthroughs.yml
 
   deploy:
-    needs: build
-    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    needs: [build, walkthroughs]
+    if: >-
+      ${{ !cancelled() && needs.build.result == 'success' &&
+      (needs.walkthroughs.result == 'success' || (inputs.publish_without_walkthroughs == true && needs.walkthroughs.result == 'skipped')) }}
     permissions:
       pages: write
       id-token: write

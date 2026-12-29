@@ -18,6 +18,8 @@ async function page({ hash = '', data = {} }) {
       setAttribute() {},
       querySelector: () => null,
       querySelectorAll: () => [],
+      contains: () => false,
+      focus() {},
     };
     return el;
   };
@@ -71,7 +73,7 @@ test('the inflection class table has a Description column only when a class has 
     const app = await page({ hash: '#rules', data: { 'data/rules.json': classes(description) } });
     app.subtab.on.click();
     const table = app.byId('rules-list').innerHTML;
-    assert.match(table, /<td><strong>Class<\/strong>/);
+    assert.match(table, /<td><button type="button" class="row-open"><strong>Class<\/strong>/);
     assert.equal(table.includes('<th>Description</th>'), Boolean(description));
     assert.equal((table.match(/<td/g) || []).length, description ? 4 : 3);
   }

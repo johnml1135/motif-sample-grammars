@@ -153,7 +153,7 @@ export function createFwmdRenderer() {
       return (
         `<div class="motif-query-block">` +
         `<div class="motif-query-label">Motif query</div>` +
-        `<pre class="motif-query"><code>${escapeHtml(tok.content)}</code></pre>` +
+        `<pre class="motif-query" tabindex="0"><code>${escapeHtml(tok.content)}</code></pre>` +
         `</div>\n`
       );
     }
@@ -205,6 +205,23 @@ function isSafeHref(href) {
   if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) return false; // block javascript:, silfw:, data:, vbscript:, etc.
   return true;
 }
+
+// The code a browser knows the language by: the two letters of `ta` for `tam`. A code it cannot read
+// is left as it is.
+function canonicalLanguage(code) {
+  try {
+    return Intl.getCanonicalLocales(code)[0] ?? code;
+  } catch {
+    return code;
+  }
+}
+
+/**
+ * A screen reader knows a language by its canonical code only. For a finished page: the build itself
+ * looks for the grammar's own codes, and `data-lang` keeps them.
+ */
+export const screenReaderLanguages = (html) =>
+  html.replace(/(<[^>]*\slang=")([^"]*)(?=")/g, (m, tag, code) => tag + canonicalLanguage(code));
 
 /**
  * Post-process rendered record HTML:
@@ -277,6 +294,13 @@ export function postProcessRecordHtml(html, recordPrefix, referencedGuids) {
     }
     return `<${tag}${cleaned.length ? ' ' + cleaned.join(' ') : ''}${isSelfClosing ? ' /' : ''}>`;
   });
+
+  // A path such as `eval/notes.tsv` names a file of the grammar project that the site does not
+  // publish, so its words stay and the dead link goes.
+  out = out.replace(/<a\b[^>]*\bhref="(?!#|https?:|mailto:)[^"]*"[^>]*>([\s\S]*?)<\/a>/gi, '$1');
+
+  // A link with no words cannot be seen, and the keyboard stops on it: keep only its space.
+  out = out.replace(/<a\b[^>]*>(\s*)<\/a>/gi, '$1');
 
   // Add rel="noopener noreferrer" to external links
   out = out.replace(/<a\b([^>]*\bhref="https?:\/\/[^"]*"[^>]*)>/gi, (m, attrs) => {

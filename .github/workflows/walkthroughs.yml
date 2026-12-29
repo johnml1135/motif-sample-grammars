@@ -1,0 +1,64 @@
+name: walkthroughs
+# Walk through the artifact "site" of the calling run in headless browsers, in parallel parts
+# (site/walkthroughs/parts.mjs). Each part is meant to take about five minutes.
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  walk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [stories, wide-controls, wide-clicks, normal-controls, normal-clicks, half-controls, half-clicks, phone-controls, phone-clicks, firefox-webkit]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install site dependencies
+        working-directory: site
+        run: npm ci --no-audit --no-fund
+
+      - name: Fetch the built site
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+
+      - name: Find the Playwright version
+        id: playwright
+        working-directory: site
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the browsers between runs
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-${{ matrix.part == 'firefox-webkit' && 'other' || 'chromium' }}
+
+      - name: Install browsers and their system libraries
+        working-directory: site
+        run: npx playwright install --with-deps ${{ matrix.part == 'firefox-webkit' && 'firefox webkit' || 'chromium' }}
+
+      - name: Walk through the built site
+        working-directory: site
+        env:
+          SITE_TEST_DIR: ${{ github.workspace }}/_site
+        run: node walkthroughs/parts.mjs ${{ matrix.part }}
+
+      # Also after a pass: a walkthrough that needed its retry leaves the trace of the first try.
+      - name: Keep the report, and the traces and screenshots of each failed try
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: walkthrough-results-${{ matrix.part }}
+          path: site/walkthroughs/results/
+          if-no-files-found: ignore
+          # A part run again uploads under the same name.
+          overwrite: true
+          retention-days: 7
