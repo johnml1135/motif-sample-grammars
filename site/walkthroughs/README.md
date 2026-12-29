@@ -12,7 +12,7 @@ Build the site first. In `site/`, with a PanGloss release's `pangloss` program i
 ```sh
 export PANGLOSS_VERSION=v0.58.0   # as pages.yml has it
 mkdir -p packs snapshots
-for g in ceb isl swh tam tur; do
+for g in isl swh tam tur; do
   ../.bin/pangloss import ../grammars/$g/project/*.fwdata --out snapshots/$g.json
   ../.bin/pangloss pack ../grammars/$g/project/*.fwdata --out packs/$g.pgpack --compress
 done
