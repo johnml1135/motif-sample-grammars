@@ -323,6 +323,11 @@ window.addEventListener('popstate', (e) => {
   const url = location.href;
   activateTab(at.tab);
   history.replaceState(history.state, '', url); // showing the tab does not rename the entry
+  // The link may stand in a part that has been closed since.
+  for (const place of [leftFrom[at.from], document.getElementById(location.hash.slice(1))]) {
+    const group = place?.closest('details');
+    if (group) group.open = true;
+  }
   window.scrollTo(0, at.y);
   leftFrom[at.from]?.focus?.({ preventScroll: true });
 });
@@ -345,7 +350,15 @@ for (const layout of document.querySelectorAll('.guide-layout')) {
       item.classList.toggle('hidden', Boolean(q) && !visible.has(item.dataset.target) && !anyChildVisible);
     }
     // Matches must not stay folded away in the closed group.
-    if (q) for (const group of layout.querySelectorAll('details')) group.open = true;
+    if (q) for (const group of layout.querySelectorAll('details:not(.guide-records, .toc-records)')) group.open = true;
+    // The decision records open only for a match of their own.
+    for (const group of layout.querySelectorAll('.guide-records, .toc-records')) {
+      const match = group.classList.contains('guide-records')
+        ? group.querySelector('.guide-section:not(.hidden)')
+        : !group.closest('.toc-item').classList.contains('hidden');
+      group.classList.toggle('hidden', !match);
+      if (q && match) group.open = true;
+    }
   });
 }
 
@@ -1737,8 +1750,8 @@ function showSection(id) {
     search.value = '';
     search.dispatchEvent(new Event('input'));
   }
-  const group = section.closest('details');
-  if (group) group.open = true;
+  const listed = section.closest('.guide-layout')?.querySelector(`.toc-link[href="#${anchor}"]`);
+  for (const group of [section.closest('details'), listed?.closest('details')]) if (group) group.open = true;
   try {
     history.replaceState(history.state, '', `#${anchor}`);
   } catch { /* ignore */ }
@@ -1746,9 +1759,9 @@ function showSection(id) {
   section.scrollIntoView();
   return true;
 }
-// Choosing the same phonology link again changes no hash, so show its target directly.
+// Choosing the same link again changes no hash, so show its target directly.
 document.addEventListener('click', (e) => {
-  const link = e.target.closest('a[href^="#ph-"]');
+  const link = e.target.closest('a[href^="#ph-"], a[href^="#sec-"]');
   if (link && link.getAttribute('href') === location.hash) showSection(location.hash.slice(1));
 });
 window.addEventListener('hashchange', () => {

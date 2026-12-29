@@ -127,6 +127,9 @@ SPOIL = {
     "guide_examples": set_guide('[mota]{.v} "house".', "[mota]{.v}."),
     "guide_words_marked": set_guide("[mota]{.v}", "*mota*"),
     "guide_plain": set_guide("## Sources", "## Sources\nThe oracle agreed."),
+    "guide_decision_records": set_guide("---\nfwmd: 1\n---\n", "---\nfwmd: 1\nposition: 2\n---\n::: {field=title}\nMore\n:::\n"
+                                        "---\nfwmd: 1\nposition: 1\n---\n::: {field=title}\nDecision records\n:::\n"
+                                        "---\nfwmd: 1\nposition: 0\n---\n"),
     "guide_review_claims": set_guide("## Sources", "## Sources\nThis was checked by a person."),
     "guide_links_resolve": set_guide("## Sources", "## Sources\n[gone](/objects/99999999-9999-9999-9999-999999999999)"),
     "names": lambda g: g["snapshot"]["phonology"]["rules"][0].update(name="R2 cases"),
@@ -180,6 +183,35 @@ def test_a_variant_without_a_sense_relies_on_its_main_entry(tmp_path, capsys):
     entries(g).append({"lexemeMorphType": "stem", "allomorphs": [{"forms": text("mot")}], "senses": [], "msas": [],
                        "entryRefs": [{"kind": "variant"}]})
     assert check(build(tmp_path, g), "gloss", capsys)[0] == 0
+
+
+def record(title, guid, position, parent=""):
+    return (f'---\nrecord: "/lists/GDR/GDR-{position}"\nguid: {guid}\nparent: "{parent}"\nposition: {position}\n---\n'
+            f"::: {{field=title}}\n{title}\n:::\n")
+
+
+@pytest.mark.parametrize("records, met", [
+    ([("Sounds", "a", 1)], True),
+    ([("Sounds", "a", 1), (" decision RECORDS ", "b", 2)], True),
+    # File order says nothing: position does.
+    ([("Decision records", "b", 2), ("Sounds", "a", 1)], True),
+    # What is under it, or under another section, is not a top-level section.
+    ([("Sounds", "a", 1), ("Decision records", "b", 2), ("One choice", "c", 9, "b")], True),
+    ([("Sounds", "a", 1), ("Decision records", "c", 1, "a"), ("Words", "b", 2)], True),
+    ([("Decision records", "b", 1), ("Sounds", "a", 2)], False),
+    ([("Decision records", "a", 1), ("Decision records", "b", 2)], False),
+    # A section number may stand before the title, escaped as a Guide writes it.
+    *[([(f"{n} Decision records", "b", 1), ("Sounds", "a", 2)], False) for n in ("10\\.", "10.", "10", "10.2", "10)", "10\\)")],
+    ([("Sounds", "a", 1), ("10\\. Decision records", "b", 2)], True),
+    ([("Decision records", "a", 1), ("10\\. decision records", "b", 2)], False),
+    # A near miss is another section, so its place does not matter.
+    ([("Decision records of 2025", "b", 1), ("Sounds", "a", 2)], True),
+    ([("Old decision records", "b", 1), ("Sounds", "a", 2)], True),
+])
+def test_decision_records_are_one_section_and_the_last(records, met, tmp_path, capsys):
+    g = invented()
+    g["guide"] = "".join(record(*r) for r in records)
+    assert check(build(tmp_path, g), "guide_decision_records", capsys)[0] == (0 if met else 1)
 
 
 def test_reporting_never_fails_and_marks_what_was_not_measured(tmp_path, capsys):

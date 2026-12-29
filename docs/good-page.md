@@ -20,6 +20,8 @@ Every criterion below is a fact about the grammar's own files and can be checked
 
 5. **Must.** Every Guide link leads to something in the grammar, and every sound rule and affix template is linked from the Guide, so a reader can find why it is there.
 6. **Must.** The Guide is written for an outside reader. It has no job numbers, batch codes, internal file names or words for our own working steps. A dated test result is welcome if it reads without them.
+
+   **Better** now, and Must from each language's next release. The Guide explains the language and the grammar's choices. What a linguist needs stands in the section about that rule. Records of how a decision was made stand under one last top-level section, Decision records. Outdated records are retired. The script checks only that there is at most one top-level section of that title and that it is last (a section number before the title is fine); a person judges whether a text is a record, or outdated.
 7. **Must.** The Guide does not say a person checked something that no person checked.
 8. **Better.** The Guide's headings cover sounds and spelling, word classes and inflection, derivation, exceptions and sources. A language with little of one of these says so.
 9. **Better.** Every section shows at least one example with its meaning. A list of bare forms tells a reader of another language little.
@@ -64,6 +66,6 @@ python tools/good_page.py --check gloss ceb --snapshots site/snapshots # exit 0 
 
 The exit code of `--check` is evidence only because it never reports "met" for something it did not read. It exits 2 and says why for an unknown language or no grammar at all, an input that is missing, a snapshot of another version or with a field absent or renamed, and a stale snapshot: one older than the `.fwdata`, or one that counts other objects. File time is the only test of an edit that adds and removes nothing, so import again after any change. A count of zero is met only when the project has none of the thing, and reads "none in this grammar".
 
-The names taken by `--check` are `demo_words` (1), `nonwords` (2), `texts_related` (3), `coverage` (4), `guide_links_resolve` and `guide_links_rules` (5), `guide_plain` (6), `guide_review_claims` (7), `guide_topics` (8), `guide_examples` (9), `guide_words_marked` (10), `features_linguistic` (11), `features_or_reason` (12), `names` (13), `gloss` (14), `affix` (15), `pos` (16), `issues` (17), `opens` (18) and `texts` (19).
+The names taken by `--check` are `demo_words` (1), `nonwords` (2), `texts_related` (3), `coverage` (4), `guide_links_resolve` and `guide_links_rules` (5), `guide_plain` and `guide_decision_records` (6), `guide_review_claims` (7), `guide_topics` (8), `guide_examples` (9), `guide_words_marked` (10), `features_linguistic` (11), `features_or_reason` (12), `names` (13), `gloss` (14), `affix` (15), `pos` (16), `issues` (17), `opens` (18) and `texts` (19).
 
 Several checks are pattern matches, so read their figures as estimates: working notes, glossed examples, readable names and bookkeeping features. For bookkeeping features only those with more than twelve values or with machine identifiers in their names are recognised, so `met` there means no more than that: read the printed list.

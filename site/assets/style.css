@@ -1516,6 +1516,9 @@ code, pre { font-family: var(--font-mono); }
 .card-meta-links { flex-wrap: wrap; }
 .closed-issues > summary { cursor: pointer; font-weight: 600; margin: 0.75rem 0; }
 .guide-content .closed-issues > .guide-section { margin-top: 1rem; }
+.guide-records > summary, .toc-records > summary { cursor: pointer; font-weight: 600; margin: 0.75rem 0; }
+.toc-records > summary { margin: 0.25rem 0; }
+.guide-records.hidden { display: none; }
 details.prose > summary { cursor: pointer; font-weight: 600; }
 
 /* Quality figures */

@@ -28,6 +28,9 @@ JARGON = {
 # address may hold brackets two deep, and .v may stand anywhere among the other keys.
 ADDRESS = r'\((?:[^()\n]|\((?:[^()\n]|\([^()\n]*\))*\))*\)'
 MARKED = r'\](?:' + ADDRESS + r')?\{(?:[^}\n]*\s)?\.v(?=[\s}])'
+# A section number may stand before the title ("10.", "10", "10.2", "10)"). site/lib/decision-records.mjs
+# has the same rule.
+DECISION_RECORDS = r'(?:[0-9]+(?:\.[0-9]+)*[.)]?\s+)?decision records'
 FALSE_REVIEW = r'\b(?:applied|approved|checked|reviewed|judged|confirmed) by (?:a |the )?(?:person|human|native speaker|speaker|linguist|owner)\b'
 TOPICS = {
     'sounds/spelling': r'sound|phonolog|letter|orthograph|spelling',
@@ -136,6 +139,22 @@ def guide_records(path):
         title = re.search(r'\{field=title\}\n(.*?)\n:::', body, re.S)
         out.append((title.group(1).strip() if title else '?', body))
     return src, out
+
+
+def guide_top_sections(records):
+    """The titles of the top-level records, in the site's order: by position, then record path."""
+    def field(body, name):
+        m = re.search(rf'^{name}:[ \t]*["\']?([^"\'\n]*)', body.split('\n---', 1)[0], re.M)
+        return m.group(1).strip() if m else ''
+
+    guids = {field(body, 'guid').lower() for _, body in records} - {''}
+    top = []
+    for index, (title, body) in enumerate(records):
+        parent = field(body, 'parent').lower()
+        if parent not in guids or parent == field(body, 'guid').lower():
+            position = field(body, 'position')
+            top.append((float(position) if position else index, field(body, 'record').split('/')[-1], title))
+    return [title for _, _, title in sorted(top)]
 
 
 def has_glossed_example(body):
@@ -301,8 +320,14 @@ def measure(lang, a):
     dead = sorted(links - guids)
     put('guide_links_resolve', not dead, {'dead': len(dead), 'of': len(links)}, dead)
 
+    top = guide_top_sections(records)
+    decisions = [i for i, t in enumerate(top) if re.fullmatch(DECISION_RECORDS, re.sub(r'\\([.)])', r'\1', t).strip(), re.I)]
+    wrong = (['more than one top-level section "Decision records"'] if len(decisions) > 1 else
+             ['"Decision records" is not the last top-level section'] if decisions and decisions[0] != len(top) - 1 else [])
+    put('guide_decision_records', not wrong, {'top_level': len(decisions)}, wrong)
+
     if not records:
-        for key in ('guide_links_rules', 'guide_topics', 'guide_examples', 'guide_words_marked', 'guide_plain',
+        for key in ('guide_decision_records', 'guide_links_rules', 'guide_topics', 'guide_examples', 'guide_words_marked', 'guide_plain',
                     'guide_review_claims', 'guide_links_resolve'):
             cannot(key, 'no record found in the Guide file')
 
@@ -385,6 +410,7 @@ CRITERIA = [
     ('guide_examples', 'Guide', 'better', 'every Guide section has a glossed example'),
     ('guide_words_marked', 'Guide', 'must', 'words of the language are marked with its writing system'),
     ('guide_plain', 'Guide', 'must', 'no working notes in the Guide'),
+    ('guide_decision_records', 'Guide', 'better', 'at most one top-level "Decision records", and last'),
     ('guide_review_claims', 'Guide', 'must', 'no claim of human review that did not happen'),
     ('guide_links_resolve', 'Guide', 'must', 'every Guide link resolves'),
     ('names', 'Rules', 'better', 'rules, classes, templates, slots have readable names'),

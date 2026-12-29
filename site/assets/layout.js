@@ -93,3 +93,13 @@ if (drawer) {
   window.addEventListener('resize', level);
   document.addEventListener('drawer-change', level);
 }
+
+// Paper has no way to open a closed part, so the decision records print open.
+let printOpened = [];
+window.addEventListener('beforeprint', () => {
+  printOpened = [...document.querySelectorAll('.guide-records:not([open])')];
+  for (const group of printOpened) group.open = true;
+});
+window.addEventListener('afterprint', () => {
+  for (const group of printOpened) group.open = false;
+});
