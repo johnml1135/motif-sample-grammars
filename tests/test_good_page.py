@@ -214,6 +214,29 @@ def test_decision_records_are_one_section_and_the_last(records, met, tmp_path, c
     assert check(build(tmp_path, g), "guide_decision_records", capsys)[0] == (0 if met else 1)
 
 
+TITLES = json.loads((Path(__file__).resolve().parent.parent / "site/test/fixtures/decision-titles.json")
+                    .read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("field, title, matches",
+                         [(*case, kind == "match") for kind in ("match", "miss") for case in TITLES[kind]])
+def test_a_title_is_read_as_the_site_reads_it(field, title, matches, tmp_path, capsys):
+    g = invented()
+    # First of two, so the check fails exactly when the title is the one looked for.
+    g["guide"] = (f"---\nfwmd: 1\nposition: 1\n---\n::: {field}\n{title}\n:::\n"
+                  + record("Sounds", "a", 2))
+    assert check(build(tmp_path, g), "guide_decision_records", capsys)[0] == (1 if matches else 0)
+
+
+@pytest.mark.parametrize("position, met", [("null", False), ("~", False), ("", False), ("1 # note", False),
+                                           ('"1"', False), ("first", False), ("3 # note", True)])
+def test_a_position_the_site_accepts_is_measured(position, met, tmp_path, capsys):
+    g = invented()
+    g["guide"] = (f"---\nfwmd: 1\nposition: {position}\n---\n::: {{field=title}}\nDecision records\n:::\n"
+                  + record("Sounds", "a", 2))
+    assert check(build(tmp_path, g), "guide_decision_records", capsys)[0] == (0 if met else 1)
+
+
 def test_reporting_never_fails_and_marks_what_was_not_measured(tmp_path, capsys):
     g = invented()
     SPOIL["gloss"](g)

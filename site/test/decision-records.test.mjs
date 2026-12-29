@@ -86,13 +86,13 @@ test('the section and all under it are in one closed part, counted', () => {
   assert.deepEqual([...listed.querySelectorAll('.toc-link')].map((a) => a.hash), ['#sec-rec', '#sec-why', '#sec-how', '#sec-old']);
 });
 
-test('a section number may stand before the title, and nothing else may', () => {
-  for (const number of ['10\\.', '10.', '10', '10.2', '10)', '10\\)']) {
-    const guide = parseAndRenderGuide(`---\nfwmd: 1\nposition: 1\n---\n::: {field=title}\n${number} Decision records\n:::\n`);
-    assert.ok(isDecisionRecords(guide.records[0].title), number);
-  }
-  for (const title of ['Decision records of 2025', '10. Decision records of 2025', 'Old decision records', '10.Decision records']) {
-    assert.ok(!isDecisionRecords(title), title);
+test('the title is recognised as tools/good_page.py recognises it', () => {
+  const titles = JSON.parse(fs.readFileSync(new URL('fixtures/decision-titles.json', import.meta.url), 'utf8'));
+  for (const kind of ['match', 'miss']) {
+    for (const [field, title] of titles[kind]) {
+      const guide = parseAndRenderGuide(`---\nfwmd: 1\nposition: 1\n---\n::: ${field}\n${title}\n:::\n`);
+      assert.equal(isDecisionRecords(guide.records[0].title), kind === 'match', `${field} ${title}`);
+    }
   }
 });
 

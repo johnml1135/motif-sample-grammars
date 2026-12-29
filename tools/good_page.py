@@ -12,7 +12,7 @@
 
 Without --check the exit code is 0, or 2 when a LANG is unknown or there is no grammar. It only reports. CI must not run it on the grammars: they reach the standard over time.
 """
-import argparse, collections, json, os, re, subprocess, tempfile, unicodedata
+import argparse, collections, html, json, os, re, subprocess, tempfile, unicodedata
 
 AFFIX = {'prefix', 'suffix', 'infix', 'circumfix', 'simulfix', 'suprafix',
          'prefixingInterfix', 'infixingInterfix', 'suffixingInterfix'}
@@ -31,6 +31,8 @@ MARKED = r'\](?:' + ADDRESS + r')?\{(?:[^}\n]*\s)?\.v(?=[\s}])'
 # A section number may stand before the title ("10.", "10", "10.2", "10)"). site/lib/decision-records.mjs
 # has the same rule.
 DECISION_RECORDS = r'(?:[0-9]+(?:\.[0-9]+)*[.)]?\s+)?decision records'
+# The title field, opened as the site reads it: `{field=title}`, `{field="title"}`, with other attributes.
+TITLE_FIELD = r'^:{3,}\s*\{(?:[^}\n]*\s)?field=(?:"title"|title)(?:\s[^}\n]*)?\}[ \t]*\n(.*?)\n:::'
 FALSE_REVIEW = r'\b(?:applied|approved|checked|reviewed|judged|confirmed) by (?:a |the )?(?:person|human|native speaker|speaker|linguist|owner)\b'
 TOPICS = {
     'sounds/spelling': r'sound|phonolog|letter|orthograph|spelling',
@@ -136,24 +138,45 @@ def guide_records(path):
     out = []
     for i, s in enumerate(starts):
         body = src[s:starts[i + 1] if i + 1 < len(starts) else len(src)]
-        title = re.search(r'\{field=title\}\n(.*?)\n:::', body, re.S)
+        title = re.search(TITLE_FIELD, body, re.S | re.M)
         out.append((title.group(1).strip() if title else '?', body))
     return src, out
+
+
+def plain_title(markdown):
+    """A title as the site shows it: without the Markdown that leaves no text behind."""
+    t = re.sub(r'\s*\{[.#][^}\n]*\}', '', re.sub(r'\[([^\]\n]*)\](?:\([^)\n]*\)|(?=\{))', r'\1', markdown.strip()))
+    t = re.sub(r'^(?:#{1,6}|[-*+])\s+', '', re.sub(r'<[^>]+>', '', t))
+    while True:
+        t, found = re.subn(r'(?<![\\\w])(\*\*|__|\*|_|~~|`)(?=\S)(.+?)(?<=\S)\1(?!\w)', r'\2', t)
+        if not found:
+            break
+    return html.unescape(re.sub(r'\\([!-/:-@\[-`{-~])', r'\1', t)).strip()
 
 
 def guide_top_sections(records):
     """The titles of the top-level records, in the site's order: by position, then record path."""
     def field(body, name):
-        m = re.search(rf'^{name}:[ \t]*["\']?([^"\'\n]*)', body.split('\n---', 1)[0], re.M)
-        return m.group(1).strip() if m else ''
+        """A front matter value without quotes or comment; None when the record has no such line."""
+        m = re.search(rf'^{name}:(.*)$', body.split('\n---', 1)[0], re.M)
+        return re.sub(r'(?:^|\s)#.*', '', m.group(1)).strip().strip('"\'').strip() if m else None
 
-    guids = {field(body, 'guid').lower() for _, body in records} - {''}
+    def place(body, index):
+        """As the site: an empty position is 0, and what is no number keeps the file's order."""
+        value = field(body, 'position')
+        if value in ('', '~', 'null', 'Null', 'NULL'):
+            return 0.0
+        try:
+            return float(value)
+        except (TypeError, ValueError):
+            return float(index)
+
+    guids = {(field(body, 'guid') or '').lower() for _, body in records} - {''}
     top = []
     for index, (title, body) in enumerate(records):
-        parent = field(body, 'parent').lower()
-        if parent not in guids or parent == field(body, 'guid').lower():
-            position = field(body, 'position')
-            top.append((float(position) if position else index, field(body, 'record').split('/')[-1], title))
+        parent = (field(body, 'parent') or '').lower()
+        if parent not in guids or parent == (field(body, 'guid') or '').lower():
+            top.append((place(body, index), (field(body, 'record') or '').split('/')[-1], title))
     return [title for _, _, title in sorted(top)]
 
 
@@ -321,7 +344,7 @@ def measure(lang, a):
     put('guide_links_resolve', not dead, {'dead': len(dead), 'of': len(links)}, dead)
 
     top = guide_top_sections(records)
-    decisions = [i for i, t in enumerate(top) if re.fullmatch(DECISION_RECORDS, re.sub(r'\\([.)])', r'\1', t).strip(), re.I)]
+    decisions = [i for i, t in enumerate(top) if re.fullmatch(DECISION_RECORDS, plain_title(t), re.I)]
     wrong = (['more than one top-level section "Decision records"'] if len(decisions) > 1 else
              ['"Decision records" is not the last top-level section'] if decisions and decisions[0] != len(top) - 1 else [])
     put('guide_decision_records', not wrong, {'top_level': len(decisions)}, wrong)
