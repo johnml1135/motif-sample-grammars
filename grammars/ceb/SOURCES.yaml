@@ -9,22 +9,22 @@ sources:
     url: https://www.gutenberg.org/ebooks/40074
     licence: LicenseRef-PublicDomain
     use: copied
-    copied: 23,579 lexical entries tagged WCED@1972 (plus 8 dual-tagged with Wiktionary-ceb@2026-10-30 and 6 dual-tagged with cebulb@2019; 23,593 total); glosses, stem shapes, and cross-reference replacements drawn from Wolff (1972)
+    copied: 23,592 lexical entries tagged WCED@1972 (plus 8 dual-tagged with Wiktionary-ceb@2026-10-30 and 7 dual-tagged with cebulb@2019; 23,607 total); glosses, stem shapes, and cross-reference replacements drawn from Wolff (1972)
   - name: Balaan nga Bibliya / Cebuano Unlocked Literal Bible (eBible cebulb, via BibleNLP/ebible rev 2bde52b4, sha256 67393ffd; copyright 2019 Door43 World Missions Community; no verse text is included in the project)
     url: https://ebible.org/cebulb/copyright.htm
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "2,065 lexical entries tagged cebulb@2019 (plus 6 dual-tagged with WCED@1972, 2 tagged cebulb@2bde52b4, and 1 tagged cebulb; 2,074 total), plus spelling cited on 337 eng-engwebp entries (`spelling: ceb-cebulb`); proper-name lemmas, spelling variants, and corpus frequency used to choose lemma forms and rank grammar gaps (no sentences or Bible verse text in the project)"
+    copied: "2,066 lexical entries tagged cebulb@2019 (plus 7 dual-tagged with WCED@1972, 2 tagged cebulb@2bde52b4, and 1 tagged cebulb; 2,076 total), plus spelling cited on 337 eng-engwebp entries (`spelling: ceb-cebulb`); proper-name lemmas, spelling variants, and corpus frequency used to choose lemma forms and rank grammar gaps (no sentences or Bible verse text in the project)"
   - name: Wiktionary (English edition) via kaikki.org Wiktextract Cebuano extract (2026-10-30 dump, sha256 d5dcd86b; dual-licensed under CC BY-SA 4.0 and GFDL, the CC BY-SA 4.0 option is elected; attribute Wiktionary contributors and cite Tatu Ylonen, LREC 2022)
     url: https://en.wiktionary.org/wiki/Wiktionary:Copyrights
     licence: CC-BY-SA-4.0
     use: copied
-    copied: 212 lexical entries tagged Wiktionary-ceb@2026-10-30 (plus 8 dual-tagged with WCED@1972; 220 total) with lemmas, parts of speech, and English glosses verified against parallel text and Wolff (1972)
+    copied: 233 lexical entries tagged Wiktionary-ceb@2026-10-30 (plus 8 dual-tagged with WCED@1972; 241 total) with lemmas, parts of speech, and English glosses verified against parallel text and Wolff (1972)
   - name: Wiktionary (Tagalog edition) via kaikki.org Wiktextract extract (2026-10-30 dump; dual-licensed under CC BY-SA 4.0 and GFDL, the CC BY-SA 4.0 option is elected; attribute Wiktionary contributors and cite Tatu Ylonen, LREC 2022)
     url: https://tl.wiktionary.org/wiki/Wiktionary:Copyrights
     licence: CC-BY-SA-4.0
     use: copied
-    copied: 160 lexical entries tagged Wiktionary-tl@2026-10-30 (including proper-name and loanword lemmas with English glosses)
+    copied: 185 lexical entries tagged Wiktionary-tl@2026-10-30 (including proper-name and loanword lemmas with English glosses)
   - name: Wiktionary (English edition) via kaikki.org Wiktextract extract (2026-12-28 dump; dual-licensed under CC BY-SA 4.0 and GFDL, the CC BY-SA 4.0 option is elected; attribute Wiktionary contributors and cite Tatu Ylonen, LREC 2022)
     url: https://en.wiktionary.org/wiki/Wiktionary:Copyrights
     licence: CC-BY-SA-4.0
@@ -45,11 +45,11 @@ sources:
     licence: CC-BY-SA-4.0
     use: copied
     copied: 2 numeral lexical entries tagged OPUS-wikimedia@v20260327 CC-BY-SA-4.0 (`trenta`, `siyete`)
-  - name: Lane-authored entries, glosses, rules and Grammar Guide (Motif ceb lane), and a statement on 959 untagged entries
+  - name: Lane-authored entries, glosses, rules and Grammar Guide (Motif ceb lane), and a statement on 949 untagged entries
     url: https://github.com/johnml1135/pangloss-public-grammars
     licence: CC-BY-SA-4.0
     use: copied
-    copied: phonological rules (31), ad hoc prohibitions (14), exception features (50), affix templates (4), inflection class (1), affix processes (54), and 19 Grammar Guide records (65 sections); released by the lane under the outgoing licence. Of the 28,295 total LexEntry records, 959 carry no `<Bibliography>` tag (573 stems, 246 bound stems, 109 prefixes, 16 suffixes, 8 circumfixes, 4 infixes, 3 enclitics). The 386 untagged non-stems (affixes, clitics and bound stems) are primarily lane-authored; the remaining 573 untagged stems await source tagging or removal
+    copied: phonological rules (31), compound rule (1, Compass hyphen compound), ad hoc prohibitions (14), exception features (50), parts of speech (15, incl. cmpL), affix templates (4), inflection class (1), affix processes (54), and 19 Grammar Guide records (66 sections); released by the lane under the outgoing licence. Of the 28,346 total LexEntry records, 949 carry no `<Bibliography>` tag (567 stems, 246 bound stems, 108 prefixes, 15 suffixes, 6 circumfixes, 4 infixes, 3 enclitics). The 382 untagged non-stems (affixes, clitics and bound stems) are primarily lane-authored; the remaining 567 untagged stems await source tagging or removal
   - name: FLORES-200 Cebuano-English parallel dataset (dev + devtest, 2,009 aligned pairs, Meta / OLDI), used only as modern non-biblical parallel reference outside the project
     url: https://github.com/facebookresearch/flores/blob/main/flores200/README.md
     licence: CC-BY-SA-4.0
