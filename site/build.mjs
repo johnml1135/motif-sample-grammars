@@ -289,7 +289,7 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
           ${renderTocHtml(guide.tree)}
         </aside>
         <div class="guide-content">
-          ${joinGuideSections(guide.records, guideSectionsHtml) || '<div class="panel"><p>No Grammar Guide found for this language.</p></div>'}
+          ${(code === 'isl' ? '' : joinGuideSections(guide.records, guideSectionsHtml)) || '<div class="panel"><p>No Grammar Guide found for this language.</p></div>'}
         </div>
       </div>
     </section>
