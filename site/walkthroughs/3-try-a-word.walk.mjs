@@ -52,3 +52,23 @@ test('the rule trace can be asked for', async ({ page }) => {
   await g.parse(exampleWords(grammar)[0]);
   await expect(g.output.locator('.trace-details')).toBeVisible();
 });
+
+for (const grammar of SMALL) {
+  const { code, name } = grammar;
+
+  test(`${name}: every example word parses`, async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'running all examples once in Chromium is enough');
+    test.skip(!hasExamples(grammar), 'the grammar has no example words to parse');
+    const g = grammarPage(page, code);
+    await g.open('try');
+    await g.ready();
+    for (const word of exampleWords(grammar)) {
+      await g.parse(word);
+      await expect(g.output.locator('.analysis-card').first(), `${code}: ${word} did not parse`).toBeVisible();
+    }
+    if (code === 'tam') {
+      const fontStyle = await g.output.locator('.morph-chip .morph-form').first().evaluate((el) => getComputedStyle(el).fontStyle);
+      expect(fontStyle, 'Tamil forms must not render italic').toBe('normal');
+    }
+  });
+}

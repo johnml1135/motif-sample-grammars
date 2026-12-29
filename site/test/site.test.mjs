@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -150,6 +152,90 @@ test('lang attributes get the canonical language code, and data-lang keeps the g
   }
 });
 
+// Skipped until PanGloss#1877 lands (ADR 0009): 2-node parent cycle handling belongs in PanGloss.
+test.skip('parseAndRenderGuide keeps records involved in a parent cycle', () => {
+  const sample = `---
+fwmd: 1
+record: "/lists/GDR/GDR-1"
+guid: 11111111-1111-1111-1111-111111111111
+parent: 22222222-2222-2222-2222-222222222222
+position: 1
+---
+
+::: {field=title}
+Alpha
+:::
+
+---
+fwmd: 1
+record: "/lists/GDR/GDR-2"
+guid: 22222222-2222-2222-2222-222222222222
+parent: 11111111-1111-1111-1111-111111111111
+position: 2
+---
+
+::: {field=title}
+Beta
+:::
+`;
+  const parsed = parseAndRenderGuide(sample);
+  assert.equal(parsed.records.length, 2, '2-node parent cycle must not drop sections');
+  assert.deepEqual(
+    parsed.records.map((r) => r.shortId).sort(),
+    ['GDR-1', 'GDR-2'],
+  );
+});
+
+test('postProcessRecordHtml blocks unsafe href schemes and attribute forms', () => {
+  const vectors = [
+    '<a href="JaVaScRiPt:alert(1)">a</a>',
+    '<a href="&#106;avascript:alert(1)">b</a>',
+    '<a href="data:text/html,<script>alert(1)</script>">c</a>',
+    '<a href="vbscript:msgbox(1)">d</a>',
+    '<a href="//evil.example/path">e</a>',
+    "<a href='javascript:alert(1)'>f</a>",
+    '<a href=javascript:alert(1)>g</a>',
+    '<a href="https://example.com/ok">ok</a>',
+  ];
+  for (const input of vectors) {
+    const out = postProcessRecordHtml(input, 'aaaa1111', new Set());
+    if (input.includes('example.com/ok')) {
+      assert.match(out, /href="https:\/\/example\.com\/ok"/);
+    } else {
+      assert.doesNotMatch(out, /\bhref=/i, `expected unsafe href stripped for ${input}; got ${out}`);
+    }
+  }
+});
+
+test('build fails loudly when a grammar has no LICENSE file', () => {
+  const siteDir = path.join(REPO_ROOT, 'site');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'site-nolicense-'));
+  const grammars = path.join(tmp, 'grammars');
+  const out = path.join(tmp, 'out');
+  try {
+    fs.cpSync(path.join(siteDir, 'test/fixtures/issues-grammar'), grammars, { recursive: true });
+    fs.rmSync(path.join(grammars, 'zzz', 'LICENSE'));
+    assert.throws(
+      () =>
+        execFileSync(
+          process.execPath,
+          [
+            path.join(siteDir, 'build.mjs'),
+            '--out', out,
+            '--grammars', grammars,
+            '--packs', path.join(tmp, 'none'),
+            '--wasm', path.join(tmp, 'none'),
+            '--snapshots', path.join(siteDir, 'test/fixtures/issues-snapshots'),
+          ],
+          { env: { ...process.env, PANGLOSS_VERSION: '' }, stdio: 'pipe' },
+        ),
+      (err) => err.status !== 0 && /Missing LICENSE file for grammar "zzz"/.test(String(err.stderr)),
+    );
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
 const SITE_DIR = process.env.SITE_TEST_DIR || path.join(REPO_ROOT, '_site');
 const NOT_BUILT = 'NOT CHECKED: no built site. These checks of the real grammars run in pages.yml, after the build.';
 
@@ -184,7 +270,11 @@ test('built _site (when present) has relative paths, no .fwdata, and no local ho
   for (const f of files) {
     if (!/\.(html|json|js|css)$/.test(f)) continue;
     const text = fs.readFileSync(f, 'utf8');
-    assert.doesNotMatch(text, /\/home\/johnm/i, `local home path leaked into ${path.relative(siteDir, f)}`);
+    assert.doesNotMatch(
+      text,
+      /\/Users\/|\/home\/[^/\s"'<>]+\/|[A-Za-z]:\\\\Users\\\\|C:\\Users\\|silfw:\/\/|MotifIssueData|GITHUB_TOKEN/i,
+      `local path or secret marker leaked into ${path.relative(siteDir, f)}`,
+    );
   }
 
   for (const lang of ['ceb', 'isl', 'swh', 'tam', 'tur']) {
@@ -202,8 +292,42 @@ test('built _site (when present) has relative paths, no .fwdata, and no local ho
     assert.match(html, /data-tab="scratchpad"/);
     assert.match(html, /data-tab="phonology"/);
     const objects = JSON.parse(fs.readFileSync(path.join(siteDir, lang, 'data', 'objects.json'), 'utf8'));
+    const lexicon = JSON.parse(fs.readFileSync(path.join(siteDir, lang, 'data', 'lexicon.json'), 'utf8'));
+    const rules = JSON.parse(fs.readFileSync(path.join(siteDir, lang, 'data', 'rules.json'), 'utf8'));
+    const records = new Set([...html.matchAll(/\bdata-record="([^"]+)"/g)].map((m) => m[1].toLowerCase()));
+    const lexIds = new Set(lexicon.rows.map((r) => r[0].toLowerCase()));
+    const resolvesObj = (guid) => {
+      const id = guid.toLowerCase();
+      return Boolean(objects[id]) || lexIds.has(id) || records.has(id);
+    };
     for (const card of Object.values(objects)) {
       if (card.anchor) assert.ok(html.includes(` id="${card.anchor}"`), `${lang} has no target for #${card.anchor}`);
+      for (const [, links] of card.links || []) {
+        for (const [, guid] of links || []) {
+          if (guid) assert.ok(resolvesObj(guid), `${lang}: object ${card.guid} links to missing ${guid}`);
+        }
+      }
+    }
+    for (const [, guid] of html.matchAll(/href="#obj-([0-9a-f-]+)"/gi)) {
+      assert.ok(resolvesObj(guid), `${lang}: HTML #obj-${guid} does not resolve`);
+    }
+    for (const t of rules.templates || []) {
+      if (t.guid) assert.ok(resolvesObj(t.guid), `${lang}: template ${t.guid} does not resolve`);
+      for (const s of [...(t.prefixSlots || []), ...(t.suffixSlots || [])]) {
+        if (s.guid) assert.ok(resolvesObj(s.guid), `${lang}: slot ${s.guid} does not resolve`);
+      }
+    }
+    for (const ic of rules.inflClasses || []) {
+      if (ic.guid) assert.ok(resolvesObj(ic.guid), `${lang}: inflClass ${ic.guid} does not resolve`);
+    }
+    for (const ah of rules.adHocRules || []) {
+      if (ah.guid) assert.ok(resolvesObj(ah.guid), `${lang}: adHocRule ${ah.guid} does not resolve`);
+    }
+    for (const c of rules.compounds || []) {
+      if (c.guid) assert.ok(resolvesObj(c.guid), `${lang}: compound ${c.guid} does not resolve`);
+    }
+    for (const sn of rules.stemNames || []) {
+      if (sn.guid) assert.ok(resolvesObj(sn.guid), `${lang}: stemName ${sn.guid} does not resolve`);
     }
     assert.match(html, /data-sp-mode="spell"/);
     assert.match(html, /data-sp-mode="interlinear"/);
@@ -216,7 +340,7 @@ test('built _site (when present) has relative paths, no .fwdata, and no local ho
     const meta = JSON.parse(fs.readFileSync(path.join(siteDir, lang, 'data', 'meta.json'), 'utf8'));
     assert.ok(Array.isArray(meta.sentences) && meta.sentences.length >= 2, `${lang} missing sample sentences`);
     const { resolvedLinks, totalLinks } = meta.guideStats;
-    assert.ok(resolvedLinks >= totalLinks * 0.95, `${lang}: only ${resolvedLinks}/${totalLinks} Guide links resolve`);
+    assert.equal(resolvedLinks, totalLinks, `${lang}: only ${resolvedLinks}/${totalLinks} Guide links resolve`);
   }
 });
 

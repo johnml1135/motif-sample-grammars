@@ -1,5 +1,5 @@
 import { test, expect } from './support/walk.mjs';
-import { SMALL, exampleWords, hasExamples, lexiconRows, smallest, typos } from './support/site.mjs';
+import { SMALL, exampleWords, hasExamples, lexiconRows, notWalked, smallest, typos } from './support/site.mjs';
 import { scratchpad } from './pages/scratchpad.mjs';
 
 /** Type two good words around the grammar's likely misspellings, and pick one with suggestions. */
@@ -100,6 +100,32 @@ test.describe('with a finger', () => {
     await sp.openSuggestions(unknown, { touch: true });
     await sp.popoverClose.tap();
     await expect(sp.popover).toBeHidden();
+
+    // Tap Details on a suggestion tile to open the card, then pick a replacement directly.
+    await sp.type(`${word} ${typos(grammar).join(' ')}`);
+    let picked = null;
+    for (const candidate of await sp.unknownWords()) {
+      await sp.openSuggestions(candidate, { touch: true });
+      if (await sp.tiles.count()) {
+        picked = candidate;
+        break;
+      }
+      await sp.popoverClose.tap();
+    }
+    expect(picked, 'a typo with suggestions on touch').toBeTruthy();
+    const detailsBtn = sp.tiles.first().locator('.wc-details');
+    await expect(detailsBtn).toBeVisible();
+    await detailsBtn.tap();
+    await expect(sp.card).toBeVisible();
+    await expect(sp.card.locator('.wc-link').first()).toBeVisible();
+    await sp.cardClose.tap();
+    await expect(sp.card).toHaveCount(0);
+
+    const pickBtn = sp.tiles.first().locator('.wc-pick');
+    const replacement = await pickBtn.getAttribute('data-sugg');
+    await pickBtn.tap();
+    await expect(sp.popover).toBeHidden();
+    await expect.poll(() => sp.text()).toContain(replacement);
   });
 });
 
@@ -172,4 +198,179 @@ test('Interlinear mode, the sample sentences and Clear', async ({ page }) => {
   await sp.clear();
   await sp.expectEmpty();
   await expect(sp.statusBar).toHaveText(/Type or pick a sample/);
+});
+
+test('Undo restores replaced text and hides on further edits', async ({ page }) => {
+  const grammar = smallest();
+  const sp = scratchpad(page, grammar.code);
+  await sp.open();
+  await sp.ready();
+  const { text } = await misspelled(sp, grammar);
+  const undoBtn = page.locator('#sp-undo-btn');
+  await expect(undoBtn).toBeHidden();
+
+  await sp.tiles.first().locator('.wc-pick').click();
+  await expect(undoBtn).toBeVisible();
+  await undoBtn.click();
+  await sp.expectText(text);
+  await sp.expectChecked(text);
+  await expect(undoBtn).toBeHidden();
+
+  // Making a replacement then typing hides Undo.
+  for (const w of await sp.unknownWords()) {
+    await sp.openSuggestions(w);
+    if (await sp.tiles.count()) break;
+    await sp.popoverClose.click();
+  }
+  await sp.tiles.first().locator('.wc-pick').click();
+  await expect(undoBtn).toBeVisible();
+  await sp.textBox.focus();
+  await page.keyboard.press('End');
+  await page.keyboard.type('x');
+  await expect(undoBtn).toBeHidden();
+});
+
+test('Next unknown cycles and wraps, and reports when all words are recognised', async ({ page }) => {
+  const grammar = smallest();
+  const sp = scratchpad(page, grammar.code);
+  await sp.open();
+  await sp.ready();
+  const [good] = exampleWords(grammar);
+  const [t1, t2] = typos(grammar);
+  await sp.type(`${t1} ${good} ${t2}`);
+  const unknowns = await sp.unknownWords();
+  expect(unknowns.length).toBeGreaterThanOrEqual(2);
+  const nextBtn = page.locator('#sp-next-btn');
+
+  // Move caret to the start so Next unknown visits the first flagged word deterministically.
+  await sp.textBox.focus();
+  await page.keyboard.press(process.platform === 'darwin' ? 'Meta+ArrowUp' : 'Control+Home');
+  await nextBtn.click();
+  await sp.expectSuggestionsAnswered(unknowns[0]);
+  await nextBtn.click();
+  await sp.expectSuggestionsAnswered(unknowns[1]);
+  await nextBtn.click();
+  await sp.expectSuggestionsAnswered(unknowns[0]);
+
+  await sp.type(good);
+  await nextBtn.click();
+  await expect(sp.statusBar).toContainText('Every checked word is recognised');
+});
+
+test('Look further finishes, deduplicates, and caps suggestions at 8', async ({ page }) => {
+  const grammar = smallest();
+  const sp = scratchpad(page, grammar.code);
+  await sp.open();
+  await sp.ready();
+  await sp.type(typos(grammar).join(' '));
+  let found = false;
+  for (const word of await sp.unknownWords()) {
+    await sp.openSuggestions(word);
+    if (await sp.popover.locator('.sp-look-further').isVisible()) {
+      found = true;
+      break;
+    }
+    await sp.popoverClose.click();
+  }
+  if (!found) return notWalked(test, 'Look further', 'every typo already had 8 one-edit suggestions or no wider search');
+  await sp.popover.locator('.sp-look-further').click();
+  await expect(sp.popover.locator('.sp-sugg-further')).toHaveCount(0, { timeout: 15_000 });
+  await expect(sp.popover.locator('.sp-sugg-note').first()).toHaveText(/Suggestions|No suggestions/);
+  const words = await sp.tiles.locator('.wc-pick').evaluateAll((els) => els.map((el) => el.getAttribute('data-sugg')));
+  expect(words.length).toBeLessThanOrEqual(8);
+  expect(new Set(words).size).toBe(words.length);
+});
+
+test('replacing the second occurrence of a repeated word leaves the first unchanged', async ({ page }) => {
+  const grammar = smallest();
+  const sp = scratchpad(page, grammar.code);
+  await sp.open();
+  await sp.ready();
+  const [good] = exampleWords(grammar);
+  let target = null;
+  await sp.type(typos(grammar).join(' '));
+  for (const word of await sp.unknownWords()) {
+    await sp.openSuggestions(word);
+    if (await sp.tiles.count()) {
+      target = word;
+      break;
+    }
+    await sp.popoverClose.click();
+  }
+  expect(target, 'a typo with suggestions').toBeTruthy();
+  await sp.popoverClose.click();
+
+  await sp.type(`${target} ${good} ${target}`);
+  await sp.openSuggestions(target, { occurrence: 1 });
+  const replacement = await sp.tiles.first().locator('.wc-pick').getAttribute('data-sugg');
+  await sp.tiles.first().locator('.wc-pick').click();
+  await sp.expectText(`${target} ${good} ${replacement}`);
+});
+
+test('Interlinear toggles, drawer links, reading cycle, multi-line text, editing, and unparsed jump', async ({ page }) => {
+  const grammar = smallest();
+  const sp = scratchpad(page, grammar.code);
+  await sp.open();
+  await sp.ready();
+  const [first, second] = exampleWords(grammar);
+  await sp.type(`${first},\n${second}.`);
+  await sp.mode('interlinear');
+  await expect(page.locator('#sp-il-surface .il-line')).toHaveCount(2);
+  await expect(page.locator('#sp-il-surface .il-punct').first()).toHaveText(',');
+  await expect(sp.interlinear.first().locator('.il-w-gloss')).not.toHaveText('…');
+
+  // Display toggles: Glosses, Morphemes, Both
+  await page.locator('[data-il-display="glosses"]').click();
+  await expect(sp.interlinear.first().locator('.il-w-gloss')).toBeVisible();
+  await expect(sp.interlinear.first().locator('.il-w-morphs')).toHaveCount(0);
+
+  await page.locator('[data-il-display="morphemes"]').click();
+  await expect(sp.interlinear.first().locator('.il-w-morphs')).toBeVisible();
+  await expect(sp.interlinear.first().locator('.il-w-gloss')).toHaveCount(0);
+
+  await page.locator('[data-il-display="both"]').click();
+  await expect(sp.interlinear.first().locator('.il-w-morphs')).toBeVisible();
+  await expect(sp.interlinear.first().locator('.il-w-gloss')).toBeVisible();
+
+  // Analysis drawer morpheme button opens the object drawer.
+  await sp.interlinear.first().locator('.il-w-surface').click();
+  await expect(sp.analysis).toBeVisible();
+  await sp.analysis.locator('.flex-cell-btn[data-guid]').first().click();
+  await expect(page.locator('#obj-drawer')).toHaveAttribute('aria-hidden', 'false');
+  await page.locator('#drawer-close').click();
+  await expect(page.locator('#obj-drawer')).toHaveAttribute('aria-hidden', 'true');
+
+  // Editing text while #sp-il-panel is open closes it.
+  await sp.type(`${first} ${second}`);
+  await expect(sp.analysis).toBeHidden();
+
+  // Reading cycle on an ambiguous word, if any example/sentence word has multiple readings.
+  const candidates = [...new Set([...exampleWords(grammar), ...grammar.sentences.flatMap((s) => s.text.match(/[\p{L}\p{M}]+/gu) || [])])];
+  await sp.type(candidates.join(' '));
+  await sp.mode('interlinear');
+  await expect(page.locator('#sp-il-surface .il-w-surface')).toHaveText(candidates);
+  await expect(page.locator('#sp-il-surface .il-w-gloss', { hasText: /^…$/ })).toHaveCount(0);
+  const cycleBtn = page.locator('#sp-il-surface .il-reading-btn').first();
+  if (await cycleBtn.count()) {
+    const before = await cycleBtn.innerText();
+    await cycleBtn.click();
+    await expect(cycleBtn).not.toHaveText(before);
+  } else {
+    notWalked(test, 'Interlinear reading cycle', 'no example or sample word had multiple readings');
+  }
+
+  // Clicking an unparsed word switches to Spell Check and opens its suggestions popover.
+  await sp.mode('spell');
+  await sp.type(`${first} ${typos(grammar).join(' ')}`);
+  const bad = (await sp.unknownWords())[0];
+  expect(bad, 'an unparsed typo').toBeTruthy();
+  await sp.type(`${first} ${bad}`);
+  await sp.mode('interlinear');
+  await expect(page.locator('#sp-il-surface .il-w-surface')).toHaveText([first, bad]);
+  const unparsed = page.locator('#sp-il-surface .il-word-card.is-unparsed').first();
+  await expect(unparsed).toBeVisible();
+  await unparsed.click();
+  await expect(page.locator('[data-sp-mode="spell"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(sp.popover).toBeVisible();
+  await expect(sp.popover.locator('.sp-popover-head strong')).toHaveText(bad);
 });

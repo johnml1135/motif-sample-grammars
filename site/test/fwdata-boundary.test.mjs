@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { readListRecords } from '../lib/fwdata-guide-records.mjs';
+import { decodeXml, readListRecords, streamFwdata } from '../lib/fwdata-guide-records.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const GRAMMARS = path.join(SITE, 'test/fixtures/issues-grammar');
@@ -99,4 +99,36 @@ test('the reader names list records, and of any other record says only its class
     },
   });
   fs.rmSync(dir, { recursive: true });
+});
+
+test('streamFwdata handles chunk boundaries, self-closing tags, and XML entities', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-chunks-'));
+  const file = path.join(dir, 'chunks.fwdata');
+  const xml =
+    '<languageproject>\n' +
+    '<rt class="CmPossibility" guid="AA-1"><Name><AUni ws="en">caf&#xe9; &#233; &apos;hi&apos; &lt;b&gt; &quot;q&quot; &amp; z</AUni></Name></rt>\n' +
+    '<rt class="PartOfSpeech" guid="BB-2"/>\n' +
+    '<rt class="CmPossibility" guid="CC-3"><Name><AUni ws="en">skip</AUni></Name></rt>\n' +
+    '</languageproject>\n';
+  fs.writeFileSync(file, xml, 'utf8');
+  const realCreateReadStream = fs.createReadStream;
+  try {
+    for (const chunkSize of [1, 7, 64]) {
+      fs.createReadStream = (target, opts) => realCreateReadStream(target, { ...opts, highWaterMark: chunkSize });
+      const seen = [];
+      await streamFwdata(file, new Set(['PartOfSpeech']), new Set(['aa-1']), (cls, guid, body) => {
+        seen.push({ cls, guid, body });
+      });
+      assert.equal(seen.length, 2, `chunkSize=${chunkSize}`);
+      assert.equal(seen[0].cls, 'CmPossibility');
+      assert.equal(seen[0].guid, 'aa-1');
+      assert.equal(decodeXml(seen[0].body.match(/<AUni[^>]*>([\s\S]*?)<\/AUni>/)[1]), "café é 'hi' <b> \"q\" & z");
+      assert.equal(seen[1].cls, 'PartOfSpeech');
+      assert.equal(seen[1].guid, 'bb-2');
+      assert.equal(seen[1].body, '');
+    }
+  } finally {
+    fs.createReadStream = realCreateReadStream;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

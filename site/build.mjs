@@ -124,7 +124,7 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
   const guideSectionsHtml = guide.records
     .map(
       (r) =>
-        `<article id="sec-${esc(r.slug)}" data-record="${esc(r.guid)}" class="guide-section depth-${Math.min(r.depth, 2)}" data-search="${esc(`${r.shortId} ${r.title} ${r.plainText}`.toLowerCase())}">` +
+        `<article id="sec-${esc(r.slug)}" data-record="${esc(r.guid)}" class="guide-section depth-${Math.min(r.depth, 2)}" data-search="${esc(`${r.shortId} ${r.title} ${r.plainText}`.normalize('NFC'))}">` +
         `<div class="guide-section-head">` +
         `<div class="guide-section-id">${esc(r.shortId)}</div>` +
         `<h2>${r.titleHtml}</h2>` +
@@ -584,9 +584,10 @@ async function main() {
     ensureDir(dataOut);
 
     const licenseSrc = path.join(gDir, 'LICENSE');
-    if (fs.existsSync(licenseSrc)) {
-      fs.copyFileSync(licenseSrc, path.join(langOut, 'LICENSE.txt'));
+    if (!fs.existsSync(licenseSrc)) {
+      throw new Error(`Missing LICENSE file for grammar "${code}"`);
     }
+    fs.copyFileSync(licenseSrc, path.join(langOut, 'LICENSE.txt'));
 
     const meta = {
       code,

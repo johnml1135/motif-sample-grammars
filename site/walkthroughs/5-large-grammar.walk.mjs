@@ -1,5 +1,5 @@
 import { test, expect } from './support/walk.mjs';
-import { LARGE, exampleWords, hasExamples, smallest } from './support/site.mjs';
+import { LARGE, exampleWords, hasExamples, smallest, typos } from './support/site.mjs';
 import { grammarPage } from './pages/grammar.mjs';
 import { scratchpad } from './pages/scratchpad.mjs';
 
@@ -60,5 +60,24 @@ test.describe(`${grammar.name}, too large to load without asking`, () => {
     await sp.openCard(exampleWords(grammar)[0]);
     await sp.cardClose.click();
     await expect(sp.card).toHaveCount(0);
+
+    // Pick a confirmed unparsed word before checking its suggestions popover.
+    await sp.type(`${exampleWords(grammar)[0]} ${typos(grammar).join(' ')}`);
+    const typo = (await sp.unknownWords())[0];
+    expect(typo, 'an unparsed typo').toBeTruthy();
+    await sp.openSuggestions(typo);
+    await expect(sp.popover.locator('.sp-sugg-note').first()).toHaveText(/Suggestions|No suggestions/);
+    await sp.popoverClose.click();
+
+    await sp.mode('interlinear');
+    await sp.type(exampleWords(grammar)[0]);
+    await expect(sp.interlinear).toHaveCount(1);
+    await expect(sp.interlinear.first().locator('.il-w-gloss')).not.toHaveText('…');
+
+    const g = grammarPage(page, grammar.code);
+    await g.showTab('try');
+    await page.getByLabel('Rule trace').check();
+    await g.parse(exampleWords(grammar)[0]);
+    await expect(g.output.locator('.trace-details')).toBeVisible();
   });
 });

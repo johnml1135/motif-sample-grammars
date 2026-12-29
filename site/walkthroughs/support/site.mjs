@@ -89,6 +89,11 @@ export function typos(grammar) {
 /** Whether a section of the grammar's Guide links to another of its sections. */
 export const hasSectionLinks = (code) => {
   const html = fs.readFileSync(path.join(SITE_DIR, code, 'index.html'), 'utf8');
-  const records = new Set([...html.matchAll(/<article\b[^>]*\sdata-record="([^"]+)"[^>]*\sclass="guide-section/g)].map((m) => m[1]));
-  return [...html.matchAll(/<a\b[^>]*\sdata-guid="([^"]+)"/g)].some((m) => records.has(m[1].toLowerCase()));
+  const records = new Set();
+  for (const [tag] of html.matchAll(/<article\b[^>]*>/g)) {
+    if (!/\bclass="[^"]*\bguide-section\b[^"]*"/.test(tag)) continue;
+    const match = /\bdata-record="([^"]+)"/.exec(tag);
+    if (match) records.add(match[1].toLowerCase());
+  }
+  return [...html.matchAll(/<a\b[^>]*\bdata-guid="([^"]+)"/g)].some((m) => records.has(m[1].toLowerCase()));
 };
