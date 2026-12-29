@@ -223,6 +223,12 @@ function canonicalLanguage(code) {
 export const screenReaderLanguages = (html) =>
   html.replace(/(<[^>]*\slang=")([^"]*)(?=")/g, (m, tag, code) => tag + canonicalLanguage(code));
 
+/**
+ * Post-process rendered record HTML:
+ * 1. Rewrite `/objects/<guid>` links into interactive object inspector triggers and collect GUIDs.
+ * 2. Prefix footnote/example IDs & internal fragment links to prevent collisions across records.
+ * 3. Strip unsafe attributes (inline style, event handlers, silfw:// URLs, unknown attrs).
+ */
 export function postProcessRecordHtml(html, recordPrefix, referencedGuids) {
   // Rewrite /objects/<guid> anchors first so they get data-guid cleanly
   let out = html.replace(
