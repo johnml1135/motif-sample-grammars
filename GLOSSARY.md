@@ -22,6 +22,10 @@ _Avoid_: word, record
 A piece of work still to be done on a **Grammar**, kept inside its FieldWorks project as part of the plan for its future.
 _Avoid_: GitHub issue (say **Report**), ticket, backlog item
 
+**Text**:
+A piece of writing in a **Grammar**'s language, or a list of its words, kept in its FieldWorks project as a text. It is either to be read on the site or kept as evidence. The **Guide** and **Issues** are not Texts.
+_Avoid_: document, sample
+
 **Report**:
 A mistake or question about a **Grammar** sent in from outside, with an example or source that shows the difference.
 _Avoid_: Issue

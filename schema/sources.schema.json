@@ -20,6 +20,21 @@
       "enum": ["CC-BY-4.0", "CC-BY-SA-4.0", "GPL-3.0-only"],
       "description": "SPDX id of the licence for the rest of the grammar. CI recomputes it from the sources and fails on a mismatch."
     },
+    "texts": {
+      "type": "array",
+      "description": "Every FieldWorks Text in the project. CI fails on a Text that is not listed, and on a row the project does not match.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["guid", "title", "purpose"],
+        "properties": {
+          "guid": {"type": "string", "pattern": "^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$", "description": "guid of the Text."},
+          "title": {"type": "string", "description": "The Text's name in the project."},
+          "purpose": {"enum": ["read", "evidence"], "description": "read is to be shown on the site; evidence is kept in the project and never shown."},
+          "source": {"type": "string", "minLength": 1, "description": "Name of an entry under sources. Required for read, and that entry must have use: copied."}
+        }
+      }
+    },
     "sources": {
       "type": "array",
       "items": {

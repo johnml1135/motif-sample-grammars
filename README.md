@@ -27,6 +27,18 @@ grammars/<lang>/
   LICENSE        full text of the outgoing licence
 ```
 
+SOURCES.yaml also lists every Text in the project under `texts`. CI fails on a Text that is not listed.
+
+```yaml
+texts:
+  - guid: 00000000-0000-0000-0000-000000000000   # guid of the Text
+    title: A short story                          # its name in the project
+    purpose: read                                 # read: to be shown on the site; evidence: never shown
+    source: Example wiki                          # a source with use: copied; required for read
+```
+
+A `read` text must not be one of the held-out sets in [quality/corpora.json](quality/corpora.json).
+
 `<lang>` equals `language.code` in SOURCES.yaml. `project/` and `guide/` must be non-empty and LICENSE must be the full licence text. `grammars/_example/` is a placeholder (marked by a `.example` file, which skips those content checks) that CI exercises; it holds no real grammar and release refuses it.
 
 ## Licence rule
