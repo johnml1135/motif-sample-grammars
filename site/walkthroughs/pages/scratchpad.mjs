@@ -122,6 +122,9 @@ export function scratchpad(page, code) {
     async openCard(word, { by = 'mouse' } = {}) {
       await ask(word, by);
       await expect(card).toBeVisible();
+      // The card shows before its readings, and is drawn again, wider, as they and then their links
+      // arrive: until then its buttons move, and some are not there yet.
+      await expect(card.locator('.wc-link').first()).toBeVisible();
     },
     /** The keyboard is back in the text the card's word belongs to. */
     expectFocusOnWord: () => expect(editor).toBeFocused(),
