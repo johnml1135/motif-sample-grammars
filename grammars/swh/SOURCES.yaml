@@ -24,12 +24,12 @@ sources:
     url: https://en.wiktionary.org/wiki/Wiktionary:Copyrights
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "5,240 lexical entry Bibliography tags (lemma, part of speech, English gloss) across 5 extracts: kaikki@24fc43b2 (4,933), kaikki-en@f5859f14 (289), kaikki-ru@c4a5bc57 (14), kaikki-fr@93f82754 (3), kaikki-pt@85cd565e (1), each tagged CC-BY-SA-4.0 in its Bibliography"
+    copied: "5,239 lexical entry Bibliography tags (lemma, part of speech, English gloss) across 5 extracts: kaikki@24fc43b2 (4,932), kaikki-en@f5859f14 (289), kaikki-ru@c4a5bc57 (14), kaikki-fr@93f82754 (3), kaikki-pt@85cd565e (1), each tagged CC-BY-SA-4.0 in its Bibliography"
   - name: Lane-authored entries and glosses (Motif swh lane)
     url: https://github.com/johnml1135/pangloss-public-grammars
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "Live grammar as of Apply #71 (2026-12-29, 25,226 lexical entries total, 0 untagged; multi-source entries carry semicolon-separated Bibliography tags): 20,335 lane-authored Bibliography tags (20,334 tagged swh-lane@2026-12-18..2026-12-29 CC-BY-SA-4.0: 12-18 (654), 12-19 (10), 12-22 (188), 12-23 (444), 12-24 (127), 12-25 (189), 12-26 (449), 12-28 (8,778), 12-29 (9,495), plus 1 tagged swh-lane@2026-12-28 CC-BY-4.0), morphological templates, phonological/ad hoc rules, and 71 Grammar Guide sections"
+    copied: "Live grammar as of Apply #73 (2026-12-29, 25,229 lexical entries total, 0 untagged; multi-source entries carry semicolon-separated Bibliography tags): 20,341 lane-authored Bibliography tags (20,340 tagged swh-lane@2026-12-18..2026-12-29 CC-BY-SA-4.0: 12-18 (654), 12-19 (10), 12-22 (188), 12-23 (444), 12-24 (127), 12-25 (189), 12-26 (449), 12-28 (8,778), 12-29 (9,501), plus 1 tagged swh-lane@2026-12-28 CC-BY-4.0), morphological templates, phonological/ad hoc rules, and 71 Grammar Guide sections"
   - name: FLORES-200 (Meta / OLDI, dev + devtest eng_Latn–swh_Latn, 2,009 aligned pairs)
     url: https://github.com/facebookresearch/flores/blob/main/flores200/README.md
     licence: CC-BY-SA-4.0
