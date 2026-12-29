@@ -120,6 +120,7 @@ function activateTab(tabId) {
   for (const panel of tabPanels) {
     panel.classList.toggle('active', panel.dataset.tabPanel === tabId);
   }
+  guideWords.close();
   if (tabId === 'rules') renderRulesTab();
   if (tabId === 'lexicon') renderLexiconTab();
   if (tabId === 'guide' || tabId === 'issues') guideWords.load();
@@ -150,6 +151,10 @@ const drawerBody = document.getElementById('drawer-body');
 
 // What had the keyboard when the drawer opened, to give it back on closing.
 let drawerOpener = null;
+// On a phone the drawer covers the page, and the phone's Back should close it. A close watcher does
+// that without touching the history, so addresses and Back elsewhere are as they were.
+let drawerBack = null;
+const drawerOnPhone = () => Boolean(window.matchMedia?.('(max-width: 600px)').matches);
 // From this width the drawer stands beside the page (layout.css); below it, it covers the page.
 const drawerDocked = () => Boolean(window.matchMedia?.('(min-width: 1600px)').matches);
 const drawerChanged = () => document.dispatchEvent?.(new CustomEvent('drawer-change'));
@@ -158,6 +163,8 @@ function closeDrawer({ returnFocus = true } = {}) {
   if (!drawer.classList.contains('open') && !drawerOpener) return;
   // Someone who has moved on to the page beside the drawer keeps their place.
   const held = drawer.contains?.(document.activeElement) || document.activeElement === document.body;
+  drawerBack?.destroy();
+  drawerBack = null;
   drawer.classList.remove('open');
   backdrop.classList.remove('open');
   drawer.setAttribute('aria-hidden', 'true');
@@ -238,6 +245,10 @@ function showCard(card, fallbackGuid) {
   drawer.classList.add('open');
   backdrop.classList.add('open');
   drawer.setAttribute('aria-hidden', 'false');
+  if (!drawerBack && window.CloseWatcher && drawerOnPhone()) {
+    drawerBack = new window.CloseWatcher();
+    drawerBack.onclose = () => closeDrawer();
+  }
   if (!drawer.contains?.(document.activeElement)) drawerClose?.focus?.({ preventScroll: true });
   drawerChanged();
 }
@@ -1000,8 +1011,8 @@ function replaceTextBox(createTextEditor) {
   // Someone typing is taken to the caret; someone reading stays at the same place in the text.
   if (hadFocus) spEditor.select(selectionStart, selectionEnd);
   else if (scrolled) scrollWhenDrawn(spEditor.element, scrolled);
-  // A card opened from the preview has lost its word.
-  wordCards.reset();
+  // A card opened from the preview has lost its word. Suggestions already offered keep their glosses.
+  wordCards.close();
   paintSpelling();
 }
 
@@ -1149,8 +1160,16 @@ function wireEditor() {
   });
   el.addEventListener('pointerleave', () => wordCards.hoverWord(null));
   el.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && spSugg) dismissPopover();
+    if (e.key !== 'Escape' || !spSugg) return;
+    claimEscape(e);
+    dismissPopover();
   });
+}
+
+// One Escape closes one thing: a drawer beside the page stays open.
+function claimEscape(e) {
+  e.preventDefault();
+  e.stopPropagation();
 }
 
 function dismissPopover() {
@@ -1160,7 +1179,8 @@ function dismissPopover() {
 }
 
 spPopover?.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
+  if (e.key !== 'Escape' || !spSugg) return;
+  claimEscape(e);
   dismissPopover();
   focusScratchText();
 });
@@ -1311,7 +1331,7 @@ function renderSpellCheckPreview(text) {
           : status === 'other-script'
             ? ` title="Other script${foreignText ? `: ${esc(foreignText)}` : ''}"`
             : status === 'misspelled'
-              ? ` title="Click for spelling suggestions"`
+              ? ` title="Spelling suggestions"`
               : '';
     if (status === 'accepted') {
       html += `<span class="${wordClassForStatus(status)}${sel}" data-sp-word="${idx}" tabindex="0">${esc(text.slice(start, end))}</span>`;
@@ -1470,7 +1490,7 @@ function renderSuggestStatus(area, problem = '', searching = false) {
   const further = searching ? ' <span class="sp-sugg-further">Looking further…</span>' : '';
   let text;
   if (shown.size) {
-    text = `Suggestions (${elapsedMs} ms) — click to replace:`;
+    text = `Suggestions (${elapsedMs} ms) — choose one to replace the word:`;
     if (!searching && timedOut) text += ' (the search reached its time limit, so the list may be incomplete)';
   } else if (searching) {
     text = 'No suggestions yet.';

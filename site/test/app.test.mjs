@@ -84,7 +84,9 @@ async function openScratchpad(text) {
       <div id="sp-editor" hidden></div><div id="sp-card-host"></div>
       <p id="sp-announce" role="status"></p><div id="sp-statusbar"></div>
       <div id="sp-spell-view"><div id="sp-preview"></div><div id="sp-popover" style="display:none"></div></div>
-    </div></div>`;
+    </div></div>
+    <div id="drawer-backdrop"></div>
+    <aside id="obj-drawer" class="drawer"><button id="drawer-close"></button><div id="drawer-kind"></div><div id="drawer-title"></div><div id="drawer-subtitle"></div><div id="drawer-body"></div></aside>`;
   await import(`${pathToFileURL(path.join(served, 'app.js'))}?run=${++runs}`);
   $('.tab-btn').click();
   await worker.reply({ type: 'ready' });
@@ -98,6 +100,48 @@ async function openScratchpad(text) {
     },
   };
 }
+
+// First: each page script run leaves its listeners on the shared document.
+test('where the drawer covers a phone screen, the phone’s Back closes it', async () => {
+  const watchers = [];
+  window.CloseWatcher = class {
+    constructor() {
+      watchers.push(this);
+    }
+    destroy() {
+      this.destroyed = true;
+    }
+  };
+  const real = globalThis.fetch;
+  globalThis.fetch = async () => ({ ok: true, json: async () => ({ g: { guid: 'g', name: 'Slot', fields: [] } }) });
+  let phone = false;
+  window.matchMedia = (query) => ({ matches: phone && query.includes('max-width: 600px') });
+  try {
+    await openScratchpad('');
+    const link = document.body.appendChild(document.createElement('button'));
+    link.className = 'fw-obj-link';
+    link.dataset.guid = 'g';
+    const open = async () => {
+      link.click();
+      await until(() => $('#obj-drawer').classList.contains('open'), 'the drawer');
+    };
+    await open();
+    assert.equal(watchers.length, 0, 'a wider screen has no use for it');
+    $('#drawer-close').click();
+    phone = true;
+    await open();
+    assert.equal(watchers.length, 1);
+    watchers[0].onclose();
+    assert.ok(!$('#obj-drawer').classList.contains('open'));
+    await open();
+    $('#drawer-close').click();
+    assert.ok(watchers[1].destroyed, 'a drawer closed another way takes its watcher with it');
+  } finally {
+    delete window.CloseWatcher;
+    delete window.matchMedia;
+    globalThis.fetch = real;
+  }
+});
 
 test('the editor takes over the text and the caret of someone already typing', async () => {
   const page = await openScratchpad('one two');
@@ -165,6 +209,66 @@ test('an answer about text that has since changed is dropped', async () => {
   assert.equal($('#sp-statusbar').textContent, status);
 });
 
+const suggest = (reqId, ...words) =>
+  worker.reply({ type: 'suggest-result', reqId, maxEdits: 1, elapsedMs: 1, response: { results: [{ suggestions: words.map((word) => ({ word })) }] } });
+const escapeOn = (el) => el.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+
+test('suggestions opened before the editor has loaded still get their glosses', async () => {
+  const page = await openScratchpad('one xtwo');
+  await answerCheck();
+  $('#sp-preview [data-sp-idx]').click();
+  await suggest(worker.last('suggest').reqId, 'two', 'tow');
+  await page.release();
+  await page.mounted();
+  for (const word of ['two', 'tow']) {
+    assert.equal(worker.last('gloss')?.word, word);
+    await worker.reply({ type: 'gloss-result', word, status: 'ok', readings: [] });
+  }
+  assert.equal(document.querySelectorAll('.wc-tile').length, 2);
+  assert.equal(document.querySelectorAll('.wc-tile .wc-wait').length, 0);
+});
+
+test('the suggestions are offered in words that fit a finger as well as a mouse', async () => {
+  const page = await openScratchpad('one xtwo');
+  await page.release();
+  await page.mounted();
+  await answerCheck();
+  $('#sp-next-btn').click();
+  await suggest(worker.last('suggest').reqId, 'two');
+  assert.match($('.sp-sugg-note').textContent, /choose one to replace the word/);
+  assert.doesNotMatch($('.sp-sugg-note').textContent, /click/i);
+});
+
+test('Escape in the suggestions closes them and leaves a drawer beside the page open', async () => {
+  const page = await openScratchpad('one xtwo');
+  await page.release();
+  await page.mounted();
+  await answerCheck();
+  for (const from of ['#sp-popover', '.fwmd-pm']) {
+    $('#sp-next-btn').click();
+    $('#obj-drawer').classList.add('open');
+    escapeOn($(from));
+    assert.equal($('#sp-popover').style.display, 'none', from);
+    assert.ok($('#obj-drawer').classList.contains('open'), `the drawer stayed open (${from})`);
+    escapeOn($(from));
+    assert.ok(!$('#obj-drawer').classList.contains('open'), `the next Escape closed the drawer (${from})`);
+  }
+});
+
+test('Escape closes a suggestion’s card and keeps the suggestions', async () => {
+  const page = await openScratchpad('one xtwo');
+  await page.release();
+  await page.mounted();
+  await answerCheck();
+  $('#sp-next-btn').click();
+  await suggest(worker.last('suggest').reqId, 'two');
+  $('.wc-details').click();
+  assert.ok($('.wc-card'));
+  escapeOn($('.wc-details'));
+  assert.equal($('.wc-card'), null);
+  assert.equal($('#sp-popover').style.display, 'block');
+});
+
 test('showing the Guide tab fetches the word analyses, and its words open cards', async () => {
   document.body.innerHTML = `<div id="explorer-root" data-lang="x">
     <button class="tab-btn" data-tab="guide"></button>
@@ -177,6 +281,11 @@ test('showing the Guide tab fetches the word analyses, and its words open cards'
     $('.tab-btn').click();
     await until(() => $('.lw[role="button"]'), 'the word to be live');
     assert.ok(asked.includes('data/words.json'));
+    // A choice of tab with no press before it, as some assistive technology makes it.
+    $('.lw').click();
+    assert.ok($('.gw-card'));
+    $('.tab-btn').click();
+    assert.equal($('.gw-card'), null, 'changing tab closes the card');
   } finally {
     globalThis.fetch = real;
   }

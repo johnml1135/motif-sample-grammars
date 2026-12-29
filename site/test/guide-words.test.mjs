@@ -362,6 +362,34 @@ test('a docked drawer keeps the card beside it, a covering one closes it, and Es
   assert.equal(doc.querySelector('.gw-card'), null);
 });
 
+test('Escape hides a word’s glosses and leaves the drawer beside the page open', async () => {
+  const { dom, doc, word, key } = await page();
+  dom.window.setTimeout = (fn) => (fn(), 0);
+  word('tak').focus();
+  word('tak').dispatchEvent(new dom.window.MouseEvent('pointerover', { bubbles: true }));
+  assert.ok(doc.querySelector('.gw-tip'));
+  let reached = 0;
+  doc.addEventListener('keydown', () => reached++);
+  key(word('tak'), 'Escape');
+  assert.equal(doc.querySelector('.gw-tip'), null);
+  assert.equal(reached, 0, 'the drawer’s Escape did not run');
+  assert.equal(doc.activeElement, word('tak'));
+  key(word('tak'), 'Escape');
+  assert.equal(reached, 1, 'with nothing on top, Escape goes on to the drawer');
+});
+
+test('a drawer that comes to cover the page takes the card and keeps the keyboard on its word', async () => {
+  const { dom, doc, word } = await page();
+  doc.body.insertAdjacentHTML('beforeend', '<aside class="drawer open"></aside>');
+  let wide = true;
+  dom.window.matchMedia = () => ({ matches: wide });
+  word('tak').click();
+  wide = false;
+  dom.window.dispatchEvent(new dom.window.Event('resize'));
+  assert.equal(doc.querySelector('.gw-card'), null);
+  assert.equal(doc.activeElement, word('tak'));
+});
+
 test('a tab with no live word fetches nothing', () => {
   const doc = new JSDOM('<article class="guide-section"><p>plain</p></article>').window.document;
   let fetched = 0;

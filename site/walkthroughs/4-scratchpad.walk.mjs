@@ -103,6 +103,47 @@ test.describe('with a finger', () => {
   });
 });
 
+test('suggestions asked for before the editor has loaded get their glosses', async ({ page }) => {
+  const grammar = smallest();
+  // Lookups of glosses wait until told, so that the editor arrives while they are still out.
+  await page.addInitScript(() => {
+    const post = Worker.prototype.postMessage;
+    let held = [];
+    Worker.prototype.postMessage = function (message, ...rest) {
+      if (held && message?.type === 'gloss') held.push([this, message]);
+      else post.call(this, message, ...rest);
+    };
+    window.walkSendGlosses = () => {
+      for (const [worker, message] of held) post.call(worker, message);
+      held = null;
+    };
+  });
+  let arrive;
+  const editorMayArrive = new Promise((resolve) => (arrive = resolve));
+  await page.route('**/assets/editor.js', async (route) => {
+    await editorMayArrive;
+    await route.continue();
+  });
+  const sp = scratchpad(page, grammar.code);
+  // Firefox holds the load event for the script that has not arrived.
+  await page.goto(`${grammar.code}/#scratchpad`, { waitUntil: 'domcontentloaded' });
+  await expect(sp.engineStatus).toHaveClass(/\bready\b/, { timeout: 60_000 });
+  await page.locator('#sp-textarea').fill(typos(grammar).join(' '));
+  const marked = page.locator('#sp-preview [data-sp-idx]');
+  await expect(marked.first()).toBeVisible();
+  for (let i = 0; ; i++) {
+    expect(i, 'a likely misspelling with a suggestion').toBeLessThan(await marked.count());
+    await marked.nth(i).click();
+    await expect(sp.popover.locator('.sp-sugg-note').first()).toHaveText(/Suggestions|No suggestions/);
+    if (await sp.tiles.count()) break;
+    await sp.popoverClose.click();
+  }
+  arrive();
+  await expect(sp.textBox).toBeVisible();
+  await page.evaluate(() => window.walkSendGlosses());
+  await expect(sp.tiles.locator('.wc-wait')).toHaveCount(0);
+});
+
 test('Interlinear mode, the sample sentences and Clear', async ({ page }) => {
   const grammar = smallest();
   const sp = scratchpad(page, grammar.code);

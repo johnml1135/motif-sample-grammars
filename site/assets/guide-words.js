@@ -83,12 +83,14 @@ export function createGuideWords({ tryWord, fetchData = () => fetch('data/words.
     Object.assign(box.style, { top: `${at.top}px`, left: `${at.left}px`, maxHeight: `${at.maxHeight}px` });
   }
 
+  /** Returns whether any glosses were showing. */
   function hideTip() {
     win.clearTimeout(timer);
-    if (!tip) return;
+    if (!tip) return false;
     tip.word.removeAttribute('aria-describedby');
     tip.el.remove();
     tip = null;
+    return true;
   }
 
   function glosses(item, state) {
@@ -275,12 +277,14 @@ export function createGuideWords({ tryWord, fetchData = () => fetch('data/words.
     },
     true,
   );
-  // Ahead of the drawer's own listener: one Escape closes the card and leaves a docked drawer open.
+  // Ahead of the drawer's own listener: one Escape closes the card, or the glosses, and leaves a
+  // docked drawer open.
   doc.addEventListener(
     'keydown',
     (e) => {
       if (e.key !== 'Escape') return;
-      if (!card) return hideTip();
+      if (!card && !hideTip()) return;
+      e.preventDefault();
       e.stopPropagation();
       close({ refocus: true });
     },
@@ -310,7 +314,7 @@ export function createGuideWords({ tryWord, fetchData = () => fetch('data/words.
     // A resize comes from the window, which is no node of the card.
     if (!card || (e?.target instanceof win.Node && e.type === 'scroll' && card.el.contains(e.target))) return;
     // A drawer that covers the page leaves no room for a card.
-    if (e?.type !== 'scroll' && openDrawer() && !docked()) return close();
+    if (e?.type !== 'scroll' && openDrawer() && !docked()) return close({ refocus: card.el.contains(doc.activeElement) });
     const rect = card.word.getBoundingClientRect();
     if (e?.type === 'scroll' && (rect.bottom <= 0 || rect.top >= win.innerHeight)) close();
     else place(card.el, card.word);

@@ -19,6 +19,7 @@
   --badge-bg: #eef2f6;
   --shadow: 0 2px 10px rgba(18, 30, 46, 0.06);
   --shadow-lg: 0 12px 36px rgba(18, 30, 46, 0.16);
+  --scroll-shadow: rgba(18, 30, 46, 0.28);
   --radius: 10px;
   --radius-sm: 6px;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -48,6 +49,7 @@
     --badge-bg: #232d3c;
     --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
     --shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.5);
+    --scroll-shadow: rgba(230, 236, 242, 0.3);
   }
 }
 
@@ -1243,7 +1245,16 @@ code, pre { font-family: var(--font-mono); }
 }
 .wc-reading { margin-top: 0.55rem; }
 .wc-reading h4 { margin: 0 0 0.2rem; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
-.wc-scroll { overflow-x: auto; }
+/* A table wider than its card casts a shadow on the side with more to scroll to: each cover moves
+   with the table and hides the shadow at an end that has been reached. */
+.wc-scroll {
+  overflow-x: auto;
+  background:
+    linear-gradient(to right, var(--surface) 40%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--surface) 40%, transparent) right / 2rem 100% no-repeat local,
+    linear-gradient(to right, var(--scroll-shadow), transparent) left / 0.8rem 100% no-repeat scroll,
+    linear-gradient(to left, var(--scroll-shadow), transparent) right / 0.8rem 100% no-repeat scroll;
+}
 .wc-card table { border-collapse: collapse; }
 .wc-card th, .wc-card td { text-align: left; vertical-align: top; padding: 0.12rem 0.7rem 0.12rem 0; }
 .wc-card th { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
@@ -1255,6 +1266,8 @@ code, pre { font-family: var(--font-mono); }
 .wc-card .wc-r-gloss td { min-width: 2.5rem; }
 /* A narrow card scrolls its table sideways and does not break names apart. */
 .wc-card .wc-r-feat td, .wc-card .wc-r-slot td { white-space: nowrap; }
+/* On a phone, names and features break at their spaces, so that fewer tables need to scroll. */
+@media (max-width: 600px) { .wc-card .wc-r-feat td, .wc-card .wc-r-slot td { white-space: normal; } }
 .wc-dict { font-family: var(--font-sans); }
 .wc-link {
   text-align: left;
