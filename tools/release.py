@@ -8,6 +8,8 @@ import sys
 import zipfile
 from pathlib import Path
 
+import yaml
+
 sys.path.insert(0, str(Path(__file__).parent))
 from check import EXAMPLE_MARKER, ROOT, check_grammar  # noqa: E402
 
@@ -28,6 +30,13 @@ def build(tag, outdir, allow_example=False):
         raise ValueError(f"no grammars/{lang}/ for tag {tag}")
     if (gdir / EXAMPLE_MARKER).exists() and not allow_example:
         raise ValueError(f"grammars/{lang} is an example placeholder and cannot be released")
+    sp = gdir / "SOURCES.yaml"
+    if sp.is_file():
+        data = yaml.safe_load(sp.read_text(encoding="utf-8")) or {}
+        if data.get("published", True) is False:
+            raise ValueError(f"grammars/{lang} has published: false and cannot be released")
+        if data.get("outgoing_licence") == "unknown":
+            raise ValueError(f"grammars/{lang} has outgoing_licence: unknown and cannot be released")
     errs = check_grammar(gdir)
     if errs:
         raise ValueError("; ".join(errs))

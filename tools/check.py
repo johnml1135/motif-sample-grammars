@@ -176,14 +176,18 @@ def check_grammar(gdir, write=False):
         return [f"{gdir.name}: schema: {e.message}" for e in schema_errs]
     if data["language"]["code"] != gdir.name:
         errs.append(f"{gdir.name}: language.code {data['language']['code']!r} != directory name")
-    try:
-        required = outgoing_licence(data["sources"])
-    except LicenceError as e:
-        return errs + [f"{gdir.name}: {e}"]
-    if data["outgoing_licence"] != required:
-        errs.append(f"{gdir.name}: outgoing_licence is {data['outgoing_licence']} "
-                    f"but the copied sources require {required}")
-        return errs
+    unpublished_unknown = data.get("published", True) is False and data["outgoing_licence"] == "unknown"
+    if unpublished_unknown:
+        required = None
+    else:
+        try:
+            required = outgoing_licence(data["sources"])
+        except LicenceError as e:
+            return errs + [f"{gdir.name}: {e}"]
+        if data["outgoing_licence"] != required:
+            errs.append(f"{gdir.name}: outgoing_licence is {data['outgoing_licence']} "
+                        f"but the copied sources require {required}")
+            return errs
     if not (gdir / EXAMPLE_MARKER).exists():
         for sub in ("project", "guide"):
             d = gdir / sub
@@ -196,7 +200,15 @@ def check_grammar(gdir, write=False):
         errs += check_texts(gdir, data, projects)
         lic = gdir / "LICENSE"
         text = lic.read_text(encoding="utf-8") if lic.is_file() else ""
-        if len(text) < MIN_LICENCE_CHARS or not all(m in text for m in FULL_TEXT[required]):
+        if unpublished_unknown:
+            if not text.strip():
+                errs.append(f"{gdir.name}: LICENSE missing or empty")
+            elif any(all(m in text for m in markers) for markers in FULL_TEXT.values()):
+                errs.append(f"{gdir.name}: LICENSE must not contain a full public licence text "
+                            "when outgoing_licence is unknown")
+            elif "unknown" not in text.lower():
+                errs.append(f"{gdir.name}: LICENSE must state that the outgoing licence is unknown")
+        elif len(text) < MIN_LICENCE_CHARS or not all(m in text for m in FULL_TEXT[required]):
             errs.append(f"{gdir.name}: LICENSE is not the full {DISPLAY[required]} text")
     readme = gdir / "README.md"
     want = render(data)

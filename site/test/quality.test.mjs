@@ -473,12 +473,17 @@ test('a set without figures of its own reads being measured and costs no other f
   }
 });
 
-test('the Pages workflow measures every grammar', () => {
+test('the Pages workflow measures every published grammar', () => {
   const workflow = fs.readFileSync(path.join(REPO_ROOT, '.github/workflows/pages.yml'), 'utf8');
   const listed = workflow.match(/lang: \[(.*)\]/)[1].split(',').map((s) => s.trim());
+  const grammarsDir = path.join(REPO_ROOT, 'grammars');
   const grammars = fs
-    .readdirSync(path.join(REPO_ROOT, 'grammars'))
-    .filter((n) => !n.startsWith('_'));
+    .readdirSync(grammarsDir)
+    .filter((n) => !n.startsWith('_'))
+    .filter((n) => {
+      const sp = path.join(grammarsDir, n, 'SOURCES.yaml');
+      return !fs.existsSync(sp) || yaml.load(fs.readFileSync(sp, 'utf8'))?.published !== false;
+    });
   assert.deepEqual(listed.sort(), grammars.sort());
 });
 
@@ -523,6 +528,9 @@ test('invented figures are measured by nobody and published by nothing', (t) => 
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const langs = inventQuality(dir, { version: 'v1.2.3' });
   assert.ok(langs.length);
+  assert.ok(!langs.includes('ceb'), 'must not invent quality for unpublished grammar ceb');
+  const publishedWithCorpora = ['isl', 'swh', 'tam', 'tur'];
+  assert.equal(publishedWithCorpora.filter((l) => !langs.includes(l)).length, 1, 'one published grammar should stay unmeasured');
   for (const lang of langs) {
     const load = (invented) =>
       loadQuality({ root: REPO_ROOT, grammarsDir: path.join(REPO_ROOT, 'grammars'), lang, sources: {}, version: 'v1.2.3', resultsDir: dir, invented });

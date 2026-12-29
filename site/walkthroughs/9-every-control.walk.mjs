@@ -334,11 +334,32 @@ const PAGES = [
   ['pangloss/', 'pangloss/', 'pangloss/index.html'],
 ];
 
+/** Slice the static HTML of one tab panel (supporting nested <section> elements inside it). */
+function panelHtml(html, id) {
+  const marker = new RegExp(`<section\\b[^>]*\\bdata-tab-panel="${id}"[^>]*>`).exec(html);
+  if (!marker) return '';
+  const start = marker.index + marker[0].length;
+  const ends = [html.indexOf('<section class="tab-panel"', start), html.indexOf('</main>', start)].filter((i) => i >= 0);
+  return html.slice(start, ends.length ? Math.min(...ends) : html.length);
+}
+
+/** Count static interactive controls in a tab panel to break ties when KINDS promises none. */
+function panelControlEstimate(html, id) {
+  const panel = panelHtml(html, id);
+  return (panel.match(/<(?:a\b[^>]*\bhref=|button\b|input\b|select\b|textarea\b|summary\b)|\brole="button"/gi) || []).length;
+}
+
 /** Of the grammars that have the tab, the one whose data promises the most kinds of control on it. */
 function richest(id, size) {
   const has = BY_SIZE.filter((g) => tabIds(g.code).includes(id));
   const promised = (g) => required(`${id} tab`, HTML.get(g.code), size, g).length;
-  return has.reduce((best, g) => (promised(g) > promised(best) ? g : best), has[0]);
+  const fallback = (g) => panelControlEstimate(HTML.get(g.code), id);
+  return has.reduce((best, g) => {
+    const p = promised(g);
+    const bp = promised(best);
+    if (p !== bp) return p > bp ? g : best;
+    return fallback(g) > fallback(best) ? g : best;
+  }, has[0]);
 }
 
 for (const { name: size, ...screen } of VIEWPORTS) {
@@ -420,12 +441,17 @@ for (const { name: size, ...screen } of VIEWPORTS) {
     for (const id of [...new Set(SMALL.flatMap((g) => tabIds(g.code)))]) {
       const grammar = richest(id, size);
       test(`${grammar.name}, ${id} tab: using each control does something`, async ({ page }) => {
+        const expected = required(`${id} tab`, HTML.get(grammar.code), size, grammar);
+        if (!expected.length && panelControlEstimate(HTML.get(grammar.code), id) === 0) {
+          notWalked(test, `${grammar.code} ${id} clicks`, 'no grammar has controls on this tab');
+          test.skip(true, `no grammar has controls on the ${id} tab`);
+        }
         test.setTimeout(180_000);
         await expectClicksDoSomething(page, {
           where: `${grammar.code} ${id}`,
           // The header, tabs and footer are the same round every tab: used once.
           frame: id === 'try',
-          expected: required(`${id} tab`, HTML.get(grammar.code), size, grammar),
+          expected,
           restore: async () => {
             // A fresh page each time keeps one click from hiding the next one's effect.
             await onTab(page, grammar, id);

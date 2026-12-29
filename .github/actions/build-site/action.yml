@@ -28,6 +28,10 @@ runs:
         for gdir in grammars/*/; do
           [ -e "${gdir}.example" ] && continue
           lang="$(basename "$gdir")"
+          if [ -f "${gdir}SOURCES.yaml" ] && grep -iEq '^[[:space:]]*(published[[:space:]]*:[[:space:]]*(false|no)|outgoing_licence[[:space:]]*:[[:space:]]*unknown)([[:space:]]|#|$)' "${gdir}SOURCES.yaml"; then
+            echo "Skipping unpublished grammar ${lang}..."
+            continue
+          fi
           fwdata="$(ls "${gdir}project/"*.fwdata 2>/dev/null | head -n 1 || true)"
           [ -z "$fwdata" ] && continue
           echo "Importing ${lang} from ${fwdata}..."

@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import yaml from 'js-yaml';
 import { inputsOf, loadCorpora } from '../../lib/quality.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -37,13 +38,20 @@ const heldRow = (id) => ({
   numerals: 40,
 });
 
+function isPublished(root, lang) {
+  const sp = path.join(root, 'grammars', lang, 'SOURCES.yaml');
+  if (!fs.existsSync(sp)) return true;
+  const sources = yaml.load(fs.readFileSync(sp, 'utf8'));
+  return sources?.published !== false && sources?.outgoing_licence !== 'unknown';
+}
+
 /**
- * Write invented results into `dir` for every grammar with word lists but the first, which is left
- * unmeasured so that a page saying so is walked too. Returns the grammars written.
+ * Write invented results into `dir` for every published grammar with word lists but the first,
+ * which is left unmeasured so that a page saying so is walked too. Returns the grammars written.
  */
 export function inventQuality(dir, { version, root = ROOT }) {
   const corpora = loadCorpora(root);
-  const [, ...langs] = [...new Set(corpora.map((c) => c.lang))].sort();
+  const [, ...langs] = [...new Set(corpora.map((c) => c.lang))].filter((l) => isPublished(root, l)).sort();
   fs.mkdirSync(dir, { recursive: true });
   for (const lang of langs) {
     const mine = corpora.filter((c) => c.lang === lang);
