@@ -49,7 +49,10 @@ folder is the run's artifact `walkthrough-results-<part>`.
 | `8-keyboard-and-accessibility` | The keyboard alone, and axe on every tab. |
 | `9-every-control` | Every control at four screen sizes (`support/viewports.mjs`): visible, on screen, on top, named; using it does something. No sideways scroll. |
 
-Chromium runs everything; Firefox and WebKit run files 3, 4, 5 and 10.
+Chromium runs everything; Firefox and WebKit run files 3, 4, 5 and 10. Files 3 and 4 walk only one
+grammar there, so their walkthroughs of the other grammars are reported as skipped: every grammar's
+pages are built and run by the same code, Chromium walks each, and the other browsers are there to
+find how browsers differ.
 
 `support/kinds.mjs` lists every kind of control: which are used one by one, which are sampled (first,
 middle and last of many drawn by the same code) and why, which are skipped and why, and the states

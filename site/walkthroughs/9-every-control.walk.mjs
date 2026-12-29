@@ -130,6 +130,9 @@ const OPENED = [
       const sp = await onScratchpad(page, grammar);
       await sp.type(word);
       await sp.openCard(word);
+      // The card shows before its readings, and its morphemes become links after those: until
+      // then it lacks controls that are about to be there.
+      await expect(sp.card.locator('.wc-link').first()).toBeVisible();
     },
   },
   { name: 'suggestions', scope: '#sp-popover', has: hasExamples, lacking: 'no grammar has example words to misspell', arrange: suggestions },
