@@ -304,6 +304,7 @@ const OPENED = [
   ].map(([name, pop]) => ({
     name,
     scope: pop,
+    frame: true,
     has: () => true,
     async arrange(page, grammar) {
       await onTab(page, grammar, 'try');

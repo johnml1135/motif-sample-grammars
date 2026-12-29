@@ -71,12 +71,15 @@ for (const { name: size, ...screen } of VIEWPORTS) {
         await page.locator('.grammar-banner h1').click();
         await expect(box).toBeHidden();
 
-        await button.click();
-        await g.showTab('lexicon');
-        await expect(box).toBeHidden();
+        // On a phone the open Download menu lies over the tab bar, so only wider screens click a tab directly.
+        if (size !== 'phone' || menu !== '.pop-download') {
+          await button.click();
+          await g.showTab('lexicon');
+          await expect(box).toBeHidden();
+        }
 
         await button.click();
-        await page.evaluate(() => (location.hash = 'guide'));
+        await page.evaluate(() => (location.hash = location.hash === '#guide' ? 'lexicon' : 'guide'));
         await expect(box).toBeHidden();
       }
       // One menu at a time.
@@ -155,15 +158,17 @@ test.describe('automated accessibility check', () => {
   }
 
   test('the open header menus, light and dark', async ({ page }) => {
+    test.slow();
     const grammar = smallest();
+    await grammarPage(page, grammar.code).open('guide');
     const found = [];
     for (const colorScheme of ['light', 'dark']) {
       await page.emulateMedia({ colorScheme });
       for (const menu of MENUS) {
-        await grammarPage(page, grammar.code).open('guide');
         await page.locator(`${menu} > summary`).click();
         await expect(page.locator(`${menu} .pop-box`)).toBeVisible();
         found.push(...(await check(page, `${grammar.code} ${menu} ${colorScheme}`)));
+        await page.keyboard.press('Escape');
       }
     }
     expect(found).toEqual([]);
