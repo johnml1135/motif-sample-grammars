@@ -143,10 +143,10 @@ for (const grammar of GRAMMARS) {
       await page.locator('#lex-pos').selectOption('');
       await page.locator('#lex-search').fill('');
     }
-    // Check Unicode normalization and Turkish dotted-I case folding in search.
-    const dottedRow = rows.find((r) => r[1].includes('İ') || r[2].includes('İ'));
+    // Check Unicode normalization and Turkish dotted-I case folding in vernacular search.
+    const dottedRow = rows.find((r) => r[1].includes('İ'));
     if (dottedRow) {
-      const target = (dottedRow[2].includes('İ') ? dottedRow[2] : dottedRow[1]).split(/\s+/)[0];
+      const target = dottedRow[1].split(/\s+/).find((w) => w.includes('İ'));
       const asciiFolded = target.replace(/İ/g, 'i').toLowerCase();
       await page.locator('#lex-search').fill(asciiFolded);
       await expect(page.locator(`#lex-tbody tr[data-guid="${dottedRow[0]}"]`), `${code}: "${asciiFolded}" should match "${target}"`).toBeVisible();
@@ -180,17 +180,19 @@ for (const grammar of GRAMMARS) {
         await cell.click();
         await expect(panel.locator('.ph-status')).toContainText(/of \d+ phonemes/);
       }
-      const asideBox = panel.locator('[data-show-aside]').first();
+      const asideBox = panel.locator('.ph-view:visible [data-show-aside]').first();
       if (await asideBox.count()) {
         await asideBox.check();
-        await expect(asideBox.locator('xpath=ancestor::*[contains(@class,"ph-view")]')).toHaveClass(/\bph-show-aside\b/);
-        const asideOption = await valueSelect.locator('optgroup[data-aside] option').first().getAttribute('value');
+        const activeView = asideBox.locator('xpath=ancestor::*[contains(@class,"ph-view")]');
+        await expect(activeView).toHaveClass(/\bph-show-aside\b/);
+        const asideOptions = valueSelect.locator('optgroup[data-aside] option');
+        const asideOption = (await asideOptions.count()) ? await asideOptions.first().getAttribute('value') : null;
         if (asideOption) {
           await valueSelect.selectOption(asideOption);
           await expect(panel.locator('.ph-status')).toContainText(/of \d+ phonemes/);
         }
         await asideBox.uncheck();
-        await expect(asideBox.locator('xpath=ancestor::*[contains(@class,"ph-view")]')).not.toHaveClass(/\bph-show-aside\b/);
+        await expect(activeView).not.toHaveClass(/\bph-show-aside\b/);
         if (asideOption) await expect(valueSelect).toHaveValue('');
       }
       const pick = panel.locator('.ph-view:visible .ph-pick').first();

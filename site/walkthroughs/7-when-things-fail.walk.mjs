@@ -63,9 +63,17 @@ test('objects.json is missing: the drawer shows an error without an unhandled re
   await g.expectContent('rules');
   const link = g.panel('rules').locator('a[href^="#obj-"]').first();
   await expect(link).toBeVisible();
+  const expectedTitle = (await link.innerText()).trim();
   await link.click();
   await g.expectDrawer(true);
   await expect(page.locator('#drawer-body')).toContainText(/could not be loaded/i);
+  server.faults.missing = null;
+  await page.locator('#drawer-retry-btn').click();
+  await g.expectDrawer(true);
+  await expect(g.drawerTitle).toHaveText(expectedTitle);
+  await page.locator('#drawer-close').click();
+  await g.expectDrawer(false);
+  await expect(link).toBeFocused();
 });
 
 test('lexicon.json fails then succeeds when the tab is reopened', async ({ page, server, trouble }) => {
@@ -87,7 +95,9 @@ test('words.json fails then retries when the Guide tab is reopened', async ({ pa
   server.faults.missing = /\/data\/words\.json$/;
   trouble.expect(/404|words\.json 404/);
   const g = grammarPage(page, withWords.code);
+  const missingWords = page.waitForResponse((r) => /\/data\/words\.json$/.test(r.url()) && r.status() === 404);
   await g.open('guide');
+  await missingWords;
   await expect(g.panel('guide').locator('.guide-section .lw').first()).toBeAttached();
   await expect(g.panel('guide').locator('.guide-section .lw[role="button"]')).toHaveCount(0);
   server.faults.missing = null;

@@ -48,8 +48,17 @@ const spParseCache = new Map(); // unique word -> parse response
 const spReadingChoice = new Map(); // word occurrence index -> reading index
 
 // Pre-WASM fallback normalization until canonical live search moves to PanGloss.
-function foldSearch(s, locale = LANG) {
+function foldSearch(s, locale = 'en') {
   return String(s ?? '').normalize('NFC').toLocaleLowerCase(locale || undefined);
+}
+
+// Guide and Rules mix English metadata with vernacular terms, so match either locale fold.
+function matchesMixedSearch(haystack, rawQuery) {
+  if (!rawQuery) return true;
+  const h = String(haystack ?? '');
+  if (foldSearch(h, 'en').includes(foldSearch(rawQuery, 'en'))) return true;
+  if (LANG && LANG !== 'en') return foldSearch(h, LANG).includes(foldSearch(rawQuery, LANG));
+  return false;
 }
 
 function esc(s) {
@@ -197,7 +206,8 @@ document.addEventListener('keydown', (e) => {
 });
 
 function openDrawer() {
-  if (!drawer.contains(document.activeElement)) drawerOpener = document.activeElement;
+  const alreadyOpen = drawer.classList.contains('open');
+  if (!alreadyOpen && !drawer.contains(document.activeElement)) drawerOpener = document.activeElement;
   drawer.classList.add('open');
   backdrop.classList.add('open');
   drawer.setAttribute('aria-hidden', 'false');
@@ -274,8 +284,11 @@ function showCard(card, fallbackGuid) {
   openDrawer();
 }
 
+let openObjectSeq = 0;
+
 async function openObject(guid) {
   if (!guid) return;
+  const seq = ++openObjectSeq;
   const id = guid.toLowerCase();
   const from = document.activeElement;
   if (from && !drawer.contains?.(from)) drawerOpener = from;
@@ -283,9 +296,11 @@ async function openObject(guid) {
   try {
     objects = await ensureObjects();
   } catch {
+    if (seq !== openObjectSeq) return;
     showDrawerError(id, 'Object details could not be loaded. Check your connection and try again.');
     return;
   }
+  if (seq !== openObjectSeq) return;
   if (objects[id]) {
     showCard(objects[id], id);
     return;
@@ -294,9 +309,11 @@ async function openObject(guid) {
   try {
     await ensureLexicon();
   } catch {
+    if (seq !== openObjectSeq) return;
     showDrawerError(id, 'Lexicon details could not be loaded. Check your connection and try again.');
     return;
   }
+  if (seq !== openObjectSeq) return;
   const row = cache.lexByGuid?.get(id);
   if (row) {
     const [g, form, gloss, pos, morphType] = row;
@@ -384,10 +401,10 @@ for (const layout of document.querySelectorAll('.guide-layout')) {
   const sections = [...layout.querySelectorAll('.guide-section')];
   const tocItems = [...layout.querySelectorAll('.toc-item')];
   search?.addEventListener('input', () => {
-    const q = foldSearch(search.value.trim());
+    const q = search.value.trim();
     const visible = new Set();
     for (const sec of sections) {
-      const match = !q || foldSearch(sec.dataset.search).includes(q);
+      const match = matchesMixedSearch(sec.dataset.search, q);
       sec.classList.toggle('hidden', !match);
       if (match) visible.add(sec.id);
     }
@@ -753,10 +770,10 @@ async function renderRulesTab() {
 
   const filterEl = document.getElementById('rules-filter');
   const draw = () => {
-    const q = foldSearch((filterEl?.value || '').trim());
+    const q = (filterEl?.value || '').trim();
     const listEl = document.getElementById('rules-list');
     if (activeRuleView === 'templates') {
-      const items = rules.templates.filter((t) => !q || foldSearch(`${t.name} ${t.pos} ${t.prefixSlots.map((s) => s.name).join(' ')} ${t.suffixSlots.map((s) => s.name).join(' ')}`).includes(q));
+      const items = rules.templates.filter((t) => matchesMixedSearch(`${t.name} ${t.pos} ${t.prefixSlots.map((s) => s.name).join(' ')} ${t.suffixSlots.map((s) => s.name).join(' ')}`, q));
       listEl.innerHTML = items.length
         ? items
             .map((t) => {
@@ -777,7 +794,7 @@ async function renderRulesTab() {
             .join('')
         : '<p style="color:var(--text-muted)">No matching affix templates.</p>';
     } else if (activeRuleView === 'inflClasses') {
-      const items = rules.inflClasses.filter((ic) => !q || foldSearch(`${ic.name} ${ic.abbreviation} ${ic.pos} ${ic.description}`).includes(q));
+      const items = rules.inflClasses.filter((ic) => matchesMixedSearch(`${ic.name} ${ic.abbreviation} ${ic.pos} ${ic.description}`, q));
       // No column that is empty for every class.
       const described = rules.inflClasses.some((ic) => ic.description);
       listEl.innerHTML = items.length
@@ -791,7 +808,7 @@ async function renderRulesTab() {
           `</tbody></table></div>`
         : '<p style="color:var(--text-muted)">No matching inflection classes.</p>';
     } else if (activeRuleView === 'adHocRules') {
-      const items = rules.adHocRules.filter((ah) => !q || foldSearch(`${ah.first.label} ${ah.first.gloss} ${ah.rest.map((r) => `${r.label} ${r.gloss}`).join(' ')} ${ah.adjacency}`).includes(q));
+      const items = rules.adHocRules.filter((ah) => matchesMixedSearch(`${ah.first.label} ${ah.first.gloss} ${ah.rest.map((r) => `${r.label} ${r.gloss}`).join(' ')} ${ah.adjacency}`, q));
       listEl.innerHTML = items.length
         ? `<div class="data-table-wrap"><table class="data-table"><thead><tr><th>First morpheme</th><th>Blocked with</th><th>Adjacency</th><th>Status</th></tr></thead><tbody>` +
           items
@@ -808,7 +825,7 @@ async function renderRulesTab() {
           `</tbody></table></div>`
         : '<p style="color:var(--text-muted)">No matching ad hoc prohibitions.</p>';
     } else if (activeRuleView === 'compounds') {
-      const items = rules.compounds.filter((c) => !q || foldSearch(`${c.name} ${c.leftPos} ${c.rightPos} ${c.resultPos}`).includes(q));
+      const items = rules.compounds.filter((c) => matchesMixedSearch(`${c.name} ${c.leftPos} ${c.rightPos} ${c.resultPos}`, q));
       listEl.innerHTML = items.length
         ? items
             .map(
@@ -824,7 +841,7 @@ async function renderRulesTab() {
             .join('')
         : '<p style="color:var(--text-muted)">No compound rules defined in this grammar.</p>';
     } else if (activeRuleView === 'stemNames') {
-      const items = rules.stemNames.filter((sn) => !q || foldSearch(`${sn.name} ${sn.pos} ${sn.regions.join(' ')}`).includes(q));
+      const items = rules.stemNames.filter((sn) => matchesMixedSearch(`${sn.name} ${sn.pos} ${sn.regions.join(' ')}`, q));
       listEl.innerHTML = items.length
         ? items
             .map(
@@ -1843,7 +1860,10 @@ function routeHash(rawHash, { onBoot = false } = {}) {
   const linkedRecord = id.startsWith('obj-')
     ? document.querySelector(`.guide-section[data-record="${CSS.escape(id.slice('obj-'.length).toLowerCase())}"]`)
     : null;
-  if (showSection(linkedRecord?.id ?? id)) return true;
+  if (showSection(linkedRecord?.id ?? id)) {
+    if (!onBoot) closeDrawer({ returnFocus: false });
+    return true;
+  }
   if (id.startsWith('obj-')) {
     // A link from the Rules tab, opened on its own: that tab, with the object in the drawer.
     if (onBoot) {
@@ -1856,11 +1876,13 @@ function routeHash(rawHash, { onBoot = false } = {}) {
     return true;
   }
   if (validTabs.has(id)) {
+    if (!onBoot) closeDrawer({ returnFocus: false });
     activateTab(id);
     return true;
   }
   // Not every grammar has issues; an old link then shows the first tab.
   if (id === 'issues' && tabButtons.length) {
+    if (!onBoot) closeDrawer({ returnFocus: false });
     activateTab(tabButtons[0].dataset.tab);
     return true;
   }

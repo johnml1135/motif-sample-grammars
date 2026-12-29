@@ -124,7 +124,7 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
   const guideSectionsHtml = guide.records
     .map(
       (r) =>
-        `<article id="sec-${esc(r.slug)}" data-record="${esc(r.guid)}" class="guide-section depth-${Math.min(r.depth, 2)}" data-search="${esc(`${r.shortId} ${r.title} ${r.plainText}`.toLowerCase())}">` +
+        `<article id="sec-${esc(r.slug)}" data-record="${esc(r.guid)}" class="guide-section depth-${Math.min(r.depth, 2)}" data-search="${esc(`${r.shortId} ${r.title} ${r.plainText}`.normalize('NFC'))}">` +
         `<div class="guide-section-head">` +
         `<div class="guide-section-id">${esc(r.shortId)}</div>` +
         `<h2>${r.titleHtml}</h2>` +

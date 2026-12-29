@@ -302,8 +302,10 @@ test('built _site (when present) has relative paths, no .fwdata, and no local ho
     };
     for (const card of Object.values(objects)) {
       if (card.anchor) assert.ok(html.includes(` id="${card.anchor}"`), `${lang} has no target for #${card.anchor}`);
-      for (const link of card.links || []) {
-        if (link.guid) assert.ok(resolvesObj(link.guid), `${lang}: object ${card.guid} links to missing ${link.guid}`);
+      for (const [, links] of card.links || []) {
+        for (const [, guid] of links || []) {
+          if (guid) assert.ok(resolvesObj(guid), `${lang}: object ${card.guid} links to missing ${guid}`);
+        }
       }
     }
     for (const [, guid] of html.matchAll(/href="#obj-([0-9a-f-]+)"/gi)) {

@@ -255,7 +255,7 @@ function renderArticle(issue, depth, ctx) {
   const body = renderParagraphs(issue.paragraphs, ctx);
   const search = `${label(issue)} ${titleOf(issue)} ${issue.status} ${issue.paragraphs
     .map((p) => p.runs.map((r) => r.text).join(''))
-    .join(' ')}`.toLowerCase();
+    .join(' ')}`.normalize('NFC');
   return (
     `<article id="issue-${esc(issue.guid)}" class="guide-section depth-${Math.min(depth, 2)}" data-search="${esc(search)}">` +
     `<div class="guide-section-head"><div class="guide-section-id">${esc(meta)}</div><h2>${esc(titleOf(issue))}</h2></div>` +

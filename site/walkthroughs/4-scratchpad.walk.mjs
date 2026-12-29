@@ -242,6 +242,9 @@ test('Next unknown cycles and wraps, and reports when all words are recognised',
   expect(unknowns.length).toBeGreaterThanOrEqual(2);
   const nextBtn = page.locator('#sp-next-btn');
 
+  // Move caret to the start so Next unknown visits the first flagged word deterministically.
+  await sp.textBox.focus();
+  await page.keyboard.press(process.platform === 'darwin' ? 'Meta+ArrowUp' : 'Control+Home');
   await nextBtn.click();
   await sp.expectSuggestionsAnswered(unknowns[0]);
   await nextBtn.click();
@@ -345,7 +348,8 @@ test('Interlinear toggles, drawer links, reading cycle, multi-line text, editing
   const candidates = [...new Set([...exampleWords(grammar), ...grammar.sentences.flatMap((s) => s.text.match(/[\p{L}\p{M}]+/gu) || [])])];
   await sp.type(candidates.join(' '));
   await sp.mode('interlinear');
-  await expect(sp.interlinear.first().locator('.il-w-gloss, .il-w-miss')).not.toHaveText('…');
+  await expect(sp.interlinear.first()).toBeVisible();
+  await expect(page.locator('#sp-il-surface .il-w-gloss', { hasText: /^…$/ })).toHaveCount(0);
   const cycleBtn = page.locator('#sp-il-surface .il-reading-btn').first();
   if (await cycleBtn.count()) {
     const before = await cycleBtn.innerText();
@@ -356,7 +360,10 @@ test('Interlinear toggles, drawer links, reading cycle, multi-line text, editing
   }
 
   // Clicking an unparsed word switches to Spell Check and opens its suggestions popover.
-  const bad = typos(grammar)[0];
+  await sp.mode('spell');
+  await sp.type(`${first} ${typos(grammar).join(' ')}`);
+  const bad = (await sp.unknownWords())[0];
+  expect(bad, 'an unparsed typo').toBeTruthy();
   await sp.type(`${first} ${bad}`);
   await sp.mode('interlinear');
   const unparsed = page.locator('#sp-il-surface .il-word-card.is-unparsed').first();
