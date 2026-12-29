@@ -518,3 +518,131 @@ test('words the issues mark with the project’s writing system are live too', (
   assert.match(live.html, /<span class="lv" lang="qx" dir="auto"><span class="lw lw-(reads|stem)">tak<\/span><\/span>/);
   assert.match(live.html, /lw-legend/);
 });
+
+test('analyse requests translation: true and compacts readings, capping at 6', () => {
+  const asked = [];
+  const makeReadings = (count) =>
+    Array.from({ length: count }, (_, i) => ({
+      text: `reading ${i + 1}`,
+      source: i === 0 ? 'entry' : i === 1 ? 'composed' : 'literal',
+      ...(i === 1 ? { uncertain: ['tie'] } : {}),
+    }));
+  const ask = (requests) => {
+    asked.push(requests);
+    return requests.map((r) => {
+      if (r.op === 'parse') {
+        if (r.word === 'mitak') {
+          return {
+            status: 'ok',
+            analyses: [{ morphs: [{ form: 'f1', msa: 's1' }] }],
+            translation: {
+              status: 'ok',
+              readings: makeReadings(8),
+              leftOut: [{ analysis: 2, why: 'literal' }, { analysis: 3, why: 'literal' }],
+              truncated: true,
+            },
+          };
+        }
+        if (r.word === 'unavail') {
+          return {
+            status: 'ok',
+            analyses: [{ morphs: [{ form: 'f1', msa: 's1' }] }],
+            translation: { status: 'unavailable', reason: 'disabled', readings: [], truncated: false },
+          };
+        }
+        if (r.word === 'partial') {
+          return {
+            status: 'CAPPED',
+            analyses: [{ morphs: [{ form: 'f1', msa: 's1' }] }],
+            translation: { status: 'partial', readings: [{ text: 'walks', source: 'composed' }], truncated: false },
+          };
+        }
+        if (r.word === 'oldbin') {
+          return { status: 'ok', analyses: [{ morphs: [{ form: 'f1', msa: 's1' }] }] };
+        }
+        return { status: 'ok', analyses: [] };
+      }
+      if (r.op === 'templates') return { templates: [] };
+      return {
+        entries: [{ id: 'e-tak', headword: { qq: 'tak' }, msas: [{ id: 's1', kind: 'stem' }], senses: [{ msaId: 's1', gloss: { en: 'walk' } }] }],
+      };
+    });
+  };
+  const { data } = analyse(['mitak', 'unavail', 'partial', 'oldbin', 'nok'], { ask, grammar, rows, objects: {}, vernacular: 'qq' });
+  assert.ok(asked[0].every((r) => r.translation === true), 'every parse request asks for translation: true');
+  assert.ok(asked[0].every((r) => !('name' in r)), 'name is not requested until pinned release supports it');
+  assert.deepEqual(data.words.mitak.t, {
+    s: 'ok',
+    r: [
+      { text: 'reading 1', source: 'entry' },
+      { text: 'reading 2', source: 'composed', uncertain: ['tie'] },
+      { text: 'reading 3', source: 'literal' },
+      { text: 'reading 4', source: 'literal' },
+      { text: 'reading 5', source: 'literal' },
+      { text: 'reading 6', source: 'literal' },
+    ],
+    l: 2,
+    tr: true,
+  });
+  assert.equal(data.words.unavail.t, undefined, 'unavailable translation is omitted');
+  assert.equal(data.words.oldbin.t, undefined, 'missing translation field is omitted cleanly');
+  assert.deepEqual(data.words.partial.t, { s: 'partial', r: [{ text: 'walks', source: 'composed' }] });
+  assert.equal(data.words.nok.t, undefined);
+});
+
+test('hover tooltip and click card display translations with source, uncertainty, and omitted count', async () => {
+  const withTrans = {
+    ...DATA,
+    words: {
+      ...DATA.words,
+      tak: {
+        r: [[0]],
+        t: {
+          s: 'ok',
+          r: [
+            { text: 'I walk', source: 'entry' },
+            { text: 'I go', source: 'composed', uncertain: ['tie'] },
+            { text: 'walk-go', source: 'literal' },
+            { text: 'Tak', source: 'name' },
+            { text: 'walking', source: 'word-gloss' },
+          ],
+          l: 2,
+          tr: true,
+        },
+      },
+      ko: {
+        r: [[0]],
+        t: {
+          s: 'partial',
+          r: [{ text: 'walk-ish', source: 'literal' }],
+        },
+      },
+    },
+  };
+  const { dom, doc, word } = await page(withTrans);
+  dom.window.setTimeout = (fn) => (fn(), 0);
+  word('tak').dispatchEvent(new dom.window.Event('pointerover', { bubbles: true }));
+  const tip = doc.querySelector('.gw-tip');
+  assert.match(tip.textContent, /I walk/);
+  assert.match(tip.textContent, /\(\+4\)/);
+  assert.doesNotMatch(tip.textContent, /lit\.|uncertain/);
+  word('tak').dispatchEvent(new dom.window.Event('pointerout', { bubbles: true }));
+
+  word('ko').dispatchEvent(new dom.window.Event('pointerover', { bubbles: true }));
+  const koTip = doc.querySelector('.gw-tip');
+  assert.match(koTip.textContent, /walk-ish/);
+  assert.match(koTip.textContent, /lit\./);
+  word('ko').dispatchEvent(new dom.window.Event('pointerout', { bubbles: true }));
+
+  word('tak').click();
+  const card = doc.querySelector('.gw-card');
+  const text = card.textContent;
+  assert.match(text, /Translation/);
+  assert.match(text, /I walk \(dictionary\)/);
+  assert.match(text, /I go \(composed; tied with another reading\)/);
+  assert.match(text, /walk-go \(literal\)/);
+  assert.match(text, /Tak \(name\)/);
+  assert.match(text, /walking \(word gloss\)/);
+  assert.match(text, /2 literal readings omitted/);
+  assert.equal(card.querySelectorAll('.gw-trans-cautious').length, 2, 'composed+uncertain and literal readings are styled cautiously');
+});

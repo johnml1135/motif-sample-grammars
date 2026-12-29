@@ -742,6 +742,14 @@ code, pre { font-family: var(--font-mono); }
 .gw-dl dt { color: var(--text-muted); }
 .gw-dl dd { margin: 0; }
 .gw-try { text-decoration: underline; }
+.wc-trans { font-size: 0.94rem; font-weight: 600; color: var(--text); }
+.gw-tag { font-size: 0.72rem; font-weight: 400; font-style: italic; color: var(--text-muted); }
+.gw-trans { margin: 0.5rem 0 0.2rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--border); }
+.gw-trans h4 { margin: 0 0 0.2rem; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+.gw-trans-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+.gw-trans-text { font-weight: 600; }
+.gw-trans-cautious .gw-trans-text { font-weight: 400; font-style: italic; }
+.gw-trans-meta { font-size: 0.78rem; color: var(--text-muted); }
 
 /* Interlinear examples: numbered, in columns. */
 .guide-body .interlinear, .guide-body .example, .guide-body .fwmd-gloss { margin: 1.1rem 0; }
