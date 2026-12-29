@@ -9,7 +9,7 @@ sources:
     url: https://kaikki.org/dictionary/Icelandic/
     licence: CC-BY-SA-4.0
     use: copied
-    copied: '3,799 lexical entries (lemma, part of speech, gloss, inflectional patterns), including 387 modern news and Wikipedia lemmas that an earlier notice wrongly listed as lane-authored. 3,798 are tagged kaikki@2026-10-01 CC-BY-SA-4.0 in their Bibliography; one, the noun taka, is not yet tagged and will be tagged in the next release. Some glosses are shortened, combined or reworded'
+    copied: '5,959 lexical entries (lemma, part of speech, gloss, inflectional patterns), each tagged kaikki@2026-10-01 CC-BY-SA-4.0 in its Bibliography. Some glosses are shortened, combined or reworded'
   - name: Kaikki French Wiktionary Icelandic extract (fr-islandais, 2026-12-01 dump; dual CC BY-SA 4.0 / GFDL, CC BY-SA 4.0 elected)
     url: https://kaikki.org/dictionary/Icelandic/
     licence: CC-BY-SA-4.0
@@ -19,12 +19,17 @@ sources:
     url: https://ebible.org/isl/copyright.htm
     licence: CC-BY-SA-4.0
     use: copied
-    copied: '722 lexical entries, each tagged eBible-isl@2026-12-07 CC-BY-SA-4.0 in its Bibliography, and corpus word frequencies used to choose lemmas and test coverage (no full Scripture text copied). For 443 of the 722 the evidence is that the record of the import that added them names the aligned verses as an input; there is no record for each gloss'
-  - name: Lane-authored entries, rules and Grammar Guide prose (Motif isl lane), and a statement on 97 entries with no recorded source
+    copied: '1,265 lexical entries, each tagged eBible-isl@2026-12-07 CC-BY-SA-4.0 in its Bibliography, and corpus word frequencies used to choose lemmas and test coverage (no full Scripture text copied)'
+  - name: Wikimedia and Kaikki proper-name entries and Icelandic patronymic stems (Motif isl lane, CC BY-SA 4.0)
     url: https://github.com/johnml1135/pangloss-public-grammars
     licence: CC-BY-SA-4.0
     use: copied
-    copied: '176 lexical entries (affixes, compound linkers and listed variant forms, 11 of those variants added in this release), morphological templates, phonological and ad hoc rules, and 16 Grammar Guide sections; released by the lane under the outgoing licence. NOT COVERED BY THAT STATEMENT: 97 of the 4,797 entries came with earlier imports, carry no tag and have no recorded source yet. They will be sourced again in the next release. Earlier notices called 1,652 entries lane-authored; that was wrong, as most were taken from Kaikki or the eBible text'
+    copied: '910 proper-name entries tagged isl-wiki-kaikki-names@2026-12-29 CC-BY-SA-4.0 and 397 patronymic (-son/-dóttir) entries tagged isl-patronymic@2026-12-29 CC-BY-SA-4.0 in their Bibliography (no full text copied)'
+  - name: Lane-authored entries, rules and Grammar Guide prose (Motif isl lane), and a statement on 183 untagged entries
+    url: https://github.com/johnml1135/pangloss-public-grammars
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: '107 tagged lane-authored entries (58 tagged isl-lane-variant@2026-12-29 CC-BY-SA-4.0 and 49 tagged isl-lane@2026-12-29 CC-BY-SA-4.0 in their Bibliography), morphological templates, phonological/compound/ad hoc rules, and 16 Grammar Guide records (64 sections); released by the lane under the outgoing licence. Total project lexicon is 8,824 entries. The 183 untagged entries are 160 suffixes, 1 prefix, 3 bound stems, and 19 stems whose individual source tags are not yet recorded'
   - name: English Wiktionary Icelandic inflection (paradigm) tables, read through Kaikki (dual CC BY-SA 4.0 / GFDL, CC BY-SA 4.0 elected)
     url: https://en.wiktionary.org/wiki/Wiktionary:Copyrights
     licence: CC-BY-SA-4.0
@@ -38,7 +43,7 @@ sources:
     url: https://ebible.org/engwebp/copyright.htm
     licence: LicenseRef-PublicDomain
     use: copied
-    copied: 'short English glosses of some entries, mainly among the 722 eBible Icelandic entries, written from the aligned verses. Which glosses were written this way is not recorded entry by entry, and they carry no tag for this source. No full Scripture text copied'
+    copied: 'short English glosses of some entries, mainly among the 1,265 eBible Icelandic entries, written from the aligned verses. Which glosses were written this way is not recorded entry by entry, and they carry no tag for this source. No full Scripture text copied'
   - name: OPUS Tatoeba (en-is, v2026-07-08), parallel reference sentences
     url: https://object.pouta.csc.fi/OPUS-Tatoeba/v2026-07-08/moses/en-is.txt.zip
     licence: CC-BY-2.0
@@ -57,5 +62,9 @@ sources:
     use: consulted
   - name: Universal Dependencies Icelandic treebanks (UD_Icelandic-Modern, UD_Icelandic-GC, UD_Icelandic-IcePaHC), held-out evaluation only
     url: https://github.com/UniversalDependencies/UD_Icelandic-Modern
+    licence: CC-BY-SA-4.0
+    use: consulted
+  - name: FLORES-200 (isl_Latn, Meta AI / NLLB Team, 2022), held-out evaluation only (sealed 2026-12-29, unopened)
+    url: https://github.com/facebookresearch/flores/blob/main/flores200/README.md
     licence: CC-BY-SA-4.0
     use: consulted
