@@ -48,7 +48,7 @@ Registering a set says it was not used to build the grammar. The check fails if 
 2. `wordlists/<id>.tsv.gz`, made with `python tools/wordlists.py --cache DIR <id>`.
 3. `added-stems/<id>.roots.json`: the added stems, as a PanGloss LexiconDocument (`schemaVersion` 2,
    the file `pangloss batch --lexicon` loads; see
-   [PanGloss's format](https://github.com/sillsdev/PanGloss/blob/v0.56.1/docs/formats/serve-protocol.md#op-lexicon-replace-the-sessions-added-stems)).
+   [PanGloss's format](https://github.com/sillsdev/PanGloss/blob/v0.58.0/docs/formats/serve-protocol.md#op-lexicon-replace-the-sessions-added-stems)).
 4. `added-stems/<id>.judged.json`: the judgements.
 
 A set made of several texts lists each one in its `corpora.json` entry as `texts`, so the page can

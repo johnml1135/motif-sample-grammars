@@ -551,13 +551,5 @@
       }
     }
   ],
-  "notes": {
-    "tur": [
-      {
-        "text": "Capital I is currently read as i, not as dotless ı, so the Turkish figures may be slightly generous.",
-        "url": "https://github.com/sillsdev/PanGloss/issues/1824",
-        "link": "PanGloss issue 1824"
-      }
-    ]
-  }
+  "notes": {}
 }
