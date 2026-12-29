@@ -12185,7 +12185,7 @@
 </AStr>
 </Bibliography>
 <DateCreated val="2026-10-14 09:57:22.575" />
-<DateModified val="2026-12-18 15:45:51.638" />
+<DateModified val="2026-12-29 22:18:59.173" />
 <DoNotUseForParsing val="False" />
 <HomographNumber val="0" />
 <LexemeForm>
@@ -12209,7 +12209,7 @@
 </rt>
 <rt class="LexSense" guid="01a139d7-eb3a-39c9-9a28-a427fbd9f2a8" ownerguid="01a139d7-eb39-a744-dd28-cd8c8ff3b440">
 <Gloss>
-<AUni ws="en">great</AUni>
+<AUni ws="en">main, principal, great</AUni>
 </Gloss>
 <MorphoSyntaxAnalysis>
 <objsur guid="01a139d7-eb3a-da6e-f1d2-a77d66aca7e3" t="r" />
@@ -15341,7 +15341,7 @@
 </rt>
 <rt class="LexSense" guid="01a139e1-b923-ae94-5c6a-f6fe753f66ec" ownerguid="01a139e1-b923-cf31-3f35-32b17caf9f1c">
 <Gloss>
-<AUni ws="en">popular</AUni>
+<AUni ws="en">famous, well-known, popular</AUni>
 </Gloss>
 <MorphoSyntaxAnalysis>
 <objsur guid="01a139e1-b923-aeba-1e5f-51435c71dde2" t="r" />
@@ -15359,7 +15359,7 @@
 </AStr>
 </Bibliography>
 <DateCreated val="2026-10-14 10:08:06.069" />
-<DateModified val="2026-12-18 15:45:51.638" />
+<DateModified val="2026-12-29 22:18:59.173" />
 <DoNotUseForParsing val="False" />
 <HomographNumber val="0" />
 <LexemeForm>
@@ -15930,7 +15930,7 @@
 </AStr>
 </Bibliography>
 <DateCreated val="2026-10-14 10:09:20.223" />
-<DateModified val="2026-12-18 15:45:51.638" />
+<DateModified val="2026-12-29 22:18:59.173" />
 <DoNotUseForParsing val="False" />
 <HomographNumber val="0" />
 <LexemeForm>
@@ -15953,7 +15953,7 @@
 </rt>
 <rt class="LexSense" guid="01a139e2-dc54-9158-b3d9-6ee3e1b6507d" ownerguid="01a139e2-dc53-3274-b34c-38e0c056104e">
 <Gloss>
-<AUni ws="en">look</AUni>
+<AUni ws="en">look, watch, check</AUni>
 </Gloss>
 <MorphoSyntaxAnalysis>
 <objsur guid="01a139e2-dc53-7711-272f-bac8cd716086" t="r" />
@@ -29078,7 +29078,7 @@
 </AStr>
 </Bibliography>
 <DateCreated val="2026-10-14 11:10:00.036" />
-<DateModified val="2026-12-18 15:45:51.639" />
+<DateModified val="2026-12-29 22:18:59.173" />
 <DoNotUseForParsing val="False" />
 <HomographNumber val="0" />
 <LexemeForm>
@@ -29102,7 +29102,7 @@
 </rt>
 <rt class="LexSense" guid="01a13a1a-263d-41b9-8821-e8bbf2a7e733" ownerguid="01a13a1a-263c-b44b-0096-5ebfa8f0b207">
 <Gloss>
-<AUni ws="en">bird</AUni>
+<AUni ws="en">bird, airplane, aircraft</AUni>
 </Gloss>
 <MorphoSyntaxAnalysis>
 <objsur guid="01a13a1a-263d-eacd-950a-3f6a73112081" t="r" />
@@ -29422,7 +29422,7 @@
 </AStr>
 </Bibliography>
 <DateCreated val="2026-10-14 11:10:00.071" />
-<DateModified val="2026-12-18 15:45:51.639" />
+<DateModified val="2026-12-29 22:18:59.173" />
 <DoNotUseForParsing val="False" />
 <HomographNumber val="0" />
 <LexemeForm>
@@ -29457,7 +29457,7 @@
 </rt>
 <rt class="LexSense" guid="01a13a1a-266c-c877-d0e9-e4af37cc6e19" ownerguid="01a13a1a-266c-02da-005a-aa85c742ab79">
 <Gloss>
-<AUni ws="en">school</AUni>
+<AUni ws="en">college, university, school</AUni>
 </Gloss>
 <MorphoSyntaxAnalysis>
 <objsur guid="01a13a1a-266c-a984-5bf3-ea7070ce1b7e" t="r" />
@@ -29808,7 +29808,7 @@
 </AStr>
 </Bibliography>
 <DateCreated val="2026-10-14 11:11:15.457" />
-<DateModified val="2026-12-18 15:45:51.639" />
+<DateModified val="2026-12-29 22:18:59.173" />
 <DoNotUseForParsing val="False" />
 <HomographNumber val="0" />
 <LexemeForm>
@@ -29843,7 +29843,7 @@
 </rt>
 <rt class="LexSense" guid="01a13a1b-7d59-f8be-263c-108771ec8486" ownerguid="01a13a1b-7d58-d871-a5ea-940bc100e3d9">
 <Gloss>
-<AUni ws="en">The south</AUni>
+<AUni ws="en">south</AUni>
 </Gloss>
 <MorphoSyntaxAnalysis>
 <objsur guid="01a13a1b-7d59-6a2c-acc9-5f7dbe24e717" t="r" />
@@ -29876,7 +29876,7 @@
 </AStr>
 </Bibliography>
 <DateCreated val="2026-10-14 11:11:15.460" />
-<DateModified val="2026-12-23 17:27:35.115" />
+<DateModified val="2026-12-29 22:18:59.173" />
 <DoNotUseForParsing val="False" />
 <HomographNumber val="0" />
 <LexemeForm>
@@ -29893,7 +29893,7 @@
 </rt>
 <rt class="LexSense" guid="01a13a1b-7d61-ba4c-436b-334ac58a92f4" ownerguid="01a13a1b-7d61-67bf-6757-c91e354c4dab">
 <Gloss>
-<AUni ws="en">hour</AUni>
+<AUni ws="en">hour, time, clock, watch</AUni>
 </Gloss>
 <MorphoSyntaxAnalysis>
 <objsur guid="01a13a1b-7d61-1d3f-3503-5d3aeaa76155" t="r" />
@@ -30535,7 +30535,7 @@
 </AStr>
 </Bibliography>
 <DateCreated val="2026-10-14 11:12:21.133" />
-<DateModified val="2026-12-18 15:45:51.639" />
+<DateModified val="2026-12-29 22:18:59.173" />
 <DoNotUseForParsing val="False" />
 <HomographNumber val="0" />
 <LexemeForm>
@@ -30570,7 +30570,7 @@
 </rt>
 <rt class="LexSense" guid="01a13a1c-90a3-50a7-e875-9e9aca658b61" ownerguid="01a13a1c-90a2-bb96-464c-e7613e35fcbf">
 <Gloss>
-<AUni ws="en">occupation</AUni>
+<AUni ws="en">activity, business, occupation</AUni>
 </Gloss>
 <MorphoSyntaxAnalysis>
 <objsur guid="01a13a1c-90a3-4a9b-ab95-4650480ccf04" t="r" />
@@ -30642,7 +30642,7 @@
 </AStr>
 </Bibliography>
 <DateCreated val="2026-10-14 11:12:21.143" />
-<DateModified val="2026-12-18 15:45:51.639" />
+<DateModified val="2026-12-29 22:18:59.173" />
 <DoNotUseForParsing val="False" />
 <HomographNumber val="0" />
 <LexemeForm>
@@ -30668,7 +30668,7 @@
 </rt>
 <rt class="LexSense" guid="01a13a1c-90ab-e2d3-42a0-e9a8fd53ce12" ownerguid="01a13a1c-90ab-9208-fc06-99221b1c1262">
 <Gloss>
-<AUni ws="en">number</AUni>
+<AUni ws="en">number, population, count</AUni>
 </Gloss>
 <MorphoSyntaxAnalysis>
 <objsur guid="01a13a1c-90ab-97f6-9bda-d8a5e955efcc" t="r" />
@@ -39562,7 +39562,7 @@
 </AStr>
 </Bibliography>
 <DateCreated val="2026-10-14 13:28:43.489" />
-<DateModified val="2026-12-29 00:03:43.903" />
+<DateModified val="2026-12-29 22:18:59.173" />
 <DoNotUseForParsing val="False" />
 <HomographNumber val="0" />
 <LexemeForm>
@@ -39586,7 +39586,7 @@
 </rt>
 <rt class="LexSense" guid="01a13a99-49b4-d4ac-e4b9-69cd1525841e" ownerguid="01a13a99-49b4-48c7-4c3b-e96bcddebe58">
 <Gloss>
-<AUni ws="en">halt</AUni>
+<AUni ws="en">land, stop, halt</AUni>
 </Gloss>
 <MorphoSyntaxAnalysis>
 <objsur guid="01a13a99-49b4-fd1f-596a-1b146d4a1159" t="r" />
@@ -45455,7 +45455,7 @@
 </AStr>
 </Bibliography>
 <DateCreated val="2026-10-14 16:38:52.307" />
-<DateModified val="2026-12-28 15:12:15.604" />
+<DateModified val="2026-12-29 22:18:59.173" />
 <DoNotUseForParsing val="False" />
 <HomographNumber val="0" />
 <LexemeForm>
@@ -45479,7 +45479,7 @@
 </rt>
 <rt class="LexSense" guid="01a13b38-5339-9efd-d6cb-c6ea68396186" ownerguid="01a13b38-5339-5a5f-d085-fcc8e7c386a7">
 <Gloss>
-<AUni ws="en">testimony</AUni>
+<AUni ws="en">evidence, testimony</AUni>
 </Gloss>
 <MorphoSyntaxAnalysis>
 <objsur guid="01a13b38-5339-3092-6807-4ae40b5d9477" t="r" />
@@ -47661,7 +47661,7 @@
 </AStr>
 </Bibliography>
 <DateCreated val="2026-10-14 16:43:43.142" />
-<DateModified val="2026-12-18 15:45:51.639" />
+<DateModified val="2026-12-29 22:18:59.173" />
 <DoNotUseForParsing val="False" />
 <HomographNumber val="0" />
 <LexemeForm>
@@ -47676,7 +47676,7 @@
 </rt>
 <rt class="LexSense" guid="01a13b4b-820d-9a70-8e5f-fd974ed1ff7a" ownerguid="01a13b4b-820d-70d9-8f50-5115bad088cd">
 <Gloss>
-<AUni ws="en">nature</AUni>
+<AUni ws="en">behavior, habit, nature</AUni>
 </Gloss>
 <MorphoSyntaxAnalysis>
 <objsur guid="01a13b4b-820d-b84b-1e3e-b88d2be67fb6" t="r" />
@@ -47870,7 +47870,7 @@
 </rt>
 <rt class="LexSense" guid="01a13b4b-823a-c346-ce54-3e3958d65228" ownerguid="01a13b4b-823a-ceef-bdd0-a40247d65941">
 <Gloss>
-<AUni ws="en">The north</AUni>
+<AUni ws="en">north</AUni>
 </Gloss>
 <MorphoSyntaxAnalysis>
 <objsur guid="01a13b4b-823a-ac27-11ba-000f2006457d" t="r" />
@@ -47886,7 +47886,7 @@
 </AStr>
 </Bibliography>
 <DateCreated val="2026-10-14 16:43:43.163" />
-<DateModified val="2026-12-23 21:42:46.083" />
+<DateModified val="2026-12-29 22:18:59.173" />
 <DoNotUseForParsing val="False" />
 <HomographNumber val="0" />
 <LexemeForm>
@@ -49975,7 +49975,7 @@
 </rt>
 <rt class="LexSense" guid="01a13b51-726b-6826-a098-5722db6579d7" ownerguid="01a13b51-726b-9af8-bf8a-1244669e22c2">
 <Gloss>
-<AUni ws="en">hill</AUni>
+<AUni ws="en">mountain, hill</AUni>
 </Gloss>
 <MorphoSyntaxAnalysis>
 <objsur guid="01a13b51-726b-2e60-0e28-85eeae4ef586" t="r" />
@@ -49988,7 +49988,7 @@
 </AStr>
 </Bibliography>
 <DateCreated val="2026-10-14 16:50:25.138" />
-<DateModified val="2026-12-18 15:45:51.639" />
+<DateModified val="2026-12-29 22:18:59.173" />
 <DoNotUseForParsing val="False" />
 <HomographNumber val="0" />
 <LexemeForm>
@@ -56664,7 +56664,7 @@
 </AStr>
 </Bibliography>
 <DateCreated val="2026-10-14 17:34:08.259" />
-<DateModified val="2026-12-18 15:45:51.639" />
+<DateModified val="2026-12-29 22:18:59.173" />
 <DoNotUseForParsing val="False" />
 <HomographNumber val="0" />
 <LexemeForm>
@@ -56679,7 +56679,7 @@
 </rt>
 <rt class="LexSense" guid="01a13b79-b936-212d-9167-7a9d9e4a2a18" ownerguid="01a13b79-b935-db2f-8962-ccb5316500cd">
 <Gloss>
-<AUni ws="en">officer</AUni>
+<AUni ws="en">official, officer</AUni>
 </Gloss>
 <MorphoSyntaxAnalysis>
 <objsur guid="01a13b79-b935-3aa4-b756-0b8617a82060" t="r" />
@@ -58391,7 +58391,7 @@
 </rt>
 <rt class="MoStemMsa" guid="01a13b7d-f335-15bd-c336-954a3281600b" ownerguid="01a13b7d-f335-473d-a040-dfed5d4551f1">
 <InflectionClass>
-<objsur guid="01a13834-94da-bc0d-d0ae-247b5028cb53" t="r" />
+<objsur guid="91f64f7a-4c3a-8997-b679-cbc1406af6ad" t="r" />
 </InflectionClass>
 <MsFeatures>
 <objsur guid="01a13f61-41c2-e7d5-40e2-0418e9c53c42" t="o" />
@@ -58403,11 +58403,11 @@
 <rt class="LexEntry" guid="01a13b7d-f335-473d-a040-dfed5d4551f1">
 <Bibliography>
 <AStr ws="en">
-<Run ws="en">kaikki@24fc43b2 CC-BY-SA-4.0</Run>
+<Run ws="en">kaikki@24fc43b2 CC-BY-SA-4.0; swh-lane@2026-12-29 CC-BY-SA-4.0</Run>
 </AStr>
 </Bibliography>
 <DateCreated val="2026-10-14 17:38:50.868" />
-<DateModified val="2026-12-24 23:58:17.208" />
+<DateModified val="2026-12-29 20:35:35.168" />
 <DoNotUseForParsing val="False" />
 <HomographNumber val="0" />
 <LexemeForm>
@@ -83446,7 +83446,7 @@
 </rt>
 <rt class="LexSense" guid="01a13f88-8f5a-d976-63c6-1d3abc472cdc" ownerguid="01a13f88-8f5a-f136-2974-90e4bfa9886f">
 <Gloss>
-<AUni ws="en">event</AUni>
+<AUni ws="en">incident, story, event</AUni>
 </Gloss>
 <MorphoSyntaxAnalysis>
 <objsur guid="01a13f88-8f5a-da93-bc45-ffffa620fe78" t="r" />
@@ -83470,7 +83470,7 @@
 </AStr>
 </Bibliography>
 <DateCreated val="2026-10-15 12:34:49.789" />
-<DateModified val="2026-12-18 15:45:51.640" />
+<DateModified val="2026-12-29 22:18:59.173" />
 <DoNotUseForParsing val="False" />
 <HomographNumber val="0" />
 <LexemeForm>
@@ -93361,7 +93361,7 @@
 </AStr>
 </Bibliography>
 <DateCreated val="2026-10-15 12:49:36.049" />
-<DateModified val="2026-12-18 15:45:51.640" />
+<DateModified val="2026-12-29 22:18:59.173" />
 <DoNotUseForParsing val="False" />
 <HomographNumber val="0" />
 <LexemeForm>
@@ -93385,7 +93385,7 @@
 </rt>
 <rt class="LexSense" guid="01a13f97-2acb-47bf-2d06-eb0e24b57327" ownerguid="01a13f97-2aca-4edb-0e3d-76579c076174">
 <Gloss>
-<AUni ws="en">royalty</AUni>
+<AUni ws="en">royal, royalty</AUni>
 </Gloss>
 <MorphoSyntaxAnalysis>
 <objsur guid="01a13f97-2acb-e045-b15e-65303be45b01" t="r" />
@@ -94083,54 +94083,6 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
-<rt class="MoStemMsa" guid="01a13f97-2c6e-1810-f513-626b8a8a345d" ownerguid="01a13f97-2c6e-1d79-ddd9-ce2d1076bbbb">
-<InflectionClass>
-<objsur guid="01a194a6-b347-bb02-298e-69b6b4573752" t="r" />
-</InflectionClass>
-<MsFeatures>
-<objsur guid="01a13f97-43e1-9ef6-28d3-382decb5ff6b" t="o" />
-</MsFeatures>
-<PartOfSpeech>
-<objsur guid="01a137b7-ea64-38f6-18ef-4b3ddac20fed" t="r" />
-</PartOfSpeech>
-</rt>
-<rt class="LexEntry" guid="01a13f97-2c6e-1d79-ddd9-ce2d1076bbbb">
-<Bibliography>
-<AStr ws="en">
-<Run ws="en">kaikki@24fc43b2 CC-BY-SA-4.0</Run>
-</AStr>
-</Bibliography>
-<DateCreated val="2026-10-15 12:49:36.229" />
-<DateModified val="2026-12-18 15:45:51.640" />
-<DoNotUseForParsing val="False" />
-<HomographNumber val="0" />
-<LexemeForm>
-<objsur guid="01a13f97-2c6e-87f8-7c37-a213641db5ee" t="o" />
-</LexemeForm>
-<MorphoSyntaxAnalyses>
-<objsur guid="01a13f97-2c6e-1810-f513-626b8a8a345d" t="o" />
-</MorphoSyntaxAnalyses>
-<Senses>
-<objsur guid="01a13f97-2c6e-7964-33af-6ba7820fd88c" t="o" />
-</Senses>
-</rt>
-<rt class="LexSense" guid="01a13f97-2c6e-7964-33af-6ba7820fd88c" ownerguid="01a13f97-2c6e-1d79-ddd9-ce2d1076bbbb">
-<Gloss>
-<AUni ws="en">thirst</AUni>
-</Gloss>
-<MorphoSyntaxAnalysis>
-<objsur guid="01a13f97-2c6e-1810-f513-626b8a8a345d" t="r" />
-</MorphoSyntaxAnalysis>
-</rt>
-<rt class="MoStemAllomorph" guid="01a13f97-2c6e-87f8-7c37-a213641db5ee" ownerguid="01a13f97-2c6e-1d79-ddd9-ce2d1076bbbb">
-<Form>
-<AUni ws="swh">u</AUni>
-</Form>
-<IsAbstract val="False" />
-<MorphType>
-<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
-</MorphType>
-</rt>
 <rt class="LexEntry" guid="01a13f97-2c82-1092-50af-f9c47bdd403c">
 <Bibliography>
 <AStr ws="en">
@@ -94645,11 +94597,6 @@
 <rt class="FsFeatStruc" guid="01a13f97-43df-43a7-d3c1-4de4e73aacf4" ownerguid="01a13f97-2c5d-183b-e128-5350644a23cb">
 <FeatureSpecs>
 <objsur guid="01a13f97-5d47-1b03-23fd-96e9c276dc04" t="o" />
-</FeatureSpecs>
-</rt>
-<rt class="FsFeatStruc" guid="01a13f97-43e1-9ef6-28d3-382decb5ff6b" ownerguid="01a13f97-2c6e-1810-f513-626b8a8a345d">
-<FeatureSpecs>
-<objsur guid="01a13f97-5d4f-8c93-3e4f-b97c4898c692" t="o" />
 </FeatureSpecs>
 </rt>
 <rt class="FsFeatStruc" guid="01a13f97-43e3-953a-2beb-130358718db7" ownerguid="01a13f97-2c82-e8ed-2f4e-3b1ecfa8fce4">
@@ -95214,16 +95161,6 @@
 <RefNumber val="0" />
 <Value>
 <objsur guid="01a13dda-b9f6-0396-7e60-cfea3e401c71" t="r" />
-</Value>
-<ValueState val="0" />
-</rt>
-<rt class="FsClosedValue" guid="01a13f97-5d4f-8c93-3e4f-b97c4898c692" ownerguid="01a13f97-43e1-9ef6-28d3-382decb5ff6b">
-<Feature>
-<objsur guid="01a13dda-b9eb-c002-4b40-4ea644d619b5" t="r" />
-</Feature>
-<RefNumber val="0" />
-<Value>
-<objsur guid="01a13dda-b9f5-e7bf-c0dc-bea68d772525" t="r" />
 </Value>
 <ValueState val="0" />
 </rt>
@@ -105761,16 +105698,6 @@
 <objsur guid="01a140bf-ea66-83c8-21c2-c8979a90db23" t="r" />
 </PartOfSpeech>
 </rt>
-<rt class="WfiWordform" guid="01a140d2-070f-5894-ee32-7da40f5ed421">
-<Analyses>
-<objsur guid="01a14528-c77b-6d9d-16af-d1e33659e5f1" t="o" />
-</Analyses>
-<Checksum val="0" />
-<Form>
-<AUni ws="swh">mji</AUni>
-</Form>
-<SpellingStatus val="0" />
-</rt>
 <rt class="WfiWordform" guid="01a140d2-070f-f7ed-d667-c41055837bad">
 <Analyses>
 <objsur guid="01a14526-c445-c049-ebb8-7820f3cd4a1d" t="o" />
@@ -110474,7 +110401,7 @@
 </AStr>
 </Bibliography>
 <DateCreated val="2026-10-15 19:56:22.524" />
-<DateModified val="2026-12-18 15:45:51.640" />
+<DateModified val="2026-12-29 22:18:59.173" />
 <DoNotUseForParsing val="False" />
 <HomographNumber val="0" />
 <LexemeForm>
@@ -110506,7 +110433,7 @@
 </rt>
 <rt class="LexSense" guid="01a14112-e7d9-8604-68bf-23390c06f5ad" ownerguid="01a14112-e7ce-fd10-3b35-d808a7a098f8">
 <Gloss>
-<AUni ws="en">be angry</AUni>
+<AUni ws="en">explode, erupt, be angry</AUni>
 </Gloss>
 <MorphoSyntaxAnalysis>
 <objsur guid="01a14112-e7d9-1457-bdbb-73a37fc53a15" t="r" />
@@ -162181,15 +162108,6 @@
 <objsur guid="9a4d98ab-626e-436d-9840-500987e587b8" t="o" />
 </MorphBundles>
 </rt>
-<rt class="WfiAnalysis" guid="01a14528-c77b-6d9d-16af-d1e33659e5f1" ownerguid="01a140d2-070f-5894-ee32-7da40f5ed421">
-<Evaluations>
-<objsur guid="b1253cec-573d-427a-8a78-84bb138c1a2a" t="r" />
-</Evaluations>
-<MorphBundles>
-<objsur guid="41cd1426-43cb-4672-97d6-eff8a08e40ea" t="o" />
-<objsur guid="2fd6c225-8aa5-4b03-943f-632c7d76acb8" t="o" />
-</MorphBundles>
-</rt>
 <rt class="LexSense" guid="01a185f1-0ac7-87f2-a526-b022cb55f94e" ownerguid="4958ce8e-07c1-880e-bb43-bcf785c913b6">
 <Definition>
 <AStr ws="en">
@@ -210518,7 +210436,7 @@
 </AStr>
 </Bibliography>
 <DateCreated val="2026-11-17 05:09:58.467" />
-<DateModified val="2026-12-24 22:26:50.654" />
+<DateModified val="2026-12-29 22:18:59.173" />
 <DoNotUseForParsing val="False" />
 <HomographNumber val="0" />
 <LexemeForm>
@@ -210553,7 +210471,7 @@
 </rt>
 <rt class="LexSense" guid="01a1e7e2-d945-9233-6851-656c83fccce3" ownerguid="01a1e7e2-d945-24e2-5a87-c768b9efc937">
 <Gloss>
-<AUni ws="en">go in procession</AUni>
+<AUni ws="en">demonstrate, protest, march in procession</AUni>
 </Gloss>
 <MorphoSyntaxAnalysis>
 <objsur guid="01a1e7e2-d945-62e5-b387-aeceb5175029" t="r" />
@@ -262238,7 +262156,7 @@
 </rt>
 <rt class="MoStemMsa" guid="01a1ec14-0297-39ee-3820-12d4e768e164" ownerguid="01a1ec14-0297-9504-2ef5-b16799ac148e">
 <InflectionClass>
-<objsur guid="01a13834-94da-bc0d-d0ae-247b5028cb53" t="r" />
+<objsur guid="91f64f7a-4c3a-8997-b679-cbc1406af6ad" t="r" />
 </InflectionClass>
 <MsFeatures>
 <objsur guid="01a1ec14-02bb-c6e1-0e22-9beb6e073216" t="o" />
@@ -262259,11 +262177,11 @@
 <rt class="LexEntry" guid="01a1ec14-0297-9504-2ef5-b16799ac148e">
 <Bibliography>
 <AStr ws="en">
-<Run ws="en">kaikki@24fc43b2 CC-BY-SA-4.0</Run>
+<Run ws="en">kaikki@24fc43b2 CC-BY-SA-4.0; swh-lane@2026-12-29 CC-BY-SA-4.0</Run>
 </AStr>
 </Bibliography>
 <DateCreated val="2026-11-18 02:40:16.901" />
-<DateModified val="2026-11-18 02:40:16.901" />
+<DateModified val="2026-12-29 20:35:35.169" />
 <DoNotUseForParsing val="False" />
 <HomographNumber val="0" />
 <LexemeForm>
@@ -363368,6 +363286,19 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
+<rt class="LexSense" guid="086a2a7e-3cba-8e69-aa81-7a3d938f4e11" ownerguid="c10785b7-c930-8992-bb76-a7faa8ef83d7">
+<Definition>
+<AStr ws="en">
+<Run ws="en">fig tree (mtini / mitini)</Run>
+</AStr>
+</Definition>
+<Gloss>
+<AUni ws="en">fig tree</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="499b2ffc-c8db-8a85-b955-b8b7debdc172" t="r" />
+</MorphoSyntaxAnalysis>
+</rt>
 <rt class="StTxtPara" guid="086aed42-d72d-8b14-a6f7-7ce87efeb97b" ownerguid="5d648cad-7156-8191-87af-2253a45986da">
 <Contents>
 <Str>
@@ -371862,6 +371793,11 @@
 <MorphType>
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
+</rt>
+<rt class="FsFeatStruc" guid="0a0c50ff-f3d0-8b96-b203-ce688fd01893" ownerguid="8f7d114a-1e10-8602-b6e2-af5fad75f8de">
+<FeatureSpecs>
+<objsur guid="8b2857ee-7891-8686-9608-3b5a9c2a65ac" t="o" />
+</FeatureSpecs>
 </rt>
 <rt class="MoStemAllomorph" guid="0a0c6917-3c21-8e14-8174-7103b0c91cf5" ownerguid="b03e225f-a763-8d3d-8d30-39a1d1f17a6d">
 <Form>
@@ -463513,6 +463449,15 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
+<rt class="MoStemAllomorph" guid="1aab62fe-b1e9-8e8c-99d3-8ef25b36a580" ownerguid="c10785b7-c930-8992-bb76-a7faa8ef83d7">
+<Form>
+<AUni ws="swh">tini</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+</rt>
 <rt class="MoStemMsa" guid="1aabb4b2-53fb-830f-9baf-5478bb2556e9" ownerguid="438132a6-c8cd-8618-93cf-ed43d95d6724">
 <InflectionClass>
 <objsur guid="a61206ed-e0e2-8c03-9b90-bc225f7e8b97" t="r" />
@@ -536749,6 +536694,16 @@
 <objsur guid="fc45a56e-25eb-8486-8328-665c84438bbe" t="o" />
 </FeatureSpecs>
 </rt>
+<rt class="FsClosedValue" guid="27a27912-e95e-85e1-9935-283cab61f18d" ownerguid="b49cafd7-2b9a-8b37-af0c-970aa6f857ec">
+<Feature>
+<objsur guid="01a13dda-b9eb-c002-4b40-4ea644d619b5" t="r" />
+</Feature>
+<RefNumber val="0" />
+<Value>
+<objsur guid="01a13dda-b9f6-0396-7e60-cfea3e401c71" t="r" />
+</Value>
+<ValueState val="0" />
+</rt>
 <rt class="FsFeatStruc" guid="27a2ae0f-2e21-8543-b878-06f93463f4e2" ownerguid="886865ec-8c65-8b12-8276-8d49f0c8d35b">
 <FeatureSpecs>
 <objsur guid="fb6e1edd-6d75-8195-b063-e2e6498a6831" t="o" />
@@ -539527,6 +539482,26 @@
 <PartOfSpeech>
 <objsur guid="01a137b7-ea64-38f6-18ef-4b3ddac20fed" t="r" />
 </PartOfSpeech>
+</rt>
+<rt class="LexEntry" guid="282c07da-7305-89f6-98c5-ace31d6ff1d8">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">swh-lane@2026-12-29 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-29 20:35:35.032" />
+<DateModified val="2026-12-29 20:35:35.032" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="9433e5d4-1873-8be9-8e82-6754f6567414" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="c41af514-7b23-816b-a2dc-87209e411984" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="87d1c198-baa0-8c29-ba78-d1b66f707671" t="o" />
+</Senses>
 </rt>
 <rt class="LexSense" guid="282c814d-9494-8dc9-9af6-19d9b901f8b3" ownerguid="4b6b51ed-62d6-8a36-9eda-b2cace17bf2f">
 <Definition>
@@ -583414,19 +583389,6 @@
 <PartOfSpeech>
 <objsur guid="01a137b7-ea64-38f6-18ef-4b3ddac20fed" t="r" />
 </PartOfSpeech>
-</rt>
-<rt class="WfiMorphBundle" guid="2fd6c225-8aa5-4b03-943f-632c7d76acb8" ownerguid="01a14528-c77b-6d9d-16af-d1e33659e5f1">
-<Form>
-<AStr ws="swh">
-<Run ws="swh">ji</Run>
-</AStr>
-</Form>
-<Morph>
-<objsur guid="01a13a16-71cb-0c64-6834-9c3f202f4dfc" t="r" />
-</Morph>
-<Msa>
-<objsur guid="01a13a16-71cb-9287-ab45-dbb3cff6a8cd" t="r" />
-</Msa>
 </rt>
 <rt class="MoStemAllomorph" guid="2fd72828-840c-8aed-a0a1-34944a318355" ownerguid="2b8ceb85-b0a0-82df-b722-729e3beae7f6">
 <Form>
@@ -631464,6 +631426,12 @@
 <Senses>
 <objsur guid="936df1c3-1fe2-87db-9af5-f4e497b8a9c6" t="o" />
 </Senses>
+</rt>
+<rt class="CmResource" guid="38461795-0a6e-498e-9f9e-b2d64fb0b784" ownerguid="4e95f947-554b-4bb5-9634-1c6c1c492af9">
+<Name>
+<Uni>Motif|2|20261229T203534Z||962ca485fd89232a957d44ceea3cf868ab7f0bf39edf82be5e28bcfab79fd399|autonomous|</Uni>
+</Name>
+<Version val="01a2c378-75f5-7347-ad96-d0bda29c3cec" />
 </rt>
 <rt class="LexEntry" guid="3846a4f8-c386-8bab-9b18-69154f127f4a">
 <Bibliography>
@@ -685087,19 +685055,6 @@
 <objsur guid="beb77984-155e-82b4-8b70-522aec149d8e" t="o" />
 </FeatureSpecs>
 </rt>
-<rt class="WfiMorphBundle" guid="41cd1426-43cb-4672-97d6-eff8a08e40ea" ownerguid="01a14528-c77b-6d9d-16af-d1e33659e5f1">
-<Form>
-<AStr ws="swh">
-<Run ws="swh">m</Run>
-</AStr>
-</Form>
-<Morph>
-<objsur guid="01a13abd-4e9e-e5ec-b4d6-4a2832d96d9f" t="r" />
-</Morph>
-<Msa>
-<objsur guid="01a13abd-4ea7-d8b0-1c63-f5e7b3cd4d18" t="r" />
-</Msa>
-</rt>
 <rt class="MoStemMsa" guid="41cefa23-e50b-86dd-870f-43a0cf4f24b6" ownerguid="6fda937b-a4ae-8e19-9e14-ab3f0d5e3d1c">
 <InflectionClass>
 <objsur guid="a61206ed-e0e2-8c03-9b90-bc225f7e8b97" t="r" />
@@ -728597,6 +728552,17 @@
 </Value>
 <ValueState val="0" />
 </rt>
+<rt class="MoStemMsa" guid="499b2ffc-c8db-8a85-b955-b8b7debdc172" ownerguid="c10785b7-c930-8992-bb76-a7faa8ef83d7">
+<InflectionClass>
+<objsur guid="01a13834-94b3-4eb9-7685-43d4cca569d5" t="r" />
+</InflectionClass>
+<MsFeatures>
+<objsur guid="fa83bc2e-3994-8288-8ef7-c4b5d2cc24e0" t="o" />
+</MsFeatures>
+<PartOfSpeech>
+<objsur guid="01a137b7-ea64-38f6-18ef-4b3ddac20fed" t="r" />
+</PartOfSpeech>
+</rt>
 <rt class="MoStemMsa" guid="499b669f-5c14-8878-bcc2-815a69fc2dd0" ownerguid="b2d33b93-c812-84b8-aae0-0dfc002025e0">
 <InflectionClass>
 <objsur guid="01a232bf-b344-e658-8a9d-afff75e8f0f0" t="r" />
@@ -755720,7 +755686,7 @@
 <objsur guid="1ee09905-63dd-4c7a-a9bd-1d496743ccd6" t="o" />
 </ComplexEntryTypes>
 <DateCreated val="2026-10-13 19:09:07.480" />
-<DateModified val="2026-12-29 19:55:20.230" />
+<DateModified val="2026-12-29 22:18:59.173" />
 <DialectLabels>
 <objsur guid="a3a8188b-ab00-4a43-b925-a1eed62287ba" t="o" />
 </DialectLabels>
@@ -755850,6 +755816,7 @@
 <objsur guid="363ef3af-24f5-4f8e-87c3-f17839e5ffff" t="o" />
 <objsur guid="37085efe-616f-41c2-9506-2b95c62389c6" t="o" />
 <objsur guid="37ce2f28-2d20-4cd5-aa22-ff3d228700a2" t="o" />
+<objsur guid="38461795-0a6e-498e-9f9e-b2d64fb0b784" t="o" />
 <objsur guid="38d94919-2bd5-4d88-8b06-2d30ebfecff1" t="o" />
 <objsur guid="391a7a26-c6d7-4300-a5b3-078aa59ff5c6" t="o" />
 <objsur guid="399ab718-b0b4-43f2-8c10-7bc6e26f4eee" t="o" />
@@ -755978,6 +755945,7 @@
 <objsur guid="816f7f77-c2df-439c-babd-8c294028e3f9" t="o" />
 <objsur guid="81add87a-333b-4bb1-b6c5-13fe37797dd7" t="o" />
 <objsur guid="81c2f914-3ec2-4cf6-a8e2-1e4c031baa8b" t="o" />
+<objsur guid="81f69634-8764-4d9d-a0c4-4d69fb89be83" t="o" />
 <objsur guid="81fa11d2-e4d7-4bff-ab29-2ab0f88d3f61" t="o" />
 <objsur guid="82250601-6961-4962-bb1a-dba54bd65374" t="o" />
 <objsur guid="836335c7-ec86-43f7-96bb-4baeb23e3e0b" t="o" />
@@ -779828,6 +779796,26 @@
 <PartOfSpeech>
 <objsur guid="01a137b7-ea64-38f6-18ef-4b3ddac20fed" t="r" />
 </PartOfSpeech>
+</rt>
+<rt class="LexEntry" guid="52cf1613-5294-845c-9cc6-cfd81ead2bfd">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">swh-lane@2026-12-29 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-29 20:35:34.862" />
+<DateModified val="2026-12-29 20:35:34.862" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="e2f57285-8efd-8dab-8a61-a1d515821f9b" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="8f7d114a-1e10-8602-b6e2-af5fad75f8de" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="92afc0c6-adf2-8081-9823-77adba402691" t="o" />
+</Senses>
 </rt>
 <rt class="FsFeatStruc" guid="52cf176c-3f7b-88c5-af93-7fa011467f4b" ownerguid="ecb7f0d3-2c8f-8a76-9c87-773a53e6aa63">
 <FeatureSpecs>
@@ -869877,6 +869865,17 @@
 <Senses>
 <objsur guid="83d315c9-efa8-8729-8f00-ae97a71b0042" t="o" />
 </Senses>
+</rt>
+<rt class="MoStemMsa" guid="62bf4726-f800-8c79-b825-05787e639b9e" ownerguid="751f9c25-0d1f-8575-81ee-0df1c9ebcf2e">
+<InflectionClass>
+<objsur guid="91f64f7a-4c3a-8997-b679-cbc1406af6ad" t="r" />
+</InflectionClass>
+<MsFeatures>
+<objsur guid="b49cafd7-2b9a-8b37-af0c-970aa6f857ec" t="o" />
+</MsFeatures>
+<PartOfSpeech>
+<objsur guid="01a137b7-ea64-38f6-18ef-4b3ddac20fed" t="r" />
+</PartOfSpeech>
 </rt>
 <rt class="LexEntry" guid="62bf5205-9003-82ca-93df-0f8f0a21bd18">
 <Bibliography>
@@ -974939,6 +974938,26 @@
 <objsur guid="01a137b7-ea64-38f6-18ef-4b3ddac20fed" t="r" />
 </PartOfSpeech>
 </rt>
+<rt class="LexEntry" guid="751f9c25-0d1f-8575-81ee-0df1c9ebcf2e">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">swh-lane@2026-12-29 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-29 20:35:34.769" />
+<DateModified val="2026-12-29 20:35:34.769" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="c442ad97-e03b-83ed-a733-600b8792c699" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="62bf4726-f800-8c79-b825-05787e639b9e" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="95776e3d-cd4a-83d7-9251-0e0afe621193" t="o" />
+</Senses>
+</rt>
 <rt class="Segment" guid="751fbcfe-4040-42fa-bfea-65e9808df2d0" ownerguid="178c0728-0f51-8662-bd0f-a64c27c1c0fb">
 <BeginOffset val="0" />
 </rt>
@@ -1047106,6 +1047125,12 @@
 <objsur guid="e4d6fff3-0d56-8124-b514-88b21e517ce5" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
+<rt class="CmResource" guid="81f69634-8764-4d9d-a0c4-4d69fb89be83" ownerguid="4e95f947-554b-4bb5-9634-1c6c1c492af9">
+<Name>
+<Uni>Motif|2|20261229T221858Z||a2757058f5341fa76c7418eb1c319d601f284e031e824be28a18e0fac7dc363d|autonomous|</Uni>
+</Name>
+<Version val="01a2c3da-773d-5594-0804-82c5efa47ed5" />
+</rt>
 <rt class="FsClosedValue" guid="81f78147-464d-8af1-8237-2a8bfbcb7d6d" ownerguid="9f8d8aa7-2fcf-8bfa-9c5d-47d2d4920849">
 <Feature>
 <objsur guid="01a13dda-b9eb-c002-4b40-4ea644d619b5" t="r" />
@@ -1048032,6 +1048057,16 @@
 <Senses>
 <objsur guid="f0479e0d-2e42-8f41-a029-67b04deb9b0c" t="o" />
 </Senses>
+</rt>
+<rt class="FsClosedValue" guid="8226cfb6-7c82-84b8-bd86-1cc2a5e612a3" ownerguid="fa83bc2e-3994-8288-8ef7-c4b5d2cc24e0">
+<Feature>
+<objsur guid="01a13dda-b9eb-c002-4b40-4ea644d619b5" t="r" />
+</Feature>
+<RefNumber val="0" />
+<Value>
+<objsur guid="01a13dda-b9f5-2e94-b4ac-72d522aac3dc" t="r" />
+</Value>
+<ValueState val="0" />
 </rt>
 <rt class="FsFeatStruc" guid="8226fe46-45ee-8f49-9873-08113263060b" ownerguid="c75221de-6812-8753-b053-d1bace01597c">
 <FeatureSpecs>
@@ -1080071,6 +1080106,19 @@
 <objsur guid="01a137b7-ea64-38f6-18ef-4b3ddac20fed" t="r" />
 </PartOfSpeech>
 </rt>
+<rt class="LexSense" guid="87d1c198-baa0-8c29-ba78-d1b66f707671" ownerguid="282c07da-7305-89f6-98c5-ace31d6ff1d8">
+<Definition>
+<AStr ws="en">
+<Run ws="en">no (negative interjection)</Run>
+</AStr>
+</Definition>
+<Gloss>
+<AUni ws="en">no</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="c41af514-7b23-816b-a2dc-87209e411984" t="r" />
+</MorphoSyntaxAnalysis>
+</rt>
 <rt class="CmResource" guid="87d1f310-9a89-43e9-971d-d638d5e32cd6" ownerguid="4e95f947-554b-4bb5-9634-1c6c1c492af9">
 <Name>
 <Uni>Motif|1|20261014T174757Z||5f8777a3a93446a7ddd1faf5ecd6d75e206331fd899b71ae013557504cf10595|</Uni>
@@ -1099290,6 +1099338,16 @@
 <FeatureSpecs>
 <objsur guid="e27c3cc0-b403-8e27-bc72-e1514a41d1e9" t="o" />
 </FeatureSpecs>
+</rt>
+<rt class="FsClosedValue" guid="8b2857ee-7891-8686-9608-3b5a9c2a65ac" ownerguid="0a0c50ff-f3d0-8b96-b203-ce688fd01893">
+<Feature>
+<objsur guid="01a13dda-b9eb-c002-4b40-4ea644d619b5" t="r" />
+</Feature>
+<RefNumber val="0" />
+<Value>
+<objsur guid="01a13dda-b9f5-3b0a-fc2d-65ffae9965bf" t="r" />
+</Value>
+<ValueState val="0" />
 </rt>
 <rt class="LexSense" guid="8b2862f7-2ba1-87a7-a1ac-085bf8eedeab" ownerguid="7a65cd56-7e8e-8473-b1c8-5b73eae869a2">
 <Definition>
@@ -1123271,6 +1123329,17 @@
 <objsur guid="e0d3f8b8-123a-864d-8427-1cffa77fa2a3" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
+<rt class="MoStemMsa" guid="8f7d114a-1e10-8602-b6e2-af5fad75f8de" ownerguid="52cf1613-5294-845c-9cc6-cfd81ead2bfd">
+<InflectionClass>
+<objsur guid="01a13834-943b-c9d1-b507-1c6e980a2dd8" t="r" />
+</InflectionClass>
+<MsFeatures>
+<objsur guid="0a0c50ff-f3d0-8b96-b203-ce688fd01893" t="o" />
+</MsFeatures>
+<PartOfSpeech>
+<objsur guid="01a137b7-ea64-38f6-18ef-4b3ddac20fed" t="r" />
+</PartOfSpeech>
+</rt>
 <rt class="FsClosedValue" guid="8f7d8d72-c12e-8490-a644-4ef1c9b6ba72" ownerguid="aa3d88f5-22e8-8f7b-b8f5-141516f8a11b">
 <Feature>
 <objsur guid="01a13dda-b9eb-c002-4b40-4ea644d619b5" t="r" />
@@ -1142124,6 +1142193,19 @@
 <objsur guid="01a137b7-ea64-38f6-18ef-4b3ddac20fed" t="r" />
 </PartOfSpeech>
 </rt>
+<rt class="LexSense" guid="92afc0c6-adf2-8081-9823-77adba402691" ownerguid="52cf1613-5294-845c-9cc6-cfd81ead2bfd">
+<Definition>
+<AStr ws="en">
+<Run ws="en">traveller (msafiri / wasafiri)</Run>
+</AStr>
+</Definition>
+<Gloss>
+<AUni ws="en">traveller</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="8f7d114a-1e10-8602-b6e2-af5fad75f8de" t="r" />
+</MorphoSyntaxAnalysis>
+</rt>
 <rt class="MoStemAllomorph" guid="92afeb3a-89fd-8f90-bae6-738fbc6bf552" ownerguid="07dcb9e0-119f-8311-9e2b-c739c5df79e1">
 <Form>
 <AUni ws="swh">oly</AUni>
@@ -1150755,6 +1150837,15 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
+<rt class="MoStemAllomorph" guid="9433e5d4-1873-8be9-8e82-6754f6567414" ownerguid="282c07da-7305-89f6-98c5-ace31d6ff1d8">
+<Form>
+<AUni ws="swh">hapana</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+</rt>
 <rt class="LexEntry" guid="9434a22a-395a-8b42-b30b-2dbe3cb02b87">
 <Bibliography>
 <AStr ws="en">
@@ -1157560,6 +1157651,19 @@
 <FeatureSpecs>
 <objsur guid="5430d2e9-93f0-8c77-83b5-8abdcda8264e" t="o" />
 </FeatureSpecs>
+</rt>
+<rt class="LexSense" guid="95776e3d-cd4a-83d7-9251-0e0afe621193" ownerguid="751f9c25-0d1f-8575-81ee-0df1c9ebcf2e">
+<Definition>
+<AStr ws="en">
+<Run ws="en">thirst (class 9/10 noun)</Run>
+</AStr>
+</Definition>
+<Gloss>
+<AUni ws="en">thirst</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="62bf4726-f800-8c79-b825-05787e639b9e" t="r" />
+</MorphoSyntaxAnalysis>
 </rt>
 <rt class="MoStemMsa" guid="957797d2-ab30-837a-ae7c-a4cd0545a590" ownerguid="7e120e06-6e84-8968-8a07-a388428241fd">
 <InflectionClass>
@@ -1322574,7 +1322678,7 @@
 </rt>
 <rt class="RnResearchNbk" guid="b2de4825-a2f6-4c5d-81ea-04a02e617ca9" ownerguid="f85d9947-c22e-43a0-b175-9e6248e329e6">
 <DateCreated val="2026-10-13 19:09:07.474" />
-<DateModified val="2026-12-29 19:37:07.431" />
+<DateModified val="2026-12-29 22:10:57.936" />
 <RecTypes>
 <objsur guid="14898271-53d8-43f3-aca0-7d233fab14fe" t="o" />
 </RecTypes>
@@ -1332487,6 +1332591,11 @@
 <MorphoSyntaxAnalysis>
 <objsur guid="f8b0bd8d-62b1-862a-890d-643b7df925d5" t="r" />
 </MorphoSyntaxAnalysis>
+</rt>
+<rt class="FsFeatStruc" guid="b49cafd7-2b9a-8b37-af0c-970aa6f857ec" ownerguid="62bf4726-f800-8c79-b825-05787e639b9e">
+<FeatureSpecs>
+<objsur guid="27a27912-e95e-85e1-9935-283cab61f18d" t="o" />
+</FeatureSpecs>
 </rt>
 <rt class="FsClosedValue" guid="b49ce48a-7ec9-836e-83e6-9d65c604ca74" ownerguid="04b33e03-c312-876d-ad3b-9ca02a1547d6">
 <Feature>
@@ -1402713,6 +1402822,26 @@
 <objsur guid="ea47f47a-29b4-821f-abc2-092bf78b5038" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
+<rt class="LexEntry" guid="c10785b7-c930-8992-bb76-a7faa8ef83d7">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">swh-lane@2026-12-29 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-29 20:35:34.950" />
+<DateModified val="2026-12-29 20:35:34.950" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="1aab62fe-b1e9-8e8c-99d3-8ef25b36a580" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="499b2ffc-c8db-8a85-b955-b8b7debdc172" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="086a2a7e-3cba-8e69-aa81-7a3d938f4e11" t="o" />
+</Senses>
+</rt>
 <rt class="FsClosedValue" guid="c1085e00-18be-86b3-9a0a-9f61391477d2" ownerguid="78599421-4fc8-88a7-b490-2ec7f2b8d34a">
 <Feature>
 <objsur guid="01a13dda-b9eb-c002-4b40-4ea644d619b5" t="r" />
@@ -1420174,6 +1420303,11 @@
 <objsur guid="1672b1f8-5790-86c0-bceb-fb05c8037fb4" t="o" />
 </FeatureSpecs>
 </rt>
+<rt class="MoStemMsa" guid="c41af514-7b23-816b-a2dc-87209e411984" ownerguid="282c07da-7305-89f6-98c5-ace31d6ff1d8">
+<PartOfSpeech>
+<objsur guid="01a137b7-eacc-dead-9b2d-8f20477c512b" t="r" />
+</PartOfSpeech>
+</rt>
 <rt class="LexSense" guid="c41be3d7-c4d1-8599-bcea-3cab3abbd297" ownerguid="f0843d90-f2b5-8db8-a47d-edf94a2920c8">
 <Definition>
 <AStr ws="en">
@@ -1421042,6 +1421176,15 @@
 <FeatureSpecs>
 <objsur guid="342f5aaa-907b-88e9-bab5-87c8ef41046e" t="o" />
 </FeatureSpecs>
+</rt>
+<rt class="MoStemAllomorph" guid="c442ad97-e03b-83ed-a733-600b8792c699" ownerguid="751f9c25-0d1f-8575-81ee-0df1c9ebcf2e">
+<Form>
+<AUni ws="swh">kiu</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
 </rt>
 <rt class="FsFeatStruc" guid="c443048d-86e0-8d4c-8fe1-8386b86b8166" ownerguid="cfe60937-8c44-8046-8ca9-0bb95a199a0d">
 <FeatureSpecs>
@@ -1593685,6 +1593828,15 @@
 <objsur guid="01a137b7-ea64-38f6-18ef-4b3ddac20fed" t="r" />
 </PartOfSpeech>
 </rt>
+<rt class="MoStemAllomorph" guid="e2f57285-8efd-8dab-8a61-a1d515821f9b" ownerguid="52cf1613-5294-845c-9cc6-cfd81ead2bfd">
+<Form>
+<AUni ws="swh">safiri</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+</rt>
 <rt class="MoStemMsa" guid="e2f5d5db-b62a-8a94-b087-f8b7918f6ec3" ownerguid="44d8f4de-5914-837c-941d-17aa415ba524">
 <InflectionClass>
 <objsur guid="91f64f7a-4c3a-8997-b679-cbc1406af6ad" t="r" />
@@ -1714592,7 +1714744,7 @@
 <Uni>swh</Uni>
 </CurVernWss>
 <DateCreated val="2026-10-13 19:09:00.636" />
-<DateModified val="2026-12-29 19:55:20.230" />
+<DateModified val="2026-12-29 22:18:59.174" />
 <Description>
 <AStr ws="en">
 <Run ws="en">Kiswahili (swh) with English analysis. Placeholder seed objects are scaffolding for the sample builder. Attribution: kaikki@24fc43b2 CC-BY-SA-4.0</Run>
@@ -1727248,6 +1727400,11 @@
 </rt>
 <rt class="Segment" guid="fa82c007-3ee0-4275-bcb1-0f3c37acf09f" ownerguid="3e341637-f411-8093-a233-6433c17930fd">
 <BeginOffset val="0" />
+</rt>
+<rt class="FsFeatStruc" guid="fa83bc2e-3994-8288-8ef7-c4b5d2cc24e0" ownerguid="499b2ffc-c8db-8a85-b955-b8b7debdc172">
+<FeatureSpecs>
+<objsur guid="8226cfb6-7c82-84b8-bd86-1cc2a5e612a3" t="o" />
+</FeatureSpecs>
 </rt>
 <rt class="FsFeatStruc" guid="fa843714-a41a-854c-8c97-ea49c190c3c2" ownerguid="bb6315a8-13a8-8c04-89fb-85196a57dced">
 <FeatureSpecs>
