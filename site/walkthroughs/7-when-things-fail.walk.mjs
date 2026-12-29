@@ -138,8 +138,12 @@ test('typing in Scratchpad after engine failure stays calm and keeps the error n
   await sp.open();
   await expect(sp.engineStatus).toHaveClass(/\berror\b/);
   await expect(sp.statusBar).toContainText('The other tabs still work');
+  const word = exampleWords(grammar)[0];
+  await expect(sp.textBox).toBeVisible();
+  await sp.clear();
+  await sp.expectEmpty();
   await sp.textBox.focus();
-  await page.keyboard.type(exampleWords(grammar)[0]);
-  await sp.expectText(exampleWords(grammar)[0]);
+  await page.keyboard.type(word);
+  await sp.expectText(word);
   await expect(sp.statusBar).toContainText('The other tabs still work');
 });
