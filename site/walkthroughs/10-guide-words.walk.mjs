@@ -1,9 +1,11 @@
 // The Guide's own controls: words of the language that open a card, and links between sections.
 import { test, expect } from './support/walk.mjs';
-import { GRAMMARS, data, hasWords } from './support/site.mjs';
+import { GRAMMARS, data, hasSectionLinks, hasWords } from './support/site.mjs';
 import { grammarPage } from './pages/grammar.mjs';
 
 const WITH_WORDS = GRAMMARS.filter((g) => hasWords(g.code));
+// A Guide need not link between its sections.
+const WITH_SECTION_LINKS = GRAMMARS.filter((g) => hasSectionLinks(g.code));
 
 /** The Guide, with its words ready, and the first word whose card links to a lexicon entry. */
 async function guideWord(page, code) {
@@ -21,8 +23,9 @@ async function guideWord(page, code) {
   return { g, all, word: all.nth(at), card: page.locator('.gw-card') };
 }
 
-test('the Guides have words to open', () => {
+test('the Guides have words to open and links between sections', () => {
   expect(WITH_WORDS.length).toBeGreaterThan(0);
+  expect(WITH_SECTION_LINKS.length).toBeGreaterThan(0);
 });
 
 for (const { code, name } of WITH_WORDS) {
@@ -66,7 +69,9 @@ for (const { code, name } of WITH_WORDS) {
     await expect(word).toBeFocused();
     await expect(word).toBeInViewport();
   });
+}
 
+for (const { code, name } of WITH_SECTION_LINKS) {
   test(`${name}: a Guide link to another section, and Back`, async ({ page }) => {
     const g = grammarPage(page, code);
     await g.open('guide');

@@ -1,5 +1,5 @@
 // The parts CI runs side by side, so that no one job is long. Together they are every walkthrough.
-//   node walkthroughs/parts.mjs NAME      run one part
+//   node walkthroughs/parts.mjs NAME      run one part; further arguments go to Playwright
 //   node walkthroughs/parts.mjs --check   fail unless each walkthrough is in exactly one part
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -48,7 +48,7 @@ function check() {
   console.log(`each of ${all.length} walkthroughs is in exactly one part`);
 }
 
-const [name] = process.argv.slice(2);
+const [name, ...more] = process.argv.slice(2);
 if (name === '--check') check();
-else if (PARTS[name]) process.exit(playwright(PARTS[name], { stdio: 'inherit' }).status ?? 1);
+else if (PARTS[name]) process.exit(playwright([...PARTS[name], ...more], { stdio: 'inherit' }).status ?? 1);
 else throw new Error(`unknown part "${name}"; one of ${Object.keys(PARTS).join(', ')}`);

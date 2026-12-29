@@ -41,7 +41,7 @@ export async function expectControlsUsable(page, where, scope = 'body') {
   // A drawer still sliding in is not yet where it will be.
   await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
   const { faults, count } = await page.locator(scope).evaluate(
-    (root, { controls, putAway, mayBeDisabled }) => {
+    async (root, { controls, putAway, mayBeDisabled }) => {
       const faults = [];
       const found = [...root.querySelectorAll(controls)].filter((el) => !el.closest(putAway.join(',')));
       const describe = (el) => {
@@ -84,8 +84,14 @@ export async function expectControlsUsable(page, where, scope = 'body') {
           problem(`outside the screen at ${Math.round(x)},${Math.round(y)}`);
           continue;
         }
-        const hit = document.elementFromPoint(x, y);
-        const own = hit && (el.contains(hit) || [...(el.labels || [])].some((l) => l.contains(hit)));
+        const owns = (hit) => hit && (el.contains(hit) || [...(el.labels || [])].some((l) => l.contains(hit)));
+        let hit = document.elementFromPoint(x, y);
+        // The page hears of a scroll a frame later, and only then puts away what it showed for the old place.
+        if (!owns(hit)) {
+          await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+          hit = document.elementFromPoint(x, y);
+        }
+        const own = owns(hit);
         if (!own) problem(`covered by ${hit ? describe(hit) : 'nothing'}`);
         if ((el.disabled || el.getAttribute('aria-disabled') === 'true') && !mayBeDisabled.some((s) => el.matches(s))) problem('disabled');
         if (!name(el)) problem('has no accessible name');
