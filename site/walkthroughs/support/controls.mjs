@@ -67,6 +67,12 @@ export async function expectControlsUsable(page, where, scope = 'body') {
       for (const el of found) {
         const problem = (text) => faults.push(`${describe(el)}: ${text}`);
         el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+        // A tab arrow shows only while there is more that way: put the tabs where there is.
+        if (el.matches('.tabs-more')) {
+          const tabs = el.parentElement.querySelector('.tabs');
+          tabs.scrollLeft = el.matches('.tabs-more-left') ? tabs.scrollWidth : 0;
+          await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        }
         if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) {
           problem('not visible');
           continue;

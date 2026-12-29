@@ -14,7 +14,9 @@ for (const grammar of GRAMMARS) {
     await g.open('guide');
     const links = g.panel('guide').locator('.guide-section .fw-obj-link[data-guid]');
     const guids = await links.evaluateAll((all) => all.map((a) => a.dataset.guid.toLowerCase()));
-    const known = guids.flatMap((id, i) => (objects[id] || rows.has(id) ? [{ id, i }] : []));
+    // A link to another section of the Guide goes there instead (10-guide-words walks those).
+    const sections = new Set(await page.locator('.guide-section[data-record]').evaluateAll((all) => all.map((s) => s.dataset.record.toLowerCase())));
+    const known = guids.flatMap((id, i) => (!sections.has(id) && (objects[id] || rows.has(id)) ? [{ id, i }] : []));
     expect(known.length, 'no link in the Guide leads anywhere').toBeGreaterThan(0);
     // The first, one from the middle and the last.
     for (const { id, i } of [known[0], known[Math.floor(known.length / 2)], known.at(-1)]) {
