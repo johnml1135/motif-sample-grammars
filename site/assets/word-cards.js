@@ -296,8 +296,10 @@ export function createWordCards({ post, esc, linkable }) {
     const rect = rects[0] || anchor.getBoundingClientRect();
     // An on-screen keyboard shrinks the visual viewport, not the window.
     const visual = window.visualViewport;
+    // A drawer docked beside the page (from 1600 px, layout.css) is not room for a card.
+    const drawer = window.matchMedia?.('(min-width: 1600px)').matches && document.querySelector('.drawer.open');
     const viewport = {
-      width: document.documentElement.clientWidth,
+      width: drawer ? drawer.offsetLeft : document.documentElement.clientWidth,
       height: visual ? visual.offsetTop + visual.height : window.innerHeight,
     };
     const header = document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0;
@@ -342,9 +344,12 @@ export function createWordCards({ post, esc, linkable }) {
   });
   document.addEventListener('click', (e) => {
     // The object drawer takes over from the card.
-    if (card && e.target.closest('.wc-link')) close();
-  });
+    // Before the page opens the drawer: the keyboard goes back to the word, so the drawer can return it there.
+    if (card && e.target.closest('.wc-link')) dismiss({ refocus: true });
+  }, true);
   window.addEventListener('resize', place);
+  // Opening or closing the drawer moves the words without a scroll or a resize.
+  document.addEventListener('drawer-change', place);
   window.visualViewport?.addEventListener('resize', place);
   window.addEventListener('scroll', (e) => {
     if (card && e.target !== card.el && !card.el.contains(e.target)) place();

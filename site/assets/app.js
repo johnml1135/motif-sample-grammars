@@ -125,7 +125,7 @@ function activateTab(tabId) {
     scheduleScratchpadRun(true);
   }
   try {
-    history.replaceState(null, '', `#${tabId}`);
+    history.replaceState(history.state, '', `#${tabId}`);
   } catch { /* ignore */ }
 }
 
@@ -142,11 +142,35 @@ const drawerTitle = document.getElementById('drawer-title');
 const drawerSub = document.getElementById('drawer-subtitle');
 const drawerBody = document.getElementById('drawer-body');
 
-function closeDrawer() {
+// What had the keyboard when the drawer opened, to give it back on closing.
+let drawerOpener = null;
+// From this width the drawer stands beside the page (layout.css); below it, it covers the page.
+const drawerDocked = () => Boolean(window.matchMedia?.('(min-width: 1600px)').matches);
+const drawerChanged = () => document.dispatchEvent?.(new CustomEvent('drawer-change'));
+
+function closeDrawer({ returnFocus = true } = {}) {
+  if (!drawer.classList.contains('open') && !drawerOpener) return;
+  // Someone who has moved on to the page beside the drawer keeps their place.
+  const held = drawer.contains?.(document.activeElement) || document.activeElement === document.body;
   drawer.classList.remove('open');
   backdrop.classList.remove('open');
   drawer.setAttribute('aria-hidden', 'true');
+  if (returnFocus && held && drawerOpener?.isConnected) drawerOpener.focus({ preventScroll: true });
+  drawerOpener = null;
+  drawerChanged();
 }
+
+// A drawer that covers the page keeps the keyboard inside it.
+drawer?.addEventListener?.('keydown', (e) => {
+  if (e.key !== 'Tab' || drawerDocked()) return;
+  const stops = [...drawer.querySelectorAll('a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])')].filter(
+    (el) => el.checkVisibility?.() ?? true,
+  );
+  const [from, to] = e.shiftKey ? [stops[0], stops.at(-1)] : [stops.at(-1), stops[0]];
+  if (document.activeElement !== from) return;
+  e.preventDefault();
+  to.focus();
+});
 
 drawerClose?.addEventListener('click', closeDrawer);
 backdrop?.addEventListener('click', closeDrawer);
@@ -186,27 +210,36 @@ function showCard(card, fallbackGuid) {
       `<p style="margin-top:1rem;"><button type="button" class="btn btn-primary btn-sm" id="drawer-try-btn">Try "${esc(card.tryWord)}" in parser</button></p>`,
     );
   }
+  if (!parts.length) parts.push('<p>The project file has no more details.</p>');
   parts.push(`<div class="drawer-guid">GUID: ${esc(card.guid || fallbackGuid || '')}</div>`);
   drawerBody.innerHTML = parts.join('');
   drawerBody.querySelector('.drawer-goto')?.addEventListener('click', (e) => {
     e.preventDefault();
-    closeDrawer();
+    const target = document.getElementById(card.anchor);
+    if (target?.classList?.contains('guide-section')) return goToSection(target, e.currentTarget);
+    closeDrawer({ returnFocus: false });
     showSection(card.anchor);
+    focusHeading(document.getElementById(card.anchor));
   });
   if (card.tryWord) {
     document.getElementById('drawer-try-btn')?.addEventListener('click', () => {
-      closeDrawer();
+      closeDrawer({ returnFocus: false });
       sendWordToTry(card.tryWord);
+      wordInput?.focus?.();
     });
   }
   drawer.classList.add('open');
   backdrop.classList.add('open');
   drawer.setAttribute('aria-hidden', 'false');
+  if (!drawer.contains?.(document.activeElement)) drawerClose?.focus?.({ preventScroll: true });
+  drawerChanged();
 }
 
 async function openObject(guid) {
   if (!guid) return;
   const id = guid.toLowerCase();
+  const from = document.activeElement;
+  if (from && !drawer.contains?.(from)) drawerOpener = from;
   const objects = await ensureObjects();
   if (objects[id]) {
     showCard(objects[id], id);
@@ -253,7 +286,41 @@ document.addEventListener('click', (e) => {
   const link = e.target.closest('.fw-obj-link[data-guid]');
   if (!link) return;
   e.preventDefault();
-  openObject(link.dataset.guid);
+  const id = link.dataset.guid.toLowerCase();
+  const section = document.querySelector(`.guide-section[data-record="${id}"]`) || document.getElementById(`issue-${id}`);
+  if (section?.classList?.contains('guide-section')) goToSection(section, link);
+  else openObject(id);
+});
+
+// ---- Following a link to a section of this page, and Back from it ----
+const leftFrom = []; // the links followed, by the number kept in the history entry
+
+function focusHeading(section) {
+  const heading = section?.querySelector('h2, h3');
+  if (!heading) return;
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+}
+
+function goToSection(section, link) {
+  const from = drawer.contains(link) ? drawerOpener : link;
+  closeDrawer({ returnFocus: false });
+  const tab = tabButtons.find((b) => b.classList.contains('active'))?.dataset.tab;
+  history.replaceState({ at: { tab, y: window.scrollY, from: leftFrom.push(from) - 1 } }, '');
+  history.pushState(null, '', `#${section.id}`);
+  showSection(section.id);
+  focusHeading(section);
+}
+
+window.addEventListener('popstate', (e) => {
+  const at = e.state?.at;
+  if (!at) return;
+  closeDrawer({ returnFocus: false });
+  const url = location.href;
+  activateTab(at.tab);
+  history.replaceState(history.state, '', url); // showing the tab does not rename the entry
+  window.scrollTo(0, at.y);
+  leftFrom[at.from]?.focus?.({ preventScroll: true });
 });
 
 // ---- Section search (Grammar Guide and Issues) ----
@@ -1660,10 +1727,16 @@ function showSection(id) {
   const section = /^(sec|issue|ph)-/.test(anchor) ? document.getElementById(anchor) : null;
   if (!section) return false;
   activateTab(section.closest('.tab-panel').dataset.tabPanel);
+  // A search that has filtered the section away is cleared.
+  const search = section.classList.contains('hidden') && section.closest('.guide-layout')?.querySelector('.guide-search');
+  if (search) {
+    search.value = '';
+    search.dispatchEvent(new Event('input'));
+  }
   const group = section.closest('details');
   if (group) group.open = true;
   try {
-    history.replaceState(null, '', `#${anchor}`);
+    history.replaceState(history.state, '', `#${anchor}`);
   } catch { /* ignore */ }
   section.dispatchEvent(new CustomEvent('show-section', { bubbles: true }));
   section.scrollIntoView();
@@ -1675,6 +1748,8 @@ document.addEventListener('click', (e) => {
   if (link && link.getAttribute('href') === location.hash) showSection(location.hash.slice(1));
 });
 window.addEventListener('hashchange', () => {
+  // Back to where a link was followed from: popstate has already put the page there.
+  if (history.state?.at) return;
   const id = location.hash.slice(1);
   if (showSection(id)) return;
   if (tabButtons.some((b) => b.dataset.tab === id)) activateTab(id);

@@ -56,6 +56,23 @@ test('glosses that arrive repaint the open card', () => {
   assert.equal(card(), null);
 });
 
+test('a card stays clear of a docked drawer, also one that opens under it', () => {
+  window.matchMedia = () => ({ matches: true });
+  Object.defineProperty(document.documentElement, 'clientWidth', { configurable: true, value: 1920 });
+  const near = { getClientRects: () => [new DOMRect(1400, 100, 40, 16)], getBoundingClientRect: () => new DOMRect(1400, 100, 40, 16) };
+  Object.defineProperty(window.HTMLElement.prototype, 'offsetWidth', { configurable: true, get: () => 400 });
+  cards.openWord({ key: 0, word: 'tom', anchor: near, host });
+  assert.equal(card().style.left, '1400px');
+  const drawer = document.body.appendChild(document.createElement('aside'));
+  drawer.className = 'drawer open';
+  Object.defineProperty(drawer, 'offsetLeft', { value: 1460 });
+  document.dispatchEvent(new window.CustomEvent('drawer-change'));
+  assert.equal(card().style.left, '1052px');
+  drawer.remove();
+  delete window.matchMedia;
+  cards.reset();
+});
+
 test('picking a suggestion tile reports the word', () => {
   const picked = [];
   const tile = cards.suggestionTile({ word: 'tam', edits: 1 }, 'tom', { onPick: (w) => picked.push(w) });

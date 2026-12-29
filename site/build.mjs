@@ -115,7 +115,7 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
   const guideSectionsHtml = guide.records
     .map(
       (r) =>
-        `<article id="sec-${esc(r.slug)}" class="guide-section depth-${Math.min(r.depth, 2)}" data-search="${esc(`${r.shortId} ${r.title} ${r.plainText}`.toLowerCase())}">` +
+        `<article id="sec-${esc(r.slug)}" data-record="${esc(r.guid)}" class="guide-section depth-${Math.min(r.depth, 2)}" data-search="${esc(`${r.shortId} ${r.title} ${r.plainText}`.toLowerCase())}">` +
         `<div class="guide-section-head">` +
         `<div class="guide-section-id">${esc(r.shortId)}</div>` +
         `<h2>${r.titleHtml}</h2>` +
@@ -152,6 +152,7 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(name)} (${esc(code)}) — PanGloss Public Grammars</title>
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/layout.css">
 </head>
 <body>
   <header class="site-header">
@@ -330,6 +331,7 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
 
   <script type="module" src="../assets/phonology.js"></script>
   <script type="module" src="../assets/app.js"></script>
+  <script type="module" src="../assets/layout.js"></script>
 </body>
 </html>
 `;
@@ -379,6 +381,7 @@ function renderIndexPage(grammars) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   ${home.head}
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/layout.css">
 </head>
 <body>
   <header class="site-header">
@@ -417,6 +420,7 @@ function renderPanGlossPage(main) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About PanGloss — PanGloss Public Grammars</title>
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/layout.css">
 </head>
 <body>
   <header class="site-header">
