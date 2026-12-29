@@ -7,6 +7,7 @@ import { esc } from './html.mjs';
 
 const WORD_TIMEOUT_MS = 5000;
 const MAX_ENTRIES = 6;
+const MAX_TRANSLATION_READINGS = 6;
 
 const unescapeHtml = (s) =>
   s.replace(/&(lt|gt|quot|#39|amp);/g, (_, e) => ({ lt: '<', gt: '>', quot: '"', '#39': "'", amp: '&' })[e]);
@@ -210,12 +211,34 @@ function serve(pangloss, pack, requests) {
   });
 }
 
+/** Compact form of PanGloss's `parse.translation` for `words.json`, or undefined when absent/unavailable. */
+function compactTranslation(parsed) {
+  const t = parsed?.translation;
+  if (!t || t.status === 'unavailable') return undefined;
+  const readings = Array.isArray(t.readings) ? t.readings : [];
+  if (!readings.length && t.status !== 'partial') return undefined;
+  const out = {
+    s: t.status,
+    r: readings.slice(0, MAX_TRANSLATION_READINGS).map((r) => {
+      const entry = { text: r.text, source: r.source };
+      if (Array.isArray(r.uncertain) && r.uncertain.length) entry.uncertain = r.uncertain;
+      return entry;
+    }),
+  };
+  const leftOut = Array.isArray(t.leftOut) ? t.leftOut.length : 0;
+  if (leftOut > 0) out.l = leftOut;
+  if (t.truncated) out.tr = true;
+  return out;
+}
+
 /**
  * The data the word cards read, and each word's state. `ask(requests)` is one PanGloss batch.
  */
 export function analyse(words, { ask, grammar, rows, objects, vernacular }) {
   const askable = words.filter(isAskable);
-  const answers = ask(askable.map((word) => ({ op: 'parse', word, analyses: true, casePolicy: 'written-then-lower' })));
+  const answers = ask(
+    askable.map((word) => ({ op: 'parse', word, analyses: true, casePolicy: 'written-then-lower', translation: true })),
+  );
   const parsed = new Map(askable.map((word, i) => [word, answers[i].type === 'error' ? undefined : answers[i]]));
 
   const msaIds = [...new Set([...parsed.values()].flatMap((p) => msaIdsOf(p)))];
@@ -271,6 +294,8 @@ export function analyse(words, { ask, grammar, rows, objects, vernacular }) {
     if (verdict.state === 'reads') {
       item.r = readingsFromParse(parsed.get(word), found, vernacular, slots).map((r) => r.morphs.map((m) => morphs.index(slim(m))));
     }
+    const translation = compactTranslation(parsed.get(word));
+    if (translation) item.t = translation;
     if (verdict.entries) {
       item.e = verdict.entries
         .map((id) => rowById.get(id))

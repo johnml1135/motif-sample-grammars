@@ -7,6 +7,28 @@ const OPEN_DELAY = 120;
 const PANELS = '[data-tab-panel="guide"], [data-tab-panel="issues"]';
 const NO_READING = 'PanGloss gives no reading for this form.';
 const STOPPED = 'PanGloss reached a limit before it finished this word.';
+const TRANSLATION_SOURCE = {
+  entry: 'dictionary',
+  composed: 'composed',
+  literal: 'literal',
+  name: 'name',
+  'word-gloss': 'word gloss',
+};
+const TRANSLATION_DOUBT = {
+  literal: 'built from morpheme glosses, not a natural translation',
+  'not-said': 'some morphemes are not expressed in this translation',
+  tie: 'tied with another reading',
+  'affix-order': 'affix order is uncertain',
+  'irregular-form': 'irregular form',
+  ambiguous: 'ambiguous meaning',
+};
+
+const translationTipTag = (reading) => {
+  if (!reading) return '';
+  if (reading.source === 'literal') return 'lit.';
+  if (reading.uncertain?.length) return 'uncertain';
+  return '';
+};
 
 const esc = (s) =>
   String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -97,7 +119,16 @@ export function createGuideWords({ tryWord, fetchData = () => fetch('data/words.
     if (item.r?.length) {
       const readings = readingsOf(item);
       const { root, line } = glossSummary(readings[0]);
+      const trans = item.t?.r?.length
+        ? (() => {
+            const top = item.t.r[0];
+            const tag = translationTipTag(top);
+            const more = item.t.r.length > 1 ? ` (+${item.t.r.length - 1})` : '';
+            return `<span class="wc-trans">${esc(top.text)}${tag ? ` <span class="gw-tag">${esc(tag)}</span>` : ''}${esc(more)}</span>`;
+          })()
+        : '';
       return (
+        trans +
         `<span class="wc-root">${esc(root || 'no gloss')}</span><span class="wc-line">${esc(line)}</span>` +
         `<span class="wc-count">${esc(moreReadingsText(readings.length))}</span>`
       );
@@ -168,13 +199,45 @@ export function createGuideWords({ tryWord, fetchData = () => fetch('data/words.
     );
   }
 
+  function translationHtml(t) {
+    if (!t) return '';
+    const items = (t.r || [])
+      .map((r) => {
+        const source = TRANSLATION_SOURCE[r.source] || r.source || '';
+        const doubts = (r.uncertain || []).map((u) => TRANSLATION_DOUBT[u] || u);
+        const cautious = r.source === 'literal' || doubts.length > 0;
+        const meta = [source, ...doubts].filter(Boolean).join('; ');
+        return (
+          `<li class="${cautious ? 'gw-trans-cautious' : ''}">` +
+          `<span class="gw-trans-text">${esc(r.text)}</span>` +
+          (meta ? ` <span class="gw-trans-meta">(${esc(meta)})</span>` : '') +
+          `</li>`
+        );
+      })
+      .join('');
+    const notes = [];
+    if (t.l > 0) notes.push(`${t.l} literal reading${t.l === 1 ? '' : 's'} omitted.`);
+    if (t.tr) notes.push('Additional readings omitted.');
+    if (t.s === 'partial') notes.push('Translation may be incomplete because a limit was reached.');
+    if (!items && !notes.length) return '';
+    return (
+      `<div class="gw-trans">` +
+      `<h4>Translation</h4>` +
+      (items ? `<ul class="gw-trans-list">${items}</ul>` : '') +
+      (notes.length ? `<p class="wc-small">${esc(notes.join(' '))}</p>` : '') +
+      `</div>`
+    );
+  }
+
   function cardBody(el, item) {
     if (item.e) return `<p class="wc-small">In the lexicon under this form:</p>${entriesOf(item).map(entryHtml).join('')}`;
     const readings = readingsOf(item);
+    const trans = translationHtml(item.t);
     const body = readings.length
       ? (item.i ? `<p class="wc-none">${esc(STOPPED)} These readings were found before that.</p>` : '') +
+        trans +
         readings.map((r, i) => readingHtml(r, i, readings.length)).join('')
-      : `<p class="wc-none">${esc(stateOf(el) === 'stopped' ? STOPPED : NO_READING)}</p>`;
+      : `<p class="wc-none">${esc(stateOf(el) === 'stopped' ? STOPPED : NO_READING)}</p>` + trans;
     return `${body}<p><a class="gw-try" href="#try">Open in Try a Word</a></p>`;
   }
 
