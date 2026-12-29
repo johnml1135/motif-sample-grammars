@@ -298,6 +298,19 @@ const OPENED = [
       await page.locator('.tab-panel.active .toc-toggle').click();
     },
   },
+  ...[
+    ['download menu', '.pop-download'],
+    ['status note', '.pop-status'],
+  ].map(([name, pop]) => ({
+    name,
+    scope: pop,
+    has: () => true,
+    async arrange(page, grammar) {
+      await onTab(page, grammar, 'try');
+      await page.locator(`${pop} > summary`).click();
+      await expect(page.locator(`${pop} .pop-box`)).toBeVisible();
+    },
+  })),
   {
     name: 'tabs scrolled to the end',
     scope: '.tabs-wrap',

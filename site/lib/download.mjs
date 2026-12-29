@@ -1,9 +1,9 @@
-// The grammar's FieldWorks project as one zip the site serves, and the link to its latest release.
+// The grammar's FieldWorks project as one zip the site serves, and the menu of all its downloads.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { esc, extLink, SITE_REPO } from './html.mjs';
+import { esc, safeExternalUrl, SITE_REPO } from './html.mjs';
 import { warn } from './remote.mjs';
 
 const ZIP_TOOL = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../tools/project_zip.py');
@@ -38,12 +38,22 @@ export async function readChanged(remote, code) {
   return commits?.[0]?.commit?.committer?.date?.slice(0, 10) ?? '';
 }
 
+/** One line of the download menu: what it is, and under it what kind of file. */
+function item(href, title, meta, attrs) {
+  return `<a class="dl-item" href="${esc(href)}" ${attrs}><b>${esc(title)}</b> <small>${meta}</small></a>`;
+}
+
+const OUT = 'target="_blank" rel="noopener noreferrer"';
+/** Facts about a file; none of them, a date above all, breaks across lines. */
+const facts = (...list) => list.filter(Boolean).map((f) => `<span>${esc(f)}</span>`).join(', ');
+const megabytes = (bytes) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+
 function latestRelease(code, releases) {
-  if (!releases) return extLink(`${REPO_URL}/releases`, 'Releases', 'btn btn-sm');
+  if (!releases) return item(`${REPO_URL}/releases`, 'Releases', 'on GitHub', OUT);
   const [latest] = releases
     .filter((r) => r.tag_name?.startsWith(`${code}-v`))
     .sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)));
-  return latest ? extLink(latest.html_url, `Latest release (${latest.tag_name})`, 'btn btn-sm') : '';
+  return latest ? item(safeExternalUrl(latest.html_url), 'Latest release', facts(latest.tag_name), OUT) : '';
 }
 
 /** The home page's word on the downloads, only when every grammar has one. */
@@ -53,14 +63,21 @@ export function zipFooter(grammars) {
     : '';
 }
 
-export function renderDownloads({ code, zip, changed, releases }) {
-  if (!zip) return latestRelease(code, releases);
-  const about = ['zip', `${(zip.size / (1024 * 1024)).toFixed(1)} MB`, changed].filter(Boolean).join(', ');
+/** The Download button of a grammar's page and its menu. `zip` and `pack` are null when there is none. */
+export function renderDownloads({ code, zip, pack, changed, releases }) {
+  const zipItem = zip
+    ? item(zip.name, 'FieldWorks project', facts('zip', megabytes(zip.size), changed), 'download') +
+      `<p class="download-note">Unzip it directly into your FieldWorks Projects folder, so that you get ` +
+      `<code>Projects/${esc(code)}/${esc(code)}.fwdata</code>. If you already have a project named ${esc(code)}, ` +
+      `rename or back it up first.</p>`
+    : '';
+  const packItem = pack ? item(`../packs/${code}.pgpack`, 'PanGloss pack', facts('.pgpack', megabytes(pack.size)), 'download') : '';
   return (
-    `<a class="btn btn-sm" href="${esc(zip.name)}" download>Download the FieldWorks project (${esc(about)})</a>` +
-    `<p class="muted download-note">Unzip it directly into your FieldWorks Projects folder, so that you get ` +
-    `<code>Projects/${esc(code)}/${esc(code)}.fwdata</code>. If you already have a project named ${esc(code)}, ` +
-    `rename or back it up first.</p>` +
-    latestRelease(code, releases)
+    `<details class="pop pop-download"><summary class="btn btn-sm btn-primary">Download</summary><div class="pop-box">` +
+    zipItem +
+    packItem +
+    latestRelease(code, releases) +
+    item(`${REPO_URL}/tree/main/grammars/${code}`, 'Source files', 'on GitHub', OUT) +
+    `</div></details>`
   );
 }

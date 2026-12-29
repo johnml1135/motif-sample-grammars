@@ -8,7 +8,7 @@ import { buildGrammar } from './lib/grammar.mjs';
 import { liveWords } from './lib/guide-words.mjs';
 import { readEntries, readSnapshot } from './lib/snapshot.mjs';
 import { readListRecords } from './lib/fwdata-guide-records.mjs';
-import { esc, extLink, newIssueUrl } from './lib/html.mjs';
+import { esc } from './lib/html.mjs';
 import { createRemote, warn } from './lib/remote.mjs';
 import { renderReadmePanel } from './lib/readme.mjs';
 import { readIssues } from './lib/issues.mjs';
@@ -17,6 +17,7 @@ import { makeProjectZip, readChanged, readReleases, renderDownloads, zipFooter }
 import { loadPanGloss, renderPanGlossMain } from './lib/pangloss.mjs';
 import { loadQuality, renderQualityCard, renderQualityPanel } from './lib/quality.mjs';
 import { renderHome } from './lib/home.mjs';
+import { renderBanner, statusBadge } from './lib/banner.mjs';
 import { buildPhonology } from './lib/phonology.mjs';
 import { phonologyCards, renderPhonologyPanel } from './lib/phonology-html.mjs';
 import { bundleEditor } from './lib/editor-bundle.mjs';
@@ -119,7 +120,6 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
   const sum = extracted.summary;
   const outLic = sources.outgoing_licence;
   const licDisplay = LICENCE_DISPLAY[outLic] || outLic;
-  const packLabel = hasPack && packBytes ? ` · ${(packBytes / (1024 * 1024)).toFixed(1)} MB pack` : '';
 
   const guideSectionsHtml = guide.records
     .map(
@@ -179,24 +179,20 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
   </header>
 
   <main class="container" id="explorer-root" data-lang="${esc(code)}" data-has-pack="${hasPack}" data-has-wasm="${hasWasm}" data-pack-bytes="${packBytes || 0}">
-    <section class="grammar-banner">
-      <div>
-        <h1>${esc(name)} <span class="lang-code">${esc(code)}</span></h1>
-        <div class="banner-sub">
-          <span class="badge badge-licence">${esc(licDisplay)}</span>
-          <span>${sum.entries.toLocaleString()} entries (${sum.affixes.toLocaleString()} affixes)</span>
-          <span>${sum.phonRules} phonological rules</span>
-          <span>${sum.templates} templates</span>
-          <span>${guide.stats.totalRecords} guide sections</span>
-        </div>
-      </div>
-      <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
-        ${hasPack ? `<a class="btn btn-sm" href="../packs/${esc(code)}.pgpack" download>Download .pgpack${esc(packLabel)}</a>` : ''}
-        <a class="btn btn-sm" href="https://github.com/johnml1135/pangloss-public-grammars/tree/main/grammars/${esc(code)}" target="_blank" rel="noopener noreferrer">Source files</a>
-        ${extLink(newIssueUrl(code, name), 'Report a problem with this grammar', 'btn btn-sm')}
-        ${downloads}
-      </div>
-    </section>
+    ${renderBanner({
+      code,
+      name,
+      licence: licDisplay,
+      status: sources.status,
+      owner: sources.owner,
+      stats: [
+        `${sum.entries.toLocaleString()} entries (${sum.affixes.toLocaleString()} affixes)`,
+        `${sum.phonRules} phonological rules`,
+        `${sum.templates} templates`,
+        `${guide.stats.totalRecords} guide sections`,
+      ],
+      downloads,
+    })}
 
     <div class="tabs" role="tablist" aria-label="Grammar explorer sections">
       <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="try">Try a Word</button>
@@ -353,7 +349,7 @@ function renderIndexPage(grammars) {
         `<article class="grammar-card">` +
         `<div class="grammar-card-head">` +
         `<h3><a href="${esc(g.code)}/">${esc(g.name)}</a><span class="lang-code">${esc(g.code)}</span></h3>` +
-        `<span class="badge badge-licence">${esc(licDisplay)}</span>` +
+        `<div class="card-badges"><span class="badge badge-licence">${esc(licDisplay)}</span>${statusBadge(g.status)}</div>` +
         `</div>` +
         `<div class="stat-grid">` +
         `<div class="stat"><span class="stat-val">${g.summary.entries.toLocaleString()}</span><span class="stat-lbl">Entries</span></div>` +
@@ -641,7 +637,7 @@ async function main() {
       issues,
       quality,
       phonology,
-      downloads: renderDownloads({ code, zip, changed: await readChanged(remote, code), releases }),
+      downloads: renderDownloads({ code, zip, pack: hasPack ? { size: packBytes } : null, changed: await readChanged(remote, code), releases }),
     });
     const live = liveWords(html, { code, extracted, phonemes: snapshot.phonology.phonemes.flatMap((p) => (p.representations || []).map((r) => r.form)), pangloss: args.pangloss, pack: path.join(args.packs, packName), warn });
     fs.writeFileSync(path.join(langOut, 'index.html'), screenReaderLanguages(live.html), 'utf8');
@@ -662,6 +658,7 @@ async function main() {
       code,
       name,
       licence: sources.outgoing_licence,
+      status: sources.status,
       summary: extracted.summary,
       guideStats: guideRaw.stats,
       hasPack,

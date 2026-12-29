@@ -94,6 +94,30 @@ if (drawer) {
   document.addEventListener('drawer-change', level);
 }
 
+// The header's Download menu and status note close on Escape, on a click elsewhere (a tab, too)
+// and when the address changes.
+const pops = [...document.querySelectorAll('details.pop')];
+if (pops.length) {
+  const closeAllBut = (keep) => {
+    for (const pop of pops) if (pop !== keep) pop.open = false;
+  };
+  // Ahead of every other listener: the box lies over the page, so one Escape closes it alone.
+  window.addEventListener(
+    'keydown',
+    (event) => {
+      const pop = event.key === 'Escape' && pops.find((p) => p.open);
+      if (!pop) return;
+      event.preventDefault();
+      event.stopPropagation();
+      pop.open = false;
+      pop.querySelector('summary').focus();
+    },
+    true,
+  );
+  document.addEventListener('click', (event) => closeAllBut(pops.find((p) => p.contains(event.target))), true);
+  window.addEventListener('hashchange', () => closeAllBut());
+}
+
 // Paper has no way to open a closed part, so the decision records print open.
 let printOpened = [];
 window.addEventListener('beforeprint', () => {
