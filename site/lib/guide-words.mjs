@@ -15,28 +15,28 @@ const unescapeHtml = (s) =>
 // Punctuation around a word. Apostrophes stay: in some languages they are letters.
 const LEADING = /^[*("“‘«\[{.,;:!?¿¡…]+/;
 const TRAILING = /[.,;:!?…)\]}"”»]+$/;
+const QUOTE_END = /’[.,;:!?…)\]}"”»]*$/;
 const BETWEEN = /(\s+|[/,→]+)/;
 
 /** A mark's text as pieces `{ text, word }`; joined again the pieces are the text. */
 export function splitMark(text) {
   const pieces = [];
   const push = (t, word = false) => t && pieces.push({ text: t, word });
+  let quotes = 0; // ‘ opened and not yet closed: only then is a final ’ not a letter
   text.split(BETWEEN).forEach((part, i) => {
     if (i % 2) return push(part);
     const lead = LEADING.exec(part)?.[0] ?? '';
     const rest = part.slice(lead.length);
-    const tail = TRAILING.exec(rest)?.[0] ?? '';
+    quotes += lead.split('‘').length - 1;
+    const closing = quotes ? QUOTE_END.exec(rest)?.[0] : undefined;
+    if (closing) quotes--;
+    const inner = closing ? rest.slice(0, rest.length - closing.length) : rest;
+    const tail = (TRAILING.exec(inner)?.[0] ?? '') + (closing ?? '');
     push(lead);
     push(rest.slice(0, rest.length - tail.length), true);
     push(tail);
   });
   return pieces;
-}
-
-/** A list of letters ("a e i ch"): several short pieces, at least one a single letter. */
-export function isLetterList(words) {
-  const lengths = words.map((w) => graphemes(w).length);
-  return words.length > 1 && lengths.every((n) => n <= 2) && lengths.includes(1);
 }
 
 const HYPHEN_END = /^[-‐‑–]|[-‐‑–]$/;
@@ -49,8 +49,11 @@ export const isAskable = (word) => !HYPHEN_END.test(word) && !PATTERN.test(word)
 
 const formKey = (s) => s.normalize('NFC').replace(/[’ʼ]/g, "'");
 
+// The morph types that attach to a stem and never stand alone as a word.
+const AFFIX = /(pre|suf|in|circum|simul|supra|inter)fix/;
+
 /** Entry ids by written form, from the lexicon rows and every allomorph the site knows. */
-export function formIndex(rows, morphForms) {
+function formIndex(rows, morphForms) {
   const index = new Map();
   const add = (form, guid) => {
     if (!form) return;
@@ -63,27 +66,52 @@ export function formIndex(rows, morphForms) {
   return index;
 }
 
-const lookupForm = (index, form) => [...(index.get(formKey(form)) ?? index.get(formKey(form.toLowerCase())) ?? [])];
+/**
+ * What the grammar itself says about a form: whether it is one of its phonemes, and which stems are
+ * written so. `phonemes` are the written forms in the PanGloss snapshot.
+ */
+export function grammarForms({ rows, morphForms = {}, phonemes = [] }) {
+  const index = formIndex(rows, morphForms);
+  const types = new Map(rows.map((r) => [r[0], r[4] || '']));
+  const sounds = new Set(phonemes.map((p) => formKey(p).toLowerCase()));
+  const spelled = (s) => s === '' || [...sounds].some((p) => p && s.startsWith(p) && spelled(s.slice(p.length)));
+  const isPhoneme = (word) => sounds.has(formKey(word).toLowerCase());
+  return {
+    isPhoneme,
+    // A phoneme, or one written character the phonemes spell (a Tamil consonant with its dot).
+    isLetter: (word) => isPhoneme(word) || (graphemes(word).length === 1 && spelled(formKey(word).toLowerCase())),
+    stems(form) {
+      const ids = index.get(formKey(form)) ?? index.get(formKey(form.toLowerCase())) ?? [];
+      return [...ids].filter((id) => types.has(id) && !AFFIX.test(types.get(id)));
+    },
+    isKnown: (form) => index.has(formKey(form)) || index.has(formKey(form.toLowerCase())),
+  };
+}
+
+/** A list of letters ("a e i ch"): several pieces, every one a phoneme of the grammar. */
+export const isLetterList = (words, grammar) => words.length > 1 && words.every(grammar.isPhoneme);
 
 /**
  * What the page may say about one word. `parsed` is PanGloss's `parse` answer, or undefined for
- * a word it was not asked about. Returns null for a word that is only shown as text.
+ * a word it was not asked about. Returns null for what is only shown as text of the language: a
+ * phoneme or letter PanGloss does not read, an affix on its own, a pattern.
  */
-export function judge(word, parsed, forms) {
+export function judge(word, parsed, grammar) {
   if (isAffixWritten(word)) {
-    const entries = lookupForm(forms, word.replace(/^[-‐‑–]+|[-‐‑–]+$/g, ''));
-    return entries.length ? { state: 'affix', entries } : null;
+    const entries = grammar.stems(word.replace(/^[-‐‑–]+|[-‐‑–]+$/g, ''));
+    return entries.length ? { state: 'stem', entries } : null;
   }
   if (!parsed) return null;
   const finished = parsed.status === 'ok' || parsed.status === 'SKIPPED';
   if (parsed.analyses?.length) return { state: 'reads', incomplete: !finished };
+  // A letter, or a single character in running text, is not a claim about a word.
+  if (grammar.isLetter(word)) return null;
   if (!finished) return { state: 'stopped' };
-  // A single letter in running text is the letter, not a claim about a word.
   if (graphemes(word).length < 2) return null;
-  const entries = lookupForm(forms, word);
-  if (entries.length) return { state: 'affix', entries };
-  // Unprojected readings: PanGloss found something it cannot show, so say nothing.
-  if (parsed.unavailable?.length || !LETTERS_ONLY.test(word)) return null;
+  const entries = grammar.stems(word);
+  if (entries.length) return { state: 'stem', entries };
+  // An affix on its own; or readings PanGloss cannot show, so say nothing.
+  if (grammar.isKnown(word) || parsed.unavailable?.length || !LETTERS_ONLY.test(word)) return null;
   return { state: 'none' };
 }
 
@@ -92,7 +120,7 @@ export function judge(word, parsed, forms) {
  * replaces the text. Marked spans also get the class `lv`.
  */
 export function mapMarks(html, langs, onText) {
-  const open = []; // one flag per open span: is it marked?
+  const open = []; // one flag per open span: is its text the language's?
   let inLink = 0;
   let inCode = 0;
   return html
@@ -110,7 +138,8 @@ export function mapMarks(html, langs, onText) {
           else {
             const lang = /\slang="([^"]*)"/.exec(part)?.[1];
             const marked = lang !== undefined && langs.has(lang);
-            open.push(marked);
+            // A span without a language keeps the one around it.
+            open.push(lang === undefined ? Boolean(open.at(-1)) : marked);
             if (marked) {
               return /\sclass="/.test(part) ? part.replace(/\sclass="/, ' class="lv ') : part.replace('<span', '<span class="lv"');
             }
@@ -118,7 +147,7 @@ export function mapMarks(html, langs, onText) {
         }
         return part;
       }
-      return part && open.includes(true) && !inLink && !inCode ? onText(part) : part;
+      return part && open.at(-1) && !inLink && !inCode ? onText(part) : part;
     })
     .join('');
 }
@@ -202,7 +231,7 @@ function serve(pangloss, pack, requests) {
 /**
  * The data the word cards read, and each word's state. `ask(requests)` is one PanGloss batch.
  */
-export function analyse(words, { ask, forms, rows, objects, vernacular }) {
+export function analyse(words, { ask, grammar, rows, objects, vernacular }) {
   const askable = words.filter(isAskable);
   const answers = ask(askable.map((word) => ({ op: 'parse', word, analyses: true, casePolicy: 'written-then-lower' })));
   const parsed = new Map(askable.map((word, i) => [word, answers[i].type === 'error' ? undefined : answers[i]]));
@@ -253,7 +282,7 @@ export function analyse(words, { ask, forms, rows, objects, vernacular }) {
   const states = new Map();
   const data = {};
   for (const word of words) {
-    const verdict = judge(word, parsed.get(word), forms);
+    const verdict = judge(word, parsed.get(word), grammar);
     if (!verdict) continue;
     states.set(word, verdict.state);
     const item = {};
@@ -275,7 +304,7 @@ export function analyse(words, { ask, forms, rows, objects, vernacular }) {
 
 const LEGEND =
   `<p class="lw-legend">Words in the language: <span class="lw lw-reads">PanGloss reads it</span> · ` +
-  `<span class="lw lw-affix">affix or stem in the lexicon</span> · <span class="lw lw-none">no reading</span>. ` +
+  `<span class="lw lw-stem">stem in the lexicon</span> · <span class="lw lw-none">no reading</span>. ` +
   `Select a word for its analysis; from the keyboard, Tab reaches each section’s words and the arrow keys move among them.</p>`;
 
 /** The parts of a grammar page that hold the Guide and the issues. */
@@ -290,9 +319,10 @@ function panelRanges(html) {
 
 /**
  * The finished grammar page with its Guide and issues set as live words, and the data for their
- * cards. Without a PanGloss program or pack, or when PanGloss fails, the words stay plain.
+ * cards. A program or pack that was asked for and is not there stops the build; a build without
+ * PanGloss, or a failing PanGloss run, warns and leaves the words plain.
  */
-export function liveWords(html, { code, extracted, pangloss, pack, warn = console.warn }) {
+export function liveWords(html, { code, extracted, phonemes = [], pangloss, pack, warn = console.warn }) {
   const started = Date.now();
   const { summary, lexicon, morphIndex, objects } = extracted;
   const vernacular = summary.vernacularWs?.[0] || code;
@@ -306,24 +336,28 @@ export function liveWords(html, { code, extracted, pangloss, pack, warn = consol
   const laidOut = rewrite(html, (panel) => layoutInterlinear(linkLanguages(panel, { vernacular: code, analysis: 'en' })));
   ranges.splice(0, ranges.length, ...panelRanges(laidOut));
 
+  const grammar = grammarForms({ rows: lexicon.rows, morphForms: morphIndex.f, phonemes });
   const marked = new Set();
   const plain = rewrite(laidOut, (panel) =>
     mapMarks(panel, langs, (text) => {
       const pieces = splitMark(unescapeHtml(text)).filter((p) => p.word).map((p) => p.text);
-      if (!isLetterList(pieces)) for (const w of pieces) marked.add(w);
+      if (!isLetterList(pieces, grammar)) for (const w of pieces) marked.add(w);
       return text;
     }),
   );
   if (!marked.size) return { html: plain, data: null, counts: null };
-  if (!pangloss || !pack || !fs.existsSync(pangloss) || !fs.existsSync(pack)) {
+  if (!pangloss) {
+    warn(`${code}: ${marked.size} marked words shown plain, without cards: build with --pangloss <program> to analyse them`);
     return { html: plain, data: null, counts: null };
   }
+  if (!fs.existsSync(pangloss)) throw new Error(`${code}: the --pangloss program is not there`);
+  if (!pack || !fs.existsSync(pack)) throw new Error(`${code}: --pangloss was given but the grammar has no pack`);
 
   let result;
   try {
     result = analyse([...marked], {
       ask: (requests) => (requests.length ? serve(pangloss, pack, requests) : []),
-      forms: formIndex(lexicon.rows, morphIndex.f),
+      grammar,
       rows: lexicon.rows,
       objects,
       vernacular,
@@ -334,11 +368,11 @@ export function liveWords(html, { code, extracted, pangloss, pack, warn = consol
   }
 
   ranges.splice(0, ranges.length, ...panelRanges(laidOut));
-  const counts = { reads: 0, affix: 0, none: 0, stopped: 0, plain: 0 };
+  const counts = { reads: 0, stem: 0, none: 0, stopped: 0, plain: 0 };
   let live = rewrite(laidOut, (panel) =>
     mapMarks(panel, langs, (text) => {
       const pieces = splitMark(unescapeHtml(text));
-      const list = isLetterList(pieces.filter((p) => p.word).map((p) => p.text));
+      const list = isLetterList(pieces.filter((p) => p.word).map((p) => p.text), grammar);
       return pieces
         .map((p) => {
           const state = p.word && !list ? result.states.get(p.text) : undefined;

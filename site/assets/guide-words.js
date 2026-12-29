@@ -29,6 +29,7 @@ export function createGuideWords({ tryWord, fetchData = () => fetch('data/words.
   let tip = null; // { el, word }
   let card = null; // { el, word }
   let timer = null;
+  let drawerWatch = null;
   let quiet = false; // focus we move ourselves shows no glosses
 
   const wordOf = (target) => target?.closest?.('.lw[role="button"]') ?? null;
@@ -255,7 +256,11 @@ export function createGuideWords({ tryWord, fetchData = () => fetch('data/words.
     }
     if (!card || !card.el.contains(e.target)) return;
     if (e.target.closest('.wc-close')) close({ refocus: true });
-    else if (e.target.closest('.wc-link')) close({ refocus: true }); // the object drawer takes over
+    else if (e.target.closest('.wc-link')) {
+      const { word } = card;
+      close();
+      handToDrawer(word);
+    }
     else if (e.target.closest('.gw-try')) {
       e.preventDefault();
       const text = card.word.textContent;
@@ -289,15 +294,38 @@ export function createGuideWords({ tryWord, fetchData = () => fetch('data/words.
     } else if (move(el, e.key)) e.preventDefault();
   });
 
+  // A link in the card opens the object drawer: take the focus there, and back to the word after.
+  function handToDrawer(word) {
+    const drawer = doc.getElementById('obj-drawer');
+    if (!drawer) return;
+    drawerWatch?.disconnect();
+    let opened = false;
+    drawerWatch = new win.MutationObserver(() => {
+      if (drawer.classList.contains('open')) {
+        if (!opened) doc.getElementById('drawer-close')?.focus({ preventScroll: true });
+        opened = true;
+      } else if (opened) {
+        drawerWatch.disconnect();
+        focusQuietly(word);
+      }
+    });
+    drawerWatch.observe(drawer, { attributes: true, attributeFilter: ['class'] });
+  }
+
   const follow = (e) => {
     hideTip();
-    if (!card || card.el.contains(e?.target)) return;
+    // A resize comes from the window, which is no node of the card.
+    if (!card || (e?.target instanceof win.Node && card.el.contains(e.target))) return;
     const rect = card.word.getBoundingClientRect();
     if (e?.type === 'scroll' && (rect.bottom <= 0 || rect.top >= win.innerHeight)) close();
     else place(card.el, card.word);
   };
   win?.addEventListener('resize', follow);
   win?.addEventListener('scroll', follow, true);
+  win?.addEventListener('hashchange', () => {
+    hideTip();
+    close();
+  });
 
   return { load, close };
 }

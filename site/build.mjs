@@ -636,7 +636,7 @@ async function main() {
       phonology,
       downloads: renderDownloads({ code, zip, changed: await readChanged(remote, code), releases }),
     });
-    const live = liveWords(html, { code, extracted, pangloss: args.pangloss, pack: path.join(args.packs, packName), warn });
+    const live = liveWords(html, { code, extracted, phonemes: snapshot.phonology.phonemes.flatMap((p) => (p.representations || []).map((r) => r.form)), pangloss: args.pangloss, pack: path.join(args.packs, packName), warn });
     fs.writeFileSync(path.join(langOut, 'index.html'), live.html, 'utf8');
     if (live.data) {
       const json = JSON.stringify(live.data);

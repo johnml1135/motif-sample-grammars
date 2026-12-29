@@ -4,10 +4,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 import {
   analyse,
-  formIndex,
+  grammarForms,
   isLetterList,
   judge,
   layoutInterlinear,
@@ -28,7 +30,8 @@ const rows = [
   ['e-ru', 'ru', 'PAST', 'v', 'suffix'],
   ['e-vel', 'vel', 'stem of go', 'v', 'bound stem'],
 ];
-const forms = formIndex(rows, { a1: ['e-tak', 'dak'] });
+const phonemes = ['a', 'e', 'i', 'o', 'u', 't', 'k', 'n', 'ng', 'th', 'க', '்'];
+const grammar = grammarForms({ rows, morphForms: { a1: ['e-tak', 'dak'] }, phonemes });
 const ok = (n) => ({ status: 'ok', analyses: Array.from({ length: n }, () => ({ morphs: [] })) });
 
 test('a mark is split into words, and joined again it is unchanged', () => {
@@ -38,27 +41,36 @@ test('a mark is split into words, and joined again it is unchanged', () => {
   assert.deepEqual(words('lo ba, (tak) → mi/ru.'), ['lo', 'ba', 'tak', 'mi', 'ru']);
   assert.deepEqual(words('*nok'), ['nok']);
   assert.deepEqual(words("ng'"), ["ng'"]);
-  assert.ok(isLetterList(['a', 'e', 'ng']));
-  assert.ok(!isLetterList(['lo', 'ba']));
-  assert.ok(!isLetterList(['a']));
+  assert.ok(isLetterList(['a', 'e', 'ng'], grammar));
+  assert.ok(!isLetterList(['na', 'u'], grammar), 'a short phrase is not a list of letters');
+  assert.ok(!isLetterList(['a'], grammar));
+  assert.deepEqual(words('‘mi tak’, ‘ng’’ ng’.'), ['mi', 'tak', 'ng’', 'ng’']);
 });
 
 test('each kind of mark gets only what PanGloss or the lexicon said', () => {
   const none = { status: 'ok', analyses: [] };
-  assert.deepEqual(judge('taku', ok(1), forms), { state: 'reads', incomplete: false });
-  assert.deepEqual(judge('-ru', undefined, forms), { state: 'affix', entries: ['e-ru'] });
-  assert.deepEqual(judge('mi-', undefined, forms), { state: 'affix', entries: ['e-mi'] });
-  assert.equal(judge('-zz', undefined, forms), null, 'an affix the lexicon does not have is only text');
-  assert.deepEqual(judge('vel', none, forms), { state: 'affix', entries: ['e-vel'] });
-  assert.deepEqual(judge('Dak', none, forms), { state: 'affix', entries: ['e-tak'] });
-  assert.deepEqual(judge('nok', none, forms), { state: 'none' });
-  assert.deepEqual(judge('qok', { status: 'SKIPPED', analyses: [] }, forms), { state: 'none' });
-  assert.equal(judge('mi+tak', { status: 'SKIPPED', analyses: [] }, forms), null);
-  assert.equal(judge('a', none, forms), null, 'a letter');
-  assert.equal(judge('nok', { ...none, unavailable: ['x'] }, forms), null);
-  assert.equal(judge('nok', undefined, forms), null);
-  assert.deepEqual(judge('nok', { status: 'TIMEOUT', analyses: [] }, forms), { state: 'stopped' });
-  assert.deepEqual(judge('tak', { status: 'CAPPED', analyses: [{ morphs: [] }] }, forms), { state: 'reads', incomplete: true });
+  const say = (word, parsed) => judge(word, parsed, grammar);
+  assert.deepEqual(say('taku', ok(1)), { state: 'reads', incomplete: false });
+  assert.deepEqual(say('vel', none), { state: 'stem', entries: ['e-vel'] });
+  assert.deepEqual(say('-vel', undefined), { state: 'stem', entries: ['e-vel'] });
+  assert.deepEqual(say('Dak', none), { state: 'stem', entries: ['e-tak'] });
+  assert.deepEqual(say('nok', none), { state: 'none' });
+  assert.deepEqual(say('qok', { status: 'SKIPPED', analyses: [] }), { state: 'none' });
+  assert.equal(say('mi+tak', { status: 'SKIPPED', analyses: [] }), null);
+  assert.equal(say('nok', { ...none, unavailable: ['x'] }), null);
+  assert.equal(say('nok', undefined), null);
+  assert.deepEqual(say('nok', { status: 'TIMEOUT', analyses: [] }), { state: 'stopped' });
+  assert.deepEqual(say('tak', { status: 'CAPPED', analyses: [{ morphs: [] }] }), { state: 'reads', incomplete: true });
+});
+
+test('phonemes, letters and affixes on their own are not words unless PanGloss reads them', () => {
+  const none = { status: 'ok', analyses: [] };
+  for (const word of ['th', 'TH', 'ng', 'a', 'q', 'க்']) assert.equal(judge(word, none, grammar), null, word);
+  assert.equal(judge('th', { status: 'TIMEOUT', analyses: [] }, grammar), null);
+  for (const word of ['-ru', 'mi-', '-zz']) assert.equal(judge(word, undefined, grammar), null, word);
+  assert.equal(judge('ru', none, grammar), null, 'an affix written without its hyphen');
+  assert.deepEqual(judge('a', ok(1), grammar), { state: 'reads', incomplete: false });
+  assert.deepEqual(judge('கக', none, grammar), { state: 'none' }, 'two letters make a word');
 });
 
 test('only marked text outside links and code is offered', () => {
@@ -140,14 +152,15 @@ test('analyse gives the card data and escapes nothing into markup', () => {
       };
     });
   };
-  const { states, data } = analyse(['mitak', '-ru', 'nok', 'mi+x'], { ask, forms, rows, objects: {}, vernacular: 'qq' });
-  assert.deepEqual([...states], [['mitak', 'reads'], ['-ru', 'affix'], ['nok', 'none']]);
+  const { states, data } = analyse(['mitak', '-vel', 'nok', 'mi+x'], { ask, grammar, rows, objects: {}, vernacular: 'qq' });
+  assert.deepEqual([...states], [['mitak', 'reads'], ['-vel', 'stem'], ['nok', 'none']]);
+  assert.equal(asked[0][0].casePolicy, 'written-then-lower');
   assert.deepEqual(asked[0].map((r) => r.word), ['mitak', 'nok', 'mi+x']);
   const morphs = data.words.mitak.r[0].map((i) => data.morphs[i]);
   assert.deepEqual(morphs.map((m) => m.gloss), ['PL', 'walk']);
   assert.equal(morphs[1].entryId, 'e-tak');
   assert.equal(morphs[1].isRoot, true);
-  assert.equal(data.entries[data.words['-ru'].e[0]].id, 'e-ru');
+  assert.equal(data.entries[data.words['-vel'].e[0]].id, 'e-vel');
 });
 
 /** A stand-in for the PanGloss program: it answers `serve` from a table, or fails. */
@@ -157,6 +170,7 @@ function fakePangloss(dir, mode) {
     file,
     `#!/usr/bin/env node
 const fs = require('node:fs');
+fs.writeFileSync(__filename + '.args', JSON.stringify(process.argv.slice(2)));
 if (${JSON.stringify(mode)} === 'fail') { process.stderr.write('broken'); process.exit(1); }
 for (const line of fs.readFileSync(0, 'utf8').trim().split('\\n')) {
   const r = JSON.parse(line);
@@ -170,7 +184,7 @@ for (const line of fs.readFileSync(0, 'utf8').trim().split('\\n')) {
   return file;
 }
 
-test('the page is built with plain words when PanGloss is missing or a batch fails', () => {
+test('a build without PanGloss warns, a missing program or pack stops it, a failing batch does not', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-words-'));
   const pack = path.join(dir, 'qq.pgpack');
   fs.writeFileSync(pack, '');
@@ -179,12 +193,13 @@ test('the page is built with plain words when PanGloss is missing or a batch fai
   const build = (pangloss, packFile = pack) =>
     liveWords(html, { code: 'qq', extracted, pangloss, pack: packFile, warn: (m) => warnings.push(m) });
   try {
-    for (const result of [build(''), build(path.join(dir, 'absent')), build(fakePangloss(dir, 'ok'), path.join(dir, 'no.pgpack'))]) {
-      assert.equal(result.data, null);
-      assert.doesNotMatch(result.html, /class="lw|lw-legend/);
-      assert.match(result.html, /<span class="lv" lang="qq">tak nok<\/span>/);
-    }
-    assert.equal(warnings.length, 0);
+    const result = build('');
+    assert.equal(result.data, null);
+    assert.doesNotMatch(result.html, /class="lw|lw-legend/);
+    assert.match(result.html, /<span class="lv" lang="qq">tak nok<\/span>/);
+    assert.match(warnings.pop(), /marked words shown plain.*--pangloss/);
+    assert.throws(() => build(path.join(dir, 'absent')), /program is not there/);
+    assert.throws(() => build(fakePangloss(dir, 'ok'), path.join(dir, 'no.pgpack')), /no pack/);
     for (const mode of ['fail', 'short']) {
       const result = build(fakePangloss(dir, mode));
       assert.equal(result.data, null);
@@ -193,7 +208,8 @@ test('the page is built with plain words when PanGloss is missing or a batch fai
     assert.equal(warnings.length, 2);
 
     const live = build(fakePangloss(dir, 'ok'));
-    assert.match(live.html, /<span class="lw lw-affix">tak<\/span>|<span class="lw lw-reads">tak<\/span>/);
+    assert.match(live.html, /<span class="lw lw-reads">tak<\/span>/);
+    assert.ok(JSON.parse(fs.readFileSync(path.join(dir, 'pangloss-ok.args'), 'utf8')).includes('--guess=false'));
     assert.match(live.html, /<span class="lw lw-none">nok<\/span>/);
     assert.match(live.html, /lw-legend/);
     assert.match(live.html, /&lt;b&gt; &amp; &quot;x&quot;/, 'text stays text');
@@ -211,16 +227,16 @@ const DATA = {
   entries: [{ id: 'e-ru', form: 'ru', gloss: 'PAST', pos: 'v', type: 'suffix' }],
 };
 
-async function page() {
+async function page(data = DATA) {
   const lw = (w, s = 'reads') => `<span class="lw lw-${s}">${w}</span>`;
   const dom = new JSDOM(
-    `<section data-tab-panel="guide"><article class="guide-section" id="one"><p><span lang="qq">${lw('tak')} ${lw('nok', 'none')} ${lw('-ru', 'affix')}</span></p></article>` +
+    `<section data-tab-panel="guide"><article class="guide-section" id="one"><p><span lang="qq">${lw('tak')} ${lw('nok', 'none')} ${lw('-ru', 'stem')}</span></p></article>` +
       `<article class="guide-section" id="two"><p>${lw('ko', 'stopped')} ${lw('unknown')}</p></article></section><button id="after">after</button>`,
     { pretendToBeVisual: true },
   );
   const tried = [];
   const doc = dom.window.document;
-  const api = createGuideWords({ tryWord: (w) => tried.push(w), fetchData: async () => DATA, doc });
+  const api = createGuideWords({ tryWord: (w) => tried.push(w), fetchData: async () => data, doc });
   await api.load();
   const word = (w) => [...doc.querySelectorAll('.lw')].find((e) => e.textContent === w);
   const key = (el, name, extra = {}) => el.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true, ...extra }));
@@ -280,6 +296,96 @@ test('Enter or a click opens one card, and Escape, Close and Tab return the focu
   cards()[0].querySelector('.gw-try').click();
   assert.deepEqual(tried, ['tak']);
   assert.equal(cards().length, 0);
+});
+
+test('a resize places the open card again, and leaving the tab closes it', async () => {
+  const { dom, doc, word } = await page();
+  let top = 10;
+  word('tak').getClientRects = () => [{ top, bottom: top + 16, left: 10, right: 50, width: 40, height: 16 }];
+  word('tak').click();
+  const card = doc.querySelector('.gw-card');
+  const before = card.style.top;
+  top = 300;
+  const errors = [];
+  dom.window.addEventListener('error', (e) => errors.push(e.message));
+  dom.window.dispatchEvent(new dom.window.Event('resize'));
+  assert.deepEqual(errors, []);
+  assert.notEqual(card.style.top, before);
+  dom.window.dispatchEvent(new dom.window.Event('hashchange'));
+  assert.equal(doc.querySelector('.gw-card'), null);
+});
+
+test('a press outside closes the card, and a partial reading says it reached a limit', async () => {
+  const { dom, doc, word } = await page({ ...DATA, words: { ...DATA.words, tak: { r: [[0]], i: 1 } } });
+  word('tak').click();
+  assert.match(doc.querySelector('.gw-card').textContent, /reached a limit.*before that/);
+  doc.getElementById('after').dispatchEvent(new dom.window.Event('pointerdown', { bubbles: true }));
+  assert.equal(doc.querySelector('.gw-card'), null);
+});
+
+test('a card link hands the focus to the object drawer, which gives it back to the word', async () => {
+  const { dom, doc, word } = await page();
+  doc.body.insertAdjacentHTML('beforeend', '<div id="obj-drawer"><button id="drawer-close">x</button></div>');
+  const drawer = doc.getElementById('obj-drawer');
+  const settle = () => new Promise((resolve) => dom.window.setTimeout(resolve, 0));
+  word('tak').click();
+  doc.querySelector('.gw-card .wc-link').click();
+  assert.equal(doc.querySelector('.gw-card'), null);
+  drawer.classList.add('open');
+  await settle();
+  assert.equal(doc.activeElement.id, 'drawer-close');
+  drawer.classList.remove('open');
+  await settle();
+  assert.equal(doc.activeElement, word('tak'));
+});
+
+test('a tab with no live word fetches nothing', () => {
+  const doc = new JSDOM('<article class="guide-section"><p>plain</p></article>').window.document;
+  let fetched = 0;
+  const api = createGuideWords({ tryWord() {}, fetchData: async () => ++fetched && DATA, doc });
+  api.load();
+  assert.equal(fetched, 0);
+});
+
+test('the Pages build gives the site build the PanGloss program it downloaded', () => {
+  const yml = fs.readFileSync(new URL('../../.github/workflows/pages.yml', import.meta.url), 'utf8');
+  const build = yml.split('\n').find((line) => line.includes('node build.mjs'));
+  assert.match(build, / --pangloss \.\.\/\.bin\/pangloss\b/);
+  assert.match(yml, /-o \.bin\/pangloss/);
+});
+
+test('build.mjs writes words.json beside the page, and stops when a pack it needs is missing', () => {
+  const site = fileURLToPath(new URL('..', import.meta.url));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-build-words-'));
+  // The fixture's issues are written in swh; say that is the grammar's writing system.
+  const snapshot = fs.readFileSync(path.join(site, 'test/fixtures/issues-snapshots/zzz.json'), 'utf8');
+  fs.mkdirSync(path.join(dir, 'snapshots'));
+  fs.writeFileSync(path.join(dir, 'snapshots', 'zzz.json'), snapshot.replace('"project": {}', '"project": { "vernacularWritingSystems": ["swh"] }'));
+  const build = (packs) =>
+    spawnSync(
+      process.execPath,
+      [
+        path.join(site, 'build.mjs'), '--out', path.join(dir, 'out'),
+        '--grammars', path.join(site, 'test/fixtures/issues-grammar'),
+        '--snapshots', path.join(dir, 'snapshots'),
+        '--packs', packs, '--wasm', path.join(dir, 'none'), '--pangloss', fakePangloss(dir, 'ok'),
+      ],
+      { env: { ...process.env, PANGLOSS_VERSION: '' }, encoding: 'utf8' },
+    );
+  try {
+    fs.mkdirSync(path.join(dir, 'packs'));
+    fs.writeFileSync(path.join(dir, 'packs', 'zzz.pgpack'), '');
+    const good = build(path.join(dir, 'packs'));
+    assert.equal(good.status, 0, good.stderr);
+    const words = JSON.parse(fs.readFileSync(path.join(dir, 'out/zzz/data/words.json'), 'utf8')).words;
+    assert.ok(Object.keys(words).length);
+    assert.match(fs.readFileSync(path.join(dir, 'out/zzz/index.html'), 'utf8'), /class="lw lw-/);
+    const bad = build(path.join(dir, 'absent'));
+    assert.notEqual(bad.status, 0);
+    assert.match(bad.stderr, /no pack/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('hover shows the short glosses, not the card', async () => {
@@ -360,6 +466,6 @@ test('words the issues mark with the project’s writing system are live too', (
     pack,
   });
   fs.rmSync(dir, { recursive: true, force: true });
-  assert.match(live.html, /<span class="lv" lang="qx" dir="auto"><span class="lw lw-(reads|affix)">tak<\/span><\/span>/);
+  assert.match(live.html, /<span class="lv" lang="qx" dir="auto"><span class="lw lw-(reads|stem)">tak<\/span><\/span>/);
   assert.match(live.html, /lw-legend/);
 });

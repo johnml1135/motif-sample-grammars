@@ -685,7 +685,7 @@ code, pre { font-family: var(--font-mono); }
 /* What PanGloss said about a word: colour and the kind of underline. */
 .guide-content .lw { text-underline-offset: 0.22em; text-decoration-skip-ink: auto; }
 .guide-content .lw-reads { color: var(--accent); text-decoration: underline dotted 2px; }
-.guide-content .lw-affix { color: var(--lang-affix); text-decoration: underline double 1px; }
+.guide-content .lw-stem { color: var(--lang-affix); text-decoration: underline double 1px; }
 .guide-content .lw-none, .guide-content .lw-stopped { color: var(--lang-quiet); text-decoration: underline dashed 1px var(--border-strong); }
 .guide-content .lw[role="button"] { cursor: pointer; border-radius: 2px; }
 .guide-content .lw[role="button"]:hover, .guide-content .lw[aria-expanded="true"] { background: var(--accent-soft); }
