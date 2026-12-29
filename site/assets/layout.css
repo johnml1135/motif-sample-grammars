@@ -158,7 +158,8 @@
   .tabs-more-right { right: 0; background: linear-gradient(to left, var(--bg) 60%, transparent); }
   .more-left > .tabs-more-left, .more-right > .tabs-more-right { display: block; }
 
-  .drawer { width: 100%; }
+  /* A strip of the page stays beside the drawer: a tap there closes it. */
+  .drawer { width: calc(100% - 44px); }
   .drawer-dl { grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); }
   .data-table th, .data-table td { padding: 0.4rem 0.35rem; }
 }

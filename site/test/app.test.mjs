@@ -101,6 +101,48 @@ async function openScratchpad(text) {
   };
 }
 
+// First: each page script run leaves its listeners on the shared document.
+test('where the drawer covers a phone screen, the phone’s Back closes it', async () => {
+  const watchers = [];
+  window.CloseWatcher = class {
+    constructor() {
+      watchers.push(this);
+    }
+    destroy() {
+      this.destroyed = true;
+    }
+  };
+  const real = globalThis.fetch;
+  globalThis.fetch = async () => ({ ok: true, json: async () => ({ g: { guid: 'g', name: 'Slot', fields: [] } }) });
+  let phone = false;
+  window.matchMedia = (query) => ({ matches: phone && query.includes('max-width: 600px') });
+  try {
+    await openScratchpad('');
+    const link = document.body.appendChild(document.createElement('button'));
+    link.className = 'fw-obj-link';
+    link.dataset.guid = 'g';
+    const open = async () => {
+      link.click();
+      await until(() => $('#obj-drawer').classList.contains('open'), 'the drawer');
+    };
+    await open();
+    assert.equal(watchers.length, 0, 'a wider screen has no use for it');
+    $('#drawer-close').click();
+    phone = true;
+    await open();
+    assert.equal(watchers.length, 1);
+    watchers[0].onclose();
+    assert.ok(!$('#obj-drawer').classList.contains('open'));
+    await open();
+    $('#drawer-close').click();
+    assert.ok(watchers[1].destroyed, 'a drawer closed another way takes its watcher with it');
+  } finally {
+    delete window.CloseWatcher;
+    delete window.matchMedia;
+    globalThis.fetch = real;
+  }
+});
+
 test('the editor takes over the text and the caret of someone already typing', async () => {
   const page = await openScratchpad('one two');
   textbox().value = 'one AB two';

@@ -150,6 +150,10 @@ const drawerBody = document.getElementById('drawer-body');
 
 // What had the keyboard when the drawer opened, to give it back on closing.
 let drawerOpener = null;
+// On a phone the drawer covers the page, and the phone's Back should close it. A close watcher does
+// that without touching the history, so addresses and Back elsewhere are as they were.
+let drawerBack = null;
+const drawerOnPhone = () => Boolean(window.matchMedia?.('(max-width: 600px)').matches);
 // From this width the drawer stands beside the page (layout.css); below it, it covers the page.
 const drawerDocked = () => Boolean(window.matchMedia?.('(min-width: 1600px)').matches);
 const drawerChanged = () => document.dispatchEvent?.(new CustomEvent('drawer-change'));
@@ -158,6 +162,8 @@ function closeDrawer({ returnFocus = true } = {}) {
   if (!drawer.classList.contains('open') && !drawerOpener) return;
   // Someone who has moved on to the page beside the drawer keeps their place.
   const held = drawer.contains?.(document.activeElement) || document.activeElement === document.body;
+  drawerBack?.destroy();
+  drawerBack = null;
   drawer.classList.remove('open');
   backdrop.classList.remove('open');
   drawer.setAttribute('aria-hidden', 'true');
@@ -238,6 +244,10 @@ function showCard(card, fallbackGuid) {
   drawer.classList.add('open');
   backdrop.classList.add('open');
   drawer.setAttribute('aria-hidden', 'false');
+  if (!drawerBack && window.CloseWatcher && drawerOnPhone()) {
+    drawerBack = new window.CloseWatcher();
+    drawerBack.onclose = () => closeDrawer();
+  }
   if (!drawer.contains?.(document.activeElement)) drawerClose?.focus?.({ preventScroll: true });
   drawerChanged();
 }

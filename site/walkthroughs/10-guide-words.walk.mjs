@@ -118,6 +118,19 @@ test.describe('with a finger', () => {
     await g.expectDrawer(false);
     await expect(word).toBeInViewport();
   });
+
+  test('a tap beside the drawer closes it, and Back still leaves the page', async ({ page }) => {
+    const { code } = WITH_WORDS[0];
+    await page.goto('./');
+    const { g, word, card } = await guideWord(page, code);
+    await word.tap();
+    await card.locator('.wc-link').first().tap();
+    await g.expectDrawer(true);
+    await page.touchscreen.tap(20, 400);
+    await g.expectDrawer(false);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/$/);
+  });
 });
 
 test.describe('with the drawer beside the page', () => {
