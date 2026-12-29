@@ -51,11 +51,12 @@ function parseArgs(argv) {
     else if (a === '--packs' && argv[i + 1]) args.packs = path.resolve(argv[++i]);
     else if (a === '--wasm' && argv[i + 1]) args.wasm = path.resolve(argv[++i]);
     else if (a === '--quality' && argv[i + 1]) args.quality = path.resolve(argv[++i]);
+    else if (a === '--invented-quality') args.inventedQuality = true;
     else if (a === '--snapshots' && argv[i + 1]) args.snapshots = path.resolve(argv[++i]);
     else if (a === '--pangloss' && argv[i + 1]) args.pangloss = path.resolve(argv[++i]);
     else if (a === '--langs' && argv[i + 1]) args.langs = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--help' || a === '-h') {
-      console.log('Usage: node build.mjs [--out DIR] [--grammars DIR] [--packs DIR] [--wasm DIR] [--quality DIR] [--snapshots DIR] [--pangloss FILE] [--langs a,b,...]');
+      console.log('Usage: node build.mjs [--out DIR] [--grammars DIR] [--packs DIR] [--wasm DIR] [--quality DIR] [--invented-quality] [--snapshots DIR] [--pangloss FILE] [--langs a,b,...]');
       process.exit(0);
     }
   }
@@ -613,6 +614,7 @@ async function main() {
       sources,
       version,
       resultsDir: args.quality,
+      invented: args.inventedQuality,
     });
     if (quality.data) {
       ensureDir(path.join(args.out, 'quality'));

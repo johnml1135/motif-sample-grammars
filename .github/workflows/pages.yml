@@ -4,6 +4,15 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish_without_walkthroughs:
+        description: Publish without waiting for the walkthroughs, when they are wrong or cannot pass
+        type: boolean
+        default: false
+      reason:
+        description: Why the walkthroughs are skipped (required with the box above)
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -102,6 +111,19 @@ jobs:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
+      - name: Record why the walkthroughs are skipped
+        if: inputs.publish_without_walkthroughs
+        env:
+          REASON: ${{ inputs.reason }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          if [ -z "${REASON//[[:space:]]/}" ]; then
+            echo "::error title=No reason::Publishing without the walkthroughs needs a reason."
+            exit 1
+          fi
+          printf '## Published without the walkthroughs\n\nAsked by %s. Reason:\n\n> %s\n' "$ACTOR" "$REASON" >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning title=Walkthroughs skipped::This run publishes without them."
+
       - name: Checkout pangloss-public-grammars
         uses: actions/checkout@v4
 
@@ -123,16 +145,20 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+          # Long enough to run a failed deploy again the next day.
+          retention-days: 3
 
-  # A site that fails here is never published.
+  # A site that fails here is not published, unless a person says why in a run started by hand.
   walkthroughs:
     needs: build
-    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    if: ${{ !cancelled() && needs.build.result == 'success' && inputs.publish_without_walkthroughs != true }}
     uses: ./.github/workflows/walkthroughs.yml
 
   deploy:
     needs: [build, walkthroughs]
-    if: ${{ !cancelled() && needs.build.result == 'success' && needs.walkthroughs.result == 'success' }}
+    if: >-
+      ${{ !cancelled() && needs.build.result == 'success' &&
+      (needs.walkthroughs.result == 'success' || (inputs.publish_without_walkthroughs == true && needs.walkthroughs.result == 'skipped')) }}
     permissions:
       pages: write
       id-token: write

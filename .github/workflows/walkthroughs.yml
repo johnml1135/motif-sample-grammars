@@ -51,10 +51,12 @@ jobs:
           SITE_TEST_DIR: ${{ github.workspace }}/_site
         run: node walkthroughs/parts.mjs ${{ matrix.part }}
 
-      - name: Keep the traces and screenshots of a failure
-        if: failure()
+      # Also after a pass: a walkthrough that needed its retry leaves the trace of the first try.
+      - name: Keep the report, and the traces and screenshots of each failed try
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: walkthrough-results-${{ matrix.part }}
           path: site/walkthroughs/results/
+          if-no-files-found: ignore
           retention-days: 7

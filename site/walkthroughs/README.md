@@ -6,8 +6,21 @@ does not run them.
 
 ## Run them
 
-Build the site first (`npm run build -- --out ../_site ...`, see `.github/actions/build-site`),
-then, in `site/`:
+Build the site first. In `site/`, with a PanGloss release's `pangloss` program in `../.bin/` and its
+`web/pg_wasm.js` and `web/pg_wasm_bg.wasm` in `wasm/` (`.github/workflows/pages.yml` names the release):
+
+```sh
+export PANGLOSS_VERSION=v0.56.1   # as pages.yml has it
+mkdir -p packs snapshots
+for g in ceb isl swh tam tur; do
+  ../.bin/pangloss import ../grammars/$g/project/*.fwdata --out snapshots/$g.json
+  ../.bin/pangloss pack ../grammars/$g/project/*.fwdata --out packs/$g.pgpack --compress
+done
+npm ci
+node build.mjs --out ../_site --packs packs --wasm wasm --snapshots snapshots --pangloss ../.bin/pangloss
+```
+
+Then:
 
 ```sh
 npx playwright install chromium firefox webkit   # once
@@ -18,7 +31,8 @@ npm run walkthroughs -- -g "phone screen"         # by name
 ```
 
 `SITE_TEST_DIR` names a built site other than `../_site`. A failure leaves a screenshot and a trace
-in `walkthroughs/results/`; open the trace with `npx playwright show-trace <trace.zip>`.
+in `walkthroughs/results/`; open the trace with `npx playwright show-trace <trace.zip>`. In CI that
+folder is the run's artifact `walkthrough-results-<part>`.
 
 ## What each one covers
 
@@ -66,3 +80,8 @@ each screen size's controls and its clicks, and Firefox with WebKit. All run on 
 since side by side the other browsers add no time. The build job fails if a walkthrough is in no
 part, or in two.
 A test is retried once; one that needed it is named in the run summary.
+
+A pull request has no measured quality results, so `site.yml` builds with invented ones
+(`support/invent-quality.mjs`); the publishing build never takes them. To publish while the
+walkthroughs are wrong or cannot pass, start `pages.yml` by hand with
+`publish_without_walkthroughs` ticked and a `reason`.

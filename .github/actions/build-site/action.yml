@@ -5,6 +5,9 @@ inputs:
   github-token:
     description: Read-only token for api.github.com, to avoid the anonymous rate limit.
     required: true
+  invented-quality:
+    description: For pull requests only. Build with quality figures nobody measured, so that the measured pages are walked.
+    default: "false"
 
 runs:
   using: composite
@@ -64,12 +67,30 @@ runs:
       working-directory: site
       run: npm ci --no-audit --no-fund
 
+    - name: Invent quality results for a pull request
+      if: inputs.invented-quality == 'true'
+      shell: bash
+      working-directory: site
+      run: |
+        if [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then
+          echo "::error title=Invented figures::Invented quality results are for pull requests only."
+          exit 1
+        fi
+        node walkthroughs/support/invent-quality.mjs quality-invented
+
     - name: Build static site
       shell: bash
       working-directory: site
       env:
         GITHUB_TOKEN: ${{ inputs.github-token }}
-      run: node build.mjs --out ../_site --packs packs --wasm wasm --quality quality-results --snapshots snapshots --pangloss ../.bin/pangloss
+        QUALITY_DIR: ${{ inputs.invented-quality == 'true' && 'quality-invented' || 'quality-results' }}
+        QUALITY_FLAG: ${{ inputs.invented-quality == 'true' && '--invented-quality' || '' }}
+      run: |
+        node build.mjs --out ../_site --packs packs --wasm wasm --quality "$QUALITY_DIR" $QUALITY_FLAG --snapshots snapshots --pangloss ../.bin/pangloss
+        if [ -n "$QUALITY_FLAG" ] && ! ls ../_site/quality/*.json >/dev/null; then
+          echo "::error title=Invented figures::The build used none of the invented results."
+          exit 1
+        fi
 
     - name: Run site tests
       shell: bash
@@ -91,4 +112,5 @@ runs:
       with:
         name: site
         path: _site
-        retention-days: 1
+        # Long enough to run failed jobs again the next day.
+        retention-days: 3
