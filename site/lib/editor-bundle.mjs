@@ -25,7 +25,7 @@ export function licenceOf(dir) {
   return `${name} ${version} (${license})\n\n${texts.join('\n\n')}\n`;
 }
 
-/** Write editor.js, editor.css and editor.LICENSE.txt into `outDir`. */
+/** Write editor.js and editor.LICENSE.txt into `outDir`. */
 export async function bundleEditor(outDir) {
   const { metafile } = await esbuild.build({
     absWorkingDir: SITE,

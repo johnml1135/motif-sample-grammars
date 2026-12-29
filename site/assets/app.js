@@ -1003,21 +1003,11 @@ function focusScratchText() {
   else spTextarea?.focus({ preventScroll: true });
 }
 
-function loadStyle(href) {
-  return new Promise((resolve, reject) => {
-    const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href, onload: resolve, onerror: reject });
-    // Before the site's sheet, whose rules then win.
-    const own = document.querySelector('link[rel="stylesheet"]');
-    if (own) own.before(link);
-    else document.head.append(link);
-  });
-}
-
 // The editor is fetched only once someone opens the Scratchpad.
 function loadEditor() {
   if (!spEditorBox || !spTextarea) return null;
-  spEditorLoading ||= Promise.all([import('./editor.js'), loadStyle(new URL('./editor.css', import.meta.url).href)])
-    .then(async ([{ createTextEditor }]) => {
+  spEditorLoading ||= import('./editor.js')
+    .then(async ({ createTextEditor }) => {
       // Taking the text box away in the middle of a composition would lose what is being composed.
       while (spComposing) {
         await new Promise((resolve) => spTextarea.addEventListener('compositionend', () => setTimeout(resolve), { once: true }));
@@ -1041,6 +1031,14 @@ function scrollWhenDrawn(element, share) {
   observer.observe(element);
 }
 
+function canonicalLang(code) {
+  try {
+    return Intl.getCanonicalLocales(code)[0] ?? code;
+  } catch {
+    return code;
+  }
+}
+
 // The visitor may be typing: the text, caret, selection, scroll and focus all move to the editor.
 function replaceTextBox(createTextEditor) {
   const hadFocus = document.activeElement === spTextarea;
@@ -1051,6 +1049,7 @@ function replaceTextBox(createTextEditor) {
   spEditor = createTextEditor(spEditorBox, spTextarea.value, {
     label: 'Scratchpad text',
     placeholder: spTextarea.placeholder,
+    lang: LANG ? canonicalLang(LANG) : '',
     onChange: scratchTextChanged,
     onLookup: lookUpAtCaret,
   });
@@ -1118,7 +1117,7 @@ function spellMarks() {
   return spWords.flatMap((w, i) => {
     const status = spResults[i]?.status;
     if (!isFlaggedSpellStatus(status)) return [];
-    return [{ start: w.start, end: w.end, color: status === 'misspelled' ? '#d9453b' : '#c07a10' }];
+    return [{ start: w.start, end: w.end, color: status === 'misspelled' ? 'var(--danger)' : 'var(--warn)' }];
   });
 }
 

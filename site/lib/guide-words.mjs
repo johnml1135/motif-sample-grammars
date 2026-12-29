@@ -154,7 +154,7 @@ export function mapMarks(html, langs, onText) {
 
 // ---- Marked links ----
 
-// markdown-it-fwmd 0.8.1 gives a marked span its language but not a marked link, `[x](url){.v}`.
+// markdown-it-fwmd 0.9.0 gives a marked span its language but not a marked link, `[x](url){.v}`.
 // Remove this once the renderer does it itself; until then it leaves a link that has `lang` alone.
 export function linkLanguages(html, { vernacular, analysis }) {
   const attributes = {};
