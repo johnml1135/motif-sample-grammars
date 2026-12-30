@@ -6130,6 +6130,14 @@
 <objsur guid="3d2c0deb-83a4-84e9-aff6-5888f24cdd0c" t="o" />
 </FeatureSpecs>
 </rt>
+<rt class="LexSense" guid="01ef08f8-d141-86b6-9bf0-24df74c83381" ownerguid="a68fefa4-1834-8b44-9f33-436b66bf5bb1">
+<Gloss>
+<AUni ws="en">sulfuric</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="daabf4d9-4a11-88d9-a244-1aef1d7e1888" t="r" />
+</MorphoSyntaxAnalysis>
+</rt>
 <rt class="LexEntry" guid="01ef292f-ecc9-8374-847b-3fb9060cf10f">
 <DateCreated val="2026-12-22 19:35:16.103" />
 <DateModified val="2026-12-29 17:47:47.768" />
@@ -8951,6 +8959,11 @@
 <objsur guid="3288b1c7-d9df-8e90-8a0f-0d98accddab9" t="r" />
 </Value>
 <ValueState val="0" />
+</rt>
+<rt class="MoStemMsa" guid="02d2add5-7cc2-8365-bcb2-4ef6d80295c5" ownerguid="52bd6ffc-4b13-8c36-b80a-8808db75ab38">
+<PartOfSpeech>
+<objsur guid="c346d6c2-865e-8b3a-976e-4fe5322b5562" t="r" />
+</PartOfSpeech>
 </rt>
 <rt class="MoStemAllomorph" guid="02d2cf0b-f7ac-8eb3-a665-7f0b7ba04c79" ownerguid="c76fc545-8078-8442-b5f8-c75297b8594f">
 <Form>
@@ -14460,6 +14473,29 @@
 </MorphoSyntaxAnalyses>
 <Senses>
 <objsur guid="ec47b4b3-f849-8134-9a97-de3db4fe7b26" t="o" />
+</Senses>
+</rt>
+<rt class="LexEntry" guid="049ec199-cff4-8300-93bf-9d328fecb01f">
+<AlternateForms>
+<objsur guid="84f329be-6b69-8670-a1ec-a2237bb9cf56" t="o" />
+</AlternateForms>
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:25.233" />
+<DateModified val="2026-12-30 11:56:25.233" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="074ad25b-84c9-868a-9a7b-f5d76ba99b23" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="c8a7ceb3-7ec2-8794-a463-319448cdfcc0" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="e098fa77-70fc-895e-8aad-3b950d43acb7" t="o" />
 </Senses>
 </rt>
 <rt class="LexEntry" guid="049fcf9b-1ff3-877c-a44c-d7810e851a7d">
@@ -20913,6 +20949,11 @@
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
 </PartOfSpeech>
 </rt>
+<rt class="MoStemMsa" guid="06db5176-9d6f-862b-8a93-3bf8f7ea1900" ownerguid="8b9e0828-62a5-851f-8594-f6d2706cca2d">
+<PartOfSpeech>
+<objsur guid="c346d6c2-865e-8b3a-976e-4fe5322b5562" t="r" />
+</PartOfSpeech>
+</rt>
 <rt class="StTxtPara" guid="06dbdb2a-53cc-836f-a7b5-e710d069ef8c" ownerguid="d020415f-07fa-8a45-8338-f604cbd3c573">
 <Contents>
 <Str>
@@ -21875,6 +21916,11 @@
 <objsur guid="c1994bba-06a5-8020-8de5-aea9b0589479" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
+<rt class="MoStemMsa" guid="0729ae9f-0970-8646-bec2-7b3d684edbcb" ownerguid="1dc1b031-9c7d-8312-9260-ebd1460f3e34">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
+</rt>
 <rt class="LexSense" guid="072a7168-1305-862e-bc03-192c6c114e71" ownerguid="3d8cfdd5-2f40-8a7b-8576-774de068c334">
 <Gloss>
 <AUni ws="en">downloadable content</AUni>
@@ -22213,6 +22259,18 @@
 <PartOfSpeech>
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
 </PartOfSpeech>
+</rt>
+<rt class="MoStemAllomorph" guid="074ad25b-84c9-868a-9a7b-f5d76ba99b23" ownerguid="049ec199-cff4-8300-93bf-9d328fecb01f">
+<Form>
+<AUni ws="tr">soyağac</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+<StemName>
+<objsur guid="cf36f46d-581b-8f5c-9cd3-421742016a4d" t="r" />
+</StemName>
 </rt>
 <rt class="LexEntry" guid="074b2d8a-4844-85bd-8de4-236f62a397d9">
 <Bibliography>
@@ -23689,6 +23747,14 @@
 <MorphType>
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
+</rt>
+<rt class="LexSense" guid="07c14f84-9eaf-80a4-8b21-b37115cbd2d0" ownerguid="9d177168-2e78-8165-9e6e-a9e73619f096">
+<Gloss>
+<AUni ws="en">togetherness, state of being together</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="5753787c-c4c2-86df-b6f7-f14183b3d666" t="r" />
+</MorphoSyntaxAnalysis>
 </rt>
 <rt class="LexSense" guid="07c1640d-f794-8e57-b518-8469086e7304" ownerguid="e30911ef-cbc8-86b8-9904-32376cc66904">
 <Gloss>
@@ -25988,6 +26054,14 @@
 <PartOfSpeech>
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
 </PartOfSpeech>
+</rt>
+<rt class="LexSense" guid="087aa302-5a4c-8e9d-afe8-a748aaff4ca7" ownerguid="1fb924f4-08e3-83ae-a4a0-2e4f9c999cf0">
+<Gloss>
+<AUni ws="en">chassis</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="a3fb4709-2b1c-8c70-8322-8deeffd5debb" t="r" />
+</MorphoSyntaxAnalysis>
 </rt>
 <rt class="LexEntry" guid="087b66ce-10c2-8a5c-9626-1b830a472684">
 <Bibliography>
@@ -30517,11 +30591,11 @@
 <Run ws="tr">değ</Run>
 <Run ws="en"> is closed by the block named above. </Run>
 <Run ws="tr">kız</Run>
-<Run ws="en"> is not closed, so that the correct impersonals </Run>
-<Run ws="tr">kızılır</Run>
-<Run ws="en"> and </Run>
-<Run ws="tr">kızılmaz</Run>
-<Run ws="en"> are read. Leaving it open is a known weakness. The double reading of a word with </Run>
+<Run ws="en"> ("to get angry") is closed too, so </Run>
+<Run ws="tr">kızıl</Run>
+<Run ws="en"> reads only as the adjective "red" rather than an imperative passive of </Run>
+<Run ws="tr">kız</Run>
+<Run ws="en">; impersonal kızılır and kızılmaz stay refused as a known trade-off. The double reading of a word with </Run>
 <Run ws="tr">-mɪş</Run>
 <Run ws="en"> before a predicate ending, as a finite tense and as a participle (227 words when counted), is resolved as an accepted open-world structural ambiguity (see below). Refused: </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d30b35265-79c5-880d-8a47-98bf2970f8a9%26tag%3d" namedStyle="Hyperlink" ws="tr">katla</Run>
@@ -30536,7 +30610,6 @@
 <objsur guid="79e69144-542a-4323-b736-e6fb36025072" t="o" />
 <objsur guid="cbae5f76-54b6-492f-b496-28b158ff213b" t="o" />
 <objsur guid="334cb9b0-9912-4f4e-9342-328a4a9af46b" t="o" />
-<objsur guid="2d1ae671-7fa2-400f-a25d-a43807e57161" t="o" />
 <objsur guid="0f9185e1-b0b3-4dd5-8eec-182679983d7a" t="o" />
 <objsur guid="d96f4d55-619b-4bea-81d3-cc437030afeb" t="o" />
 </Segments>
@@ -31158,6 +31231,15 @@
 <PartOfSpeech>
 <objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
 </PartOfSpeech>
+</rt>
+<rt class="MoStemAllomorph" guid="0a147380-079e-8c5f-95bc-8ee877aeee6e" ownerguid="ba44d168-5d62-8d89-9f88-32d513bacb18">
+<Form>
+<AUni ws="tr">feldmareşᴂl</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
 </rt>
 <rt class="LexEntry" guid="0a14bd67-e06d-8aa8-bdae-ed004c6f27b5">
 <DateCreated val="2026-12-26 02:18:10.090" />
@@ -36770,7 +36852,7 @@
 <rt class="StTxtPara" guid="0c0221d7-ebaf-860d-829e-0d7684c4de43" ownerguid="5b0a6d77-2c13-8339-a9cb-3a650e65d887">
 <Contents>
 <Str>
-<Run ws="en">Most stems are stored as they are written. 1031 stems are stored with a final b, c, d or g; most of them can soften. 582 names end in one of these before their ’, and are not among the 1031. 167 stems have a shape with an abstract front vowel (ᴂ, ᴼ or ᵁ), most of them front loans, for example </Run>
+<Run ws="en">Most stems are stored as they are written. 1043 stems are stored with a final b, c, d or g; most of them can soften. 583 names end in one of these before their ’, and are not among the 1043. 172 stems have a shape with an abstract front vowel (ᴂ, ǣ, ᴼ or ᵁ), most of them front loans, for example </Run>
 <Run ws="tr">harf</Run>
 <Run ws="en">, </Run>
 <Run ws="tr">saat</Run>
@@ -36787,7 +36869,7 @@
 <Segments>
 <objsur guid="a6193b0c-5b5e-479b-8a9f-2995b78d9386" t="o" />
 <objsur guid="48129942-8929-410a-b062-b7ed0804292c" t="o" />
-<objsur guid="ade621ab-a7aa-4ab2-9f33-d8bf93065888" t="o" />
+<objsur guid="349e31ec-06e6-44d2-abc0-5c22ff17abe6" t="o" />
 <objsur guid="d8f89f12-d7f3-4fd6-8a9f-3331f3003fd2" t="o" />
 <objsur guid="ae5730f2-825e-4a6b-8119-a812bce99e28" t="o" />
 </Segments>
@@ -42695,6 +42777,26 @@
 <objsur guid="9302ffa1-9d8a-8c57-bd35-33bce387d52d" t="o" />
 </Senses>
 </rt>
+<rt class="LexEntry" guid="0dff3f4c-fd5e-807a-b506-aa5ca7511b9c">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:25.660" />
+<DateModified val="2026-12-30 11:56:25.660" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="689ec81b-47cd-8bee-ac73-106fc698c8bb" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="9a68b302-fd39-879d-88e5-862f2fed0622" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="e0433bfb-1cf3-81cd-9b35-8a6223533b53" t="o" />
+</Senses>
+</rt>
 <rt class="LexEntry" guid="0dff43a3-b21a-8abf-bf70-fbdedd043baf">
 <Bibliography>
 <AStr ws="en">
@@ -47792,7 +47894,7 @@
 </PartOfSpeech>
 </rt>
 <rt class="Segment" guid="0f9185e1-b0b3-4dd5-8eec-182679983d7a" ownerguid="09e00476-2ca3-8e94-b4d9-f7db3b6345db">
-<BeginOffset val="574" />
+<BeginOffset val="643" />
 </rt>
 <rt class="LexEntry" guid="0f91a48d-1fcf-8938-89bf-af0d18d6f3dc">
 <Bibliography>
@@ -48401,6 +48503,26 @@
 <MorphoSyntaxAnalysis>
 <objsur guid="910bdc52-4008-8241-a7d8-1131f9b8a367" t="r" />
 </MorphoSyntaxAnalysis>
+</rt>
+<rt class="LexEntry" guid="0fd154c9-a7b7-83f7-ab40-72251c69d155">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:24.403" />
+<DateModified val="2026-12-30 11:56:24.403" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="e6afaf8f-4327-84d9-aafe-3202c73a2ac6" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="3d758d3f-f26b-8af7-a61b-478c32380c1b" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="662ccb84-8574-879a-a790-9d9b382fe2e1" t="o" />
+</Senses>
 </rt>
 <rt class="LexSense" guid="0fd170a8-b7b5-897c-a7c6-f86c675e254f" ownerguid="912392d7-a512-8fdc-9a77-e59ee47d4754">
 <Gloss>
@@ -51143,6 +51265,14 @@
 <objsur guid="bbb0e10c-8a64-8b22-b0a4-ef67faf883f6" t="r" />
 </PartOfSpeech>
 </rt>
+<rt class="LexSense" guid="109dc0fb-c774-8035-bf84-ee997268f874" ownerguid="4edeadf0-b426-8336-9bb6-16fa5cac520c">
+<Gloss>
+<AUni ws="en">subcontinent</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="8865cb7b-b01f-8791-bc13-8831cef344e3" t="r" />
+</MorphoSyntaxAnalysis>
+</rt>
 <rt class="MoStemMsa" guid="109e34b3-2aaf-8ade-8ac9-c7b5674c8390" ownerguid="b08b9112-01dd-8dd1-a32c-ce22dfe7e02e">
 <PartOfSpeech>
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
@@ -51219,6 +51349,15 @@
 <Senses>
 <objsur guid="3463cf7f-fc83-8bff-97a6-ac77eaff0fb5" t="o" />
 </Senses>
+</rt>
+<rt class="MoStemAllomorph" guid="10a26eda-73f6-8068-9893-ada791faf0e7" ownerguid="55abe7b6-ae7f-82f4-85f4-002ab50fd5be">
+<Form>
+<AUni ws="tr">konektör</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
 </rt>
 <rt class="MoStemMsa" guid="10a30c2f-07ee-80bc-84c0-1f43b1b4b745" ownerguid="c9696f63-2bcb-8060-91ac-3162cdee4871">
 <PartOfSpeech>
@@ -57633,6 +57772,14 @@
 </Gloss>
 <MorphoSyntaxAnalysis>
 <objsur guid="c0680f25-66b8-863c-8a8c-9d752bac5330" t="r" />
+</MorphoSyntaxAnalysis>
+</rt>
+<rt class="LexSense" guid="12a412a7-c663-81d4-875b-ff5f393533e8" ownerguid="becc7bc4-3f4d-8253-878a-58ecfd2b80e0">
+<Gloss>
+<AUni ws="en">emulsion</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="fba4a755-f3d4-8120-931a-814ab52e24c6" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
 <rt class="MoStemAllomorph" guid="12a538c5-b2fd-8ce7-bd74-ea6ca0bbed25" ownerguid="1112919a-30f5-8948-9c02-5bc1b58479c9">
@@ -64798,7 +64945,7 @@
 <rt class="StTxtPara" guid="150c8903-2e06-86bc-89c1-e07388e2ce35" ownerguid="5b0a6d77-2c13-8339-a9cb-3a650e65d887">
 <Contents>
 <Str>
-<Run ws="en">adverb: 225</Run>
+<Run ws="en">adverb: 226</Run>
 </Str>
 </Contents>
 <ParseIsCurrent val="False" />
@@ -88484,6 +88631,14 @@
 <objsur guid="ef060ebe-91e2-8b2c-912c-6269bc0868b3" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
+<rt class="LexSense" guid="1cb85953-f744-83dd-81d6-12593447dece" ownerguid="c79d662a-b68c-83f1-9393-02f52e77597f">
+<Gloss>
+<AUni ws="en">Puritan</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="d4cfd6f4-e870-81e6-a9ad-f97c906e62d8" t="r" />
+</MorphoSyntaxAnalysis>
+</rt>
 <rt class="MoStemMsa" guid="1cb91fef-8fb0-8774-8165-42508ccd07cb" ownerguid="c66a55df-6415-88fc-904e-96a786d79f54">
 <PartOfSpeech>
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
@@ -92212,6 +92367,26 @@
 </MorphoSyntaxAnalyses>
 <Senses>
 <objsur guid="08228442-5d01-84d6-a1db-91c083e2e05a" t="o" />
+</Senses>
+</rt>
+<rt class="LexEntry" guid="1dc1b031-9c7d-8312-9260-ebd1460f3e34">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:24.375" />
+<DateModified val="2026-12-30 11:56:24.375" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="8ed9d524-db00-85af-a093-0d7c1821e7c5" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="0729ae9f-0970-8646-bec2-7b3d684edbcb" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="5e41222a-b5fd-8ae6-8f74-3373a2305a41" t="o" />
 </Senses>
 </rt>
 <rt class="MoStemAllomorph" guid="1dc2a212-1404-840b-9ac9-f14c55d93eab" ownerguid="071d0b24-a78a-8d04-9c0a-441f3b04bf92">
@@ -98421,6 +98596,26 @@
 <PartOfSpeech>
 <objsur guid="23131448-dcc8-8a7f-a2c9-580e20904c8e" t="r" />
 </PartOfSpeech>
+</rt>
+<rt class="LexEntry" guid="1fb924f4-08e3-83ae-a4a0-2e4f9c999cf0">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:24.582" />
+<DateModified val="2026-12-30 11:56:24.582" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="4b321946-26eb-8af5-8096-e95cc0e57a82" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="a3fb4709-2b1c-8c70-8322-8deeffd5debb" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="087aa302-5a4c-8e9d-afe8-a748aaff4ca7" t="o" />
+</Senses>
 </rt>
 <rt class="Segment" guid="1fbbb19a-39fc-4f89-95ff-cc20e6330f21" ownerguid="3aa75673-ab88-8c1e-9790-75280ac01e45">
 <BeginOffset val="0" />
@@ -105557,6 +105752,14 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
+<rt class="LexSense" guid="221c7cb1-47bd-8649-bc16-50395726f869" ownerguid="53840410-b36a-8576-b099-f8e3aa89b3e2">
+<Gloss>
+<AUni ws="en">centrifugal</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="7446b845-3b97-81ae-a8bd-3a67f44f824d" t="r" />
+</MorphoSyntaxAnalysis>
+</rt>
 <rt class="LexEntry" guid="221cc906-682b-8611-a034-a9cf9cb7cc90">
 <DateCreated val="2026-12-28 22:08:39.174" />
 <DateModified val="2026-12-28 22:08:39.174" />
@@ -108497,7 +108700,7 @@
 </StyleRules>
 </rt>
 <rt class="Segment" guid="230f752d-ddd6-445c-86af-adf012321f2f" ownerguid="770de26d-b6b4-809c-b421-3a3e7209ced3">
-<BeginOffset val="687" />
+<BeginOffset val="695" />
 </rt>
 <rt class="FsClosedValue" guid="230faf82-8969-8779-b569-e0018a9be8ec" ownerguid="937ecbd8-9cb5-80fb-9bbe-3c5b01bda97a">
 <Feature>
@@ -108564,8 +108767,11 @@
 <AUni ws="en">num_</AUni>
 </Abbreviation>
 <BackColor val="0" />
+<CatalogSourceId>
+<Uni>Numeral</Uni>
+</CatalogSourceId>
 <DateCreated val="2026-12-22 19:30:16.332" />
-<DateModified val="2026-12-29 02:02:08.631" />
+<DateModified val="2026-12-30 10:13:16.656" />
 <ForeColor val="0" />
 <Hidden val="False" />
 <IsProtected val="False" />
@@ -108654,6 +108860,14 @@
 <Senses>
 <objsur guid="19ec4d59-2c82-82af-8efd-b1284ed01a9b" t="o" />
 </Senses>
+</rt>
+<rt class="LexSense" guid="231e0e96-f0d3-8f60-bab6-bbc78871d104" ownerguid="3888777a-4571-8a9e-87b8-170f285553b0">
+<Gloss>
+<AUni ws="en">gluten</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="6d03a629-53b0-86da-921e-151481605761" t="r" />
+</MorphoSyntaxAnalysis>
 </rt>
 <rt class="LexEntry" guid="231e5898-71d8-853c-98f1-605dde6e558a">
 <Bibliography>
@@ -108922,6 +109136,9 @@
 <MorphoSyntaxAnalysis>
 <objsur guid="cb0add7a-d61d-8169-91cf-dceb6894dcb5" t="r" />
 </MorphoSyntaxAnalysis>
+</rt>
+<rt class="Segment" guid="232dc5fa-5859-4a21-9f47-4b3d7db72f39" ownerguid="74bfd84c-5373-8002-a46a-c2ac4f0f6b2d">
+<BeginOffset val="711" />
 </rt>
 <rt class="MoStemMsa" guid="232e7087-79ed-8559-9dd1-8ae5f30f41c7" ownerguid="af3d6c39-2318-8c78-b3eb-d5ff3b9dc108">
 <PartOfSpeech>
@@ -110480,6 +110697,15 @@
 <objsur guid="f7267d21-dc2b-8cec-878b-3ee0e816e0fb" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
+<rt class="MoStemAllomorph" guid="23be656f-5ede-8ce5-8f80-960d72b3d287" ownerguid="23c4c9ab-635d-8c63-b186-2777464bdf9f">
+<Form>
+<AUni ws="tr">ivmeölçer</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+</rt>
 <rt class="Segment" guid="23bf7585-6658-4df6-a2d1-abd893405373" ownerguid="c4f46582-fab3-8119-a98a-3834d702db62">
 <BeginOffset val="0" />
 </rt>
@@ -110554,6 +110780,26 @@
 <PartOfSpeech>
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
 </PartOfSpeech>
+</rt>
+<rt class="LexEntry" guid="23c4c9ab-635d-8c63-b186-2777464bdf9f">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:24.651" />
+<DateModified val="2026-12-30 11:56:24.651" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="23be656f-5ede-8ce5-8f80-960d72b3d287" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="246e1891-2c33-8c00-9b67-566200e087b6" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="9065cb28-2035-8ada-a8c0-78250f365eaf" t="o" />
+</Senses>
 </rt>
 <rt class="MoStemAllomorph" guid="23c5179a-4e07-8d76-bc21-25daa25e3c6b" ownerguid="f89aec7a-bbf5-8e8c-ae48-6384d8355035">
 <Form>
@@ -112486,6 +112732,11 @@
 <MorphType>
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
+</rt>
+<rt class="MoStemMsa" guid="246e1891-2c33-8c00-9b67-566200e087b6" ownerguid="23c4c9ab-635d-8c63-b186-2777464bdf9f">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
 </rt>
 <rt class="MoStemMsa" guid="247187c2-5fa0-8136-bba8-7c22945cc90a" ownerguid="2e4ce0fb-a51c-8881-be31-aaca76a5055f">
 <PartOfSpeech>
@@ -116976,6 +117227,14 @@
 <Senses>
 <objsur guid="60634f7c-4600-814f-98ef-6a5ff0d85ee2" t="o" />
 </Senses>
+</rt>
+<rt class="LexSense" guid="25e28c6c-f1d1-85d4-a4e9-410c90bb2f1f" ownerguid="845f31ff-88ac-8ab1-a136-68f56bf25b0b">
+<Gloss>
+<AUni ws="en">obstructive</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="d0d5f5c8-440e-8c96-85d9-3a4595e7b96c" t="r" />
+</MorphoSyntaxAnalysis>
 </rt>
 <rt class="LexEntry" guid="25e2c3ea-9c5b-8e61-b96e-55d786c069d8">
 <Bibliography>
@@ -127349,6 +127608,15 @@
 <PartOfSpeech>
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
 </PartOfSpeech>
+</rt>
+<rt class="MoStemAllomorph" guid="2929751c-6d42-86c8-ac1a-fe1453a13953" ownerguid="8b9e0828-62a5-851f-8594-f6d2706cca2d">
+<Form>
+<AUni ws="tr">rekonstrüktif</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
 </rt>
 <rt class="LexSense" guid="292a5bfc-f35b-8276-8b8d-dcc28a0c72f3" ownerguid="82662694-da89-8c9b-bf5e-10725f542ce4">
 <Gloss>
@@ -138124,6 +138392,11 @@
 <objsur guid="669d22d5-12ae-815e-9b15-069c9a79b9ee" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
+<rt class="MoStemMsa" guid="2cc32341-f252-8994-a043-4dc292aa0b91" ownerguid="e9513d5f-8b6b-8793-b3b1-418565c13988">
+<PartOfSpeech>
+<objsur guid="c346d6c2-865e-8b3a-976e-4fe5322b5562" t="r" />
+</PartOfSpeech>
+</rt>
 <rt class="LexEntry" guid="2cc33d55-eecf-8bf3-b1cf-8cf0a0b3c5fe">
 <Bibliography>
 <AStr ws="en">
@@ -138932,9 +139205,6 @@
 <MorphoSyntaxAnalysis>
 <objsur guid="a5795d00-47b2-8d44-bd5f-d03436ef21e9" t="r" />
 </MorphoSyntaxAnalysis>
-</rt>
-<rt class="Segment" guid="2d1ae671-7fa2-400f-a25d-a43807e57161" ownerguid="09e00476-2ca3-8e94-b4d9-f7db3b6345db">
-<BeginOffset val="537" />
 </rt>
 <rt class="LexSense" guid="2d1b0d74-416b-8fc4-8ef6-0180f3b0e817" ownerguid="50f94a49-d7c4-82ae-aded-429819468d7d">
 <Gloss>
@@ -144840,6 +145110,14 @@
 <Senses>
 <objsur guid="e92ddf7e-239e-81ac-b623-f48d6ed1a723" t="o" />
 </Senses>
+</rt>
+<rt class="LexSense" guid="2f1306c1-ba97-836e-9b03-bacf0dad8695" ownerguid="32cdf8cd-762a-84d2-b91c-d93b1a19e901">
+<Gloss>
+<AUni ws="en">clothes moth</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="34aa4ffa-ab14-8b1c-81f3-856d159e47f2" t="r" />
+</MorphoSyntaxAnalysis>
 </rt>
 <rt class="MoStemAllomorph" guid="2f135c2f-cf82-8573-9abb-e35afd07ec98" ownerguid="2ba0c7c9-47f7-812b-88f0-d7761a822bdd">
 <Form>
@@ -154522,7 +154800,7 @@
 <Contents>
 <Str>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3dcf36f46d-581b-8f5c-9cd3-421742016a4d%26tag%3d" namedStyle="Hyperlink" ws="en">possessed</Run>
-<Run ws="en"> marks 67 nouns that never stand without a possessive ending: </Run>
+<Run ws="en"> marks 69 nouns that never stand without a possessive ending: </Run>
 <Run ws="tr">birbir</Run>
 <Run ws="en">, </Run>
 <Run ws="tr">gözyaş</Run>
@@ -154620,8 +154898,12 @@
 <Run ws="tr">milletvekili</Run>
 <Run ws="en">, </Run>
 <Run ws="tr">havalimanı</Run>
-<Run ws="en"> and </Run>
+<Run ws="en">, </Run>
 <Run ws="tr">yayınevi</Run>
+<Run ws="en">, </Run>
+<Run ws="tr">yılbaşı</Run>
+<Run ws="en"> and </Run>
+<Run ws="tr">soyağacı</Run>
 <Run ws="en">. Each is stored without that ending, so the stored spelling, such as </Run>
 <Run ws="tr">kafatas</Run>
 <Run ws="en">, is not read alone. The compounds among them use a plain form before </Run>
@@ -155787,6 +156069,18 @@
 <objsur guid="31d23a06-8afa-826d-b23a-2d5f81d3be51" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
+<rt class="MoStemAllomorph" guid="32c61d6b-7c1a-8f9d-8d99-7cf55a8e7e0a" ownerguid="e4d4c5b2-7132-802f-8a78-33ea66e87052">
+<Form>
+<AUni ws="tr">yılbaş</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+<StemName>
+<objsur guid="cf36f46d-581b-8f5c-9cd3-421742016a4d" t="r" />
+</StemName>
+</rt>
 <rt class="LexSense" guid="32c6aedf-bb3d-84e5-91cc-982782277bf9" ownerguid="96bd0cb4-9e8d-8790-bb93-213661d61796">
 <Gloss>
 <AUni ws="en">Canada</AUni>
@@ -155875,6 +156169,26 @@
 </MorphoSyntaxAnalyses>
 <Senses>
 <objsur guid="ff4e7c02-4efc-8ae0-8380-a9db545fff84" t="o" />
+</Senses>
+</rt>
+<rt class="LexEntry" guid="32cdf8cd-762a-84d2-b91c-d93b1a19e901">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:24.951" />
+<DateModified val="2026-12-30 11:56:24.951" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="9f82af0e-2323-890f-9d40-3b6f0320bc3d" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="34aa4ffa-ab14-8b1c-81f3-856d159e47f2" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="2f1306c1-ba97-836e-9b03-bacf0dad8695" t="o" />
 </Senses>
 </rt>
 <rt class="LexSense" guid="32cee511-35c5-8bbe-9f7f-012dd59bed82" ownerguid="123ef68d-8793-8ef7-9173-ba5e3678bab3">
@@ -161760,6 +162074,9 @@
 <objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
 </PartOfSpeech>
 </rt>
+<rt class="Segment" guid="349e31ec-06e6-44d2-abc0-5c22ff17abe6" ownerguid="0c0221d7-ebaf-860d-829e-0d7684c4de43">
+<BeginOffset val="117" />
+</rt>
 <rt class="LexSense" guid="34a1149f-4011-866f-8394-34237aa88625" ownerguid="bef38ade-e6f2-89f4-992e-5b29d64f377e">
 <Gloss>
 <AUni ws="en">rope</AUni>
@@ -161913,6 +162230,11 @@
 <Senses>
 <objsur guid="37cfa4e3-f923-8ec9-911f-c35f335fa40c" t="o" />
 </Senses>
+</rt>
+<rt class="MoStemMsa" guid="34aa4ffa-ab14-8b1c-81f3-856d159e47f2" ownerguid="32cdf8cd-762a-84d2-b91c-d93b1a19e901">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
 </rt>
 <rt class="MoStemAllomorph" guid="34aa6d5e-ce95-87b2-ba97-c48f258e8294" ownerguid="688434b9-4dbf-8982-b605-a1f2caeabab3">
 <Form>
@@ -168346,6 +168668,11 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
+<rt class="MoStemMsa" guid="36ded4f8-25af-8e08-9e14-3bf7623feaff" ownerguid="55abe7b6-ae7f-82f4-85f4-002ab50fd5be">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
+</rt>
 <rt class="LexSense" guid="36df21a0-1a74-83d6-a9c0-eb6196a4f35e" ownerguid="b3bba80c-090b-8971-9944-91b51ccb6eca">
 <Gloss>
 <AUni ws="en">caliph</AUni>
@@ -169814,7 +170141,7 @@
 <objsur guid="1ee09905-63dd-4c7a-a9bd-1d496743ccd6" t="o" />
 </ComplexEntryTypes>
 <DateCreated val="2026-12-21 23:21:00.745" />
-<DateModified val="2026-12-30 09:05:18.550" />
+<DateModified val="2026-12-30 11:56:25.878" />
 <DialectLabels>
 <objsur guid="a3a8188b-ab00-4a43-b925-a1eed62287ba" t="o" />
 </DialectLabels>
@@ -169869,8 +170196,10 @@
 <objsur guid="5623db8c-e94c-4db4-ada3-4404b6119d88" t="o" />
 <objsur guid="5732ca3e-dc54-460b-8eb7-9e51c179b483" t="o" />
 <objsur guid="576d57e4-ce17-4bc0-89ac-99a213b593c5" t="o" />
+<objsur guid="58480d5e-9a6a-4ad2-a9b3-38a84eba710a" t="o" />
 <objsur guid="5860862c-c409-4bd7-8818-b2ac94722986" t="o" />
 <objsur guid="58967417-1f8a-466a-be0f-9b9e34428068" t="o" />
+<objsur guid="5a44b3c7-742f-43d2-9113-74f864b306de" t="o" />
 <objsur guid="5b593448-d8ad-4988-ac2d-c596c7c62170" t="o" />
 <objsur guid="5b792f54-84cb-47d4-91d3-b50d931dd657" t="o" />
 <objsur guid="5bafb2b2-eaab-408a-8a9b-4875ed13a923" t="o" />
@@ -169987,6 +170316,14 @@
 <PartOfSpeech>
 <objsur guid="b8b5bdb0-b377-8e9b-85b7-95eff8a6de8d" t="r" />
 </PartOfSpeech>
+</rt>
+<rt class="LexSense" guid="3766ac1c-3b0a-887a-bb26-4743d1dae7f5" ownerguid="8d58eb5e-4229-884a-b55c-6c181329d8a7">
+<Gloss>
+<AUni ws="en">musicologist</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="93cec56c-81fb-8b5c-9c95-96d3c1ebe884" t="r" />
+</MorphoSyntaxAnalysis>
 </rt>
 <rt class="MoStemAllomorph" guid="37684331-e040-81bc-9e79-e242ec0950c4" ownerguid="be54a667-d69b-8b33-ab0a-ea97dc169f79">
 <Form>
@@ -173459,6 +173796,26 @@
 <MorphoSyntaxAnalysis>
 <objsur guid="c4654860-9e07-80e6-ab61-5f6d94ab8647" t="r" />
 </MorphoSyntaxAnalysis>
+</rt>
+<rt class="LexEntry" guid="3888777a-4571-8a9e-87b8-170f285553b0">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:25.519" />
+<DateModified val="2026-12-30 11:56:25.519" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="708e0998-4627-8e51-a432-f04fc965ee29" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="6d03a629-53b0-86da-921e-151481605761" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="231e0e96-f0d3-8f60-bab6-bbc78871d104" t="o" />
+</Senses>
 </rt>
 <rt class="MoStemAllomorph" guid="38896a35-2cee-827a-9f3b-ec99a813f696" ownerguid="973b92b6-59c3-876c-9bec-ab1e8e2cb805">
 <Form>
@@ -181481,6 +181838,14 @@
 <objsur guid="8d25bccc-6947-8e7a-a7c8-32c1ce37ac44" t="r" />
 </ProdRestrict>
 </rt>
+<rt class="LexSense" guid="3b14a831-551d-8bbe-89ac-8a53d68d7428" ownerguid="6d1391a4-e01b-89c0-8938-3c22c76533a2">
+<Gloss>
+<AUni ws="en">assassin</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="f554bd4f-061a-8ed4-82ae-90bbadea1365" t="r" />
+</MorphoSyntaxAnalysis>
+</rt>
 <rt class="LexEntry" guid="3b14ee0b-e5cf-8693-9032-6523ecfd64bf">
 <DateCreated val="2026-12-29 00:17:23.382" />
 <DateModified val="2026-12-29 00:17:23.382" />
@@ -184785,6 +185150,14 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
+<rt class="LexSense" guid="3c0ab24e-e7b6-8ebf-8f0c-9731a8e970d4" ownerguid="7ecebc62-d012-8d0c-9bbd-49d9d48829d3">
+<Gloss>
+<AUni ws="en">graph, diagram</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="519eb272-2dc9-8dc1-91bf-60c7502631fb" t="r" />
+</MorphoSyntaxAnalysis>
+</rt>
 <rt class="MoStemMsa" guid="3c0b4cab-2f8a-8ef6-9ac3-2c432d140b1d" ownerguid="42a2e80d-8ab9-8dcc-b111-db3e8acf2082">
 <PartOfSpeech>
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
@@ -188032,6 +188405,15 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
+<rt class="MoStemAllomorph" guid="3d2d9635-e8dc-89ae-8f88-f062423f4305" ownerguid="f7b19f03-02f6-881b-8693-acb3c9ff7013">
+<Form>
+<AUni ws="tr">sönümleme</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+</rt>
 <rt class="MoStemMsa" guid="3d2e0371-8d29-8947-9fdd-908c2b170095" ownerguid="19ef4db0-9b3d-8e85-9283-4f8954ccb899">
 <PartOfSpeech>
 <objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
@@ -188768,6 +189150,11 @@
 </MorphoSyntaxAnalysis>
 </rt>
 <rt class="MoStemMsa" guid="3d751cb1-a009-89ff-8949-f888a46ac11d" ownerguid="81270a68-9548-8d48-90cb-2c6e29fab505">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
+</rt>
+<rt class="MoStemMsa" guid="3d758d3f-f26b-8af7-a61b-478c32380c1b" ownerguid="0fd154c9-a7b7-83f7-ab40-72251c69d155">
 <PartOfSpeech>
 <objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
 </PartOfSpeech>
@@ -192732,7 +193119,7 @@
 <rt class="StTxtPara" guid="3edea594-90cd-8c47-b39d-4218e475d0ab" ownerguid="5b0a6d77-2c13-8339-a9cb-3a650e65d887">
 <Contents>
 <Str>
-<Run ws="en">The dictionary of the grammar holds the stems that endings are added to. There are 17050 stems and 161 endings and other affixes, 17211 entries in all. The endings include those of nouns and finite verbs, the copula, participles, verbal nouns and converbs, the passive and the causative, and the endings that make new words from nouns and verbs, which the sections Noun endings and Participles, verbal nouns and converbs describe. Among them are </Run>
+<Run ws="en">The dictionary of the grammar holds the stems that endings are added to. There are 17086 stems and 161 endings and other affixes, 17247 entries in all. The endings include those of nouns and finite verbs, the copula, participles, verbal nouns and converbs, the passive and the causative, and the endings that make new words from nouns and verbs, which the sections Noun endings and Participles, verbal nouns and converbs describe. Among them are </Run>
 <Run ws="tr">-(ɪ)ncɪ</Run>
 <Run ws="en"> and </Run>
 <Run ws="tr">-(ş)ᴀr</Run>
@@ -195705,6 +196092,9 @@
 </MorphoSyntaxAnalysis>
 </rt>
 <rt class="FsSymFeatVal" guid="3fe7bc30-0d4a-8474-8b1e-1c58437bd7c4" ownerguid="6d68e434-c884-8973-9353-cc378dd05587">
+<CatalogSourceId>
+<Uni>vMinus</Uni>
+</CatalogSourceId>
 <Name>
 <AUni ws="en">neg</AUni>
 </Name>
@@ -206472,6 +206862,15 @@
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
 </PartOfSpeech>
 </rt>
+<rt class="MoStemAllomorph" guid="43776d90-602a-88c6-8ca4-0c893f833d32" ownerguid="e299fda5-ff6e-82fd-8277-1c7347a2fd13">
+<Form>
+<AUni ws="tr">zımni</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+</rt>
 <rt class="LexEntry" guid="4377863b-781e-8681-9184-2e2126955482">
 <Bibliography>
 <AStr ws="en">
@@ -207140,6 +207539,11 @@
 <MorphType>
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
+</rt>
+<rt class="MoStemMsa" guid="43ab6f32-d114-8ace-8012-505890558e06" ownerguid="f561d2ae-b1af-8845-bc84-da40f03d9bca">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
 </rt>
 <rt class="LexEntry" guid="43ab7cc6-6d98-8281-afba-43bfa0832205">
 <Bibliography>
@@ -208129,6 +208533,15 @@
 <PartOfSpeech>
 <objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
 </PartOfSpeech>
+</rt>
+<rt class="MoStemAllomorph" guid="43f9ab2d-7aed-8492-bc0d-b0c2fb533894" ownerguid="c79d662a-b68c-83f1-9393-02f52e77597f">
+<Form>
+<AUni ws="tr">püriten</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
 </rt>
 <rt class="FsClosedValue" guid="43f9f8c4-6ec5-8fa5-80d3-7bf6c638f757" ownerguid="0b02ca06-5723-8f29-9aaf-a5c7a877cfe4">
 <Feature>
@@ -220037,7 +220450,7 @@
 <rt class="StTxtPara" guid="47dea300-d77e-85dc-ad40-b82a8fc366f7" ownerguid="5b0a6d77-2c13-8339-a9cb-3a650e65d887">
 <Contents>
 <Str>
-<Run ws="en">393 stems have more than one listed shape. The next sound chooses the shape, except where noted.</Run>
+<Run ws="en">395 stems have more than one listed shape. The next sound chooses the shape, except where noted.</Run>
 </Str>
 </Contents>
 <ParseIsCurrent val="False" />
@@ -221753,6 +222166,26 @@
 <MorphType>
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
+</rt>
+<rt class="LexEntry" guid="48609c27-1136-8528-a7f7-0b8b5f7908c5">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:25.630" />
+<DateModified val="2026-12-30 11:56:25.630" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="7454c944-a16a-8b1e-8e04-d3a8c886b516" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="92514dd2-7215-8eed-b5f8-3fecd8d5f62f" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="b4c84a8d-92c4-8880-aa45-b4e0efde22a4" t="o" />
+</Senses>
 </rt>
 <rt class="LexEntry" guid="48611cf5-afb8-8989-a561-85fd37c23271">
 <Bibliography>
@@ -230253,6 +230686,15 @@
 <objsur guid="2be7a46b-48d9-8dcb-8163-8e4505887ac1" t="o" />
 </Senses>
 </rt>
+<rt class="MoStemAllomorph" guid="4b321946-26eb-8af5-8096-e95cc0e57a82" ownerguid="1fb924f4-08e3-83ae-a4a0-2e4f9c999cf0">
+<Form>
+<AUni ws="tr">şasi</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+</rt>
 <rt class="StTxtPara" guid="4b32c248-75a6-8cd0-9901-f09ce8119679" ownerguid="967fdbb6-b07b-81fe-8fec-f6f7a5795471">
 <Contents>
 <Str>
@@ -233166,7 +233608,7 @@
 </MorphType>
 </rt>
 <rt class="Segment" guid="4c29e050-19c7-48de-9095-da2117d7f2ee" ownerguid="325ffefb-a87b-8f48-8b4d-9d0bb5a42e00">
-<BeginOffset val="750" />
+<BeginOffset val="771" />
 </rt>
 <rt class="MoStemMsa" guid="4c2a5d9f-98e4-820a-89f8-dce9b8062b0d" ownerguid="8b2f8626-2fa9-8d7d-93e6-eac611fd78ac">
 <PartOfSpeech>
@@ -234210,6 +234652,14 @@
 <Senses>
 <objsur guid="e3743987-8746-8467-87c3-d8525d2bcd9e" t="o" />
 </Senses>
+</rt>
+<rt class="LexSense" guid="4c85b523-981b-84df-a8fb-ab9960dac7dc" ownerguid="55abe7b6-ae7f-82f4-85f4-002ab50fd5be">
+<Gloss>
+<AUni ws="en">connector</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="36ded4f8-25af-8e08-9e14-3bf7623feaff" t="r" />
+</MorphoSyntaxAnalysis>
 </rt>
 <rt class="LexEntry" guid="4c85b974-c8e5-8952-b8dc-e6214f8a2f71">
 <Bibliography>
@@ -241450,6 +241900,26 @@
 <MorphType>
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
+</rt>
+<rt class="LexEntry" guid="4edeadf0-b426-8336-9bb6-16fa5cac520c">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:25.691" />
+<DateModified val="2026-12-30 11:56:25.691" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="5eaa8149-72c5-8bd6-a444-359b8192280e" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="8865cb7b-b01f-8791-bc13-8831cef344e3" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="109dc0fb-c774-8035-bf84-ee997268f874" t="o" />
+</Senses>
 </rt>
 <rt class="MoStemAllomorph" guid="4edee87d-028a-8040-9cf6-ea8fc164d583" ownerguid="8e1eb233-df49-858d-9515-fbf13f324ad3">
 <Form>
@@ -250075,6 +250545,11 @@
 <objsur guid="8dc7999b-65e7-8f9b-9beb-227d54c4d4e8" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
+<rt class="MoStemMsa" guid="519eb272-2dc9-8dc1-91bf-60c7502631fb" ownerguid="7ecebc62-d012-8d0c-9bbd-49d9d48829d3">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
+</rt>
 <rt class="LexSense" guid="51a0de3d-d180-8448-975a-967cac92c746" ownerguid="c438532f-4b84-8b0d-9fb7-3df3951fc793">
 <Gloss>
 <AUni ws="en">Colombo</AUni>
@@ -253486,6 +253961,26 @@
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
 </PartOfSpeech>
 </rt>
+<rt class="LexEntry" guid="52bd6ffc-4b13-8c36-b80a-8808db75ab38">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:25.313" />
+<DateModified val="2026-12-30 11:56:25.313" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="da473964-11a0-8b27-b0d8-8460e245c21b" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="02d2add5-7cc2-8365-bcb2-4ef6d80295c5" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="b5d8abeb-74c7-8e4f-a91d-0c6ac411125a" t="o" />
+</Senses>
+</rt>
 <rt class="MoStemMsa" guid="52be202d-e4f7-819b-a1aa-6a1d0175dfc0" ownerguid="f32192ed-0f9a-8860-8d30-fd9289e9d305">
 <PartOfSpeech>
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
@@ -255904,6 +256399,26 @@
 <objsur guid="f9ff3b73-6a34-8415-b84a-6179e545e40e" t="o" />
 </Senses>
 </rt>
+<rt class="LexEntry" guid="53840410-b36a-8576-b099-f8e3aa89b3e2">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:25.430" />
+<DateModified val="2026-12-30 11:56:25.430" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="6b40785d-d2ec-884a-bec2-22c23b285f05" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="7446b845-3b97-81ae-a8bd-3a67f44f824d" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="221c7cb1-47bd-8649-bc16-50395726f869" t="o" />
+</Senses>
+</rt>
 <rt class="LexSense" guid="53848ab9-dda9-8dbc-be2f-f7d9d4976b13" ownerguid="8ba2d47a-4812-8a52-8245-4a3492699481">
 <Gloss>
 <AUni ws="en">Cleve</AUni>
@@ -258309,7 +258824,7 @@
 <rt class="StTxtPara" guid="544de982-a694-8f79-9ef0-bcf126a51077" ownerguid="5b0a6d77-2c13-8339-a9cb-3a650e65d887">
 <Contents>
 <Str>
-<Run ws="en">An entry taken from a source names the source, its revision (a date) and its licence in the Bibliography field, for example kaikki@2026-10-30 CC-BY-SA-4.0. 14504 entries have such a tag. 2707 have none: 160 endings and other grammar pieces made for this grammar, and 2547 stems whose gloss was written for it and that record no source to tag.</Run>
+<Run ws="en">An entry taken from a source names the source, its revision (a date) and its licence in the Bibliography field, for example kaikki@2026-10-30 CC-BY-SA-4.0. 14540 entries have such a tag. 2707 have none: 160 endings and other grammar pieces made for this grammar, and 2547 stems whose gloss was written for it and that record no source to tag.</Run>
 </Str>
 </Contents>
 <ParseIsCurrent val="False" />
@@ -259532,6 +260047,14 @@
 <PartOfSpeech>
 <objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
 </PartOfSpeech>
+</rt>
+<rt class="LexSense" guid="54b23a2c-7cb0-892a-9e10-de6feaab8a8d" ownerguid="f7b19f03-02f6-881b-8693-acb3c9ff7013">
+<Gloss>
+<AUni ws="en">damping, attenuation</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="af33e6ae-c08e-8e66-a77d-9056693fcf3a" t="r" />
+</MorphoSyntaxAnalysis>
 </rt>
 <rt class="MoStemAllomorph" guid="54b32419-c455-82ac-aa9b-76702e9fad3c" ownerguid="0cb9d74b-4607-82d1-8b11-f0a40812fe53">
 <Form>
@@ -262884,6 +263407,26 @@
 <objsur guid="313b3052-92af-82e8-8be1-3ea4c271f15c" t="o" />
 <objsur guid="bc0c7a78-d13a-85f0-a369-9669e7c8c00c" t="o" />
 </FeatureSpecs>
+</rt>
+<rt class="LexEntry" guid="55abe7b6-ae7f-82f4-85f4-002ab50fd5be">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:25.490" />
+<DateModified val="2026-12-30 11:56:25.490" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="10a26eda-73f6-8068-9893-ada791faf0e7" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="36ded4f8-25af-8e08-9e14-3bf7623feaff" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="4c85b523-981b-84df-a8fb-ab9960dac7dc" t="o" />
+</Senses>
 </rt>
 <rt class="MoStemAllomorph" guid="55ac388d-6bb1-8428-8abe-08443434085e" ownerguid="058d37d0-e47d-8e07-866c-595eca6fa734">
 <Form>
@@ -267509,6 +268052,9 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
+<rt class="Segment" guid="571080b2-ab34-446c-8e08-76e84c76f6de" ownerguid="74bfd84c-5373-8002-a46a-c2ac4f0f6b2d">
+<BeginOffset val="0" />
+</rt>
 <rt class="LexEntry" guid="5710818e-eb49-80ef-a827-fa4ee25181cf">
 <Bibliography>
 <AStr ws="en">
@@ -267777,6 +268323,11 @@
 <objsur guid="d8821f82-32c5-82ab-a5d2-6e3e256d43e3" t="r" />
 </Value>
 <ValueState val="0" />
+</rt>
+<rt class="MoStemMsa" guid="5726d88a-929c-8550-b428-ab3d665a0f24" ownerguid="61fa3a4a-5706-81b6-b8ab-e0f268014f72">
+<PartOfSpeech>
+<objsur guid="c346d6c2-865e-8b3a-976e-4fe5322b5562" t="r" />
+</PartOfSpeech>
 </rt>
 <rt class="MoStemAllomorph" guid="57270010-9770-83e6-a5ca-213418d21e62" ownerguid="4ac280a3-14c3-8bca-a7aa-8e04bcc56e37">
 <Form>
@@ -268379,6 +268930,11 @@
 <Senses>
 <objsur guid="d14f94d5-e5c5-88ee-9d9a-905eeec6f800" t="o" />
 </Senses>
+</rt>
+<rt class="MoStemMsa" guid="5753787c-c4c2-86df-b6f7-f14183b3d666" ownerguid="9d177168-2e78-8165-9e6e-a9e73619f096">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
 </rt>
 <rt class="MoStemMsa" guid="57539a23-f6d6-8d66-be29-7ec0914bb70b" ownerguid="02d6ed5b-d58d-8e8b-b1bb-b872fd87bf12">
 <PartOfSpeech>
@@ -270159,7 +270715,7 @@
 <rt class="StTxtPara" guid="57d381d8-f857-8129-8b6a-a340850699a0" ownerguid="5b0a6d77-2c13-8339-a9cb-3a650e65d887">
 <Contents>
 <Str>
-<Run ws="en">adjective: 1292</Run>
+<Run ws="en">adjective: 1302</Run>
 </Str>
 </Contents>
 <ParseIsCurrent val="False" />
@@ -271502,6 +272058,12 @@
 </rt>
 <rt class="Segment" guid="58471ca4-eec9-4073-9fe0-40b84670f010" ownerguid="aefa32d3-a550-88e1-84f0-ba982d8e6c6e">
 <BeginOffset val="0" />
+</rt>
+<rt class="CmResource" guid="58480d5e-9a6a-4ad2-a9b3-38a84eba710a" ownerguid="3760fd0b-5181-4b9d-b9bf-193a80431386">
+<Name>
+<Uni>Motif|2|20261230T101316Z||fb16fbb9f83bab6a2963d6af9d6b80eeafeb85ed5c82d1f202974072781fc0e2|autonomous|</Uni>
+</Name>
+<Version val="01a2c66c-e86e-095d-4294-e943d4285f3a" />
 </rt>
 <rt class="LexEntry" guid="584831e6-d8e7-82f2-824b-f8c46aac621f">
 <AlternateForms>
@@ -276387,7 +276949,7 @@
 </MorphoSyntaxAnalysis>
 </rt>
 <rt class="StText" guid="59ec87fe-5a78-85d9-a641-f00faa412f2e" ownerguid="01a29f05-b6a1-a136-30ef-52d0b4efa6eb">
-<DateModified val="2026-12-30 07:14:12.549" />
+<DateModified val="2026-12-30 10:13:16.656" />
 <Paragraphs>
 <objsur guid="d3212b2f-6191-8a4c-9ed0-ec1a0e65a705" t="o" />
 <objsur guid="9f73765b-495e-8e71-9fd3-0392c1637510" t="o" />
@@ -277476,6 +278038,12 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
+<rt class="CmResource" guid="5a44b3c7-742f-43d2-9113-74f864b306de" ownerguid="3760fd0b-5181-4b9d-b9bf-193a80431386">
+<Name>
+<Uni>Motif|2|20261230T115624Z||d163d402fc4c772b06d39f44195c90828945239110634020f05625de14fcecd0|autonomous|</Uni>
+</Name>
+<Version val="01a2c6cc-09f0-97c7-35b0-2200be4f06da" />
+</rt>
 <rt class="MoStemMsa" guid="5a44f09a-c6c2-838d-b6b9-6593fcdc7b37" ownerguid="639d1e07-5770-8ae6-b542-a9d4a4e15319">
 <PartOfSpeech>
 <objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
@@ -278521,6 +279089,14 @@
 <objsur guid="dd42e751-a117-876b-8df9-0da6e6adee8c" t="r" />
 </PhoneEnv>
 </rt>
+<rt class="LexSense" guid="5a990163-547f-85cf-af47-e500c3665927" ownerguid="ec03662f-2bd4-8ffe-9807-553ce888fedf">
+<Gloss>
+<AUni ws="en">thus, in this way</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="7ef58097-7902-8104-9ceb-5d3b977fb82b" t="r" />
+</MorphoSyntaxAnalysis>
+</rt>
 <rt class="MoStemMsa" guid="5a998914-3d2a-8059-8662-c542f9097ff5" ownerguid="a3c84b7c-6fab-8eaf-809e-a18c88dfc04b">
 <PartOfSpeech>
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
@@ -278616,6 +279192,15 @@
 <rt class="MoStemAllomorph" guid="5aa8999c-d6ae-8276-ad22-b49a47aa4f80" ownerguid="ec6aebd1-d2b3-828a-9e0b-a416923d2c75">
 <Form>
 <AUni ws="tr">sinan’</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+</rt>
+<rt class="MoStemAllomorph" guid="5aa8ad13-f327-8a66-a408-5e3ebb1d0bf0" ownerguid="f561d2ae-b1af-8845-bc84-da40f03d9bca">
+<Form>
+<AUni ws="tr">yükseköğretim</AUni>
 </Form>
 <IsAbstract val="False" />
 <MorphType>
@@ -280340,7 +280925,7 @@
 </Senses>
 </rt>
 <rt class="StText" guid="5b0a6d77-2c13-8339-a9cb-3a650e65d887" ownerguid="01a29f45-a3f3-55aa-f86b-7397efd02ecf">
-<DateModified val="2026-12-30 08:31:29.113" />
+<DateModified val="2026-12-30 11:56:25.878" />
 <Paragraphs>
 <objsur guid="e0cade56-9107-8aa8-9d98-8925427ebdc6" t="o" />
 <objsur guid="3edea594-90cd-8c47-b39d-4218e475d0ab" t="o" />
@@ -280379,6 +280964,7 @@
 <objsur guid="86da50e6-a940-8d4f-8538-5ee979bbc1f7" t="o" />
 <objsur guid="4238098d-e64e-8388-b4e1-b889e1d26784" t="o" />
 <objsur guid="f8ce66bf-1900-8017-bdad-61fe813f349b" t="o" />
+<objsur guid="74bfd84c-5373-8002-a46a-c2ac4f0f6b2d" t="o" />
 <objsur guid="e7b44142-8bfd-899a-9f62-79482672292b" t="o" />
 <objsur guid="99ae1600-dac8-8fa9-b9df-1e4be2831049" t="o" />
 <objsur guid="9ec68168-ebdc-8172-bc27-ec903d3b0b19" t="o" />
@@ -283392,6 +283978,26 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
+<rt class="LexEntry" guid="5c06f4b7-2441-8eb5-985e-1742296bbc18">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:25.276" />
+<DateModified val="2026-12-30 11:56:25.276" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="60cc7a19-0ac9-8fd6-a453-830718a6a935" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="d1298a16-b2aa-8c8e-8311-764538dd201b" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="fb9a6ce0-3407-850e-95f8-852f89eab993" t="o" />
+</Senses>
+</rt>
 <rt class="LexSense" guid="5c07df37-8ffe-891c-b303-eb6770eab53e" ownerguid="89a40568-3b90-8440-99ad-41b92558d220">
 <Gloss>
 <AUni ws="en">reel, pulley</AUni>
@@ -283467,6 +284073,9 @@
 </Senses>
 </rt>
 <rt class="FsClosedFeature" guid="5c10df7e-a36e-8a31-82fd-99bd9d08fd60" ownerguid="f06b4740-86a2-42de-8baf-34c7d78a7806">
+<CatalogSourceId>
+<Uni>fNum</Uni>
+</CatalogSourceId>
 <DisplayToRightOfValues val="False" />
 <Name>
 <AUni ws="en">number</AUni>
@@ -284783,6 +285392,15 @@
 <rt class="MoStemAllomorph" guid="5c672f90-9a0c-8db5-a58b-0d263062ac30" ownerguid="ca7d231a-2a46-8ef0-a902-ad3334f2ec59">
 <Form>
 <AUni ws="tr">sosyalist</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+</rt>
+<rt class="MoStemAllomorph" guid="5c67fabb-ec16-8f62-bbf7-37c6c191a535" ownerguid="8d58eb5e-4229-884a-b55c-6c181329d8a7">
+<Form>
+<AUni ws="tr">müzikolog</AUni>
 </Form>
 <IsAbstract val="False" />
 <MorphType>
@@ -290364,6 +290982,14 @@
 <objsur guid="a9cd42c4-fc4f-87fd-9b20-11db0dc3df4a" t="o" />
 </Senses>
 </rt>
+<rt class="LexSense" guid="5e41222a-b5fd-8ae6-8f74-3373a2305a41" ownerguid="1dc1b031-9c7d-8312-9260-ebd1460f3e34">
+<Gloss>
+<AUni ws="en">blockage, congestion</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="0729ae9f-0970-8646-bec2-7b3d684edbcb" t="r" />
+</MorphoSyntaxAnalysis>
+</rt>
 <rt class="MoStemMsa" guid="5e413f00-f6fe-8deb-a2da-8f151414d4a4" ownerguid="161c0935-8b46-8f09-bdef-8eee83f85dd5">
 <PartOfSpeech>
 <objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
@@ -291647,6 +292273,15 @@
 <MorphoSyntaxAnalysis>
 <objsur guid="df72939a-1d29-8a82-944a-fe69f08894bf" t="r" />
 </MorphoSyntaxAnalysis>
+</rt>
+<rt class="MoStemAllomorph" guid="5eaa8149-72c5-8bd6-a444-359b8192280e" ownerguid="4edeadf0-b426-8336-9bb6-16fa5cac520c">
+<Form>
+<AUni ws="tr">altkıta</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
 </rt>
 <rt class="MoStemMsa" guid="5eaca213-9a23-85c7-bcbb-a4a776a235a2" ownerguid="7c25ab6a-9e79-87f6-9320-70a8fed9eccc">
 <PartOfSpeech>
@@ -297106,6 +297741,11 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
+<rt class="MoStemMsa" guid="6081449e-4f8d-8bbc-afd5-c6da4b3a4ef9" ownerguid="e4d4c5b2-7132-802f-8a78-33ea66e87052">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
+</rt>
 <rt class="Segment" guid="6081546a-2d89-498a-9c33-63835d32b9ba" ownerguid="486243c4-6be1-8938-9492-5171ab7d307f">
 <BeginOffset val="23" />
 </rt>
@@ -298022,6 +298662,15 @@
 </rt>
 <rt class="Segment" guid="60ca004a-a76d-4c77-a02c-3804589a53c2" ownerguid="d8be5a4c-d846-80ed-8905-dc954df87a6e">
 <BeginOffset val="0" />
+</rt>
+<rt class="MoStemAllomorph" guid="60cc7a19-0ac9-8fd6-a453-830718a6a935" ownerguid="5c06f4b7-2441-8eb5-985e-1742296bbc18">
+<Form>
+<AUni ws="tr">planör</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
 </rt>
 <rt class="LexEntry" guid="60ccee0f-b00f-86e6-a840-fc9cb764bc67">
 <Bibliography>
@@ -301597,6 +302246,26 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
+<rt class="LexEntry" guid="61fa3a4a-5706-81b6-b8ab-e0f268014f72">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:24.687" />
+<DateModified val="2026-12-30 11:56:24.687" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="bd2dd8cb-41f8-8d75-bcf7-8da98a4aac40" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="5726d88a-929c-8550-b428-ab3d665a0f24" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="9986b16c-1f74-8745-a6e5-c598ed11e82b" t="o" />
+</Senses>
+</rt>
 <rt class="LexEntry" guid="61faff55-e7ba-8a4a-924f-5bdcb56423cd">
 <Bibliography>
 <AStr ws="en">
@@ -302856,7 +303525,7 @@
 <rt class="StTxtPara" guid="62727542-71d1-82e0-a433-c96d4fa52020" ownerguid="5b0a6d77-2c13-8339-a9cb-3a650e65d887">
 <Contents>
 <Str>
-<Run ws="en">noun: 5543</Run>
+<Run ws="en">noun: 5568</Run>
 </Str>
 </Contents>
 <ParseIsCurrent val="False" />
@@ -314952,6 +315621,14 @@
 <objsur guid="3a3c834d-7ff5-849c-b586-82017ce7255f" t="o" />
 </Senses>
 </rt>
+<rt class="LexSense" guid="662ccb84-8574-879a-a790-9d9b382fe2e1" ownerguid="0fd154c9-a7b7-83f7-ab40-72251c69d155">
+<Gloss>
+<AUni ws="en">rear admiral</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="3d758d3f-f26b-8af7-a61b-478c32380c1b" t="r" />
+</MorphoSyntaxAnalysis>
+</rt>
 <rt class="LexEntry" guid="662d14dd-ad9d-86b5-a60f-813de67e619f">
 <Bibliography>
 <AStr ws="en">
@@ -322573,6 +323250,15 @@
 <Senses>
 <objsur guid="4f24b154-7ad4-8d36-af98-e769d27a2fb5" t="o" />
 </Senses>
+</rt>
+<rt class="MoStemAllomorph" guid="689ec81b-47cd-8bee-ac73-106fc698c8bb" ownerguid="0dff3f4c-fd5e-807a-b506-aa5ca7511b9c">
+<Form>
+<AUni ws="tr">aranjör</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
 </rt>
 <rt class="StTxtPara" guid="689fabf2-2f4d-867d-b807-187fcc2bfe1a" ownerguid="59ec87fe-5a78-85d9-a641-f00faa412f2e">
 <Contents>
@@ -330756,6 +331442,15 @@
 <objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
 </PartOfSpeech>
 </rt>
+<rt class="MoStemAllomorph" guid="6b40785d-d2ec-884a-bec2-22c23b285f05" ownerguid="53840410-b36a-8576-b099-f8e3aa89b3e2">
+<Form>
+<AUni ws="tr">merkezkaç</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+</rt>
 <rt class="LexSense" guid="6b407e1f-55fd-8011-bbe4-a041c9ba08ec" ownerguid="f85e37b7-6372-8b10-9bc4-24aa079a9687">
 <Gloss>
 <AUni ws="en">Nassau</AUni>
@@ -335551,6 +336246,26 @@
 <objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
 </ToPartOfSpeech>
 </rt>
+<rt class="LexEntry" guid="6cc8ad7d-e688-8887-8618-0cdd1b9e653f">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:25.549" />
+<DateModified val="2026-12-30 11:56:25.549" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="984dac16-d6fa-883c-a0f7-5ffdd2989584" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="abe50a28-c9e7-8d61-a0f2-7cce1010c336" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="c7fd1692-71a8-8111-a4f9-1aa484eb8df4" t="o" />
+</Senses>
+</rt>
 <rt class="FsClosedValue" guid="6cca439a-0dbc-86d2-9dce-f238a54613da" ownerguid="6615f6f5-cc91-8870-928a-aa1f10111369">
 <Feature>
 <objsur guid="b5a0e43f-a988-8c7b-97b1-92ea4749894b" t="r" />
@@ -336356,6 +337071,11 @@
 <objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
 </ToPartOfSpeech>
 </rt>
+<rt class="MoStemMsa" guid="6d03a629-53b0-86da-921e-151481605761" ownerguid="3888777a-4571-8a9e-87b8-170f285553b0">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
+</rt>
 <rt class="LexEntry" guid="6d059340-5f3d-8408-8a86-4c0f43d937b5">
 <Bibliography>
 <AStr ws="en">
@@ -336595,6 +337315,26 @@
 <MorphoSyntaxAnalysis>
 <objsur guid="8d88a319-4f04-8a53-b68e-4140b7cafbd6" t="r" />
 </MorphoSyntaxAnalysis>
+</rt>
+<rt class="LexEntry" guid="6d1391a4-e01b-89c0-8938-3c22c76533a2">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:25.198" />
+<DateModified val="2026-12-30 11:56:25.198" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="b9a74739-0451-8cbc-83ba-c1c18660bd62" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="f554bd4f-061a-8ed4-82ae-90bbadea1365" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="3b14a831-551d-8bbe-89ac-8a53d68d7428" t="o" />
+</Senses>
 </rt>
 <rt class="LexSense" guid="6d1422c0-f27c-87ec-8137-9e3e7330fba7" ownerguid="ecc82690-ecc6-8429-aa74-be6758c4b075">
 <Gloss>
@@ -337577,6 +338317,9 @@
 </Senses>
 </rt>
 <rt class="FsClosedFeature" guid="6d68e434-c884-8973-9353-cc378dd05587" ownerguid="f06b4740-86a2-42de-8baf-34c7d78a7806">
+<CatalogSourceId>
+<Uni>fPolarity</Uni>
+</CatalogSourceId>
 <DisplayToRightOfValues val="False" />
 <Name>
 <AUni ws="en">polarity</AUni>
@@ -347519,6 +348262,15 @@
 <PhoneEnv>
 <objsur guid="b5509512-6a7c-82e7-8e8b-cea5f2cd8098" t="r" />
 </PhoneEnv>
+</rt>
+<rt class="MoStemAllomorph" guid="708e0998-4627-8e51-a432-f04fc965ee29" ownerguid="3888777a-4571-8a9e-87b8-170f285553b0">
+<Form>
+<AUni ws="tr">glüten</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
 </rt>
 <rt class="LexEntry" guid="708e5e05-424c-8e9e-aa0a-294b708df0b3">
 <Bibliography>
@@ -358547,6 +359299,9 @@
 <ValueState val="0" />
 </rt>
 <rt class="FsSymFeatVal" guid="73f884b2-2ac2-8436-8b99-cfb63dc4a184" ownerguid="cc40b7dd-4d18-87f8-8659-a06f854d2e86">
+<CatalogSourceId>
+<Uni>vPst</Uni>
+</CatalogSourceId>
 <Name>
 <AUni ws="en">past</AUni>
 </Name>
@@ -359478,6 +360233,11 @@
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
 </PartOfSpeech>
 </rt>
+<rt class="MoStemMsa" guid="7446b845-3b97-81ae-a8bd-3a67f44f824d" ownerguid="53840410-b36a-8576-b099-f8e3aa89b3e2">
+<PartOfSpeech>
+<objsur guid="c346d6c2-865e-8b3a-976e-4fe5322b5562" t="r" />
+</PartOfSpeech>
+</rt>
 <rt class="MoStemMsa" guid="74470d6e-7728-8de3-a48b-0da7aa92babc" ownerguid="99b95a98-7736-889f-84f7-a33ccf631c43">
 <PartOfSpeech>
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
@@ -359654,6 +360414,15 @@
 <Senses>
 <objsur guid="4de8716c-9309-82b8-9898-ce60b2793744" t="o" />
 </Senses>
+</rt>
+<rt class="MoStemAllomorph" guid="7454c944-a16a-8b1e-8e04-d3a8c886b516" ownerguid="48609c27-1136-8528-a7f7-0b8b5f7908c5">
+<Form>
+<AUni ws="tr">betig</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
 </rt>
 <rt class="LexEntry" guid="7455efc4-1b2d-88ee-b8eb-5e6c4afefdfc">
 <Bibliography>
@@ -361162,6 +361931,63 @@
 <Senses>
 <objsur guid="a483fe8a-e2f4-8d39-98c3-bb173cd3bdee" t="o" />
 </Senses>
+</rt>
+<rt class="StTxtPara" guid="74bfd84c-5373-8002-a46a-c2ac4f0f6b2d" ownerguid="5b0a6d77-2c13-8339-a9cb-3a650e65d887">
+<Contents>
+<Str>
+<Run ws="en">A final wrap-up batch of 36 stems from the news and Wikipedia text (25 nouns, 10 adjectives, 1 adverb; 32 tagged kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0, 4 tagged kaikki@2026-10-30 CC-BY-SA-4.0): two front-l loans (</Run>
+<Run ws="tr">tuğamirᴂl</Run>
+<Run ws="en">, </Run>
+<Run ws="tr">feldmareşᴂl</Run>
+<Run ws="en">), </Run>
+<Run ws="tr">müzikolog</Run>
+<Run ws="en"> with no-devoicing (matching </Run>
+<Run ws="tr">psikolog</Run>
+<Run ws="en"> and </Run>
+<Run ws="tr">filolog</Run>
+<Run ws="en">), two possessed compounds with s65 alternates (</Run>
+<Run ws="tr">yılbaş</Run>
+<Run ws="en"> for </Run>
+<Run ws="tr">yılbaşı</Run>
+<Run ws="en"> and </Run>
+<Run ws="tr">soyağac</Run>
+<Run ws="en"> for </Run>
+<Run ws="tr">soyağacı</Run>
+<Run ws="en">, matching </Run>
+<Run ws="tr">darağac</Run>
+<Run ws="en">), six final-g softening stems (</Run>
+<Run ws="tr">tıkanıklıg</Run>
+<Run ws="en">, </Run>
+<Run ws="tr">birliktelig</Run>
+<Run ws="en">, </Run>
+<Run ws="tr">başpehlivanlıg</Run>
+<Run ws="en">, </Run>
+<Run ws="tr">sülfürig</Run>
+<Run ws="en">, </Run>
+<Run ws="tr">oligarşig</Run>
+<Run ws="en">, </Run>
+<Run ws="tr">betig</Run>
+<Run ws="en">), the attested front-vowel spelling </Run>
+<Run ws="tr">suikastçi</Run>
+<Run ws="en">, non-softening </Run>
+<Run ws="tr">merkezkaç</Run>
+<Run ws="en">, plain adjectives </Run>
+<Run ws="tr">şehirlerarası</Run>
+<Run ws="en"> and </Run>
+<Run ws="tr">gerçeküstü</Run>
+<Run ws="en">, plain noun </Run>
+<Run ws="tr">altkıta</Run>
+<Run ws="en">, and 20 other everyday and technical stems. The unused duplicate environment e39 (/  _ l [Hi]) was removed in the same update.</Run>
+</Str>
+</Contents>
+<ParseIsCurrent val="False" />
+<Segments>
+<objsur guid="571080b2-ab34-446c-8e08-76e84c76f6de" t="o" />
+<objsur guid="232dc5fa-5859-4a21-9f47-4b3d7db72f39" t="o" />
+</Segments>
+<StyleRules>
+<Prop namedStyle="Bulleted List"></Prop>
+</StyleRules>
 </rt>
 <rt class="LexSense" guid="74c05709-f49f-8d7a-b6e2-ce4cf39eaf3f" ownerguid="9cb32da2-8709-899f-b84e-d5178428855e">
 <Gloss>
@@ -365989,6 +366815,9 @@
 <objsur guid="ecbc4cb7-a4aa-8c0c-ad58-de242b39e58d" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
+<rt class="Segment" guid="765c2119-a4c4-43f6-9f7f-20e381822363" ownerguid="770de26d-b6b4-809c-b421-3a3e7209ced3">
+<BeginOffset val="579" />
+</rt>
 <rt class="MoStemMsa" guid="765c60d7-9ef4-8d28-8f29-d3019ff4353d" ownerguid="91cee536-a9f3-8f51-95f7-3c6d4fdca849">
 <PartOfSpeech>
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
@@ -367893,11 +368722,13 @@
 <Run ws="tr">ol</Run>
 <Run ws="en">, </Run>
 <Run ws="tr">ayrıl</Run>
+<Run ws="en">, </Run>
+<Run ws="tr">sıyrıl</Run>
 <Run ws="en"> and </Run>
 <Run ws="tr">defol</Run>
 <Run ws="en">), and only when at least two sounds follow, so it is never an order or the converb in </Run>
 <Run ws="tr">-ᴀ</Run>
-<Run ws="en">. No negation or ability stands before it; no first or second person and no "they" follows it; it takes no causative. A feature, open to passive, closes those seven stems to the personal passive.</Run>
+<Run ws="en">. No negation or ability stands before it; no first or second person and no "they" follows it; it takes no causative. A feature, open to passive, closes those eight stems to the personal passive.</Run>
 </Str>
 </Contents>
 <ParseIsCurrent val="False" />
@@ -367906,7 +368737,7 @@
 <objsur guid="12e9d7af-e405-41fe-8c5b-b13836a8f452" t="o" />
 <objsur guid="8987431a-ddd9-4a93-9cfc-e2c193baba70" t="o" />
 <objsur guid="fb5de5e8-9f68-4061-b9e4-5035b6b89401" t="o" />
-<objsur guid="d265d86d-9226-46a7-9cd3-d2127eb561ca" t="o" />
+<objsur guid="765c2119-a4c4-43f6-9f7f-20e381822363" t="o" />
 <objsur guid="230f752d-ddd6-445c-86af-adf012321f2f" t="o" />
 </Segments>
 <StyleRules>
@@ -370635,6 +371466,15 @@
 <Senses>
 <objsur guid="8677c84c-a448-80fb-858e-78f60a6960f8" t="o" />
 </Senses>
+</rt>
+<rt class="MoStemAllomorph" guid="77e004e6-0b3a-8747-8707-95805ee48bf0" ownerguid="9d177168-2e78-8165-9e6e-a9e73619f096">
+<Form>
+<AUni ws="tr">birliktelig</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
 </rt>
 <rt class="LexSense" guid="77e04754-e9e1-85f4-ab8d-7f84e1f37df2" ownerguid="e9545c74-5e4b-8b9b-8654-5623b00e10b0">
 <Gloss>
@@ -375409,6 +376249,15 @@
 <objsur guid="2ec54c0d-217e-8711-81a6-e2b8f02f58f6" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
+<rt class="MoStemAllomorph" guid="794796fe-cba4-8c16-8c80-dd1db759130f" ownerguid="fc1716f0-be6d-8594-a851-66fd0918d81c">
+<Form>
+<AUni ws="tr">başpehlivanlıg</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+</rt>
 <rt class="MoStemMsa" guid="7947dd6b-5509-86ea-9030-4c411c15895f" ownerguid="457eca83-60e8-82af-872d-22fa38f44d51">
 <PartOfSpeech>
 <objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
@@ -376674,6 +377523,11 @@
 <Senses>
 <objsur guid="5a21dc16-10ec-8b54-a1e8-7253431f5eb7" t="o" />
 </Senses>
+</rt>
+<rt class="MoStemMsa" guid="79b8a065-9a56-83ed-884a-2a5dafe7b425" ownerguid="ba44d168-5d62-8d89-9f88-32d513bacb18">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
 </rt>
 <rt class="LexSense" guid="79b92f15-8974-87b4-afc5-bc4f84f0a000" ownerguid="adf7f4c5-f543-80a5-816c-55289926dc81">
 <Gloss>
@@ -387595,16 +388449,6 @@
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
 </PartOfSpeech>
 </rt>
-<rt class="PhEnvironment" guid="7d4010ca-f252-814e-a6de-053677736b2f" ownerguid="9d8be89d-68b3-44bd-8708-6c2bd1aff05b">
-<Name>
-<AUni ws="en">e39</AUni>
-</Name>
-<StringRepresentation>
-<Str>
-<Run ws="tr">/  _ l [Hi]</Run>
-</Str>
-</StringRepresentation>
-</rt>
 <rt class="LexEntry" guid="7d43f747-e9f2-8a16-9980-1f9d531d4b23">
 <Bibliography>
 <AStr ws="en">
@@ -391837,6 +392681,26 @@
 <objsur guid="cb3469c8-ec57-8936-abf5-ab60d2ce9a60" t="o" />
 </Senses>
 </rt>
+<rt class="LexEntry" guid="7ecebc62-d012-8d0c-9bbd-49d9d48829d3">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:25.036" />
+<DateModified val="2026-12-30 11:56:25.036" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="dffe8ff3-2f31-89fd-a467-e4edfcbe2019" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="519eb272-2dc9-8dc1-91bf-60c7502631fb" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="3c0ab24e-e7b6-8ebf-8f0c-9731a8e970d4" t="o" />
+</Senses>
+</rt>
 <rt class="LexSense" guid="7ecfb514-a6f1-82b8-b38a-dc014257deaa" ownerguid="26e8b570-670b-8179-bb0b-c1a1d82ee11f">
 <Gloss>
 <AUni ws="en">command, order</AUni>
@@ -392320,6 +393184,11 @@
 <MorphType>
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
+</rt>
+<rt class="MoStemMsa" guid="7ef58097-7902-8104-9ceb-5d3b977fb82b" ownerguid="ec03662f-2bd4-8ffe-9807-553ce888fedf">
+<PartOfSpeech>
+<objsur guid="b8b5bdb0-b377-8e9b-85b7-95eff8a6de8d" t="r" />
+</PartOfSpeech>
 </rt>
 <rt class="MoStemAllomorph" guid="7ef58286-bd35-884f-8982-382b0cc01ffb" ownerguid="4aff474d-8bc1-8089-8381-bb8fae094892">
 <Form>
@@ -395092,7 +395961,7 @@
 </rt>
 <rt class="RnResearchNbk" guid="7fe6ceca-3dc4-406a-939c-777f5761b97d" ownerguid="e90a2825-16d1-440c-b27e-d3277b5c069f">
 <DateCreated val="2026-12-21 23:21:00.741" />
-<DateModified val="2026-12-30 09:01:59.107" />
+<DateModified val="2026-12-30 09:47:22.475" />
 <RecTypes>
 <objsur guid="9e3856ef-b18c-476e-b0a5-cf22223924ef" t="o" />
 </RecTypes>
@@ -397115,6 +397984,14 @@
 <Senses>
 <objsur guid="03321916-0b96-8982-8241-7b5b3ea04276" t="o" />
 </Senses>
+</rt>
+<rt class="LexSense" guid="8073c046-7862-8d32-a76a-be14b9c6144a" ownerguid="8b9e0828-62a5-851f-8594-f6d2706cca2d">
+<Gloss>
+<AUni ws="en">reconstructive</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="06db5176-9d6f-862b-8a93-3bf8f7ea1900" t="r" />
+</MorphoSyntaxAnalysis>
 </rt>
 <rt class="MoStemMsa" guid="80746996-e5ac-81ac-a326-91396e464431" ownerguid="4ca109b5-c749-8cc2-9886-545575407313">
 <PartOfSpeech>
@@ -399834,6 +400711,9 @@
 </PhoneEnv>
 </rt>
 <rt class="FsSymFeatVal" guid="81584963-65be-8f3c-9eb7-bb96bb8b7b4d" ownerguid="893c801c-34a6-89f6-a604-e6e03a29dde2">
+<CatalogSourceId>
+<Uni>v3</Uni>
+</CatalogSourceId>
 <Name>
 <AUni ws="en">third</AUni>
 </Name>
@@ -409703,6 +410583,26 @@
 <objsur guid="e0ae0aab-b925-8179-ab5f-f53a1ee6bd86" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
+<rt class="LexEntry" guid="845f31ff-88ac-8ab1-a136-68f56bf25b0b">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:25.356" />
+<DateModified val="2026-12-30 11:56:25.356" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="ea7cf394-fb82-85a9-a614-f574167fd4a8" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="d0d5f5c8-440e-8c96-85d9-3a4595e7b96c" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="25e28c6c-f1d1-85d4-a4e9-410c90bb2f1f" t="o" />
+</Senses>
+</rt>
 <rt class="LexSense" guid="845f6bcf-133b-8c15-9005-7a2f741fe813" ownerguid="866fd578-1112-8690-b028-945ef30019fb">
 <Gloss>
 <AUni ws="en">mosaic</AUni>
@@ -411452,6 +412352,21 @@
 <MorphType>
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
+</rt>
+<rt class="MoStemAllomorph" guid="84f329be-6b69-8670-a1ec-a2237bb9cf56" ownerguid="049ec199-cff4-8300-93bf-9d328fecb01f">
+<Form>
+<AUni ws="tr">soyağac</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+<PhoneEnv>
+<objsur guid="25cf14dd-36a7-8d9c-b0ad-9c639ab1c8d8" t="r" />
+<objsur guid="26fbe8e8-7eea-8fa2-a88a-9a52a7253e8e" t="r" />
+<objsur guid="d99ea497-c71f-8c8e-874c-8ee4d936ded5" t="r" />
+<objsur guid="dd42e751-a117-876b-8df9-0da6e6adee8c" t="r" />
+</PhoneEnv>
 </rt>
 <rt class="LexSense" guid="84f41636-78e9-8f27-a7bf-61d2f776ca5e" ownerguid="3bee36ff-ac1b-84be-a91c-e7347317d04a">
 <Gloss>
@@ -422509,6 +423424,11 @@
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
 </PartOfSpeech>
 </rt>
+<rt class="MoStemMsa" guid="8865cb7b-b01f-8791-bc13-8831cef344e3" ownerguid="4edeadf0-b426-8336-9bb6-16fa5cac520c">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
+</rt>
 <rt class="MoStemAllomorph" guid="8865cea4-fa88-89e5-9f5b-93e9b496d4ca" ownerguid="8eef029c-2b92-8a01-bb4d-680268031ac1">
 <Form>
 <AUni ws="tr">millsᵛ’</AUni>
@@ -425033,6 +425953,9 @@
 </MorphoSyntaxAnalysis>
 </rt>
 <rt class="FsClosedFeature" guid="893c801c-34a6-89f6-a604-e6e03a29dde2" ownerguid="f06b4740-86a2-42de-8baf-34c7d78a7806">
+<CatalogSourceId>
+<Uni>fPers</Uni>
+</CatalogSourceId>
 <DisplayToRightOfValues val="False" />
 <Name>
 <AUni ws="en">subject</AUni>
@@ -430893,8 +431816,11 @@
 <AUni ws="en">noun</AUni>
 </Abbreviation>
 <BackColor val="0" />
+<CatalogSourceId>
+<Uni>Noun</Uni>
+</CatalogSourceId>
 <DateCreated val="2026-12-22 18:46:47.582" />
-<DateModified val="2026-12-29 02:02:08.631" />
+<DateModified val="2026-12-30 10:13:16.656" />
 <ForeColor val="0" />
 <Hidden val="False" />
 <IsProtected val="False" />
@@ -432834,6 +433760,26 @@
 <objsur guid="cbce79a9-bd82-8535-a65d-2667788d5262" t="r" />
 </Value>
 <ValueState val="0" />
+</rt>
+<rt class="LexEntry" guid="8b9e0828-62a5-851f-8594-f6d2706cca2d">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:24.617" />
+<DateModified val="2026-12-30 11:56:24.617" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="2929751c-6d42-86c8-ac1a-fe1453a13953" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="06db5176-9d6f-862b-8a93-3bf8f7ea1900" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="8073c046-7862-8d32-a76a-be14b9c6144a" t="o" />
+</Senses>
 </rt>
 <rt class="LexSense" guid="8b9e1f87-d17d-83bc-940a-bfb1545c4cc2" ownerguid="54c17490-6fcd-8505-8571-55dd5a5e4cf7">
 <Gloss>
@@ -435389,6 +436335,14 @@
 <MorphType>
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
+</rt>
+<rt class="LexSense" guid="8c622526-7224-8e32-ac89-a14f48fc5d08" ownerguid="f561d2ae-b1af-8845-bc84-da40f03d9bca">
+<Gloss>
+<AUni ws="en">higher education</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="43ab6f32-d114-8ace-8012-505890558e06" t="r" />
+</MorphoSyntaxAnalysis>
 </rt>
 <rt class="FsClosedValue" guid="8c62e67e-3d6a-8aac-b9f8-40c5fe892303" ownerguid="a143b947-40a0-84d1-8f38-5d376657c092">
 <Feature>
@@ -438657,6 +439611,26 @@
 <MorphoSyntaxAnalysis>
 <objsur guid="d00e8ae4-bd1c-8b21-a923-549419153418" t="r" />
 </MorphoSyntaxAnalysis>
+</rt>
+<rt class="LexEntry" guid="8d58eb5e-4229-884a-b55c-6c181329d8a7">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:25.397" />
+<DateModified val="2026-12-30 11:56:25.397" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="5c67fabb-ec16-8f62-bbf7-37c6c191a535" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="93cec56c-81fb-8b5c-9c95-96d3c1ebe884" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="3766ac1c-3b0a-887a-bb26-4743d1dae7f5" t="o" />
+</Senses>
 </rt>
 <rt class="MoStemAllomorph" guid="8d5926be-63c6-8c27-8ca0-02532546bb45" ownerguid="af54f3a7-27c0-8fc2-a7bd-390ecae3b6ad">
 <Form>
@@ -443137,6 +444111,15 @@
 <objsur guid="cbce79a9-bd82-8535-a65d-2667788d5262" t="r" />
 </Value>
 <ValueState val="0" />
+</rt>
+<rt class="MoStemAllomorph" guid="8ed9d524-db00-85af-a093-0d7c1821e7c5" ownerguid="1dc1b031-9c7d-8312-9260-ebd1460f3e34">
+<Form>
+<AUni ws="tr">tıkanıklıg</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
 </rt>
 <rt class="LexEntry" guid="8eda62de-b5b2-8dbf-8802-d01cd184073f">
 <Bibliography>
@@ -448342,6 +449325,14 @@
 <Senses>
 <objsur guid="f504d5d5-90db-8b56-8396-e967636336d9" t="o" />
 </Senses>
+</rt>
+<rt class="LexSense" guid="9065cb28-2035-8ada-a8c0-78250f365eaf" ownerguid="23c4c9ab-635d-8c63-b186-2777464bdf9f">
+<Gloss>
+<AUni ws="en">accelerometer</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="246e1891-2c33-8c00-9b67-566200e087b6" t="r" />
+</MorphoSyntaxAnalysis>
 </rt>
 <rt class="LexSense" guid="9066a81a-0dd1-8442-94aa-db231ec474a7" ownerguid="36b75185-3efd-86a3-85a9-ef74e0cf3ab0">
 <Gloss>
@@ -454586,6 +455577,11 @@
 </Value>
 <ValueState val="0" />
 </rt>
+<rt class="MoStemMsa" guid="92514dd2-7215-8eed-b5f8-3fecd8d5f62f" ownerguid="48609c27-1136-8528-a7f7-0b8b5f7908c5">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
+</rt>
 <rt class="LexSense" guid="9252a3b0-8178-838f-81f0-b66bd218df91" ownerguid="ad7c8f5d-41d7-8d2f-8111-277e94c12ceb">
 <Gloss>
 <AUni ws="en">narcotic</AUni>
@@ -459485,6 +460481,14 @@
 <StyleRules>
 <Prop namedStyle="Bulleted List"></Prop>
 </StyleRules>
+</rt>
+<rt class="MoStemMsa" guid="93cec56c-81fb-8b5c-9c95-96d3c1ebe884" ownerguid="8d58eb5e-4229-884a-b55c-6c181329d8a7">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
+<ProdRestrict>
+<objsur guid="546f65cf-bb1b-843b-ade3-7d519cb864b4" t="r" />
+</ProdRestrict>
 </rt>
 <rt class="FsClosedValue" guid="93cf64b0-f193-8baa-8aeb-5b012370bb63" ownerguid="b21ae228-97d4-81f6-bcb5-184c7941d8f8">
 <Feature>
@@ -466427,6 +467431,14 @@
 </Gloss>
 <MorphoSyntaxAnalysis>
 <objsur guid="f2c65ea6-5b2f-8a6d-b92b-2cf41b206f92" t="r" />
+</MorphoSyntaxAnalysis>
+</rt>
+<rt class="LexSense" guid="960a2ef1-d57b-8493-8bff-c97193078b44" ownerguid="fc1716f0-be6d-8594-a851-66fd0918d81c">
+<Gloss>
+<AUni ws="en">chief wrestler status</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="dd9917b4-b4c0-8c2d-a121-98d157d55b28" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
 <rt class="MoStemMsa" guid="960c92b3-2317-8297-b362-ff57fec4c5f0" ownerguid="7dd624d1-672f-8c63-be92-900a1b4de0a2">
@@ -473740,6 +474752,15 @@
 <objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
 </PartOfSpeech>
 </rt>
+<rt class="MoStemAllomorph" guid="984dac16-d6fa-883c-a0f7-5ffdd2989584" ownerguid="6cc8ad7d-e688-8887-8618-0cdd1b9e653f">
+<Form>
+<AUni ws="tr">gerçeküstü</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+</rt>
 <rt class="MoStemMsa" guid="984dd1c7-0063-879b-8c23-0e16233404d2" ownerguid="d9a3ff71-74bd-8286-b841-eef747c0e599">
 <MsFeatures>
 <objsur guid="d615d4a5-da50-8ee2-ba40-0bff5d49026f" t="o" />
@@ -474177,6 +475198,26 @@
 <objsur guid="56ea1f2b-6635-8844-9176-0b2d050a4d4d" t="r" />
 </Value>
 <ValueState val="0" />
+</rt>
+<rt class="LexEntry" guid="98773e64-c7ed-83bb-a900-ae0ffb233c01">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:25.100" />
+<DateModified val="2026-12-30 11:56:25.100" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="e7f8c427-03f8-8aad-905d-8d6a1904120b" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="da43af12-58ff-86f2-88e4-8254fbf5b434" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="e6b2773a-3b6a-81c0-af24-223dd40b0df6" t="o" />
+</Senses>
 </rt>
 <rt class="LexEntry" guid="98776977-e5b2-8b6c-88e2-4e764c9e5163">
 <Bibliography>
@@ -477216,6 +478257,14 @@
 <objsur guid="f1838f54-b89b-84fc-9500-6046d90162db" t="o" />
 </Senses>
 </rt>
+<rt class="LexSense" guid="9986b16c-1f74-8745-a6e5-c598ed11e82b" ownerguid="61fa3a4a-5706-81b6-b8ab-e0f268014f72">
+<Gloss>
+<AUni ws="en">intercity</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="5726d88a-929c-8550-b428-ab3d665a0f24" t="r" />
+</MorphoSyntaxAnalysis>
+</rt>
 <rt class="MoStemMsa" guid="99882ce9-b0d3-82ef-85fc-7f25cdc3956b" ownerguid="e0bed59d-65ba-823f-8097-690899d94038">
 <PartOfSpeech>
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
@@ -480057,6 +481106,11 @@
 <rt class="MoStemMsa" guid="9a686fe9-c600-8dcb-972f-06cff7ff5384" ownerguid="740e5556-b85d-8ddd-a46e-3799c1056198">
 <PartOfSpeech>
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
+</PartOfSpeech>
+</rt>
+<rt class="MoStemMsa" guid="9a68b302-fd39-879d-88e5-862f2fed0622" ownerguid="0dff3f4c-fd5e-807a-b506-aa5ca7511b9c">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
 </PartOfSpeech>
 </rt>
 <rt class="MoStemMsa" guid="9a69643c-f134-8e7d-9024-c6f138aa4268" ownerguid="fbf7b2a0-c9fe-84e3-b493-112156b4c174">
@@ -488134,6 +489188,26 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
+<rt class="LexEntry" guid="9d177168-2e78-8165-9e6e-a9e73619f096">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:24.436" />
+<DateModified val="2026-12-30 11:56:24.436" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="77e004e6-0b3a-8747-8707-95805ee48bf0" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="5753787c-c4c2-86df-b6f7-f14183b3d666" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="07c14f84-9eaf-80a4-8b21-b37115cbd2d0" t="o" />
+</Senses>
+</rt>
 <rt class="MoStemMsa" guid="9d180f63-a270-8b2f-9ded-9d35dc5f3e02" ownerguid="aa803ade-5566-8c1b-982a-59888a0c2351">
 <PartOfSpeech>
 <objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
@@ -489689,7 +490763,6 @@
 <objsur guid="db25e344-cdf8-8aee-a74a-f3d9fc644926" t="o" />
 <objsur guid="e3ea45fb-e4f1-85b2-97a0-f66781752d4c" t="o" />
 <objsur guid="17616d80-7680-8830-80aa-a317e60c5afc" t="o" />
-<objsur guid="7d4010ca-f252-814e-a6de-053677736b2f" t="o" />
 <objsur guid="9def7ac8-7989-8f1b-a6e6-1364436eb295" t="o" />
 <objsur guid="edab8c8d-daed-88c3-a850-886275443956" t="o" />
 <objsur guid="38827f51-c357-8348-9439-4c6ff26f6175" t="o" />
@@ -493860,7 +494933,7 @@
 <Str>
 <Run ws="en">8909 stems are proper names. 8868 of them are stored with a final ’, such as </Run>
 <Run ws="tr">isa’</Run>
-<Run ws="en">. The sound rules leave ’ unwritten at the end of a word and before the plural. 379 names of people, places, peoples, languages, spirits and a few other things were taken from the text, each glossed with its English name. 582 names end in b, d, c or g before ’, and 591 proper names in all carry no-devoicing. A name that is also a common word, such as </Run>
+<Run ws="en">. The sound rules leave ’ unwritten at the end of a word and before the plural. 379 names of people, places, peoples, languages, spirits and a few other things were taken from the text, each glossed with its English name. 583 names end in b, d, c or g before ’, and 591 proper names in all carry no-devoicing. A name that is also a common word, such as </Run>
 <Run ws="tr">er</Run>
 <Run ws="en"> or </Run>
 <Run ws="tr">kana</Run>
@@ -496281,6 +497354,15 @@
 <PartOfSpeech>
 <objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
 </PartOfSpeech>
+</rt>
+<rt class="MoStemAllomorph" guid="9f82af0e-2323-890f-9d40-3b6f0320bc3d" ownerguid="32cdf8cd-762a-84d2-b91c-d93b1a19e901">
+<Form>
+<AUni ws="tr">güve</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
 </rt>
 <rt class="MoStemMsa" guid="9f8320d6-c9d1-871c-8398-1bd2da4fcad5" ownerguid="e59774a3-bd76-82b2-8d9e-a5eca496486e">
 <PartOfSpeech>
@@ -499687,6 +500769,11 @@
 <Senses>
 <objsur guid="e4f1d789-12b3-892f-9bd3-fca9d88d90e4" t="o" />
 </Senses>
+</rt>
+<rt class="MoStemMsa" guid="a0cb8f5c-c67d-8d08-90d7-19a87d7c02a0" ownerguid="af4c1fc0-9810-8b83-84dd-50e5e8b33d25">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
 </rt>
 <rt class="MoStemMsa" guid="a0cc2ac3-1afa-8d1f-8682-e30891c472d2" ownerguid="7556b288-f8b7-8af7-9f26-4521aec94a06">
 <PartOfSpeech>
@@ -504223,6 +505310,14 @@
 <Senses>
 <objsur guid="660d8152-0935-885d-86c2-8858195a8cb1" t="o" />
 </Senses>
+</rt>
+<rt class="LexSense" guid="a2291cb0-60d5-86d4-9a66-e5685d836de1" ownerguid="e299fda5-ff6e-82fd-8277-1c7347a2fd13">
+<Gloss>
+<AUni ws="en">implicit, tacit</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="f03ec36f-3a39-8a91-93c3-927aad1c02e4" t="r" />
+</MorphoSyntaxAnalysis>
 </rt>
 <rt class="MoStemAllomorph" guid="a22bb5a1-4339-8438-8323-5e7edab5f1b8" ownerguid="e0f40a7a-4ac4-8a94-a8b1-7c49fbfb2869">
 <Form>
@@ -510036,6 +511131,11 @@
 <MorphoSyntaxAnalysis>
 <objsur guid="44445ca2-2215-847b-a974-536941db4c14" t="r" />
 </MorphoSyntaxAnalysis>
+</rt>
+<rt class="MoStemMsa" guid="a3fb4709-2b1c-8c70-8322-8deeffd5debb" ownerguid="1fb924f4-08e3-83ae-a4a0-2e4f9c999cf0">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
 </rt>
 <rt class="LexSense" guid="a3fb8b49-1d04-8ade-bad9-baf92c6e56d1" ownerguid="34a2fa23-2816-88c7-abde-1a5467a9a23f">
 <Gloss>
@@ -517566,6 +518666,26 @@
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
 </PartOfSpeech>
 </rt>
+<rt class="LexEntry" guid="a68fefa4-1834-8b44-9f33-436b66bf5bb1">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:25.133" />
+<DateModified val="2026-12-30 11:56:25.133" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="c116aba7-7103-86b6-9a49-1ca422e85195" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="daabf4d9-4a11-88d9-a244-1aef1d7e1888" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="01ef08f8-d141-86b6-9bf0-24df74c83381" t="o" />
+</Senses>
+</rt>
 <rt class="MoStemMsa" guid="a69053e6-62b8-8d72-a2d2-1f815ee7fd4a" ownerguid="07322581-5193-8b24-9754-9caceecd686b">
 <PartOfSpeech>
 <objsur guid="bbb0e10c-8a64-8b22-b0a4-ef67faf883f6" t="r" />
@@ -519301,8 +520421,11 @@
 <AUni ws="en">prop</AUni>
 </Abbreviation>
 <BackColor val="0" />
+<CatalogSourceId>
+<Uni>ProperNoun</Uni>
+</CatalogSourceId>
 <DateCreated val="2026-12-22 19:59:41.198" />
-<DateModified val="2026-12-22 19:59:41.198" />
+<DateModified val="2026-12-30 10:13:16.656" />
 <ForeColor val="0" />
 <Hidden val="False" />
 <IsProtected val="False" />
@@ -525707,6 +526830,14 @@
 <Senses>
 <objsur guid="1e8fa686-4776-8f88-bee7-f2fef5b2ab9c" t="o" />
 </Senses>
+</rt>
+<rt class="LexSense" guid="a91c3cfa-5f8c-8aaf-8448-49562ffb1532" ownerguid="e4d4c5b2-7132-802f-8a78-33ea66e87052">
+<Gloss>
+<AUni ws="en">New Year's Day</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="6081449e-4f8d-8bbc-afd5-c6da4b3a4ef9" t="r" />
+</MorphoSyntaxAnalysis>
 </rt>
 <rt class="MoStemAllomorph" guid="a91e2063-c88f-8499-82a9-4a307186d84b" ownerguid="dd319636-b1c7-884b-952d-62ada73267bf">
 <Form>
@@ -533515,6 +534646,11 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
+<rt class="MoStemMsa" guid="abe50a28-c9e7-8d61-a0f2-7cce1010c336" ownerguid="6cc8ad7d-e688-8887-8618-0cdd1b9e653f">
+<PartOfSpeech>
+<objsur guid="c346d6c2-865e-8b3a-976e-4fe5322b5562" t="r" />
+</PartOfSpeech>
+</rt>
 <rt class="MoStemMsa" guid="abe75758-1453-898f-8157-1a96d618499f" ownerguid="fdbef008-ead4-845e-a30d-672573bcffe7">
 <PartOfSpeech>
 <objsur guid="23131448-dcc8-8a7f-a2c9-580e20904c8e" t="r" />
@@ -537571,6 +538707,15 @@
 <objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
 </PartOfSpeech>
 </rt>
+<rt class="MoStemAllomorph" guid="ad3984e9-5076-8e13-99d9-de1df8be4083" ownerguid="becc7bc4-3f4d-8253-878a-58ecfd2b80e0">
+<Form>
+<AUni ws="tr">emülsiyon</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+</rt>
 <rt class="LexEntry" guid="ad3a59d7-8eae-812a-aba5-f199d69d6bab">
 <Bibliography>
 <AStr ws="en">
@@ -539765,9 +540910,6 @@
 <objsur guid="bb391e1f-80ca-83b8-bf21-935c78adcc0d" t="o" />
 </Senses>
 </rt>
-<rt class="Segment" guid="ade621ab-a7aa-4ab2-9f33-d8bf93065888" ownerguid="0c0221d7-ebaf-860d-829e-0d7684c4de43">
-<BeginOffset val="117" />
-</rt>
 <rt class="StTxtPara" guid="ade646fd-1955-87ea-86d8-3f7b301a210b" ownerguid="967fdbb6-b07b-81fe-8fec-f6f7a5795471">
 <Contents>
 <Str>
@@ -541106,7 +542248,7 @@
 </ProdRestrict>
 </rt>
 <rt class="Segment" guid="ae5730f2-825e-4a6b-8119-a812bce99e28" ownerguid="0c0221d7-ebaf-860d-829e-0d7684c4de43">
-<BeginOffset val="315" />
+<BeginOffset val="319" />
 </rt>
 <rt class="LexEntry" guid="ae57fe10-6278-8198-9b68-ed00d1309aba">
 <Bibliography>
@@ -543762,6 +544904,11 @@
 <objsur guid="d7d07155-5d86-8472-8bc0-56f386549103" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
+<rt class="MoStemMsa" guid="af33e6ae-c08e-8e66-a77d-9056693fcf3a" ownerguid="f7b19f03-02f6-881b-8693-acb3c9ff7013">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
+</rt>
 <rt class="LexEntry" guid="af3468b6-21d9-83c8-a16a-bf09919dc0f2">
 <Bibliography>
 <AStr ws="en">
@@ -544153,6 +545300,26 @@
 <MorphType>
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
+</rt>
+<rt class="LexEntry" guid="af4c1fc0-9810-8b83-84dd-50e5e8b33d25">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:25.009" />
+<DateModified val="2026-12-30 11:56:25.009" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="e41ff589-686c-811f-b860-d10a15fcb082" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="a0cb8f5c-c67d-8d08-90d7-19a87d7c02a0" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="d73094a8-573c-88c3-a46a-39232f144a11" t="o" />
+</Senses>
 </rt>
 <rt class="LexSense" guid="af4c60b1-f3c6-8c30-9f29-47573d0f3dd4" ownerguid="fc4697f9-dccc-8070-aab2-833ed7c39654">
 <Gloss>
@@ -559779,6 +560946,14 @@
 <objsur guid="88da5160-5b86-8939-9127-749d7317dc8f" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
+<rt class="LexSense" guid="b4427998-4ecf-844c-9503-87df8642f488" ownerguid="e9513d5f-8b6b-8793-b3b1-418565c13988">
+<Gloss>
+<AUni ws="en">capillary, very fine</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="2cc32341-f252-8994-a043-4dc292aa0b91" t="r" />
+</MorphoSyntaxAnalysis>
+</rt>
 <rt class="MoStemMsa" guid="b442c538-e502-80b1-afa9-628e44cd2d5a" ownerguid="2c75a0fe-0ea5-8bf7-8886-b6ef0afacd60">
 <PartOfSpeech>
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
@@ -561249,6 +562424,14 @@
 <MorphType>
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
+</rt>
+<rt class="LexSense" guid="b4c84a8d-92c4-8880-aa45-b4e0efde22a4" ownerguid="48609c27-1136-8528-a7f7-0b8b5f7908c5">
+<Gloss>
+<AUni ws="en">script, book</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="92514dd2-7215-8eed-b5f8-3fecd8d5f62f" t="r" />
+</MorphoSyntaxAnalysis>
 </rt>
 <rt class="LexSense" guid="b4c8815e-628b-8d6f-9abb-11d05d9597dc" ownerguid="57c2d19c-719d-8089-947f-984cd1886fcf">
 <Gloss>
@@ -564771,6 +565954,14 @@
 <MorphType>
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
+</rt>
+<rt class="LexSense" guid="b5d8abeb-74c7-8e4f-a91d-0c6ac411125a" ownerguid="52bd6ffc-4b13-8c36-b80a-8808db75ab38">
+<Gloss>
+<AUni ws="en">oligarchic</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="02d2add5-7cc2-8365-bcb2-4ef6d80295c5" t="r" />
+</MorphoSyntaxAnalysis>
 </rt>
 <rt class="LexSense" guid="b5d9ab72-8d4d-8c29-9550-aa482bd37b19" ownerguid="13c4f81f-15e1-86a9-a130-27e37d3b68f4">
 <Gloss>
@@ -568312,6 +569503,11 @@
 <MorphType>
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
+</rt>
+<rt class="MoStemMsa" guid="b7214713-10f7-8b78-9172-b08375111e26" ownerguid="d30c60f3-bf63-85cf-805c-279113c76767">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
 </rt>
 <rt class="LexEntry" guid="b721920c-9e36-8478-a41e-1cf96f83145c">
 <Bibliography>
@@ -573342,8 +574538,11 @@
 <AUni ws="en">adv</AUni>
 </Abbreviation>
 <BackColor val="0" />
+<CatalogSourceId>
+<Uni>Adverb</Uni>
+</CatalogSourceId>
 <DateCreated val="2026-12-22 19:30:16.334" />
-<DateModified val="2026-12-22 19:30:16.334" />
+<DateModified val="2026-12-30 10:13:16.656" />
 <ForeColor val="0" />
 <Hidden val="False" />
 <IsProtected val="False" />
@@ -576294,6 +577493,15 @@
 <objsur guid="e1cf707e-fa25-8f04-9a79-9220e3687fde" t="o" />
 </FeatureSpecs>
 </rt>
+<rt class="MoStemAllomorph" guid="b9a74739-0451-8cbc-83ba-c1c18660bd62" ownerguid="6d1391a4-e01b-89c0-8938-3c22c76533a2">
+<Form>
+<AUni ws="tr">suikastçi</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+</rt>
 <rt class="LexEntry" guid="b9a7563d-1958-89a4-91ac-0fc3e7a0e711">
 <DateCreated val="2026-12-28 17:36:28.249" />
 <DateModified val="2026-12-28 17:36:28.249" />
@@ -578559,6 +579767,26 @@
 </MorphoSyntaxAnalyses>
 <Senses>
 <objsur guid="e96b7b75-9d24-829c-a722-663b7a0149ba" t="o" />
+</Senses>
+</rt>
+<rt class="LexEntry" guid="ba44d168-5d62-8d89-9f88-32d513bacb18">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:25.576" />
+<DateModified val="2026-12-30 11:56:25.576" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="0a147380-079e-8c5f-95bc-8ee877aeee6e" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="79b8a065-9a56-83ed-884a-2a5dafe7b425" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="cdbd079b-f9ca-8a64-8ac1-792281faede6" t="o" />
 </Senses>
 </rt>
 <rt class="LexEntry" guid="ba4593d9-03ca-8257-b528-c7d8d6028474">
@@ -583164,8 +584392,11 @@
 <objsur guid="0e616dc8-d4e4-8d05-a7e9-6952c7010162" t="o" />
 </AffixTemplates>
 <BackColor val="0" />
+<CatalogSourceId>
+<Uni>Verb</Uni>
+</CatalogSourceId>
 <DateCreated val="2026-12-22 19:30:16.338" />
-<DateModified val="2026-12-30 04:35:56.278" />
+<DateModified val="2026-12-30 10:13:16.656" />
 <ForeColor val="0" />
 <Hidden val="False" />
 <InflectionClasses>
@@ -587756,6 +588987,15 @@
 <MorphoSyntaxAnalysis>
 <objsur guid="4f079c33-6d72-809b-bfba-9909be017eed" t="r" />
 </MorphoSyntaxAnalysis>
+</rt>
+<rt class="MoStemAllomorph" guid="bd2dd8cb-41f8-8d75-bcf7-8da98a4aac40" ownerguid="61fa3a4a-5706-81b6-b8ab-e0f268014f72">
+<Form>
+<AUni ws="tr">şehirlerarası</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
 </rt>
 <rt class="LexEntry" guid="bd2e17fa-898b-8c80-944b-45949d0fc83e">
 <AlternateForms>
@@ -592862,6 +594102,26 @@
 <PartOfSpeech>
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
 </PartOfSpeech>
+</rt>
+<rt class="LexEntry" guid="becc7bc4-3f4d-8253-878a-58ecfd2b80e0">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:25.602" />
+<DateModified val="2026-12-30 11:56:25.602" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="ad3984e9-5076-8e13-99d9-de1df8be4083" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="fba4a755-f3d4-8120-931a-814ab52e24c6" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="12a412a7-c663-81d4-875b-ff5f393533e8" t="o" />
+</Senses>
 </rt>
 <rt class="MoStemAllomorph" guid="becca6b9-4a23-8c1a-951d-3345f5fd266f" ownerguid="4394fff9-2603-83ed-8e39-2a607769d2b4">
 <Form>
@@ -599981,6 +601241,15 @@
 <objsur guid="1650df9b-e548-8de6-867c-f97e2e6c30a9" t="o" />
 </Senses>
 </rt>
+<rt class="MoStemAllomorph" guid="c116aba7-7103-86b6-9a49-1ca422e85195" ownerguid="a68fefa4-1834-8b44-9f33-436b66bf5bb1">
+<Form>
+<AUni ws="tr">sülfürig</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+</rt>
 <rt class="MoStemAllomorph" guid="c118dab9-9853-8793-af1a-b35621076a46" ownerguid="7580335b-545b-8aaf-91f4-651a01e87992">
 <Form>
 <AUni ws="tr">nikšić’</AUni>
@@ -605432,6 +606701,14 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
+<rt class="LexSense" guid="c2f0b111-035e-8e18-a7db-20c06d9c4b62" ownerguid="d30c60f3-bf63-85cf-805c-279113c76767">
+<Gloss>
+<AUni ws="en">constitutional monarchy</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="b7214713-10f7-8b78-9172-b08375111e26" t="r" />
+</MorphoSyntaxAnalysis>
+</rt>
 <rt class="MoStemMsa" guid="c2f127e4-4da8-8db7-af39-ed6ad6fb7813" ownerguid="232fca70-5083-88a1-8d93-09ef0c64e6ae">
 <PartOfSpeech>
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
@@ -606523,8 +607800,11 @@
 <AUni ws="en">adj</AUni>
 </Abbreviation>
 <BackColor val="0" />
+<CatalogSourceId>
+<Uni>Adjective</Uni>
+</CatalogSourceId>
 <DateCreated val="2026-12-22 19:30:16.315" />
-<DateModified val="2026-12-29 02:02:08.631" />
+<DateModified val="2026-12-30 10:13:16.656" />
 <ForeColor val="0" />
 <Hidden val="False" />
 <IsProtected val="False" />
@@ -607290,7 +608570,7 @@
 </MorphoSyntaxAnalysis>
 </rt>
 <rt class="Segment" guid="c387049a-0f32-4c3e-b3fa-afe9b8e4c56b" ownerguid="325ffefb-a87b-8f48-8b4d-9d0bb5a42e00">
-<BeginOffset val="654" />
+<BeginOffset val="675" />
 </rt>
 <rt class="LexEntry" guid="c38745eb-4f21-8571-b13b-14cf7be06b5e">
 <Bibliography>
@@ -614300,6 +615580,9 @@
 </MorphoSyntaxAnalysis>
 </rt>
 <rt class="FsSymFeatVal" guid="c575fcdf-41b3-85ac-b8b5-8d70911f6e9a" ownerguid="893c801c-34a6-89f6-a604-e6e03a29dde2">
+<CatalogSourceId>
+<Uni>v1</Uni>
+</CatalogSourceId>
 <Name>
 <AUni ws="en">first</AUni>
 </Name>
@@ -620680,6 +621963,26 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
+<rt class="LexEntry" guid="c79d662a-b68c-83f1-9393-02f52e77597f">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:24.550" />
+<DateModified val="2026-12-30 11:56:24.550" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="43f9ab2d-7aed-8492-bc0d-b0c2fb533894" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="d4cfd6f4-e870-81e6-a9ad-f97c906e62d8" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="1cb85953-f744-83dd-81d6-12593447dece" t="o" />
+</Senses>
+</rt>
 <rt class="LexSense" guid="c79de010-f755-80a7-86bd-6f89e977abbb" ownerguid="8595dcde-dd2f-8ee4-906f-6be5b5c461af">
 <Gloss>
 <AUni ws="en">pornographic</AUni>
@@ -621720,6 +623023,14 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
+<rt class="LexSense" guid="c7fd1692-71a8-8111-a4f9-1aa484eb8df4" ownerguid="6cc8ad7d-e688-8887-8618-0cdd1b9e653f">
+<Gloss>
+<AUni ws="en">surreal</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="abe50a28-c9e7-8d61-a0f2-7cce1010c336" t="r" />
+</MorphoSyntaxAnalysis>
+</rt>
 <rt class="MoStemMsa" guid="c7fdf3c0-7d72-891a-ba37-6890c1117f9b" ownerguid="67826a8a-f75f-8407-8ba7-a4416615e212">
 <PartOfSpeech>
 <objsur guid="bbb0e10c-8a64-8b22-b0a4-ef67faf883f6" t="r" />
@@ -622749,6 +624060,15 @@
 <MorphoSyntaxAnalysis>
 <objsur guid="24cf99b4-0206-84e2-95fe-949e1d1cc276" t="r" />
 </MorphoSyntaxAnalysis>
+</rt>
+<rt class="MoStemAllomorph" guid="c84eb064-ba46-8195-a12e-b867970dc646" ownerguid="d30c60f3-bf63-85cf-805c-279113c76767">
+<Form>
+<AUni ws="tr">meşrutiyet</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
 </rt>
 <rt class="MoStemMsa" guid="c84f3fe5-9281-8e20-8c0c-8647136bf2e3" ownerguid="45ccb9d1-1d67-8f3e-880e-23367e6bec3f">
 <PartOfSpeech>
@@ -623952,6 +625272,11 @@
 <MorphType>
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
+</rt>
+<rt class="MoStemMsa" guid="c8a7ceb3-7ec2-8794-a463-319448cdfcc0" ownerguid="049ec199-cff4-8300-93bf-9d328fecb01f">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
 </rt>
 <rt class="MoStemMsa" guid="c8a7ebd5-e9f1-8966-bf3f-cc40b6145bce" ownerguid="6e73a55a-8070-8bcf-85f3-8ee611ca5552">
 <PartOfSpeech>
@@ -631422,6 +632747,15 @@
 <PartOfSpeech>
 <objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
 </PartOfSpeech>
+</rt>
+<rt class="MoStemAllomorph" guid="caf635d6-5e0d-86f3-8860-73656e5b7481" ownerguid="ec03662f-2bd4-8ffe-9807-553ce888fedf">
+<Form>
+<AUni ws="tr">böylelikle</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
 </rt>
 <rt class="LexSense" guid="caf69497-c224-8340-aa48-697883f918d5" ownerguid="255c04a5-12db-8b11-bd3f-7fb4a0442554">
 <Gloss>
@@ -639961,6 +641295,14 @@
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
 </PartOfSpeech>
 </rt>
+<rt class="LexSense" guid="cdbd079b-f9ca-8a64-8ac1-792281faede6" ownerguid="ba44d168-5d62-8d89-9f88-32d513bacb18">
+<Gloss>
+<AUni ws="en">field marshal</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="79b8a065-9a56-83ed-884a-2a5dafe7b425" t="r" />
+</MorphoSyntaxAnalysis>
+</rt>
 <rt class="FsClosedValue" guid="cdbd890d-07bc-8983-ac88-04f63aff555e" ownerguid="2d66e5ed-e8a2-89a6-a306-bd5f486ee669">
 <Feature>
 <objsur guid="6ef9035c-1d78-8a48-980c-92caa98c22bf" t="r" />
@@ -647362,7 +648704,7 @@
 </ProdRestrict>
 </rt>
 <rt class="StText" guid="d020415f-07fa-8a45-8338-f604cbd3c573" ownerguid="01a29ffc-9353-d9f2-531e-1c6ffbd5e8ed">
-<DateModified val="2026-12-30 07:14:12.549" />
+<DateModified val="2026-12-30 10:13:16.656" />
 <Paragraphs>
 <objsur guid="408d6124-b7ff-8166-ba0f-8c33494bcfcf" t="o" />
 <objsur guid="bebbf6eb-d460-882b-81c6-3496ca801427" t="o" />
@@ -649674,6 +651016,11 @@
 <objsur guid="c346d6c2-865e-8b3a-976e-4fe5322b5562" t="r" />
 </PartOfSpeech>
 </rt>
+<rt class="MoStemMsa" guid="d0d5f5c8-440e-8c96-85d9-3a4595e7b96c" ownerguid="845f31ff-88ac-8ab1-a136-68f56bf25b0b">
+<PartOfSpeech>
+<objsur guid="c346d6c2-865e-8b3a-976e-4fe5322b5562" t="r" />
+</PartOfSpeech>
+</rt>
 <rt class="LexEntry" guid="d0d60023-49c1-802f-9c58-9694c496bcfa">
 <Bibliography>
 <AStr ws="en">
@@ -649847,13 +651194,13 @@
 <rt class="StTxtPara" guid="d0e13bbd-3f61-8b6b-bf3a-9b78eb1e4e6b" ownerguid="59ec87fe-5a78-85d9-a641-f00faa412f2e">
 <Contents>
 <Str>
-<Run ws="en">Each listed sound class is kept exact by the features its members share: the feature manner includes vowel (on the 23 vowels other than ɪ) and arch_i (on ɪ) so SkipI and SegNotR stay exact, and I harmony sets manner to vowel on its output so its result matches ı, i, u and ü; the feature del gains bf on ᵾ in place of f so unwritten ᵘ (del = f) stays out of Hi without ᵾ colliding with u. The unwritten letters ᵛ and ˢ (which start no ending) are removed from CnNoYMN (33 to 31 sounds). The class CnNoYMNS and environment esu are deleted and replaced on </Run>
+<Run ws="en">Each listed sound class is kept exact by the features its members share: the feature manner includes vowel (on the 23 vowels other than ɪ) and arch_i (on ɪ) so SkipI and SegNotR stay exact, and I harmony sets manner to vowel on its output so its result matches ı, i, u and ü; the feature del gains bf on ᵾ in place of f so unwritten ᵘ (del = f) stays out of Hi without ᵾ colliding with u. The unwritten letters ᵛ and ˢ (which start no ending) are removed from CnNoYMN (33 to 31 sounds). The class CnNoYMNS is deleted and replaced on </Run>
 <Run ws="tr">su</Run>
 <Run ws="en">, </Run>
 <Run ws="tr">akarsu</Run>
 <Run ws="en"> and </Run>
 <Run ws="tr">karasu</Run>
-<Run ws="en"> by three exact, non-overlapping classes and environments: CnNonFric (esu_nf, 19 non-fricative consonants: b, c, d, g, k, l, p, q, r, t, x, ç, č, đ, ł, ř, ț, ᴅ, ᶜ), CnVFric (esu_vf, 6 voiced fricatives: j, v, w, z, ğ, ž) and CnVlNcFric (esu_vlnf, 5 voiceless non-s fricatives: f, h, ş, š, ḥ). No new phoneme and no new phonological feature are added.</Run>
+<Run ws="en"> by three exact, non-overlapping consonant classes: non-fricative consonants (CnNonFric, 19: b, c, d, g, k, l, p, q, r, t, x, ç, č, đ, ł, ř, ț, ᴅ, ᶜ), voiced fricatives (CnVFric, 6: j, v, w, z, ğ, ž) and voiceless non-s fricatives (CnVlNcFric, 5: f, h, ş, š, ḥ). No new phoneme and no new phonological feature are added.</Run>
 </Str>
 </Contents>
 <ParseIsCurrent val="False" />
@@ -650980,6 +652327,11 @@
 <Senses>
 <objsur guid="d0748f48-8bea-85d0-846c-eb4d689a3e54" t="o" />
 </Senses>
+</rt>
+<rt class="MoStemMsa" guid="d1298a16-b2aa-8c8e-8311-764538dd201b" ownerguid="5c06f4b7-2441-8eb5-985e-1742296bbc18">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
 </rt>
 <rt class="MoStemAllomorph" guid="d12ac422-93db-8534-ba8d-b6e8bcf6b0be" ownerguid="52705af5-8c58-887e-8a43-feb5f137b69c">
 <Form>
@@ -654400,9 +655752,6 @@
 <objsur guid="ebf46091-eff1-8de6-b0b4-f5391bd4a702" t="o" />
 </Senses>
 </rt>
-<rt class="Segment" guid="d265d86d-9226-46a7-9cd3-d2127eb561ca" ownerguid="770de26d-b6b4-809c-b421-3a3e7209ced3">
-<BeginOffset val="571" />
-</rt>
 <rt class="LexEntry" guid="d2679bc0-ec65-8f86-9282-18a559b170f2">
 <Bibliography>
 <AStr ws="en">
@@ -656281,6 +657630,26 @@
 <MorphoSyntaxAnalysis>
 <objsur guid="1ee95fc0-1b08-846e-b4de-e9cafd3dacdc" t="r" />
 </MorphoSyntaxAnalysis>
+</rt>
+<rt class="LexEntry" guid="d30c60f3-bf63-85cf-805c-279113c76767">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:24.923" />
+<DateModified val="2026-12-30 11:56:24.923" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="c84eb064-ba46-8195-a12e-b867970dc646" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="b7214713-10f7-8b78-9172-b08375111e26" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="c2f0b111-035e-8e18-a7db-20c06d9c4b62" t="o" />
+</Senses>
 </rt>
 <rt class="LexSense" guid="d30ca255-ff95-8a81-a815-06906c8d7280" ownerguid="74c08d5f-fdda-8cd5-93c3-1c2de884c1a7">
 <Gloss>
@@ -662097,6 +663466,11 @@
 <Senses>
 <objsur guid="42369512-ade1-86ba-8777-2957c26507b6" t="o" />
 </Senses>
+</rt>
+<rt class="MoStemMsa" guid="d4cfd6f4-e870-81e6-a9ad-f97c906e62d8" ownerguid="c79d662a-b68c-83f1-9393-02f52e77597f">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
 </rt>
 <rt class="LexSense" guid="d4d08eee-01f8-810a-9ff1-ba1e19860e36" ownerguid="be8b2a47-01d9-8749-8319-910938187082">
 <Gloss>
@@ -669387,6 +670761,14 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
+<rt class="LexSense" guid="d73094a8-573c-88c3-a46a-39232f144a11" ownerguid="af4c1fc0-9810-8b83-84dd-50e5e8b33d25">
+<Gloss>
+<AUni ws="en">shamanism</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="a0cb8f5c-c67d-8d08-90d7-19a87d7c02a0" t="r" />
+</MorphoSyntaxAnalysis>
+</rt>
 <rt class="MoStemAllomorph" guid="d7314aa9-4dfc-89ce-84a7-b794a4e42f0c" ownerguid="8bbe9e02-bad6-8279-97e2-02c177b6e8d8">
 <Form>
 <AUni ws="tr">decatur’</AUni>
@@ -676321,7 +677703,7 @@
 </PartOfSpeech>
 </rt>
 <rt class="Segment" guid="d96f4d55-619b-4bea-81d3-cc437030afeb" ownerguid="09e00476-2ca3-8e94-b4d9-f7db3b6345db">
-<BeginOffset val="777" />
+<BeginOffset val="846" />
 </rt>
 <rt class="FsClosedValue" guid="d9706dc2-42e2-8861-9f64-9c0e57ce1e37" ownerguid="5d95a6b7-873e-8a20-82d5-1d603d0bb31b">
 <Feature>
@@ -676704,6 +678086,21 @@
 <Senses>
 <objsur guid="53a130aa-3a37-8582-9c58-89608c9f6f0c" t="o" />
 </Senses>
+</rt>
+<rt class="MoStemAllomorph" guid="d9906a41-937b-8d86-a49e-04b50278e2fa" ownerguid="e4d4c5b2-7132-802f-8a78-33ea66e87052">
+<Form>
+<AUni ws="tr">yılbaş</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+<PhoneEnv>
+<objsur guid="25cf14dd-36a7-8d9c-b0ad-9c639ab1c8d8" t="r" />
+<objsur guid="26fbe8e8-7eea-8fa2-a88a-9a52a7253e8e" t="r" />
+<objsur guid="d99ea497-c71f-8c8e-874c-8ee4d936ded5" t="r" />
+<objsur guid="dd42e751-a117-876b-8df9-0da6e6adee8c" t="r" />
+</PhoneEnv>
 </rt>
 <rt class="MoStemAllomorph" guid="d990a800-5100-8ded-abb1-5c2d2d824742" ownerguid="66507cfd-c468-89ae-8e1f-0aa43ba13850">
 <Form>
@@ -679200,6 +680597,11 @@
 <rt class="Segment" guid="da42cd3f-80dd-4c44-ac18-ce1d07aa3cea" ownerguid="2504751f-5e5f-85c1-a91f-2d7caf004f41">
 <BeginOffset val="146" />
 </rt>
+<rt class="MoStemMsa" guid="da43af12-58ff-86f2-88e4-8254fbf5b434" ownerguid="98773e64-c7ed-83bb-a900-ae0ffb233c01">
+<PartOfSpeech>
+<objsur guid="c346d6c2-865e-8b3a-976e-4fe5322b5562" t="r" />
+</PartOfSpeech>
+</rt>
 <rt class="LexEntry" guid="da43d8b1-e8b8-8d33-9794-1cd55a1e4f8c">
 <DateCreated val="2026-12-30 03:28:02.262" />
 <DateModified val="2026-12-30 03:28:02.262" />
@@ -679226,6 +680628,15 @@
 <rt class="MoStemAllomorph" guid="da46f675-293c-8f7c-bef9-6820e741d64b" ownerguid="46e907b5-dc1f-8b98-9059-fc60c7040d1d">
 <Form>
 <AUni ws="tr">kidron’</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+</rt>
+<rt class="MoStemAllomorph" guid="da473964-11a0-8b27-b0d8-8460e245c21b" ownerguid="52bd6ffc-4b13-8c36-b80a-8808db75ab38">
+<Form>
+<AUni ws="tr">oligarşig</AUni>
 </Form>
 <IsAbstract val="False" />
 <MorphType>
@@ -680503,6 +681914,11 @@
 <MorphType>
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
+</rt>
+<rt class="MoStemMsa" guid="daabf4d9-4a11-88d9-a244-1aef1d7e1888" ownerguid="a68fefa4-1834-8b44-9f33-436b66bf5bb1">
+<PartOfSpeech>
+<objsur guid="c346d6c2-865e-8b3a-976e-4fe5322b5562" t="r" />
+</PartOfSpeech>
 </rt>
 <rt class="MoStemMsa" guid="daaca230-3e2d-8bf9-b52b-bea0e53ab22e" ownerguid="8ecdcb05-767a-8bba-b5d3-6e328efe18a1">
 <PartOfSpeech>
@@ -689241,6 +690657,11 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
+<rt class="MoStemMsa" guid="dd9917b4-b4c0-8c2d-a121-98d157d55b28" ownerguid="fc1716f0-be6d-8594-a851-66fd0918d81c">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
+</rt>
 <rt class="LexEntry" guid="dd998bb9-b0e7-8ff3-a954-679b024bd42f">
 <Bibliography>
 <AStr ws="en">
@@ -696811,6 +698232,15 @@
 <objsur guid="2e19faf8-5716-826d-abbb-e64c7ce9744d" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
+<rt class="MoStemAllomorph" guid="dffe8ff3-2f31-89fd-a467-e4edfcbe2019" ownerguid="7ecebc62-d012-8d0c-9bbd-49d9d48829d3">
+<Form>
+<AUni ws="tr">çizge</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+</rt>
 <rt class="LexEntry" guid="dffea27e-b790-8959-9e66-be7594ba5c82">
 <Bibliography>
 <AStr ws="en">
@@ -697604,6 +699034,14 @@
 <Segments>
 <objsur guid="d1ef3364-ec4c-479d-9d9d-8d9e66847452" t="o" />
 </Segments>
+</rt>
+<rt class="LexSense" guid="e0433bfb-1cf3-81cd-9b35-8a6223533b53" ownerguid="0dff3f4c-fd5e-807a-b506-aa5ca7511b9c">
+<Gloss>
+<AUni ws="en">arranger (music)</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="9a68b302-fd39-879d-88e5-862f2fed0622" t="r" />
+</MorphoSyntaxAnalysis>
 </rt>
 <rt class="LexSense" guid="e043c915-fca0-808e-ba61-5c62f4131875" ownerguid="cd101c46-42a3-85e6-afb0-d71657ee7a68">
 <Gloss>
@@ -698595,6 +700033,14 @@
 <Senses>
 <objsur guid="173d0639-c984-884d-bd4a-e2713e5f73e7" t="o" />
 </Senses>
+</rt>
+<rt class="LexSense" guid="e098fa77-70fc-895e-8aad-3b950d43acb7" ownerguid="049ec199-cff4-8300-93bf-9d328fecb01f">
+<Gloss>
+<AUni ws="en">family tree, pedigree</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="c8a7ceb3-7ec2-8794-a463-319448cdfcc0" t="r" />
+</MorphoSyntaxAnalysis>
 </rt>
 <rt class="LexEntry" guid="e09a540b-3cac-8000-89dc-7a6a43b2f400">
 <Bibliography>
@@ -704697,6 +706143,26 @@
 <objsur guid="0a31b63a-58cc-892f-9d9e-f827242c434f" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
+<rt class="LexEntry" guid="e299fda5-ff6e-82fd-8277-1c7347a2fd13">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:25.068" />
+<DateModified val="2026-12-30 11:56:25.068" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="43776d90-602a-88c6-8ca4-0c893f833d32" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="f03ec36f-3a39-8a91-93c3-927aad1c02e4" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="a2291cb0-60d5-86d4-9a66-e5685d836de1" t="o" />
+</Senses>
+</rt>
 <rt class="LexEntry" guid="e29b3a12-613c-8d9c-8c47-8c894f219d24">
 <Bibliography>
 <AStr ws="en">
@@ -709898,6 +711364,15 @@
 </Str>
 </StringRepresentation>
 </rt>
+<rt class="MoStemAllomorph" guid="e41ff589-686c-811f-b860-d10a15fcb082" ownerguid="af4c1fc0-9810-8b83-84dd-50e5e8b33d25">
+<Form>
+<AUni ws="tr">şamanizm</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+</rt>
 <rt class="FsClosedValue" guid="e4204d7c-46e9-8608-a8af-89b76eca8f39" ownerguid="b4ebad93-9ab0-8f9d-bb70-bb95844a90bf">
 <Feature>
 <objsur guid="73b47796-131f-81c8-a33b-48aee50073c4" t="r" />
@@ -711884,6 +713359,29 @@
 <objsur guid="f5caa585-e5f1-8ffd-9f58-590892cd99f8" t="r" />
 </Value>
 <ValueState val="0" />
+</rt>
+<rt class="LexEntry" guid="e4d4c5b2-7132-802f-8a78-33ea66e87052">
+<AlternateForms>
+<objsur guid="d9906a41-937b-8d86-a49e-04b50278e2fa" t="o" />
+</AlternateForms>
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:24.721" />
+<DateModified val="2026-12-30 11:56:24.721" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="32c61d6b-7c1a-8f9d-8d99-7cf55a8e7e0a" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="6081449e-4f8d-8bbc-afd5-c6da4b3a4ef9" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="a91c3cfa-5f8c-8aaf-8448-49562ffb1532" t="o" />
+</Senses>
 </rt>
 <rt class="MoStemMsa" guid="e4d50a93-7999-8f85-839d-ce67437f4b7e" ownerguid="01876778-2989-8dc7-ab0b-bb173503f216">
 <PartOfSpeech>
@@ -717739,6 +719237,15 @@
 <objsur guid="f9a0d6d7-258e-87cd-bd87-745e244fad10" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
+<rt class="MoStemAllomorph" guid="e6afaf8f-4327-84d9-aafe-3202c73a2ac6" ownerguid="0fd154c9-a7b7-83f7-ab40-72251c69d155">
+<Form>
+<AUni ws="tr">tuğamirᴂl</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+</rt>
 <rt class="LexEntry" guid="e6afb7d9-c6e1-8452-89c2-700c90bd641f">
 <DateCreated val="2026-12-29 00:17:23.620" />
 <DateModified val="2026-12-29 00:17:23.620" />
@@ -717863,6 +719370,14 @@
 </Gloss>
 <MorphoSyntaxAnalysis>
 <objsur guid="30ddc48b-a61b-8987-aadc-cab9b270ebf6" t="r" />
+</MorphoSyntaxAnalysis>
+</rt>
+<rt class="LexSense" guid="e6b2773a-3b6a-81c0-af24-223dd40b0df6" ownerguid="98773e64-c7ed-83bb-a900-ae0ffb233c01">
+<Gloss>
+<AUni ws="en">discontinuous, brief</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="da43af12-58ff-86f2-88e4-8254fbf5b434" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
 <rt class="LexSense" guid="e6b29495-dfd5-88e7-89df-d38a76e0bbb5" ownerguid="8a0655f9-a16b-8418-ad3b-b6b37e6ee4d1">
@@ -721812,6 +723327,15 @@
 <objsur guid="b552c829-6e53-843f-9f1c-794685a8dcae" t="o" />
 </Senses>
 </rt>
+<rt class="MoStemAllomorph" guid="e7f8c427-03f8-8aad-905d-8d6a1904120b" ownerguid="98773e64-c7ed-83bb-a900-ae0ffb233c01">
+<Form>
+<AUni ws="tr">süreksiz</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+</rt>
 <rt class="MoStemMsa" guid="e7f9a1cb-7cc6-8868-9632-b669e8b2ccfd" ownerguid="8695cf41-7fb8-81bf-a22f-a7d5ed708b76">
 <PartOfSpeech>
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
@@ -725079,7 +726603,7 @@
 <Uni>tr</Uni>
 </CurVernWss>
 <DateCreated val="2026-12-21 23:20:59.347" />
-<DateModified val="2026-12-30 09:05:18.550" />
+<DateModified val="2026-12-30 11:56:25.879" />
 <Description>
 <AStr ws="en">
 <Run ws="en">Attribution: kaikki@2026-10-30 CC-BY-SA-4.0 Attribution: kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0 Attribution: ebible-turobt@2026-12-08 CC-BY-SA-4.0 Attribution: ebible-engwebp@7c76696c Public-Domain</Run>
@@ -725895,6 +727419,26 @@
 <PartOfSpeech>
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
 </PartOfSpeech>
+</rt>
+<rt class="LexEntry" guid="e9513d5f-8b6b-8793-b3b1-418565c13988">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:25.461" />
+<DateModified val="2026-12-30 11:56:25.461" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="ef8daea3-02f9-8637-bb90-f050ad4a0bf0" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="2cc32341-f252-8994-a043-4dc292aa0b91" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="b4427998-4ecf-844c-9503-87df8642f488" t="o" />
+</Senses>
 </rt>
 <rt class="MoStemMsa" guid="e9518cc7-96cf-8f8f-8046-eb410ac08575" ownerguid="24b7ec77-db9e-8e75-b85f-a30044755dd7">
 <PartOfSpeech>
@@ -729549,6 +731093,15 @@
 <PhoneEnv>
 <objsur guid="bd48a86c-a7fa-87cb-bcc5-562c5f271b3e" t="r" />
 </PhoneEnv>
+</rt>
+<rt class="MoStemAllomorph" guid="ea7cf394-fb82-85a9-a614-f574167fd4a8" ownerguid="845f31ff-88ac-8ab1-a136-68f56bf25b0b">
+<Form>
+<AUni ws="tr">obstrüktif</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
 </rt>
 <rt class="MoStemAllomorph" guid="ea7e90ff-e69b-89ce-a1e8-9e4a46316107" ownerguid="d13a9ce0-8019-8a2f-9df0-6e8de4a5c523">
 <Form>
@@ -734307,6 +735860,26 @@
 <PartOfSpeech>
 <objsur guid="a71415b3-620a-8387-86aa-1c8b79e59e8a" t="r" />
 </PartOfSpeech>
+</rt>
+<rt class="LexEntry" guid="ec03662f-2bd4-8ffe-9807-553ce888fedf">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:24.314" />
+<DateModified val="2026-12-30 11:56:24.314" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="caf635d6-5e0d-86f3-8860-73656e5b7481" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="7ef58097-7902-8104-9ceb-5d3b977fb82b" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="5a990163-547f-85cf-af47-e500c3665927" t="o" />
+</Senses>
 </rt>
 <rt class="LexSense" guid="ec03a84d-6280-8ada-9eb1-16794d6f4fc2" ownerguid="796bb038-fb13-8339-be9e-67ddd401483b">
 <Gloss>
@@ -745535,6 +747108,15 @@
 <objsur guid="fdcd2044-7089-85e5-890b-74788649ff84" t="o" />
 </Senses>
 </rt>
+<rt class="MoStemAllomorph" guid="ef8daea3-02f9-8637-bb90-f050ad4a0bf0" ownerguid="e9513d5f-8b6b-8793-b3b1-418565c13988">
+<Form>
+<AUni ws="tr">kılcal</AUni>
+</Form>
+<IsAbstract val="False" />
+<MorphType>
+<objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
+</MorphType>
+</rt>
 <rt class="MoStemAllomorph" guid="ef8ef977-3490-89de-824e-5f358e87a9f1" ownerguid="861e588c-b61c-8966-a680-48a697114af7">
 <Form>
 <AUni ws="tr">havai</AUni>
@@ -747249,6 +748831,9 @@
 </Senses>
 </rt>
 <rt class="FsSymFeatVal" guid="f01b7c98-e604-8c77-8dc1-de376bf27132" ownerguid="5c10df7e-a36e-8a31-82fd-99bd9d08fd60">
+<CatalogSourceId>
+<Uni>vPl</Uni>
+</CatalogSourceId>
 <Name>
 <AUni ws="en">pl</AUni>
 </Name>
@@ -747722,6 +749307,11 @@
 <FeatureSpecs>
 <objsur guid="103c16ac-706d-8613-a159-3834c1e9bea7" t="o" />
 </FeatureSpecs>
+</rt>
+<rt class="MoStemMsa" guid="f03ec36f-3a39-8a91-93c3-927aad1c02e4" ownerguid="e299fda5-ff6e-82fd-8277-1c7347a2fd13">
+<PartOfSpeech>
+<objsur guid="c346d6c2-865e-8b3a-976e-4fe5322b5562" t="r" />
+</PartOfSpeech>
 </rt>
 <rt class="LexEntry" guid="f03fe591-8b93-8725-b318-6e76d6bd8093">
 <Bibliography>
@@ -750554,6 +752144,9 @@
 </MorphoSyntaxAnalysis>
 </rt>
 <rt class="FsSymFeatVal" guid="f125ec7f-83ff-88eb-85fa-2f5b88d5a9b6" ownerguid="893c801c-34a6-89f6-a604-e6e03a29dde2">
+<CatalogSourceId>
+<Uni>v2</Uni>
+</CatalogSourceId>
 <Name>
 <AUni ws="en">second</AUni>
 </Name>
@@ -754462,7 +756055,7 @@
 </MorphoSyntaxAnalysis>
 </rt>
 <rt class="Segment" guid="f26d23a1-c4b1-44b0-8a04-b6fe05ff7a55" ownerguid="d0e13bbd-3f61-8b6b-bf3a-9b78eb1e4e6b">
-<BeginOffset val="878" />
+<BeginOffset val="827" />
 </rt>
 <rt class="LexEntry" guid="f26e7b27-5a25-8060-b48f-3d51a9433c17">
 <AlternateForms>
@@ -763708,6 +765301,11 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
+<rt class="MoStemMsa" guid="f554bd4f-061a-8ed4-82ae-90bbadea1365" ownerguid="6d1391a4-e01b-89c0-8938-3c22c76533a2">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
+</rt>
 <rt class="LexSense" guid="f554ea57-0d37-897b-9a0c-f7c6994f419d" ownerguid="e129c025-0e73-80ef-a4d9-05916c929710">
 <Gloss>
 <AUni ws="en">location, position, situation</AUni>
@@ -763811,6 +765409,26 @@
 </MorphoSyntaxAnalyses>
 <Senses>
 <objsur guid="744c3db7-4d8d-8708-a59b-f96af7f451f3" t="o" />
+</Senses>
+</rt>
+<rt class="LexEntry" guid="f561d2ae-b1af-8845-bc84-da40f03d9bca">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:24.761" />
+<DateModified val="2026-12-30 11:56:24.761" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="5aa8ad13-f327-8a66-a408-5e3ebb1d0bf0" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="43ab6f32-d114-8ace-8012-505890558e06" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="8c622526-7224-8e32-ac89-a14f48fc5d08" t="o" />
 </Senses>
 </rt>
 <rt class="PhCode" guid="f5629f7b-0187-8b31-9b1f-1105cbf30eab" ownerguid="cc49516a-c0fa-8491-a94a-54e656d5219e">
@@ -771379,6 +772997,26 @@
 <MorphType>
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
+</rt>
+<rt class="LexEntry" guid="f7b19f03-02f6-881b-8693-acb3c9ff7013">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:25.168" />
+<DateModified val="2026-12-30 11:56:25.168" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="3d2d9635-e8dc-89ae-8f88-f062423f4305" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="af33e6ae-c08e-8e66-a77d-9056693fcf3a" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="54b23a2c-7cb0-892a-9e10-de6feaab8a8d" t="o" />
+</Senses>
 </rt>
 <rt class="FsClosedValue" guid="f7b26685-34a1-8fa1-9fab-af9c6d7862f6" ownerguid="b61916a6-0eb8-87cd-afec-81d27bb3cdc7">
 <Feature>
@@ -783972,6 +785610,14 @@
 <objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
 </PartOfSpeech>
 </rt>
+<rt class="LexSense" guid="fb9a6ce0-3407-850e-95f8-852f89eab993" ownerguid="5c06f4b7-2441-8eb5-985e-1742296bbc18">
+<Gloss>
+<AUni ws="en">glider</AUni>
+</Gloss>
+<MorphoSyntaxAnalysis>
+<objsur guid="d1298a16-b2aa-8c8e-8311-764538dd201b" t="r" />
+</MorphoSyntaxAnalysis>
+</rt>
 <rt class="LexSense" guid="fb9b3794-0a1e-89f6-bb00-a51dab6cd447" ownerguid="dad148d7-d422-87d4-857b-4cc88cdbd26d">
 <Gloss>
 <AUni ws="en">nature; behaviour; manner; character; temperament</AUni>
@@ -784103,6 +785749,11 @@
 <MorphType>
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
+</rt>
+<rt class="MoStemMsa" guid="fba4a755-f3d4-8120-931a-814ab52e24c6" ownerguid="becc7bc4-3f4d-8253-878a-58ecfd2b80e0">
+<PartOfSpeech>
+<objsur guid="8af4bfee-c412-86ff-a91c-2560617a62f2" t="r" />
+</PartOfSpeech>
 </rt>
 <rt class="LexEntry" guid="fba5e966-9ee3-8fde-aad2-97a392759a2a">
 <Bibliography>
@@ -785479,6 +787130,26 @@
 <MorphType>
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
+</rt>
+<rt class="LexEntry" guid="fc1716f0-be6d-8594-a851-66fd0918d81c">
+<Bibliography>
+<AStr ws="en">
+<Run ws="en">kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0</Run>
+</AStr>
+</Bibliography>
+<DateCreated val="2026-12-30 11:56:24.979" />
+<DateModified val="2026-12-30 11:56:24.979" />
+<DoNotUseForParsing val="False" />
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="794796fe-cba4-8c16-8c80-dd1db759130f" t="o" />
+</LexemeForm>
+<MorphoSyntaxAnalyses>
+<objsur guid="dd9917b4-b4c0-8c2d-a121-98d157d55b28" t="o" />
+</MorphoSyntaxAnalyses>
+<Senses>
+<objsur guid="960a2ef1-d57b-8493-8bff-c97193078b44" t="o" />
+</Senses>
 </rt>
 <rt class="LexEntry" guid="fc1aa472-5550-84a6-9957-fe2080c01519">
 <Bibliography>
