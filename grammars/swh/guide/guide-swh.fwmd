@@ -462,7 +462,7 @@ Under each chapter are sections on single topics, with examples read by the gram
 
 ### What the grammar reads today
 
-- Of 143,404 different word forms collected from Swahili texts, it reads 115,150 (2026-12-29).
+- Of 143,441 different word forms collected from Swahili texts, it reads 119,424 (83.26%, 2026-12-30; 25,232 lexicon entries, PanGloss 0.59.0, with 21 CatalogSourceIds set for word-level free translation).
 - In the Bible text it reads 99.9% of running words: at most 426 of 589,258 were not read with the Bible names in the lexicon (2026-12-29), counting word forms seen twice or more.
 - In the news text it reads 96.5% of running words (269,197 of 7,733,184 not read, 2026-12-28, when the Bible names and the compounds with [mwana-]{.v} were not yet listed; words seen only once are left out of this count, so it is higher than a count of every word). A word that is read is not always read rightly: some word forms have only a wrong reading, such as [arusha]{.v} read as 'throw', mostly names with no entry and missing meanings. In one set of 2,000 frequent word forms of the news and Bible texts, checked by one reader and not yet confirmed, 5.2% of their running uses had only a wrong reading (2026-12-29). How large this fault is over all text has not been measured.
 
@@ -1841,6 +1841,8 @@ A template lists, in order, the places that one kind of word has. The sections b
 - [Relative verb with&#x20;](/objects/01a22d90-a97d-fe56-c2c9-9a4092b64f28)[ki-](/objects/01a22d90-a97d-fe56-c2c9-9a4092b64f28){.v}[&#x20;before the relative](/objects/01a22d90-a97d-fe56-c2c9-9a4092b64f28)
 - [Short future&#x20;](/objects/10a472c7-f1c9-83cc-af56-a6d2c34fec34)[ta-](/objects/10a472c7-f1c9-83cc-af56-a6d2c34fec34){.v}[&#x20;before a relative](/objects/10a472c7-f1c9-83cc-af56-a6d2c34fec34)
 - [Short future before a relative, with an object marker](/objects/a8851268-34d0-8121-b014-1d998696a4ba)
+- [Future -taka- with obligatory relative (T-IND-TAKA)](/objects/a2f7157c-a4a1-832f-b3c2-115f35657986)
+- [Future -taka- with obligatory relative and object marker (T-IND-TAKA-OM)](/objects/8149adc1-90e1-849c-8d9d-37472785998c)
 - [The old past&#x20;](/objects/1b4e44ae-9618-8c6d-b833-989583300d2a)[nali-](/objects/1b4e44ae-9618-8c6d-b833-989583300d2a){.v}[&#x20;'I'](/objects/1b4e44ae-9618-8c6d-b833-989583300d2a)
 - [The old&#x20;](/objects/4273535c-6955-81e6-9d41-7681cf370b29)[nali-](/objects/4273535c-6955-81e6-9d41-7681cf370b29){.v}[&#x20;past with an object marker](/objects/4273535c-6955-81e6-9d41-7681cf370b29)
 - [General present with a joined subject](/objects/01a13bce-61c5-40c4-e0a0-136137b2921b)
@@ -1848,6 +1850,8 @@ A template lists, in order, the places that one kind of word has. The sections b
 - [Present&#x20;](/objects/5ec07d75-43f9-8935-be20-778117d3215e)[na-](/objects/5ec07d75-43f9-8935-be20-778117d3215e){.v}[&#x20;of 'I' with a relative, as in&#x20;](/objects/5ec07d75-43f9-8935-be20-778117d3215e)[nachoweza](/objects/5ec07d75-43f9-8935-be20-778117d3215e){.v}
 - [Present&#x20;](/objects/5e474c59-74b3-827e-a6e6-cf89228024cb)[na-](/objects/5e474c59-74b3-827e-a6e6-cf89228024cb){.v}[&#x20;of 'I' speaking to several, without&#x20;](/objects/5e474c59-74b3-827e-a6e6-cf89228024cb)[wa-](/objects/5e474c59-74b3-827e-a6e6-cf89228024cb){.v}[, as in&#x20;](/objects/5e474c59-74b3-827e-a6e6-cf89228024cb)[naombeni](/objects/5e474c59-74b3-827e-a6e6-cf89228024cb){.v}
 - [Subjunctive, also negative with&#x20;](/objects/01a139f4-b817-a113-2332-c3228bcec486)[si-](/objects/01a139f4-b817-a113-2332-c3228bcec486){.v}
+- [Subjunctive 1PL hortative with plural -ni (T-SBJV-PL)](/objects/602c5fb2-1e61-84d1-97d8-7e8d23dc9308)
+- [Subjunctive non-1PL with object marker and plural -eni (T-SBJV-OM-ENI)](/objects/da415f46-6e02-87c2-aed5-ee4d2342076d)
 - [Subjunctive of 'be'](/objects/524c4d24-6734-880d-af2a-994c9c62144e)
 - [Consecutive&#x20;](/objects/01a23004-4a85-6f22-137c-cb265c92bf10)[ka-](/objects/01a23004-4a85-6f22-137c-cb265c92bf10){.v}[&#x20;with the subjunctive ending](/objects/01a23004-4a85-6f22-137c-cb265c92bf10)
 - [Consecutive subjunctive of 'be'](/objects/0aa81f4d-0bd4-81f6-a8bb-71af4fcbacb8)
@@ -2281,7 +2285,7 @@ The verb 'be'
 :::
 
 ::: {field=discussion}
-'To be' is the short stem [-w-]{.v}, with a longer stem [-kuw-]{.v} after some tense prefixes.
+'To be' is the short stem [-w-]{.v}, with a longer stem [-kuw-]{.v} after some tense prefixes, and the plural imperative stem [iw-]{.v} restricted to [ENV-#\_eni#](/objects/19e4066d-c6e2-8fcc-b823-00b5cc65b091) for [iweni]{.v} (see [The imperative](/objects/01a2182b-825d-fd41-8a34-7601ad92c4ab)).
 
 ### Forms
 
@@ -2641,9 +2645,9 @@ With the relative [-o-]{.v}, as in [watakaosoma]{.v} 'who will read', only [-tak
 Source: [A Handbook of the Swahili Language as Spoken at Zanzibar](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c){.nostyle url="silfw://localhost/link?database%3dswh%26tool%3dGuideSourcesEdit%26guid%3d01a2a575-b403-1e19-5374-cf17fb29ea5c%26tag%3d"}, at: pp. 135, 389
 :::
 
-### -taka- before a stem
+### -taka- requires a relative
 
-The future [-taka-]{.v} takes a relative, so it is not read directly before some stems where this gave a second, wrong reading: [kutakatisha]{.v} is 'to purify', and [atakapotoa]{.v} is 'when he or she gives' (Steere 1894, pp. 119 and 135, for the relative; the list of stems is our own analysis).
+The future [-taka-]{.v} stands only in templates with an obligatory relative slot: [T-IND-TAKA](/objects/a2f7157c-a4a1-832f-b3c2-115f35657986) (with [S-TAMTAKA](/objects/515f3845-dde2-875f-930c-f818713b454e) and [S-REL-TAKA](/objects/686d19c6-cf73-832e-891a-7086c56214a9)) and [T-IND-TAKA-OM](/objects/8149adc1-90e1-849c-8d9d-37472785998c) (with [S-TAMTAKAB](/objects/a13dba56-1b84-8b04-9ebb-21186b3b506d) and [S-REL-TAKA-OM](/objects/33bf7bac-0f34-8241-bdf5-ea2852e538cb)). These replace the earlier ad hoc prohibitions against [-taka-]{.v} before bare stems, so [kutakatisha]{.v} is only 'to purify' and [atakapotoa]{.v} is 'when he or she gives' (Steere 1894, pp. 119 and 135, for the relative). Both relative slots also include a zero coalesced relative prefix [REL.o]{.v} in environment [ENV-\_o](/objects/01a13763-e3fa-b6a6-a356-ef3f86443469), so orthographic o+o -> o forms such as [utakaondoka]{.v}, [watakaongozwa]{.v}, [watakaongoza]{.v} and [utakaondoa]{.v} parse without affecting [T-IND](/objects/01a13864-6fed-0f3b-5030-8bdf1afa6438).
 
 ### Conditional
 
@@ -2882,11 +2886,13 @@ An imperative with an object marker ends in [-e]{.v}: [mpeni]{.v} 'give him or h
 
 ### Irregular forms
 
-[lete]{.v} 'bring', [njoo]{.v} 'come' and [nenda]{.v} 'go' are listed. One-syllable verbs take no bare imperative: [wa]{.v}, [la]{.v}, [pa]{.v}, [cha]{.v} alone are not imperatives. The wrong forms [chia]{.v}, [lwa]{.v} and [piana]{.v} are not read. A bare second person [ku-]{.v} object is not allowed on an imperative, since the reflexive is [ji-]{.v}.
+[lete]{.v} 'bring', [njoo]{.v} 'come' (word-initial only, environment [ENV-#\_](/objects/01a13764-2894-7efc-5c43-2365cab17d7c), so [kunjoo]{.v} and [ananjoo]{.v} are rejected while [njoo]{.v} and [njooni]{.v} parse) and [nenda]{.v} 'go' are listed. One-syllable verbs take no bare imperative: [wa]{.v}, [la]{.v}, [pa]{.v}, [cha]{.v} alone are not imperatives. The wrong forms [chia]{.v}, [lwa]{.v} and [piana]{.v} are not read. A bare second person [ku-]{.v} object is not allowed on an imperative, since the reflexive is [ji-]{.v}.
 
 [kuleni]{.v}, [kunyweni]{.v}, [kufeni]{.v} and [kuweni]{.v} 'eat, drink, die, be (to several)' keep [ku-]{.v}; the class 15 and 17 subject [ku-]{.v} takes no plural [-ni]{.v}, so they are not also read as its subjunctive. The singular [kula]{.v}, [kunywa]{.v} and [kufa]{.v} is read only as the infinitive.
 
-The grammar also reads [leni]{.v}, [nyweni]{.v}, [feni]{.v}, [weni]{.v}, [jeni]{.v} and [peni]{.v} without [ku-]{.v}, although speakers would not use them.
+For 'be', [iweni]{.v} 'be! (to several)' is read from the alternate stem [iw-]{.v} with environment [ENV-#\_eni#](/objects/19e4066d-c6e2-8fcc-b823-00b5cc65b091) via [T-IMPP](/objects/01a1419c-dc14-9390-2680-f86499905958) ([iw-e=ni]{.v}), so [weni]{.v} is no longer read via bare [w]{.v} and [iw-]{.v} does not leak into [iwa]{.v}, [iwe]{.v}, [niweni]{.v}, [kuiwa]{.v} or [niwa]{.v}.
+
+The grammar also reads [leni]{.v}, [nyweni]{.v}, [feni]{.v}, [jeni]{.v} and [peni]{.v} without [ku-]{.v}, although speakers would not use them.
 
 [ka-]{.v}, an optional object marker, a stem and [-e]{.v} make 'go and ...': [kafanye]{.v}, [kawaambie]{.v}, [katafuteni]{.v}. Only stems with a bare imperative take it, so [la]{.v}, [wa]{.v}, [cha]{.v} and [pa]{.v} do not; loan verbs do not either.
 
@@ -3102,7 +3108,7 @@ The subjunctive takes none, except after 'be', so [alipatepo]{.v}, [alisememo]{.
 
 The subjunctive repeats the stem with [-e-]{.v} between: [msihamehame]{.v}, [tuwakatekate]{.v}. [-a-]{.v} between is also read ([msihamahame]{.v}).
 
-With the plural [-ni]{.v}, [m-]{.v} is read as the object 'him or her', not as 'you (plural)': [msomeni]{.v}.
+Plural [-ni]{.v} is no longer open on [T-SBJV](/objects/01a139f4-b817-a113-2332-c3228bcec486) or the consecutive subjunctive. It is restricted to two templates: [T-SBJV-PL](/objects/602c5fb2-1e61-84d1-97d8-7e8d23dc9308) for the first-person plural hortative ([S-SM-1PL](/objects/7591e855-acbb-84ef-9a78-91795c83e885) with [tu-]{.v}/[tw-]{.v} and [S-POST-PL](/objects/c1fd1c2e-0f07-8f88-8617-369f968dcf1e), without [sp]{.v}), and [T-SBJV-OM-ENI](/objects/da415f46-6e02-87c2-aed5-ee4d2342076d) for non-1PL subjects ([S-SM-NON1PL](/objects/a634a77e-4ed7-849b-8a01-1faef949d475)) with an object marker and [-e=ni]{.v} (such as [niwaambieni]{.v}, [niwahakikishieni]{.v} and [niwapongezeni]{.v}). With the plural [-ni]{.v}, [m-]{.v} is read as the object 'him or her', not as 'you (plural)': [msomeni]{.v}.
 
 Meanings: [asome]{.v}: Luke 4:16, Biblica (CC BY-SA 4.0); [tumwimbie]{.v}: Psalms 95:1, Biblica (CC BY-SA 4.0); [usiogope]{.v}: Lamentations 3:57, Biblica (CC BY-SA 4.0).
 
@@ -3303,6 +3309,8 @@ position: 46
 
 [kupost.]{bold=on} The verb [posti]{.v} has a variant [post]{.v} that stands only after a vowel, so that [kupost]{.v} reads and the English word [post]{.v} on its own does not.
 
+[C-final loan applicative and passive.]{bold=on} Class [EXT after C-final loan APPL](/objects/85222279-4292-816d-adac-6fe3cd4335c4) ([xapo-l]{.v}) sits under [EXT any verb stem (after PASS)](/objects/01a23161-c02c-6313-7f83-2df44ca3aadf) for consonant-final loan verbs after the applicative suffix [-i-]{.v} ([APPL](/objects/1200e16f-7b00-8388-ac2a-22b9a76fae36), [ENV-C\_](/objects/01a19662-d86f-3b33-e2c2-c376e5ef09a9)). It connects to [RECP](/objects/01a13f74-1772-207d-3100-4c4c203a4b24) and [AGT.NMLZ.a (applied)](/objects/f0b37910-4424-85e0-be23-ca6ac3513079) (restoring [mhudumia]{.v}), while the loan passive carries alternate [-iw-]{.v} ([ENV-C\_](/objects/01a19662-d86f-3b33-e2c2-c376e5ef09a9)) and the zero loan applicative drops its [ENV-C_iw]{.v} and [ENV-C_iV]{.v} environments to avoid redundant chains.
+
 After a consonant both [-ish-]{.v} and [-iz-]{.v} occur, and the sound before does not say which, so a stem is marked when it takes no [-z-]{.v}. [-tum-]{.v} 'send' is one: so [matumizi]{.v} comes from [-tumi-]{.v} 'use' alone. So are marked [-nyong-]{.v} 'strangle', [-tu-]{.v} 'halt', [-fuku-]{.v} 'dig up', [-kom-]{.v} 'stop', [-low-]{.v} 'be soaked', [-sindik-]{.v} 'extract', [-chu-]{.v} 'rub', [-ti-]{.v} 'put' and [-zoelek-]{.v} 'be accustomed'.
 
 No reciprocal or passive attaches directly to [-j-]{.v} 'come', so [jana]{.v} is not 'come to each other'. After the applicative it does: [jiana]{.v} and [jiwa]{.v} are read.
@@ -3322,6 +3330,7 @@ New words are made from a verb stem by extensions (applicative, causative, stati
 - [-i](/objects/eb922cbf-e2dc-8cbe-a54c-c9a48fba7029){.v}[&#x20;action noun after a causative](/objects/eb922cbf-e2dc-8cbe-a54c-c9a48fba7029)
 - [-i](/objects/4546702f-61b6-88a4-a15a-89100056e6ce){.v}[&#x20;person noun after a causative](/objects/4546702f-61b6-88a4-a15a-89100056e6ce)
 - [-i-](/objects/6b5d0794-a355-8498-b0ff-a7cc424292d1){.v}[&#x20;applicative of verbs that end in&#x20;](/objects/6b5d0794-a355-8498-b0ff-a7cc424292d1)[i](/objects/6b5d0794-a355-8498-b0ff-a7cc424292d1){.v}
+- [-i-](/objects/1200e16f-7b00-8388-ac2a-22b9a76fae36){.v}[&#x20;applicative of consonant-final loan verbs into&#x20;](/objects/1200e16f-7b00-8388-ac2a-22b9a76fae36)[xapo-l](/objects/85222279-4292-816d-adac-6fe3cd4335c4)
 - [-k-](/objects/289a2dbf-aa68-8be1-b727-27ad97f7a289){.v}[&#x20;stative after a reversive](/objects/289a2dbf-aa68-8be1-b727-27ad97f7a289)
 - [-le-](/objects/01a13f74-15f7-a48b-4f5f-86b3649d8f6b){.v}[&#x20;applicative](/objects/01a13f74-15f7-a48b-4f5f-86b3649d8f6b)
 - [-lek-](/objects/01a13f74-1753-c678-4dd7-18699e2bdb47){.v}[&#x20;stative](/objects/01a13f74-1753-c678-4dd7-18699e2bdb47)
@@ -3868,6 +3877,8 @@ Some verbs look like a stative but are verbs of their own, with a passive: [tung
 
 A passive made on [fanyika]{.v}, as in [umefanyikwa]{.v}, is not standard and is not read (our own analysis).
 
+The [Object](/objects/01a22e42-bbbe-cc4a-228f-87e8897261e2) feature blocks the stative on [ishi]{.v} 'live' and [ish]{.v} 'finish': both are marked [noobj](/objects/01a22e42-bbd4-2096-501f-d70587549177) ('No object'), while [STAT](/objects/01a23161-c120-94d8-3891-b13d7ff38874) on VC-A requires [obj](/objects/01a22e42-bbd3-7609-5bf8-069a5cca061a) ('Takes object'), matching VC-B. This retires spurious stative readings on forms such as [waishikao]{.v}, [kuishika]{.v}, [haishiki]{.v} and [yameishika]{.v} and blocks [kuishwa]{.v} and [kuishana]{.v}, while leaving the other VC-A verbs (whose feature is unset) unaffected.
+
 ### Listed stems
 
 [fanyika]{.v} 'be done' is [-fany-]{.v} with the stative, not a root [-fanyik-]{.v}. The root [-tumik-]{.v} is kept, because [zinatumikika]{.v} needs the stative twice.
@@ -4177,7 +4188,9 @@ The same holds for [hudumu]{.v}, [hesabu]{.v}, [hukumu]{.v}, [haribu]{.v}, [hesh
 
 ### Special
 
-[silimu]{.v} 'become a Muslim' is shortened to [-silim-]{.v} only before i followed by sh, k or w, as in [silimisha]{.v}, so that [asilimia]{.v} 'percent' is read only as a noun. [hofu]{.v} 'fear' and [dhoofu]{.v} 'grow weak' take [-i-]{.v} where o would ask for [-e-]{.v}: [nilihofia]{.v} 'I feared' (Deuteronomy 32:27), [kudhoofika]{.v} 'to grow weaker' (2 Samuel 3:1).
+[silimu]{.v} 'become a Muslim' is shortened to [-silim-]{.v} only before i followed by sh, k or w, as in [silimisha]{.v}, so that [asilimia]{.v} 'percent' is read only as a noun. [hofu]{.v} 'fear' and [dhoofu]{.v} 'grow weak' take [-i-]{.v} where o would ask for [-e-]{.v}: [nilihofia]{.v} 'I feared' (Deuteronomy 32:27), [kudhoofika]{.v} 'to grow weaker' (2 Samuel 3:1). [nasibu]{.v} has an alternate stem [nasib]{.v} in environment [ENV-\_i](/objects/01a1fdb5-18ae-6798-3834-f5d4fd0962f8), matching [kaim]{.v} on [kaimu]{.v}, so [akinasibisha]{.v}, [kujinasibisha]{.v} and [kunasibishwa]{.v} parse while bare [nasib]{.v} stays only the proper name and bare verb [nasibu]{.v} stays blocked.
+
+For consonant-final loan verbs, the applicative suffix [-i-]{.v} ([APPL](/objects/1200e16f-7b00-8388-ac2a-22b9a76fae36), environment [ENV-C\_](/objects/01a19662-d86f-3b33-e2c2-c376e5ef09a9)) sends the stem to class [EXT after C-final loan APPL](/objects/85222279-4292-816d-adac-6fe3cd4335c4) ([xapo-l]{.v}), and the loan passive adds alternate [-iw-]{.v} in [ENV-C\_](/objects/01a19662-d86f-3b33-e2c2-c376e5ef09a9) so passive and applied forms stay separate (see [Derivation and extensions](/objects/01a21dbe-64a3-e023-093f-2c18674ed63b)).
 
 Meanings: [kuruhusu]{.v}, [kuruhusiwa]{.v}: English Wiktionary (Kaikki extract), CC BY-SA 4.0.
 
@@ -5121,7 +5134,7 @@ Word classes (25):
 - Relative word (word class)
 - Verb (word class)
 
-Affix slots (79):
+Affix slots (88):
 
 - S-AC adjectival concord (slot)
 - S-AC-8 (slot)
@@ -5202,8 +5215,17 @@ Affix slots (79):
 - S-RELSUF (slot)
 - S-LOCENC (slot)
 - S-JE (slot)
+- S-FVA-KA (slot)
+- S-KA-COLL (slot)
+- S-POST-PL (slot)
+- S-REL-TAKA (slot)
+- S-REL-TAKA-OM (slot)
+- S-SM-1PL (slot)
+- S-SM-NON1PL (slot)
+- S-TAMTAKA (slot)
+- S-TAMTAKAB (slot)
 
-Inflection classes (69):
+Inflection classes (70):
 
 - 9/10 abbreviation, takes no affixes (class)
 - CONCORD-OVERT (class)
@@ -5274,6 +5296,7 @@ Inflection classes (69):
 - Adjective concord with mi- before e (class)
 - EXT applied output (class)
 - EXT passive output (class)
+- EXT after C-final loan APPL (class)
 
 Phonemes (46):
 
