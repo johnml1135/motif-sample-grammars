@@ -297,18 +297,18 @@
       "id": "ntrex-tur",
       "lang": "tur",
       "group": "other",
-      "title": "NTREX-128 news translations",
+      "title": "NTREX-128 news translations (known text)",
       "format": "lines",
       "url": "https://raw.githubusercontent.com/MicrosoftTranslator/NTREX/468c6b69c7f6a75d31d4743d9daba2af566cc18d/NTREX-128/newstest2019-ref.tur.txt",
       "pin": "MicrosoftTranslator/NTREX commit 468c6b69c7f6",
       "sha256": "bd0c3978cb7d283ee5f8834d90a32fe2ffd0c71e4b133c677cff259d07a70ea9",
       "licence": "CC-BY-SA-4.0",
       "licenceUrl": "https://github.com/MicrosoftTranslator/NTREX/blob/468c6b69c7f6a75d31d4743d9daba2af566cc18d/LICENSE.md",
-      "attribution": "NTREX-128, Federmann, Kocmi and Xin (2022), Microsoft Translator.",
+      "attribution": "NTREX-128, Federmann, Kocmi and Xin (2022), Microsoft Translator. The Turkish grammar was partly built from this text: all 1,997 lines were in its word counts, and their unread words were read to find missing stems.",
       "sourceMatch": [
         "MicrosoftTranslator/NTREX"
       ],
-      "short": "NTREX-128"
+      "short": "NTREX-128 (known text)"
     },
     {
       "id": "heldout-tur-news",
