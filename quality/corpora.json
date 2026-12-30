@@ -549,7 +549,1258 @@
         "corrected": 0,
         "listsRead": ["added stems", "set-aside words"]
       }
+    },
+    {
+      "id": "sme-wiki-known",
+      "lang": "sme",
+      "group": "other",
+      "title": "Northern Sámi Wikipedia sample (text the word list was built from)",
+      "short": "Wikipedia sample",
+      "format": "lines",
+      "url": "https://raw.githubusercontent.com/johnml1135/pangloss-public-grammars/33655201948523cf57090b7b19de1f12c2855385/quality/texts/sme-wiki-known.txt",
+      "pin": "pangloss-public-grammars commit 336552019485; prose of 118 articles from the sewiki pages-articles dump of 2026-11-01",
+      "sha256": "59eaa650f18ad27db082eafaba5828d6757d737b2d8e59feaf240ef4fc66ae21",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Northern Sámi Wikipedia contributors. Prose of 118 articles. Known text: the word list was built from it.",
+      "sourceMatch": [
+        "se.wikipedia.org"
+      ],
+      "sampling": {
+        "dump": "sewiki pages-articles",
+        "dumpDate": "2026-11-01",
+        "dumpSha256": "10e18f1810b5084ec76a5d41b5038ddf4afc14366d76d6124f6cf41c33d7c336",
+        "seed": 20261230,
+        "eligibility": [
+          "Main namespace, not a redirect, not a disambiguation page.",
+          "Prose only: no tables, templates, infoboxes, lists, headings, captions, references or category lines; NFC; one paragraph per line; a paragraph needs at least 5 words and sentence punctuation.",
+          "Stubs left out: at least 50 running words (tokens containing a letter).",
+          "Template-made families left out: in each sentence, tokens with a digit become 0 and capitalised tokens become X; a sentence shape of 4 or more tokens, 2 or more of them lower case, found on 5 or more pages is formulaic; a page with more than half its running words in formulaic sentences is left out."
+        ],
+        "order": "Eligible page ids ascending, shuffled with Python random.Random(seed); whole articles in that order until at least 20,000 running words; each dropped article replaced by the next in that order.",
+        "eligiblePages": 835,
+        "dropped": [
+          {
+            "pageId": 3326,
+            "reason": "list text slipped through the extraction; under 50 words once removed"
+          },
+          {
+            "pageId": 3294,
+            "reason": "list text slipped through the extraction; under 50 words once removed"
+          },
+          {
+            "pageId": 3807,
+            "reason": "list text slipped through the extraction; under 50 words once removed"
+          },
+          {
+            "pageId": 3356,
+            "reason": "list text slipped through the extraction; under 50 words once removed"
+          },
+          {
+            "pageId": 3602,
+            "reason": "list text slipped through the extraction; under 50 words once removed"
+          },
+          {
+            "pageId": 5400,
+            "reason": "lyrics (a national anthem)"
+          },
+          {
+            "pageId": 6269,
+            "reason": "not Northern Sámi (mostly quoted sentences in other languages)"
+          }
+        ]
+      },
+      "texts": [
+        {
+          "title": "Suopmelaš-ugralaš gielat",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=304371",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 1005,
+          "revisionId": 304371
+        },
+        {
+          "title": "Váibmu-geahpes-jiellun",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=287227",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 21046,
+          "revisionId": 287227
+        },
+        {
+          "title": "Spábbačiekčama máilmmimeašttirgilvvut",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=302146",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 22866,
+          "revisionId": 302146
+        },
+        {
+          "title": "Olmmošvuođa eahpeávnnaslaš kulturárbbi ovddasteaddji listu",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=306981",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 26884,
+          "revisionId": 306981
+        },
+        {
+          "title": "Kim Jong-il",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=306048",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 12556,
+          "revisionId": 306048
+        },
+        {
+          "title": "Bulimiija",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=301444",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 24851,
+          "revisionId": 301444
+        },
+        {
+          "title": "Artrosa",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=299737",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 23433,
+          "revisionId": 299737
+        },
+        {
+          "title": "Yle Sámi Radio",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=307787",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 10462,
+          "revisionId": 307787
+        },
+        {
+          "title": "Helena Westermarck",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=291340",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 23219,
+          "revisionId": 291340
+        },
+        {
+          "title": "Carl Jaenisch",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=291463",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 23258,
+          "revisionId": 291463
+        },
+        {
+          "title": "Ruth Bader Ginsburg",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=297066",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 25841,
+          "revisionId": 297066
+        },
+        {
+          "title": "Párvusz",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=252696",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 6906,
+          "revisionId": 252696
+        },
+        {
+          "title": "Várri",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=301747",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 16888,
+          "revisionId": 301747
+        },
+        {
+          "title": "Elektrolyhtta",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=277745",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 20312,
+          "revisionId": 277745
+        },
+        {
+          "title": "Gielddasámegiela ortografiija",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=285062",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 14773,
+          "revisionId": 285062
+        },
+        {
+          "title": "Fierpmádatlogan",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=303782",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 8730,
+          "revisionId": 303782
+        },
+        {
+          "title": "Filosofiija",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=305231",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 25384,
+          "revisionId": 305231
+        },
+        {
+          "title": "Pertti Kurikan Nimipäivät",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=307823",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 19719,
+          "revisionId": 307823
+        },
+        {
+          "title": "Pyykösjärvi (jávri)",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=296398",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 25723,
+          "revisionId": 296398
+        },
+        {
+          "title": "Large Hadron Collider",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=303119",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 16969,
+          "revisionId": 303119
+        },
+        {
+          "title": "Per-Willy Amundsen",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=291680",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 17040,
+          "revisionId": 291680
+        },
+        {
+          "title": "Gustav Hasselbrink",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=292607",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 12692,
+          "revisionId": 292607
+        },
+        {
+          "title": "Musihkkabuvttadeaddji",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=292486",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 23110,
+          "revisionId": 292486
+        },
+        {
+          "title": "Kristian Birkeland",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=300117",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 14741,
+          "revisionId": 300117
+        },
+        {
+          "title": "Ábirievssat",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=300037",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 5435,
+          "revisionId": 300037
+        },
+        {
+          "title": "Obstruktiiva geahpesdávda",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=300065",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 24849,
+          "revisionId": 300065
+        },
+        {
+          "title": "Jievjaheargi novealla",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=305399",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 19656,
+          "revisionId": 305399
+        },
+        {
+          "title": "Gándil",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=305032",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 20551,
+          "revisionId": 305032
+        },
+        {
+          "title": "Thorbjørn Jagland",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=291671",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 8807,
+          "revisionId": 291671
+        },
+        {
+          "title": "Eurovision lávllagilvvohallan 2018",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=303171",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 22730,
+          "revisionId": 303171
+        },
+        {
+          "title": "Deanu gielda",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=308094",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 1602,
+          "revisionId": 308094
+        },
+        {
+          "title": "Konvenšuvdna eahpeávnnaslaš kulturárbbi suodjaleami birra",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=306940",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 26881,
+          "revisionId": 306940
+        },
+        {
+          "title": "Annukka Hirvasvuopio-Laiti",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=302685",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 4141,
+          "revisionId": 302685
+        },
+        {
+          "title": "Buskeruda fylka",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=308010",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 1646,
+          "revisionId": 308010
+        },
+        {
+          "title": "Norgga Boasta",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=279121",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 12698,
+          "revisionId": 279121
+        },
+        {
+          "title": "Nils Nilsson Skum",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=303463",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 23076,
+          "revisionId": 303463
+        },
+        {
+          "title": "Speččon",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=300675",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 24771,
+          "revisionId": 300675
+        },
+        {
+          "title": "Predikatiiva",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=287194",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 18287,
+          "revisionId": 287194
+        },
+        {
+          "title": "Ynys Enlli",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=302597",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 23013,
+          "revisionId": 302597
+        },
+        {
+          "title": "Trygve Bratteli",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=305996",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 12078,
+          "revisionId": 305996
+        },
+        {
+          "title": "Säämi suuvâ laavlâ",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=307017",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 3193,
+          "revisionId": 307017
+        },
+        {
+          "title": "Geahpesboras",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=297213",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 20663,
+          "revisionId": 297213
+        },
+        {
+          "title": "Fiži",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=307913",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 1468,
+          "revisionId": 307913
+        },
+        {
+          "title": "Gákti",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=304819",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 5407,
+          "revisionId": 304819
+        },
+        {
+          "title": "Min Áigi",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=306969",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 4147,
+          "revisionId": 306969
+        },
+        {
+          "title": "Jikŋon II",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=304004",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 25936,
+          "revisionId": 304004
+        },
+        {
+          "title": "Rauni Magga Lukkari",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=306053",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 2701,
+          "revisionId": 306053
+        },
+        {
+          "title": "Ávus",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=287532",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 6537,
+          "revisionId": 287532
+        },
+        {
+          "title": "Riddu Riđđu",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=305280",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 10649,
+          "revisionId": 305280
+        },
+        {
+          "title": "Čizzeboras",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=299346",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 21063,
+          "revisionId": 299346
+        },
+        {
+          "title": "Arnold Rüütel",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=300039",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 5406,
+          "revisionId": 300039
+        },
+        {
+          "title": "Mio Negga",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=293227",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 24613,
+          "revisionId": 293227
+        },
+        {
+          "title": "Čielgeađa",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=287425",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 20237,
+          "revisionId": 287425
+        },
+        {
+          "title": "Kemiijalaš dássedeaddu",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=302593",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 26668,
+          "revisionId": 302593
+        },
+        {
+          "title": "Eurohpá uniovnna vuođđovuoigatvuođadoaimmahat",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=283722",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 22817,
+          "revisionId": 283722
+        },
+        {
+          "title": "Sáttoáhpi",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=290435",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 23793,
+          "revisionId": 290435
+        },
+        {
+          "title": "Demokritos",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=300688",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 25387,
+          "revisionId": 300688
+        },
+        {
+          "title": "Lohkosánit",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=297402",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 25893,
+          "revisionId": 297402
+        },
+        {
+          "title": "Kárášjohka",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=306367",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 1592,
+          "revisionId": 306367
+        },
+        {
+          "title": "Nataša Gliha Komac",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=304845",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 26978,
+          "revisionId": 304845
+        },
+        {
+          "title": "Johan Ludvig Runeberg",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=291273",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 20948,
+          "revisionId": 291273
+        },
+        {
+          "title": "Inuhkat",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=304093",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 1357,
+          "revisionId": 304093
+        },
+        {
+          "title": "Saloinen",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=302150",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 6173,
+          "revisionId": 302150
+        },
+        {
+          "title": "Peeʹrvesǩ",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=306983",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 23668,
+          "revisionId": 306983
+        },
+        {
+          "title": "Sámi Grand Prix",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=307009",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 8736,
+          "revisionId": 307009
+        },
+        {
+          "title": "Histologiija",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=306355",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 24919,
+          "revisionId": 306355
+        },
+        {
+          "title": "Erkki Lumisalmi",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=294663",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 4478,
+          "revisionId": 294663
+        },
+        {
+          "title": "Vuovdi",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=293160",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 24589,
+          "revisionId": 293160
+        },
+        {
+          "title": "Peter Christen Asbjørnsen",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=292580",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 14756,
+          "revisionId": 292580
+        },
+        {
+          "title": "Sámi Dáiddačehpiid Searvi",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=301623",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 9099,
+          "revisionId": 301623
+        },
+        {
+          "title": "REMA 1000",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=279132",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 16939,
+          "revisionId": 279132
+        },
+        {
+          "title": "Birgon",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=290138",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 6390,
+          "revisionId": 290138
+        },
+        {
+          "title": "Sámiid ruovttuguovlu (Suopma)",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=294279",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 9818,
+          "revisionId": 294279
+        },
+        {
+          "title": "Raül Romeva",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=306988",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 22695,
+          "revisionId": 306988
+        },
+        {
+          "title": "Janne Seurujärvi",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=299135",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 4229,
+          "revisionId": 299135
+        },
+        {
+          "title": "Adjágas",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=301457",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 4809,
+          "revisionId": 301457
+        },
+        {
+          "title": "Pirita Näkkäläjärvi",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=307349",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 12026,
+          "revisionId": 307349
+        },
+        {
+          "title": "Kymragiella",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=304381",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 1195,
+          "revisionId": 304381
+        },
+        {
+          "title": "Tawakkul Karman",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=298302",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 25989,
+          "revisionId": 298302
+        },
+        {
+          "title": "Stearkalas",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=305222",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 25138,
+          "revisionId": 305222
+        },
+        {
+          "title": "Alborza provinsa",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=306857",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 25643,
+          "revisionId": 306857
+        },
+        {
+          "title": "Suoma Sámi Nuorat rs.",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=300836",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 8866,
+          "revisionId": 300836
+        },
+        {
+          "title": "Hildur Guðnadóttir",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=294585",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 25094,
+          "revisionId": 294585
+        },
+        {
+          "title": "Sogn ja Fjordane fylka",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=307462",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 1657,
+          "revisionId": 307462
+        },
+        {
+          "title": "Nearvagođus",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=300729",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 24922,
+          "revisionId": 300729
+        },
+        {
+          "title": "Geatnegasvuođaetihkka",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=297175",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 25390,
+          "revisionId": 297175
+        },
+        {
+          "title": "Per Isak Juuso",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=306042",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 23070,
+          "revisionId": 306042
+        },
+        {
+          "title": "Solju",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=307365",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 25947,
+          "revisionId": 307365
+        },
+        {
+          "title": "Suomagiella",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=298645",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 974,
+          "revisionId": 298645
+        },
+        {
+          "title": "Buolbmát",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=289582",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 7218,
+          "revisionId": 289582
+        },
+        {
+          "title": "Radon",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=297234",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 25863,
+          "revisionId": 297234
+        },
+        {
+          "title": "Kilimanjaro",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=296675",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 13134,
+          "revisionId": 296675
+        },
+        {
+          "title": "Čibberefleaksa",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=287475",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 23092,
+          "revisionId": 287475
+        },
+        {
+          "title": "Ailo Mikkelsen Gaup",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=307993",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 9180,
+          "revisionId": 307993
+        },
+        {
+          "title": "Rwanda",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=306992",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 1525,
+          "revisionId": 306992
+        },
+        {
+          "title": "Bårjås",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=306200",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 25498,
+          "revisionId": 306200
+        },
+        {
+          "title": "Vuodjinkoarta",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=290754",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 15865,
+          "revisionId": 290754
+        },
+        {
+          "title": "Sálti (kemiija)",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=302594",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 20305,
+          "revisionId": 302594
+        },
+        {
+          "title": "Viidna",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=287423",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 20552,
+          "revisionId": 287423
+        },
+        {
+          "title": "Helssega metro",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=307345",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 14792,
+          "revisionId": 307345
+        },
+        {
+          "title": "Fuolki",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=299191",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 4721,
+          "revisionId": 299191
+        },
+        {
+          "title": "Gođus",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=299347",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 20972,
+          "revisionId": 299347
+        },
+        {
+          "title": "Nuortalaččaid ja gielddasápmelaččaid gahpirat",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=303520",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 23667,
+          "revisionId": 303520
+        },
+        {
+          "title": "Dánmárku",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=306882",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 966,
+          "revisionId": 306882
+        },
+        {
+          "title": "Trygve Lund Guttormsen",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=301572",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 12132,
+          "revisionId": 301572
+        },
+        {
+          "title": "Báiski",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=298520",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 5439,
+          "revisionId": 298520
+        },
+        {
+          "title": "Davvi-Trøndelága fylka",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=307455",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 1647,
+          "revisionId": 307455
+        },
+        {
+          "title": "Jan P. Syse",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=306002",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 12503,
+          "revisionId": 306002
+        },
+        {
+          "title": "Álgobávkkeheapmi",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=307951",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 8062,
+          "revisionId": 307951
+        },
+        {
+          "title": "Katla (vulkána)",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=271760",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 19274,
+          "revisionId": 271760
+        },
+        {
+          "title": "Petra Laiti",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=306984",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 23555,
+          "revisionId": 306984
+        },
+        {
+          "title": "Rwanda álbmotgoddin",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=306993",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 8018,
+          "revisionId": 306993
+        },
+        {
+          "title": "Behtolaš ustibat",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=297196",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 23016,
+          "revisionId": 297196
+        },
+        {
+          "title": "Buddhisma",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=287332",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 19269,
+          "revisionId": 287332
+        },
+        {
+          "title": "Guovdageaidnu",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=308014",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 1605,
+          "revisionId": 308014
+        },
+        {
+          "title": "Aotearoa",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=306864",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 1474,
+          "revisionId": 306864
+        },
+        {
+          "title": "Cabécargiella",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=302345",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 16926,
+          "revisionId": 302345
+        },
+        {
+          "title": "Israel Ruong",
+          "author": "Northern Sámi Wikipedia contributors",
+          "publisher": "Northern Sámi Wikipedia",
+          "url": "https://se.wikipedia.org/w/index.php?oldid=301636",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageId": 12693,
+          "revisionId": 301636
+        }
+      ]
     }
   ],
-  "notes": {}
+  "notes": {
+    "sme": [
+      {
+        "text": "The Northern Sámi Wikipedia sample is known text: the grammar’s word list was built from this Wikipedia. Its figure shows coverage of known text and must not be read as a score on new text.",
+        "url": "https://github.com/johnml1135/pangloss-public-grammars/blob/main/quality/texts/sme-wiki-known.NOTICE.md",
+        "link": "Articles and licence"
+      }
+    ]
+  }
 }
