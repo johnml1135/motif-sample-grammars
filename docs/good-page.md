@@ -13,7 +13,7 @@ Every criterion below is a fact about the grammar's own files and can be checked
 ## Quality
 
 2. **Better.** At most 5% of the made-up non-words are accepted. A grammar that accepts too much cannot correct spelling. Three of our grammars are near 2% or lower. The share depends on how short a language's words are, so a made-up word can be a well-formed one: a high share is a reason to look for the causes, never to cut right words.
-3. **Must.** Every text used for measuring is named in the source list, so the page can say whether the grammar was built from it.
+3. **Must.** Every text used for measuring is named in the source list, so the page can say whether the grammar was built from it. A held-out set is the exception: the grammar is never built from it, so the source list must not name it as copied or consulted.
 4. **Better.** At least 80% of running words are analysed in text the grammar was not built from. Below 80% our page calls the result unusable. Coverage is not accuracy.
 
 ## Grammar Guide

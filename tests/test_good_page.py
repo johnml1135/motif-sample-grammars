@@ -73,6 +73,7 @@ Sounds and spelling
         "ldml": ["xx", "en"],
         "status": "Demo",
         "source_url": "https://example.org/text/",
+        "corpora": [{"lang": "xx", "id": "text", "sourceMatch": ["example.org/text/"]}],
         "quality": {"groups": {"other": {"tokens": {"covered": 9, "total": 10}}},
                     "nonWords": {"accepted": 1, "total": 100}},
         "examples": {"xx": [{"word": "mota"}], "sentences": {"xx": [{"label": "Clean", "text": "Mota motaku."},
@@ -93,8 +94,7 @@ def build(root, g):
     write(grammar / "guide" / "guide-xx.fwmd", g["guide"])
     write(grammar / "SOURCES.yaml", f"status: {g['status']}\nsources:\n  - url: {g['source_url']}\n")
     write(root / "site" / "examples.json", g["examples"])
-    write(root / "quality" / "corpora.json",
-          {"corpora": [{"lang": "xx", "id": "text", "sourceMatch": ["example.org/text/"]}]})
+    write(root / "quality" / "corpora.json", {"corpora": g["corpora"]})
     write(root / "results" / "xx.json", g["quality"])
     write(root / "snap" / "xx.json", g["snapshot"])
     fake = root / "pangloss"
@@ -168,6 +168,27 @@ def test_criterion_passes_then_fails(name, tmp_path, capsys):
     code, out = check(build(tmp_path / "bad", spoiled), name, capsys)
     assert code == 1
     assert f"check {name}: not met: xx" in out
+
+
+HELD_OUT = {"lang": "xx", "id": "unseen", "group": "heldout", "sourceMatch": ["example.org/unseen/"]}
+
+
+def test_a_held_out_set_is_not_looked_for_in_sources(tmp_path, capsys):
+    g = invented()
+    g["corpora"].append(HELD_OUT)
+    assert check(build(tmp_path, g), "texts_related", capsys)[0] == 0
+
+
+@pytest.mark.parametrize("corpora", [
+    [{"lang": "xx", "id": "other", "group": "other", "sourceMatch": ["example.org/other/"]}, HELD_OUT],
+    [HELD_OUT],
+], ids=["an unlisted measured text", "held-out sets only"])
+def test_a_held_out_set_does_not_stand_in_for_a_listed_text(corpora, tmp_path, capsys):
+    g = invented()
+    g["corpora"] = corpora
+    code, out = check(build(tmp_path, g), "texts_related", capsys)
+    assert code == 1
+    assert "check texts_related: not met: xx" in out
 
 
 @pytest.mark.parametrize("gloss, fault", [
