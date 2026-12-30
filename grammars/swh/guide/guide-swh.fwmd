@@ -462,7 +462,7 @@ Under each chapter are sections on single topics, with examples read by the gram
 
 ### What the grammar reads today
 
-- Of 143,447 different word forms collected from Swahili texts, it reads 119,424 (83.25%, 2026-12-30; 25,235 lexicon entries, 0 untagged, PanGloss 0.59.0, with 21 CatalogSourceIds set for word-level free translation, 71 inflection classes, 0/88 negative sets, 1.226x running parser-work total).
+- Of 143,509 different word forms collected from Swahili texts, it reads 120,090 (83.68%, 2026-12-30; 25,847 lexicon entries, 0 untagged, PanGloss 0.59.0, with 21 CatalogSourceIds set for word-level free translation, 71 inflection classes, 0/91 negative sets, 1.226x running parser-work total).
 - In the Bible text it reads 99.9% of running words: at most 426 of 589,258 were not read with the Bible names in the lexicon (2026-12-29), counting word forms seen twice or more.
 - In the news text it reads 96.5% of running words (269,197 of 7,733,184 not read, 2026-12-28, when the Bible names and the compounds with [mwana-]{.v} were not yet listed; words seen only once are left out of this count, so it is higher than a count of every word). A word that is read is not always read rightly: some word forms have only a wrong reading, such as [arusha]{.v} read as 'throw', mostly names with no entry and missing meanings. In one set of 2,000 frequent word forms of the news and Bible texts, checked by one reader and not yet confirmed, 5.2% of their running uses had only a wrong reading (2026-12-29). How large this fault is over all text has not been measured.
 
@@ -1394,6 +1394,7 @@ A noun whose plural is not attested is not therefore class 14: the plural it has
 ### Exceptions
 
 - [ukweli]{.v} 'truth' and [ukwasi]{.v} 'wealth' have no plural and are class 14, not class 11/10, which would have given them a false plural in [n-]{.v}.
+- A redundant class 11/10 noun [imara]{.v} 'firmness' was deleted so [wimara]{.v} is no longer read; [uimara]{.v} keeps its single reading derived from the adjective [imara](/objects/01a139e7-3610-3fff-c76e-8c0953991302) 'strong' (see [Abstract nouns from adjectives and person nouns](/objects/01a2182a-bc02-f590-9327-7fc923bacb74)).
 - Forms with a doubled [u-]{.v} or an unmerged [uw-]{.v} such as [uuzuri]{.v} and [uwfupi]{.v} are wrong.
 
 Meanings: [uzuri]{.v}, [utoto]{.v}: English Wiktionary (Kaikki extract), CC BY-SA 4.0.
@@ -1529,9 +1530,11 @@ translation: good (of people)
 
 [-ingine]{.v} 'other' and [-ingi]{.v} 'many' also have a form without [i]{.v} that takes the full prefix (see [ki- and vi-](/objects/01a21829-17a2-fd37-d472-ebd165320b34)). [-engine]{.v}, a variant of [-ingine]{.v}, takes the adjective prefixes, as in [wengine]{.v}, [mengine]{.v} and [pengine]{.v}. Fourteen adjectives with invariable stems that do take prefixes are in their own class.
 
+In [S-AC](/objects/01a137c9-3a2d-7c3b-ea62-574b47720273), the class 5 prefix [li-](/objects/01a1e752-86fd-7757-cb10-0f157f3c1ca9) and class 10 prefix [zi-](/objects/01a1e752-8a44-e5fa-d6c3-7081ae838e74) now require the narrower environment [ENV-\_ngine](/objects/32d7883e-ba3f-890a-866b-de4df0394aaf) (/ _ n g i n e) instead of [ENV-\_ng](/objects/01a1e752-67c8-9301-5b32-8b4756b09934) (/ _ n g), keeping [lingine]{.v} and [zingine]{.v} while retiring [lingi]{.v} and [zingi]{.v} and leaving [mwingi]{.v}, [nyingi]{.v}, [mingi]{.v} and [wingi]{.v} unchanged. (The matching reference concord prefixes use the same environment; see [Pronominals and demonstratives](/objects/01a2182c-76b6-ed07-fa83-e474b6f745d9).)
+
 ### Wrong forms
 
-[zikubwa]{.v} and [likubwa]{.v} are wrong: classes 5 and 10 take no [zi-]{.v} or [li-]{.v} on adjectives. So are [liingine]{.v} and [ziingine]{.v} (say [lingine]{.v} or [jingine]{.v}, and [nyingine]{.v}).
+[zikubwa]{.v} and [likubwa]{.v} are wrong: classes 5 and 10 take no [zi-]{.v} or [li-]{.v} on adjectives. So are [liingine]{.v}, [ziingine]{.v}, [lingi]{.v} and [zingi]{.v} (say [lingine]{.v} or [jingine]{.v}, and [nyingine]{.v}, [mingi]{.v} or [nyingi]{.v}).
 
 Some agreement shapes belong to particular sounds. A class 1 adjective takes [mu-]{.v} before w ([muwazi]{.v}). Class 4 takes [mi-]{.v} before o ([miovu]{.v}), and before e for [-embamba]{.v}, [-epesi]{.v}, [-eusi]{.v}, [-ekundu]{.v}, [-eupe]{.v} and [-ema]{.v} ([miembamba]{.v}, [mieupe]{.v}); [my-]{.v} is also read before e ([myeupe]{.v}, [myembamba]{.v}). Class 7 has [ki-]{.v} before o ([kiororo]{.v}, [kiovu]{.v}). [-ingine]{.v} can take the reference ending [-o]{.v}, as in [vinginevyo]{.v} 'otherwise'.
 
@@ -1791,6 +1794,10 @@ gloss: DEM.PROX.7
 translation: this (class 7)
 :::
 
+### Reference concord before -ngine
+
+In [S-AC-REF](/objects/4e1e203d-825c-8690-81e5-f4bed117724b), the class 5 prefix [li-](/objects/bfc9de94-512d-88c7-b7b4-7ffd18a39831) and class 10 prefix [zi-](/objects/9f728170-98d2-80c2-9ff5-63a46951241d) require [ENV-\_ngine](/objects/32d7883e-ba3f-890a-866b-de4df0394aaf) (/ _ n g i n e) instead of [ENV-\_ng](/objects/01a1e752-67c8-9301-5b32-8b4756b09934), preserving [zinginezo]{.v} while excluding [lingi]{.v} and [zingi]{.v}.
+
 ### k- before o
 
 Classes 15 and 17 take [k-]{.v} before a stem beginning with o: [k-ote]{.v} gives [kote]{.v}.
@@ -2026,7 +2033,7 @@ Short verbs: when ku- stays, and words that read two ways
 :::
 
 ::: {field=discussion}
-A few verbs have a stem of one syllable or less: [-l-]{.v} 'eat', [-nyw-]{.v} 'drink', [-j-]{.v} 'come', [-f-]{.v} 'die', [-p-]{.v} 'give', [-w-]{.v} 'be'. After the prefixes [na-]{.v}, [me-]{.v}, [li-]{.v}, [ta-]{.v}, [nge-]{.v}, [ngali-]{.v} and [sipo-]{.v} the five stems [-l-]{.v}, [-nyw-]{.v}, [-j-]{.v}, [-f-]{.v} and [-w-]{.v} keep the infinitive [ku-]{.v} as part of the stem ([anakula]{.v}, [amekula]{.v}; [anala]{.v} and [amela]{.v} are not read). [-p-]{.v} 'give' is different: it takes no [ku-]{.v} stem and no [kustem]{.v} mark, and instead requires an object marker ([PLAINOM](/objects/01a14357-4909-30ec-6536-ab6ab000fadd), with [omctx=om](/objects/01a14357-3f92-3c93-7028-237108eaf507) on all 16 object markers, including [ku]{.v} and [mu]{.v}). A prefix of the general present drops it ([chala]{.v}, [wala]{.v}); only [na-]{.v} may keep it, since it also stands for [nina-]{.v} ([nakula]{.v} 'I am eating'). [chakula]{.v} is 'food' or 'eats you', not 'it eats'. Before the applied ending [-ia]{.v} the verb 'eat' drops [ku-]{.v} (see [the applicative](/objects/01a21829-a0ef-ce03-0229-b9b6268e081f)). After [ka-]{.v} and [ki]{.v} the bare stem stands ([akala]{.v}, [akila]{.v}; [akakuja]{.v} and [akikuja]{.v} are not read), as it does after [hu-]{.v} and the general present. Before a relative, [ki]{.v} keeps [ku-]{.v}: [akiyekuwa]{.v}, [ikivyokuwa]{.v}. After [ja]{.v} both are read ([hajala]{.v}, [hajakula]{.v}).
+A few verbs have a stem of one syllable or less: [-l-]{.v} 'eat', [-nyw-]{.v} 'drink', [-j-]{.v} 'come', [-f-]{.v} 'die', [-p-]{.v} 'give', [-w-]{.v} 'be' and [-pw-]{.v} 'ebb, subside'. After the prefixes [na-]{.v}, [me-]{.v}, [li-]{.v}, [ta-]{.v}, [nge-]{.v}, [ngali-]{.v} and [sipo-]{.v} the five stems [-l-]{.v}, [-nyw-]{.v}, [-j-]{.v}, [-f-]{.v} and [-w-]{.v} keep the infinitive [ku-]{.v} as part of the stem ([anakula]{.v}, [amekula]{.v}; [anala]{.v} and [amela]{.v} are not read). [-pw-]{.v} 'ebb, subside' ([pw](/objects/bfc5ccfe-6fa5-8cbf-9fca-cfc294fb157b)) uses the same short-stem class and carries a bound-root alternate [kupw-]{.v}, so [yanapokupwa]{.v} and [kupwa]{.v} parse without a spurious [ku-]{.v} object marker. [-p-]{.v} 'give' is different: it takes no [ku-]{.v} stem and no [kustem]{.v} mark, and instead requires an object marker ([PLAINOM](/objects/01a14357-4909-30ec-6536-ab6ab000fadd), with [omctx=om](/objects/01a14357-3f92-3c93-7028-237108eaf507) on all 16 object markers, including [ku]{.v} and [mu]{.v}). A prefix of the general present drops it ([chala]{.v}, [wala]{.v}); only [na-]{.v} may keep it, since it also stands for [nina-]{.v} ([nakula]{.v} 'I am eating'). [chakula]{.v} is 'food' or 'eats you', not 'it eats'. Before the applied ending [-ia]{.v} the verb 'eat' drops [ku-]{.v} (see [the applicative](/objects/01a21829-a0ef-ce03-0229-b9b6268e081f)). After [ka-]{.v} and [ki]{.v} the bare stem stands ([akala]{.v}, [akila]{.v}; [akakuja]{.v} and [akikuja]{.v} are not read), as it does after [hu-]{.v} and the general present. Before a relative, [ki]{.v} keeps [ku-]{.v}: [akiyekuwa]{.v}, [ikivyokuwa]{.v}. After [ja]{.v} both are read ([hajala]{.v}, [hajakula]{.v}).
 
 ### The two stems
 
@@ -2896,7 +2903,7 @@ An imperative with an object marker ends in [-e]{.v}: [mpeni]{.v} 'give him or h
 
 For 'be', [iweni]{.v} 'be! (to several)' is read from the alternate stem [iw-]{.v} with environment [ENV-#\_eni#](/objects/19e4066d-c6e2-8fcc-b823-00b5cc65b091) via [T-IMPP](/objects/01a1419c-dc14-9390-2680-f86499905958) ([iw-e=ni]{.v}), so [weni]{.v} is no longer read via bare [w]{.v} and [iw-]{.v} does not leak into [iwa]{.v}, [iwe]{.v}, [niweni]{.v}, [kuiwa]{.v} or [niwa]{.v}.
 
-The grammar also reads [leni]{.v}, [nyweni]{.v}, [feni]{.v}, [jeni]{.v} and [peni]{.v} without [ku-]{.v}, although speakers would not use them.
+The grammar also reads [leni]{.v}, [feni]{.v}, [jeni]{.v} and [peni]{.v} without [ku-]{.v}, although speakers would not use them. [nyweni]{.v} 'drink! (to several)' is grammatical and attested in Matthew 26:27 ([Nyweni nyote katika kikombe hiki]{.v}), so [T-IMPP](/objects/01a1419c-dc14-9390-2680-f86499905958) stays unchanged.
 
 [ka-]{.v}, an optional object marker, a stem and [-e]{.v} make 'go and ...': [kafanye]{.v}, [kawaambie]{.v}, [katafuteni]{.v}. Only stems with a bare imperative take it, so [la]{.v}, [wa]{.v}, [cha]{.v} and [pa]{.v} do not; loan verbs do not either.
 
@@ -3714,6 +3721,8 @@ translation: teaching (as a profession)
 ### Limits
 
 [-ingi]{.v} 'many' and [-ema]{.v} 'good' take no empty abstract ending, so that the same word is not read twice; [uingi]{.v} and [uema]{.v} are not read, so write [wingi]{.v} and [wema]{.v}. A repeated adjective takes none ([uzurizuri]{.v} is wrong).
+
+The adjective [imara](/objects/01a139e7-3610-3fff-c76e-8c0953991302) 'strong' already derives [uimara]{.v} with the empty abstract ending; the redundant class 11/10 noun [imara]{.v} 'firmness' was deleted so [uimara]{.v} keeps a single reading and [wimara]{.v} is rejected.
 
 Some person nouns also have a class 14 noun for the state or trade: [uaskari]{.v} 'soldiering', [ubwana]{.v} 'lordship', [ujamzito]{.v} 'pregnancy'. Each is listed on its stem, because a rule for every class 1 noun would read words such as [ujenzi]{.v} and [ushindi]{.v} twice.
 
@@ -4546,6 +4555,8 @@ The grammar also rejects:
 - object markers on intransitive, stative and reciprocal verbs ([nilimpatikana]{.v}, [tulikionekana]{.v}, [alimfanikiwa]{.v}, [amenilazimika]{.v}, [ninakupendana]{.v} are wrong);
 - the reversive on verbs with no attested reversive stem ([kuimbua]{.v}, [kulalua]{.v}, [kusimamua]{.v}, [kufikua]{.v}, [kuulizua]{.v} are wrong);
 - bare one-syllable imperatives and fragments ([ja]{.v}, [nywa]{.v}, [chwa]{.v}, [chia]{.v}, [lwa]{.v}, [piana]{.v}; bare imperative [-a]{.v} requires [ENV-V\_](/objects/01a13764-0fda-7630-75f7-578f0aff93ad), [ENV-V-C](/objects/2492526a-f75f-8969-8112-3e4752eda002), [ENV-V-CC](/objects/d655caf4-ad81-839d-ae90-9583a73ed178) or [ENV-V-CCC](/objects/7e534aef-6ae4-838e-b3aa-eea6a980e8d3); see [The imperative](/objects/01a2182b-825d-fd41-8a34-7601ad92c4ab));
+- [lingi]{.v} and [zingi]{.v}, rejected because class 5 [li-]{.v} and class 10 [zi-]{.v} in [S-AC](/objects/01a137c9-3a2d-7c3b-ea62-574b47720273) and [S-AC-REF](/objects/4e1e203d-825c-8690-81e5-f4bed117724b) require [ENV-\_ngine](/objects/32d7883e-ba3f-890a-866b-de4df0394aaf) rather than [ENV-\_ng](/objects/01a1e752-67c8-9301-5b32-8b4756b09934) (see [Adjective agreement](/objects/01a2182a-93e2-05e3-1926-a46622aec944) and [Pronominals and demonstratives](/objects/01a2182c-76b6-ed07-fa83-e474b6f745d9));
+- [wimara]{.v}, retired by deleting the redundant class 11/10 noun [imara]{.v} 'firmness' while [uimara]{.v} keeps its single reading from the adjective [imara](/objects/01a139e7-3610-3fff-c76e-8c0953991302) 'strong' (see [Abstract nouns from adjectives and person nouns](/objects/01a2182a-bc02-f590-9327-7fc923bacb74));
 - malformed negative and tense combinations ([atoweza]{.v}, [amekwishashatoa]{.v}, [akamwabia]{.v}, [hakwambia]{.v});
 - a second possessive on kinship nouns ([babayeko]{.v}, [bintiyeko]{.v}, [mamayeko]{.v}, [mkeweko]{.v}, [mumeweko]{.v});
 - unattested nouns in [-o]{.v} and related combinations ([chiko]{.v}, [likoni]{.v}, [hasioni]{.v}, [fanio]{.v}, [kiombo]{.v}, [mafanio]{.v}, [mafano]{.v}, [ajambo]{.v}, [hakaribu]{.v}, [hakoje]{.v});
@@ -5053,6 +5064,9 @@ What was decided while this grammar was built, with the date. The rules themselv
 
 ### Noun classes and stored words
 
+- [Tighten ENV-\_ng to ENV-\_ngine for class 5 li- and class 10 zi-]{bold=on} (2026-12-30). [ENV-\_ngine](/objects/32d7883e-ba3f-890a-866b-de4df0394aaf) (/ _ n g i n e) replaces [ENV-\_ng](/objects/01a1e752-67c8-9301-5b32-8b4756b09934) on [AC.5 li-](/objects/01a1e752-86fd-7757-cb10-0f157f3c1ca9), [AC.10 zi-](/objects/01a1e752-8a44-e5fa-d6c3-7081ae838e74), [ACREF.5li li-](/objects/bfc9de94-512d-88c7-b7b4-7ffd18a39831) and [ACREF.10zi zi-](/objects/9f728170-98d2-80c2-9ff5-63a46951241d), retiring [lingi]{.v} and [zingi]{.v} while keeping [lingine]{.v}, [zingine]{.v} and [zinginezo]{.v}.
+- [Delete redundant class 11/10 noun imara 'firmness']{bold=on} (2026-12-30). Zero real corpus words need it; removing it retires [wimara]{.v} while [uimara]{.v} keeps its single reading derived from the adjective [imara](/objects/01a139e7-3610-3fff-c76e-8c0953991302) 'strong'.
+- **Bounded everyday/people stems and missing verb roots batch** (2026-12-30). Added 25 build-KWIC-verified entries (15 everyday, loan and people stems plus 10 verb roots including [-pw-]{.v} with bound-root alternate [kupw-]{.v} and [-tope-]{.v} in the after-passive class to avoid colliding with [kutopewa]{.v}), 3 live alternates ([ustadhi]{.v}, [kanani]{.v}, [aremi]{.v}), 4 live class 1/2 people analyses ([tanganyika]{.v}, [denmark]{.v}, [liberia]{.v}, [senegal]{.v}), and moved [kavazi](/objects/467738de-fbd8-8c53-858d-5c104272d42d) 'archive' from class 6 to [G5/6-Ø](/objects/01a13834-94c4-a292-9c87-acf210a246ca).
 - **Quality words listed as nouns also have an adjective** (2026-12-29). They agree with a noun in the verses, as in taifa tiifu.
 - **Six adjectives take no empty abstract-noun ending** (2026-12-29). The listed nouns beside them have meanings of their own, so an ad hoc rule keeps the second reading away.
 - **A noun is put in the classes its own forms show** (2026-11-17). A dictionary label alone does not move a noun to another class, and nouns with no matching evidence are left out. Each missing noun was added as one stem of the class its forms show, following Black's FLEx parsing introduction, in which a root carries the class it takes.
@@ -5078,6 +5092,7 @@ What was decided while this grammar was built, with the date. The rules themselv
 
 ### Templates, clitics and relatives
 
+- **Keep plural monosyllabic imperative nyweni** (2026-12-30). [nyweni]{.v} 'drink! (to several)' is attested in Matthew 26:27 ([Nyweni nyote katika kikombe hiki]{.v}), so [T-IMPP](/objects/01a1419c-dc14-9390-2680-f86499905958) was left unchanged.
 - **Bare imperative -a requires a preceding vowel** (2026-12-30). Four mutually exclusive phonological environments ([ENV-V\_](/objects/01a13764-0fda-7630-75f7-578f0aff93ad), [ENV-V-C](/objects/2492526a-f75f-8969-8112-3e4752eda002), [ENV-V-CC](/objects/d655caf4-ad81-839d-ae90-9583a73ed178), [ENV-V-CCC](/objects/7e534aef-6ae4-838e-b3aa-eea6a980e8d3)) on [S-FVI](/objects/46b8f195-fa01-8e8e-a0b4-2f12b508641e) [a](/objects/6231d041-beac-8991-bbf2-4ff9bdad7b65) ([T-IMP](/objects/01a13bd0-3c4c-9d4f-cb5e-1e2e5233f0d5)) retire bare monosyllabic imperatives ([fa]{.v}, [ja]{.v}, [nywa]{.v}, [chwa]{.v}) while keeping derived polysyllabic imperatives ([fia]{.v}, [jia]{.v}, [jiana]{.v}, [jiwa]{.v}, [nywesha]{.v}) and [kua]{.v}. Existing [imp=imp-no]{.v} on [ch]{.v}, [l]{.v}, [p]{.v} and [w]{.v} stays intact.
 - **Negative past kw- before isha# uses a separate adjacent pair** (2026-12-30). [ENV-\_isha#](/objects/45022af2-582a-8079-887b-910f8ca0726d) (/ _ i sh a #) conditions an adjacent [kw-]{.v}/[ku-]{.v} pair on [ku-]{.v} ([S-NTAM](/objects/01a13851-503d-260b-9862-7f366d6ff41b) / [S-NTAMB](/objects/aef9eeb7-baa8-8eca-806e-d7d82b422119)) after the untouched [ENV-\_enda#](/objects/8cbb15d4-eff7-8051-b47a-5a37586a2961) pair, allowing [halikwisha]{.v}, [haikwisha]{.v}, [hawakwisha]{.v} and [hakwisha]{.v} beside [halikuisha]{.v} and [haikuisha]{.v} while keeping [hakuenda]{.v}, [hakuishi]{.v} and [hakuishia]{.v} and rejecting [hakwishi]{.v}.
 - **The locative endings -po, -ko and -mo are one optional slot after the final vowel** (2026-11-20). The listed stems [wapo]{.v}, [wako]{.v} and [wamo]{.v} were removed so that the ending cannot stack. A locative on a noun is the separate suffix [-ni]{.v}.
@@ -5090,6 +5105,7 @@ What was decided while this grammar was built, with the date. The rules themselv
 
 ### Names, codes, foreign words and the word lists
 
+- **In-build proper names import** (2026-12-30). Added 588 proper names drawn from the build texts across four classes (444 personal names in class 1/9-name, 86 places in class 9-place, 5 places without manner [ki-]{.v} in class 9-place-nk, and 53 companies, teams, organisations, titles or name parts in class G9/10-nk). An independent 100-row blind judge caught 14/14 planted decoys and passed 83/86 (96.5%) clean rows; 27 likely typos were dropped before import (3 caught by the blind judge and 24 at edit distance 1 from live names). Reading rose from 119,490 to 120,090 of 143,509 word forms, with 0 lost, 0 doubled and 0/91 negative sets failing.
 - **A word read only as something it does not mean is listed** (2026-12-29). eneo was read only as a form of 'spread', and unga only as 'join'. The first meaning shown is the one the texts use most; the older one stays as a further meaning.
 - **A name is listed beside a reading the word already has** (2026-12-29), when the texts use it ten times or more. A place takes no manner ki- where the form with ki- is another word or the name ends in -ni.
 - **A word that is part of several names is listed once** (2026-12-29), as a part of them, and the words of team, firm and organisation names are listed where they stand in Swahili text.
