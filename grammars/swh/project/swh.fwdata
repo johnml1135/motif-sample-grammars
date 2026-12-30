@@ -1480,7 +1480,7 @@
 </PartOfSpeech>
 </rt>
 <rt class="Segment" guid="00411efe-17fb-4a5a-bca3-fd6eed5dc69d" ownerguid="f47bbee9-f77c-8477-8397-062d5f1233ab">
-<BeginOffset val="72" />
+<BeginOffset val="74" />
 </rt>
 <rt class="FsFeatStruc" guid="0041a6e1-8ca9-860d-8793-83c6e766c78e" ownerguid="8995ad81-0311-88fd-85ad-0b4ff9537c6d">
 <FeatureSpecs>
@@ -335274,9 +335274,6 @@
 <objsur guid="80d0a0ef-a751-8083-87b3-e479b5f225be" t="o" />
 </Senses>
 </rt>
-<rt class="Segment" guid="0329547d-2179-4625-8574-c1e78f0f388e" ownerguid="b5af19f4-2c1f-800e-ac45-03e5d84ece17">
-<BeginOffset val="73" />
-</rt>
 <rt class="LexSense" guid="032a06a1-ce3d-8bfc-b7f7-9979d3d20ad3" ownerguid="37290822-d610-89f0-890d-deda30983a4d">
 <Definition>
 <AStr ws="en">
@@ -337677,16 +337674,14 @@
 <Run ws="swh">-p-</Run>
 <Run ws="en"> 'give' is different: it takes no </Run>
 <Run ws="swh">ku-</Run>
-<Run ws="en"> stem and no </Run>
-<Run ws="swh">kustem</Run>
-<Run ws="en"> mark, and instead requires an object marker (</Run>
+<Run ws="en"> stem and no kustem mark, and instead requires an object marker (</Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a14357-4909-30ec-6536-ab6ab000fadd%26tag%3d" namedStyle="Hyperlink" ws="en">PLAINOM</Run>
 <Run ws="en">, with </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a14357-3f92-3c93-7028-237108eaf507%26tag%3d" namedStyle="Hyperlink" ws="en">omctx=om</Run>
 <Run ws="en"> on all 16 object markers, including </Run>
-<Run ws="swh">ku</Run>
+<Run ws="swh">ku-</Run>
 <Run ws="en"> and </Run>
-<Run ws="swh">mu</Run>
+<Run ws="swh">mu-</Run>
 <Run ws="en">). A prefix of the general present drops it (</Run>
 <Run ws="swh">chala</Run>
 <Run ws="en">, </Run>
@@ -337728,7 +337723,7 @@
 <Run ws="en">, </Run>
 <Run ws="swh">ikivyokuwa</Run>
 <Run ws="en">. After </Run>
-<Run ws="swh">ja</Run>
+<Run ws="swh">ja-</Run>
 <Run ws="en"> both are read (</Run>
 <Run ws="swh">hajala</Run>
 <Run ws="en">, </Run>
@@ -337742,11 +337737,11 @@
 <objsur guid="d0975902-29b6-484c-8436-ca50e3ccc977" t="o" />
 <objsur guid="f564a522-a14e-4443-85ca-712f2dd3f4c8" t="o" />
 <objsur guid="ae89d310-37d3-406d-b0fb-93f8325cce6d" t="o" />
-<objsur guid="e555b27b-d3ad-433b-bd05-a8061cc9ace1" t="o" />
-<objsur guid="61f59cb5-d776-4abd-8b4b-1dfb6e4c36a3" t="o" />
-<objsur guid="cc2590d1-2b95-46c0-b89b-816319277aca" t="o" />
-<objsur guid="529747b6-e9b6-4863-b351-0bbdd2455601" t="o" />
-<objsur guid="2f5d8249-2d9a-418c-bbd3-6402b8ac1f9b" t="o" />
+<objsur guid="67d8d330-4a18-4f6b-8188-0a474138adff" t="o" />
+<objsur guid="6dbfe4f3-f4e7-4107-849a-ccb4f34d86a3" t="o" />
+<objsur guid="d20c6045-b748-45de-9c5a-e664d69b032b" t="o" />
+<objsur guid="c211fdcf-f05c-4518-ad3f-3b9f584bb43e" t="o" />
+<objsur guid="35b7ef3c-2fda-4b34-a9f8-173ef768ff53" t="o" />
 <objsur guid="35d9008b-77a0-487a-80fe-a42d58dd13b1" t="o" />
 </Segments>
 <StyleRules>
@@ -339617,7 +339612,7 @@
 </MorphType>
 </rt>
 <rt class="Segment" guid="03e68794-90f4-4f1c-93ae-8d48521103d3" ownerguid="bf94c162-f182-8b79-a98b-e96da122d3f7">
-<BeginOffset val="272" />
+<BeginOffset val="278" />
 </rt>
 <rt class="FsClosedValue" guid="03e6a104-4c6a-8303-b27a-f3525377bcba" ownerguid="7295db35-ae3a-834a-85d3-74814be8e099">
 <Feature>
@@ -389147,7 +389142,7 @@
 <Run ws="en"> feature blocks the stative on </Run>
 <Run ws="swh">ishi</Run>
 <Run ws="en"> 'live' and </Run>
-<Run ws="swh">ish</Run>
+<Run ws="swh">-ish-</Run>
 <Run ws="en"> 'finish': both are marked </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a22e42-bbd4-2096-501f-d70587549177%26tag%3d" namedStyle="Hyperlink" ws="en">noobj</Run>
 <Run ws="en"> ('No object'), while </Run>
@@ -399713,13 +399708,13 @@
 <Run ws="en"> in one class or after an extension, and not in another. </Run>
 <Run ws="swh">mkopo</Run>
 <Run ws="en"> 'loan' is made from </Run>
-<Run ws="swh">kop</Run>
+<Run ws="swh">-kop-</Run>
 <Run ws="en"> 'borrow', but </Run>
 <Run ws="swh">makopo</Run>
 <Run ws="en"> is only 'tins'. </Run>
 <Run ws="swh">malipo</Run>
 <Run ws="en"> 'payments' is from </Run>
-<Run ws="swh">lip</Run>
+<Run ws="swh">-lip-</Run>
 <Run ws="en"> 'pay', but no class 7/8 noun is. </Run>
 <Run ws="swh">mshindo</Run>
 <Run ws="en"> 'bang' is a listed noun, while </Run>
@@ -422405,7 +422400,7 @@
 </FeatureSpecs>
 </rt>
 <rt class="StText" guid="12997f6f-5017-8310-a960-02b8cedbffdc" ownerguid="01a2182b-48ea-e6e9-a6a0-a9caa5de3a18">
-<DateModified val="2026-12-30 05:36:39.844" />
+<DateModified val="2026-12-30 11:41:32.917" />
 <Paragraphs>
 <objsur guid="7239f72e-979a-847d-be5b-6816efd90072" t="o" />
 <objsur guid="c54fe155-3c2e-8c05-a6c3-c0fb930e530e" t="o" />
@@ -425104,7 +425099,7 @@
 </PartOfSpeech>
 </rt>
 <rt class="StText" guid="13069d9d-9c99-8b06-9868-01d3f5e0f922" ownerguid="01a21dbe-981d-d2cc-8910-dd88b6377f69">
-<DateModified val="2026-12-30 10:14:41.683" />
+<DateModified val="2026-12-30 11:41:32.917" />
 <Paragraphs>
 <objsur guid="f141684e-9437-8bc1-a2d0-8f370864c5cb" t="o" />
 <objsur guid="c80d43ad-9993-882f-b2c4-75bed3c9acb2" t="o" />
@@ -426671,7 +426666,7 @@
 <Run ws="en">, </Run>
 <Run ws="swh">-zi</Run>
 <Run ws="en">) direct action noun from </Run>
-<Run ws="swh">z</Run>
+<Run ws="swh">-z-</Run>
 <Run ws="en">-taking verb stems with </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3de91d216c-7f80-871f-a44f-dab7471e8b83%26tag%3d" namedStyle="Hyperlink" ws="en">cz=cz-ok</Run>
 </Str>
@@ -429748,9 +429743,6 @@
 <Senses>
 <objsur guid="b3cbc09f-fbb9-8d86-b990-0f9043089bc6" t="o" />
 </Senses>
-</rt>
-<rt class="Segment" guid="13edf6a3-16e7-4c2d-835f-912d88c4bdd9" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
-<BeginOffset val="69" />
 </rt>
 <rt class="LexEntry" guid="13ee4010-f93a-85ca-a70a-1c84c577760e">
 <Bibliography>
@@ -437595,6 +437587,9 @@
 <objsur guid="575f9dcd-c29f-804e-a0be-38c2cf92e50e" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
+<rt class="Segment" guid="15635d12-18e5-4d4b-ba52-e337f9a89c74" ownerguid="56db7944-0108-88d1-808a-5fdff5cd876c">
+<BeginOffset val="102" />
+</rt>
 <rt class="LexEntry" guid="15639558-ce4c-8402-a507-c47167d29349">
 <Bibliography>
 <AStr ws="en">
@@ -441597,9 +441592,7 @@
 <Contents>
 <Str>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d6fdb91c8-9775-8840-812c-9d4be38f7940%26tag%3d" namedStyle="Hyperlink" ws="en">No empty abstract ending after direct adjective ending ADJ.zi</Run>
-<Run ws="en"> (mirrors rule 17 for </Run>
-<Run ws="swh">ADJ.i</Run>
-<Run ws="en">).</Run>
+<Run ws="en"> (mirrors rule 17 for ADJ.i).</Run>
 </Str>
 </Contents>
 <ParseIsCurrent val="False" />
@@ -442414,9 +442407,6 @@
 <FeatureSpecs>
 <objsur guid="d91a330d-e3ff-8b0e-b36c-ce2c70ab46d4" t="o" />
 </FeatureSpecs>
-</rt>
-<rt class="Segment" guid="16481779-6318-4a86-afe1-e3d103b098d7" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
-<BeginOffset val="57" />
 </rt>
 <rt class="LexEntry" guid="1648aec2-a171-8b23-99cd-f9b7ff9337b8">
 <Bibliography>
@@ -461527,9 +461517,6 @@
 <MorphoSyntaxAnalysis>
 <objsur guid="8e766138-c92c-8ba8-85da-a9255171fa79" t="r" />
 </MorphoSyntaxAnalysis>
-</rt>
-<rt class="Segment" guid="1988cfd8-938a-4775-af28-75d3cd30a727" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
-<BeginOffset val="74" />
 </rt>
 <rt class="MoStemMsa" guid="19892177-2aa8-82ac-afe0-7514bcfd933b" ownerguid="fd34d86d-a3ac-8846-983b-391c1f520e30">
 <InflectionClass>
@@ -500760,9 +500747,6 @@
 </Value>
 <ValueState val="0" />
 </rt>
-<rt class="Segment" guid="203e8aef-c94e-4bd9-8295-8a7f56567488" ownerguid="515135bb-5b3a-8384-b00c-dd2be4b3577c">
-<BeginOffset val="102" />
-</rt>
 <rt class="FsClosedValue" guid="203ea106-250f-848f-89e7-2ff944c761ad" ownerguid="693c0654-49ec-870c-ac01-288b00215c5a">
 <Feature>
 <objsur guid="01a13dda-b9eb-c002-4b40-4ea644d619b5" t="r" />
@@ -511776,9 +511760,6 @@
 <Senses>
 <objsur guid="74526777-c67e-818e-93e1-f4e30103d074" t="o" />
 </Senses>
-</rt>
-<rt class="Segment" guid="2222bb47-ef83-49ca-bc43-028d55060a3e" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
-<BeginOffset val="283" />
 </rt>
 <rt class="MoInflAffixSlot" guid="2223a095-e19f-822e-ac3f-3ab3e1cc94de" ownerguid="01a137b7-eab0-6a37-73e9-7b9c715c05dc">
 <Name>
@@ -523537,9 +523518,7 @@
 <Run ws="swh">-sh-</Run>
 <Run ws="en">, </Run>
 <Run ws="swh">-lesh-</Run>
-<Run ws="en"> and </Run>
-<Run ws="swh">x1c</Run>
-<Run ws="en">) could build some of these, but the listed noun or adjective is kept, either because the derivation does not give the word or because its sense differs.</Run>
+<Run ws="en"> and x1c) could build some of these, but the listed noun or adjective is kept, either because the derivation does not give the word or because its sense differs.</Run>
 </Str>
 </Contents>
 <ParseIsCurrent val="False" />
@@ -524280,7 +524259,7 @@
 </MorphoSyntaxAnalysis>
 </rt>
 <rt class="StText" guid="2447a970-61f1-89cf-829f-6cc18cc9d77a" ownerguid="01a21829-e3d0-6f1e-9347-7268ea917f76">
-<DateModified val="2026-12-29 17:37:36.364" />
+<DateModified val="2026-12-30 11:41:32.917" />
 <Paragraphs>
 <objsur guid="651c754f-c671-895c-a9c0-3f70f93d47cf" t="o" />
 <objsur guid="95b7bc9c-8b11-8210-a44d-939fb0919971" t="o" />
@@ -527534,7 +527513,7 @@
 </MorphType>
 </rt>
 <rt class="Segment" guid="24d4e10d-c145-4590-a3ea-d18cc60fc313" ownerguid="bf94c162-f182-8b79-a98b-e96da122d3f7">
-<BeginOffset val="162" />
+<BeginOffset val="168" />
 </rt>
 <rt class="MoStemAllomorph" guid="24d595fc-84bf-835a-b0aa-966d7e559e6c" ownerguid="1ef395ce-9481-809d-b75c-032750ec94c8">
 <Form>
@@ -536544,6 +536523,9 @@
 <MorphoSyntaxAnalysis>
 <objsur guid="f9e7cb18-024c-8de9-818e-f6b4c9c3cc7d" t="r" />
 </MorphoSyntaxAnalysis>
+</rt>
+<rt class="Segment" guid="264b92f7-7ebf-41fd-93c1-8a271e4e8f5f" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
+<BeginOffset val="280" />
 </rt>
 <rt class="FsClosedValue" guid="264d24ce-586b-84f9-9867-9fb4a87473c9" ownerguid="3fdb40d2-01c4-8f1b-aeaf-c9d4ab6c8ff2">
 <Feature>
@@ -546036,6 +546018,12 @@
 <objsur guid="9f56ee94-882d-8f8c-9906-f50f23c45497" t="o" />
 </FeatureSpecs>
 </rt>
+<rt class="CmResource" guid="27f543b3-06cc-42d3-a57d-34fc01d3d94e" ownerguid="4e95f947-554b-4bb5-9634-1c6c1c492af9">
+<Name>
+<Uni>Motif|2|20261230T114131Z||91c9ec4ae1a8f8a979c1116ffc2ff0ad62c1d6a6ea7a3223dc5b74c85e1ff2d8|autonomous|</Uni>
+</Name>
+<Version val="01a2c6bd-2977-309b-7c23-fc9951b59ad0" />
+</rt>
 <rt class="FsFeatStruc" guid="27f54b3f-d01b-8923-884a-4a06a14451d7" ownerguid="c1f29d18-db29-8a2f-a44c-f90c52348585">
 <FeatureSpecs>
 <objsur guid="96918f56-ca27-89c2-ac8b-3de18396df65" t="o" />
@@ -546124,13 +546112,13 @@
 <Run ws="en">. Existing </Run>
 <Run ws="swh">imp=imp-no</Run>
 <Run ws="en"> on </Run>
-<Run ws="swh">ch</Run>
+<Run ws="swh">-ch-</Run>
 <Run ws="en">, </Run>
-<Run ws="swh">l</Run>
+<Run ws="swh">-l-</Run>
 <Run ws="en">, </Run>
-<Run ws="swh">p</Run>
+<Run ws="swh">-p-</Run>
 <Run ws="en"> and </Run>
-<Run ws="swh">w</Run>
+<Run ws="swh">-w-</Run>
 <Run ws="en"> stays intact.</Run>
 </Str>
 </Contents>
@@ -552623,9 +552611,6 @@
 <objsur guid="81139869-5217-8af8-b657-fbe9fc68f1be" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
-<rt class="Segment" guid="29152ab5-5943-4247-b241-2626cd63ba6d" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
-<BeginOffset val="310" />
-</rt>
 <rt class="LexEntry" guid="291556b7-83a2-895a-86e6-325ef1f75478">
 <Bibliography>
 <AStr ws="en">
@@ -556248,7 +556233,7 @@
 </PartOfSpeech>
 </rt>
 <rt class="Segment" guid="29b36978-eb09-445d-9f88-3bbb24a5f3f7" ownerguid="c9022e88-77b4-856a-bd27-e6a0d9d28d82">
-<BeginOffset val="58" />
+<BeginOffset val="60" />
 </rt>
 <rt class="FsFeatStruc" guid="29b4a443-62bd-8439-89d8-592361594ef4" ownerguid="3b88e1c5-a858-89fa-b94f-671903662bb8">
 <FeatureSpecs>
@@ -569914,13 +569899,13 @@
 <rt class="StTxtPara" guid="2c04b106-5ae7-8330-9fbc-494aa4d5f934" ownerguid="c467776c-1b6d-807d-af7e-b4caa4f2b9d1">
 <Contents>
 <Str>
-<Run ws="swh">ka</Run>
+<Run ws="swh">-ka-</Run>
 <Run ws="en"> 'stay' takes no causative </Run>
 <Run ws="swh">-z-</Run>
 <Run ws="en"> directly, so </Run>
 <Run ws="swh">kaza</Run>
 <Run ws="en"> 'tighten; persist' is read once, on the stem </Run>
-<Run ws="swh">kaz</Run>
+<Run ws="swh">-kaz-</Run>
 <Run ws="en">. The causative of 'stay' is </Run>
 <Run ws="swh">kalisha</Run>
 <Run ws="en">. People such as </Run>
@@ -571301,7 +571286,7 @@
 </PartOfSpeech>
 </rt>
 <rt class="StText" guid="2c39ce94-0cae-8e34-8eca-1f541714163e" ownerguid="01a21828-f8c8-7958-a838-086374291ba3">
-<DateModified val="2026-12-30 10:14:41.683" />
+<DateModified val="2026-12-30 11:41:32.917" />
 <Paragraphs>
 <objsur guid="03956be9-0171-87ca-ad22-5bf6b0f03023" t="o" />
 <objsur guid="98363bc1-9b33-8e40-a98f-b425e40fc2f8" t="o" />
@@ -589817,9 +589802,6 @@
 <objsur guid="9f0479e7-7322-8a03-855a-c3f912f9478a" t="o" />
 </FeatureSpecs>
 </rt>
-<rt class="Segment" guid="2f5d8249-2d9a-418c-bbd3-6402b8ac1f9b" ownerguid="03956be9-0171-87ca-ad22-5bf6b0f03023">
-<BeginOffset val="1080" />
-</rt>
 <rt class="FsFeatStruc" guid="2f5d900f-127f-801a-b6f1-4336a7b56e55" ownerguid="f30837cb-52af-8d81-a3ef-e0277e9c42f4">
 <FeatureSpecs>
 <objsur guid="c734e39a-a217-8755-9bd2-4af32e465038" t="o" />
@@ -596987,7 +596969,7 @@
 </MorphoSyntaxAnalysis>
 </rt>
 <rt class="Segment" guid="30ba6685-47c8-4176-8238-ad3dda036509" ownerguid="551a98e9-651d-876e-a623-0a8a721b91fd">
-<BeginOffset val="74" />
+<BeginOffset val="76" />
 </rt>
 <rt class="MoStemAllomorph" guid="30ba74e5-ead0-8b97-9d30-1bd4a5d01faf" ownerguid="2bde21b0-3e5b-8a96-9014-0c950391bb90">
 <Form>
@@ -619218,7 +619200,7 @@
 </FeatureSpecs>
 </rt>
 <rt class="Segment" guid="3474600b-dd26-412b-b01f-906b46c3ef8a" ownerguid="cc62d4d9-4d98-81c7-8173-3aa4b2dcc821">
-<BeginOffset val="608" />
+<BeginOffset val="610" />
 </rt>
 <rt class="FsClosedValue" guid="3474ab2a-c50d-8736-9cac-1e8def260366" ownerguid="c972395b-bba1-8d2d-84b5-5667b91aa011">
 <Feature>
@@ -626424,6 +626406,9 @@
 <objsur guid="aa4e6def-1495-83eb-9717-ab733b71ddeb" t="o" />
 </Senses>
 </rt>
+<rt class="Segment" guid="35b7ef3c-2fda-4b34-a9f8-173ef768ff53" ownerguid="03956be9-0171-87ca-ad22-5bf6b0f03023">
+<BeginOffset val="1082" />
+</rt>
 <rt class="FsClosedValue" guid="35b803e4-2a8a-8693-b2f3-22b18ca7ca93" ownerguid="7d0896e7-5368-803c-9771-d1c5e537571f">
 <Feature>
 <objsur guid="01a13dda-b9eb-c002-4b40-4ea644d619b5" t="r" />
@@ -627105,7 +627090,7 @@
 </FeatureSpecs>
 </rt>
 <rt class="Segment" guid="35d9008b-77a0-487a-80fe-a42d58dd13b1" ownerguid="03956be9-0171-87ca-ad22-5bf6b0f03023">
-<BeginOffset val="1136" />
+<BeginOffset val="1138" />
 </rt>
 <rt class="LexEntry" guid="35d91a8b-9129-8c1f-92eb-a2136cf25626">
 <Bibliography>
@@ -627148,7 +627133,7 @@
 </Senses>
 </rt>
 <rt class="StText" guid="35d9a894-172d-8fa3-81f4-c062ce87635b" ownerguid="01a2bf7b-1b09-2704-6f06-109f632f11cc">
-<DateModified val="2026-12-30 10:49:16.999" />
+<DateModified val="2026-12-30 11:41:32.917" />
 <Paragraphs>
 <objsur guid="4fb0457b-3000-8ae8-8140-5750784ba21c" t="o" />
 <objsur guid="87c0046e-1dff-8aae-b7da-7a767bb05b57" t="o" />
@@ -633812,9 +633797,6 @@
 <Senses>
 <objsur guid="07fdfa20-1bf6-8320-b0d5-da3d0bff7da6" t="o" />
 </Senses>
-</rt>
-<rt class="Segment" guid="36eb0b77-f274-4421-adb4-9be4d0a4a891" ownerguid="515135bb-5b3a-8384-b00c-dd2be4b3577c">
-<BeginOffset val="328" />
 </rt>
 <rt class="Segment" guid="36eb4faf-c4b6-421e-b84f-aab233b937f3" ownerguid="12f83bdc-857d-8b4d-903d-109af3cad600">
 <BeginOffset val="0" />
@@ -662381,6 +662363,9 @@
 <objsur guid="db9fd468-89cf-89bb-b91c-fc3d1843e732" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
+<rt class="Segment" guid="3bd24a22-d31c-4dd5-9d34-1434c7447b7e" ownerguid="b5af19f4-2c1f-800e-ac45-03e5d84ece17">
+<BeginOffset val="75" />
+</rt>
 <rt class="MoStemAllomorph" guid="3bd2d80c-3fd5-8c93-aeef-99004307428b" ownerguid="456c0827-00c4-815c-833a-b3b372b4f9fa">
 <Form>
 <AUni ws="swh">yehukali</AUni>
@@ -681603,7 +681588,7 @@
 </PartOfSpeech>
 </rt>
 <rt class="Segment" guid="3f3b9a0e-58db-413d-894b-d1d8300d621c" ownerguid="b5af19f4-2c1f-800e-ac45-03e5d84ece17">
-<BeginOffset val="168" />
+<BeginOffset val="172" />
 </rt>
 <rt class="LexEntry" guid="3f3b9fad-b75c-826e-877f-94c0e2377e56">
 <Bibliography>
@@ -700152,9 +700137,7 @@
 <Contents>
 <Str>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d1122dfa7-e1d7-84db-8d2b-68821b54f4d1%26tag%3d" namedStyle="Hyperlink" ws="en">What may follow a z causative</Run>
-<Run ws="en"> (</Run>
-<Run ws="swh">x1cz</Run>
-<Run ws="en">): blocks chaining into </Run>
+<Run ws="en"> (x1cz): blocks chaining into </Run>
 <Run ws="swh">-zi</Run>
 <Run ws="en"> or a second </Run>
 <Run ws="swh">-z-</Run>
@@ -723032,7 +723015,7 @@
 <ValueState val="0" />
 </rt>
 <rt class="Segment" guid="4648c699-b077-44f5-8ddb-89dc15c45cdc" ownerguid="7fca9766-4266-8dcc-8276-2d5c4f34ee73">
-<BeginOffset val="577" />
+<BeginOffset val="579" />
 </rt>
 <rt class="FsClosedValue" guid="464abf5b-fd05-834f-8f5f-86cfb699f1bb" ownerguid="8f67f625-bc02-8795-b69b-d98e85c2b884">
 <Feature>
@@ -743828,7 +743811,7 @@
 <Run ws="en"> and </Run>
 <Run ws="swh">linganifu</Run>
 <Run ws="en">, as it already does for </Run>
-<Run ws="swh">ingi</Run>
+<Run ws="swh">-ingi</Run>
 <Run ws="en"> and </Run>
 <Run ws="swh">ema</Run>
 <Run ws="en">; an exception feature can only require a mark, not forbid one.</Run>
@@ -751337,7 +751320,7 @@
 </Senses>
 </rt>
 <rt class="StText" guid="4b4e9d8e-2c85-8fbd-9edd-cc44a2ea1394" ownerguid="01a2182b-825d-fd41-8a34-7601ad92c4ab">
-<DateModified val="2026-12-30 10:14:41.683" />
+<DateModified val="2026-12-30 11:41:32.917" />
 <Paragraphs>
 <objsur guid="8df4c6a7-974d-8143-b8c9-e74be9dc4f3a" t="o" />
 <objsur guid="65bcfb18-0422-8329-b29e-d6c96f208117" t="o" />
@@ -756107,6 +756090,9 @@
 <objsur guid="01a137b7-ea64-38f6-18ef-4b3ddac20fed" t="r" />
 </PartOfSpeech>
 </rt>
+<rt class="Segment" guid="4c1c6f44-0150-4395-9bbb-88fa4c23b242" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
+<BeginOffset val="74" />
+</rt>
 <rt class="FsClosedValue" guid="4c1cc566-41d2-8c99-ac82-a9b4c33541e9" ownerguid="7b58a8b9-1b03-8e9a-a082-b417e60a2042">
 <Feature>
 <objsur guid="01a13dda-b9eb-c002-4b40-4ea644d619b5" t="r" />
@@ -760670,7 +760656,7 @@
 </PartOfSpeech>
 </rt>
 <rt class="Segment" guid="4ce1b918-68bc-4b67-993e-b024b75a15a1" ownerguid="eb9838a7-cb41-89f0-a046-ff0b23aa5264">
-<BeginOffset val="992" />
+<BeginOffset val="998" />
 </rt>
 <rt class="MoStemAllomorph" guid="4ce2083a-66b3-8339-ae70-8ec2b5b6ac77" ownerguid="fea5b12a-963b-87b4-a0a0-cb8d98754d61">
 <Form>
@@ -769847,7 +769833,7 @@
 <objsur guid="1ee09905-63dd-4c7a-a9bd-1d496743ccd6" t="o" />
 </ComplexEntryTypes>
 <DateCreated val="2026-10-13 19:09:07.480" />
-<DateModified val="2026-12-30 10:49:17.000" />
+<DateModified val="2026-12-30 11:41:32.917" />
 <DialectLabels>
 <objsur guid="a3a8188b-ab00-4a43-b925-a1eed62287ba" t="o" />
 </DialectLabels>
@@ -769953,6 +769939,7 @@
 <objsur guid="2777a2cf-5e1a-473b-8995-c4b0c5497bd8" t="o" />
 <objsur guid="277bbbf6-993c-43ca-9109-ee835c044668" t="o" />
 <objsur guid="277bdf4d-e7f2-4460-b9b7-b00add99beea" t="o" />
+<objsur guid="27f543b3-06cc-42d3-a57d-34fc01d3d94e" t="o" />
 <objsur guid="28165527-e81e-4159-af9f-bfdf7b934808" t="o" />
 <objsur guid="284d5e3c-b88e-4139-bf07-b4f8d7030ebd" t="o" />
 <objsur guid="284e7dc6-122f-4ca2-842b-c47f3d34e2c8" t="o" />
@@ -785785,71 +785772,15 @@
 <rt class="StTxtPara" guid="515135bb-5b3a-8384-b00c-dd2be4b3577c" ownerguid="c467776c-1b6d-807d-af7e-b4caa4f2b9d1">
 <Contents>
 <Str>
-<Run ws="en">The causative </Run>
-<Run ws="swh">-z-</Run>
-<Run ws="en"> (</Run>
-<Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a14394-17ed-4787-fc20-5a6b8e95421a%26tag%3d" namedStyle="Hyperlink" ws="en">z</Run>
-<Run ws="en">) outputs the inflection class </Run>
-<Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d1122dfa7-e1d7-84db-8d2b-68821b54f4d1%26tag%3d" namedStyle="Hyperlink" ws="en">EXT after z-CAUS</Run>
-<Run ws="en"> (</Run>
-<Run ws="swh">x1cz</Run>
-<Run ws="en">) and sets feature </Run>
-<Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3ddd91a972-b297-8219-b0aa-f0ab0cc9b611%26tag%3d" namedStyle="Hyperlink" ws="en">cz=cz-no</Run>
-<Run ws="en">. This prevents </Run>
-<Run ws="swh">-z-</Run>
-<Run ws="en"> from chaining into the direct </Run>
-<Run ws="swh">-zi</Run>
-<Run ws="en">/</Run>
-<Run ws="swh">-ezi</Run>
-<Run ws="en">/</Run>
-<Run ws="swh">-izi</Run>
-<Run ws="en"> nominalizers (</Run>
-<Run ws="swh">waelezezi</Run>
-<Run ws="en">, </Run>
-<Run ws="swh">maozezi</Run>
-<Run ws="en">) or a second </Run>
-<Run ws="swh">-z-</Run>
-<Run ws="en">, while keeping </Run>
-<Run ws="swh">-z-</Run>
-<Run ws="en"> followed by </Run>
-<Run ws="swh">-lesh-</Run>
-<Run ws="en"> (</Run>
-<Run ws="swh">kuwanyamazisha</Run>
-<Run ws="en">, </Run>
-<Run ws="swh">kuozeshwa</Run>
-<Run ws="en">) intact because </Run>
-<Run ws="swh">-lesh-</Run>
-<Run ws="en"> checks only </Run>
-<Run ws="swh">caus=caus-ok</Run>
-<Run ws="en">. Class </Run>
-<Run ws="swh">x1c</Run>
-<Run ws="en"> (</Run>
-<Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a23161-c05b-0980-af49-bb8119eb81fd%26tag%3d" namedStyle="Hyperlink" ws="en">EXT after CAUS</Run>
-<Run ws="en">) remains for </Run>
-<Run ws="swh">-lesh-</Run>
-<Run ws="en"> and the five </Run>
-<Run ws="swh">x1c</Run>
-<Run ws="en"> stems (</Run>
-<Run ws="swh">chunguz</Run>
-<Run ws="en">, </Run>
-<Run ws="swh">chuuz</Run>
-<Run ws="en">, </Run>
-<Run ws="swh">lish</Run>
-<Run ws="en">, </Run>
-<Run ws="swh">kuz</Run>
-<Run ws="en">, </Run>
-<Run ws="swh">liz</Run>
-<Run ws="en">).</Run>
+<Run ws="en">Chaining</Run>
 </Str>
 </Contents>
 <ParseIsCurrent val="False" />
 <Segments>
-<objsur guid="96a9ae04-1c55-429a-8631-c23a20c8b340" t="o" />
-<objsur guid="203e8aef-c94e-4bd9-8295-8a7f56567488" t="o" />
-<objsur guid="36eb0b77-f274-4421-adb4-9be4d0a4a891" t="o" />
+<objsur guid="9cc4fd73-9dfa-4810-9571-348956e3f44c" t="o" />
 </Segments>
 <StyleRules>
-<Prop namedStyle="Normal"></Prop>
+<Prop namedStyle="Heading 3"></Prop>
 </StyleRules>
 </rt>
 <rt class="FsClosedValue" guid="5151ae71-894c-8660-ad8a-07ad2d55ed4f" ownerguid="516065c5-d6b1-8bdd-9567-a66c8050f07c">
@@ -786144,6 +786075,9 @@
 <PartOfSpeech>
 <objsur guid="01a137b7-ea64-38f6-18ef-4b3ddac20fed" t="r" />
 </PartOfSpeech>
+</rt>
+<rt class="Segment" guid="515d81ed-263d-409c-9801-238aa6d40f29" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
+<BeginOffset val="255" />
 </rt>
 <rt class="FsClosedValue" guid="515e2794-a737-807b-9f37-e42489cf45d2" ownerguid="c0f8b9e2-20c1-8f69-b6d6-36892f1d76f0">
 <Feature>
@@ -791203,9 +791137,6 @@
 <objsur guid="d076d963-e41a-8fa8-addf-dad9cfd0eecd" t="o" />
 </Senses>
 </rt>
-<rt class="Segment" guid="52352f5f-99df-4737-8abb-a828c09c436b" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
-<BeginOffset val="81" />
-</rt>
 <rt class="LexSense" guid="523569e8-aad6-87d2-afe9-5031c86ac618" ownerguid="a105616f-d262-89bc-b095-fd5fa5055167">
 <Definition>
 <AStr ws="en">
@@ -792823,6 +792754,9 @@
 <objsur guid="bd715dd9-5de0-8999-846a-2b7f25c19f2d" t="o" />
 </Senses>
 </rt>
+<rt class="Segment" guid="5281fc86-a204-4bad-b3cf-4183ce8391b7" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
+<BeginOffset val="260" />
+</rt>
 <rt class="LexEntry" guid="528276b0-34ef-8c1f-a301-6c3c276ca0c7">
 <Bibliography>
 <AStr ws="en">
@@ -793316,9 +793250,6 @@
 <MorphoSyntaxAnalysis>
 <objsur guid="29c039ce-32b9-8e16-ada3-fcb4c59cd69d" t="r" />
 </MorphoSyntaxAnalysis>
-</rt>
-<rt class="Segment" guid="529747b6-e9b6-4863-b351-0bbdd2455601" ownerguid="03956be9-0171-87ca-ad22-5bf6b0f03023">
-<BeginOffset val="946" />
 </rt>
 <rt class="MoStemMsa" guid="5297faa8-a078-8db0-ba97-6417f685d52f" ownerguid="102272e9-c2c0-8178-b292-38f644acb7ca">
 <InflectionClass>
@@ -808652,7 +808583,7 @@
 <Run ws="en"> and </Run>
 <Run ws="swh">jitokeza</Run>
 <Run ws="en"> are built from </Run>
-<Run ws="swh">tok</Run>
+<Run ws="swh">-tok-</Run>
 <Run ws="en"> 'come out' with the causative </Run>
 <Run ws="swh">-z-</Run>
 <Run ws="en">. No separate stem is stored for them (our own analysis).</Run>
@@ -809132,7 +809063,7 @@
 </PartOfSpeech>
 </rt>
 <rt class="StText" guid="55304d8b-de61-8a8b-8cfa-ac352c94c7b1" ownerguid="01a21dbe-64a3-e023-093f-2c18674ed63b">
-<DateModified val="2026-12-30 07:33:22.443" />
+<DateModified val="2026-12-30 11:41:32.917" />
 <Paragraphs>
 <objsur guid="dfbfc8a9-5d40-8a36-9bc0-16b34d9b5536" t="o" />
 <objsur guid="655188a3-31dd-8d5a-8d21-bd8ee0ddc99a" t="o" />
@@ -819128,6 +819059,70 @@
 <FeatureSpecs>
 <objsur guid="64e7c4a6-dd23-881d-a59d-1e3662e9b2b8" t="o" />
 </FeatureSpecs>
+</rt>
+<rt class="StTxtPara" guid="56db7944-0108-88d1-808a-5fdff5cd876c" ownerguid="c467776c-1b6d-807d-af7e-b4caa4f2b9d1">
+<Contents>
+<Str>
+<Run ws="en">The causative </Run>
+<Run ws="swh">-z-</Run>
+<Run ws="en"> (</Run>
+<Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a14394-17ed-4787-fc20-5a6b8e95421a%26tag%3d" namedStyle="Hyperlink" ws="en">z</Run>
+<Run ws="en">) outputs the inflection class </Run>
+<Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d1122dfa7-e1d7-84db-8d2b-68821b54f4d1%26tag%3d" namedStyle="Hyperlink" ws="en">EXT after z-CAUS</Run>
+<Run ws="en"> (x1cz) and sets feature </Run>
+<Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3ddd91a972-b297-8219-b0aa-f0ab0cc9b611%26tag%3d" namedStyle="Hyperlink" ws="en">cz=cz-no</Run>
+<Run ws="en">. This prevents </Run>
+<Run ws="swh">-z-</Run>
+<Run ws="en"> from chaining into the direct </Run>
+<Run ws="swh">-zi</Run>
+<Run ws="en">/</Run>
+<Run ws="swh">-ezi</Run>
+<Run ws="en">/</Run>
+<Run ws="swh">-izi</Run>
+<Run ws="en"> nominalizers (</Run>
+<Run ws="swh">waelezezi</Run>
+<Run ws="en"> has no reading; </Run>
+<Run ws="swh">maozezi</Run>
+<Run ws="en"> keeps only its direct </Run>
+<Run ws="swh">ma-oz-ezi</Run>
+<Run ws="en"> reading) or a second </Run>
+<Run ws="swh">-z-</Run>
+<Run ws="en">, while keeping </Run>
+<Run ws="swh">-z-</Run>
+<Run ws="en"> followed by </Run>
+<Run ws="swh">-lesh-</Run>
+<Run ws="en"> (</Run>
+<Run ws="swh">kuwanyamazisha</Run>
+<Run ws="en">, </Run>
+<Run ws="swh">kuozeshwa</Run>
+<Run ws="en">) intact because </Run>
+<Run ws="swh">-lesh-</Run>
+<Run ws="en"> checks only caus=caus-ok. Class x1c (</Run>
+<Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a23161-c05b-0980-af49-bb8119eb81fd%26tag%3d" namedStyle="Hyperlink" ws="en">EXT after CAUS</Run>
+<Run ws="en">) remains for </Run>
+<Run ws="swh">-lesh-</Run>
+<Run ws="en"> and the five x1c stems (</Run>
+<Run ws="swh">-chunguz-</Run>
+<Run ws="en">, </Run>
+<Run ws="swh">-chuuz-</Run>
+<Run ws="en">, </Run>
+<Run ws="swh">-lish-</Run>
+<Run ws="en">, </Run>
+<Run ws="swh">-kuz-</Run>
+<Run ws="en">, </Run>
+<Run ws="swh">-liz-</Run>
+<Run ws="en">).</Run>
+</Str>
+</Contents>
+<ParseIsCurrent val="False" />
+<Segments>
+<objsur guid="a0337fe7-c5e3-4831-90c7-e54124dc7b3b" t="o" />
+<objsur guid="15635d12-18e5-4d4b-ba52-e337f9a89c74" t="o" />
+<objsur guid="7b4ec70a-47f4-4645-a622-ed6d8bb4b660" t="o" />
+</Segments>
+<StyleRules>
+<Prop namedStyle="Normal"></Prop>
+</StyleRules>
 </rt>
 <rt class="FsFeatStruc" guid="56dbc339-e866-8d9c-8770-efdc4efc755b" ownerguid="7f5c3dda-8678-85f8-b300-73422b41da26">
 <FeatureSpecs>
@@ -837571,9 +837566,6 @@
 <FeatureSpecs>
 <objsur guid="7b9126a6-514f-80aa-8713-68985134c0f6" t="o" />
 </FeatureSpecs>
-</rt>
-<rt class="Segment" guid="59f049e9-01ff-4a48-b88f-b6d528db7267" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
-<BeginOffset val="278" />
 </rt>
 <rt class="FsClosedValue" guid="59f0b5ae-487c-89f1-a086-ff159d53219d" ownerguid="028bb529-6d55-80f2-8ec6-55b971fadad0">
 <Feature>
@@ -859431,7 +859423,7 @@
 <Run ws="en"> in environment </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a1fdb5-18ae-6798-3834-f5d4fd0962f8%26tag%3d" namedStyle="Hyperlink" ws="en">ENV-_i</Run>
 <Run ws="en">, matching </Run>
-<Run ws="swh">kaim</Run>
+<Run ws="swh">-kaim-</Run>
 <Run ws="en"> on </Run>
 <Run ws="swh">kaimu</Run>
 <Run ws="en">, so </Run>
@@ -861278,7 +861270,7 @@
 </PartOfSpeech>
 </rt>
 <rt class="Segment" guid="5e135f3c-bda3-450e-8de1-9e00230a3de4" ownerguid="bf94c162-f182-8b79-a98b-e96da122d3f7">
-<BeginOffset val="369" />
+<BeginOffset val="375" />
 </rt>
 <rt class="MoStemMsa" guid="5e13e25f-a748-8014-a717-36836f824b32" ownerguid="814259a5-d70d-86a9-bded-d59c00652e3f">
 <InflectionClass>
@@ -865032,7 +865024,7 @@
 </MorphType>
 </rt>
 <rt class="StText" guid="5eb5c64b-8a35-8a7e-9dc1-6da41c019fd5" ownerguid="01a2182d-3dbd-8a57-a1f5-f81c582bd1cf">
-<DateModified val="2026-12-30 05:36:39.844" />
+<DateModified val="2026-12-30 11:41:32.917" />
 <Paragraphs>
 <objsur guid="61255e5d-e857-883c-a5e0-6af809e8b780" t="o" />
 <objsur guid="257ed970-5c4c-82c9-a869-33a193fdb7ff" t="o" />
@@ -883603,9 +883595,6 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
-<rt class="Segment" guid="61f59cb5-d776-4abd-8b4b-1dfb6e4c36a3" ownerguid="03956be9-0171-87ca-ad22-5bf6b0f03023">
-<BeginOffset val="820" />
-</rt>
 <rt class="FsFeatStruc" guid="61f639ed-b924-80e0-8ee3-6deb5fcd12f3" ownerguid="461f26fd-ec51-8fe9-9db3-1ac1626f12fe">
 <FeatureSpecs>
 <objsur guid="06039cbe-0892-8b70-bd9d-e0271e6eab05" t="o" />
@@ -887837,7 +887826,7 @@
 <ValueState val="0" />
 </rt>
 <rt class="Segment" guid="62c4c380-32ae-44c6-b045-0446b7e2303f" ownerguid="0ec22c4a-8503-8907-9e08-bc1b86f4ddd4">
-<BeginOffset val="308" />
+<BeginOffset val="312" />
 </rt>
 <rt class="LexSense" guid="62c4f880-25eb-846d-b170-184ffa5232d8" ownerguid="08b96e7a-f6dc-81fa-8b15-bba995231c33">
 <Definition>
@@ -901872,6 +901861,9 @@
 <objsur guid="73c813cb-3609-8a00-9d23-e3f2e11eff4d" t="r" />
 </MorphoSyntaxAnalysis>
 </rt>
+<rt class="Segment" guid="652103dd-56a1-4593-83b0-4799b1eed8df" ownerguid="cc62d4d9-4d98-81c7-8173-3aa4b2dcc821">
+<BeginOffset val="200" />
+</rt>
 <rt class="FsClosedValue" guid="65218257-11d1-8565-8e80-4b5916c6583e" ownerguid="e98aa834-f3b8-89aa-a5c5-be8822f1d897">
 <Feature>
 <objsur guid="01a13dda-b9eb-c002-4b40-4ea644d619b5" t="r" />
@@ -906142,9 +906134,6 @@
 <MorphoSyntaxAnalysis>
 <objsur guid="ad7f2420-7d5d-863c-955b-6eebe283c07d" t="r" />
 </MorphoSyntaxAnalysis>
-</rt>
-<rt class="Segment" guid="65d6e6b0-141e-4bb1-b301-d51bb89cae30" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
-<BeginOffset val="105" />
 </rt>
 <rt class="FsClosedValue" guid="65d7a62c-2b8a-8d2d-a6ff-048cad7abd3b" ownerguid="f50d927a-609a-8efa-8b46-44c55017e11b">
 <Feature>
@@ -917990,6 +917979,9 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
+<rt class="Segment" guid="67d8d330-4a18-4f6b-8188-0a474138adff" ownerguid="03956be9-0171-87ca-ad22-5bf6b0f03023">
+<BeginOffset val="689" />
+</rt>
 <rt class="LexEntry" guid="67d8dc27-8c46-8922-ad20-154048294643">
 <Bibliography>
 <AStr ws="en">
@@ -925010,9 +925002,9 @@
 <rt class="StTxtPara" guid="691a97bd-c70b-8e81-9a24-6c1253946d8d" ownerguid="bad07852-ba10-8387-ab21-fa6cadef1ce2">
 <Contents>
 <Str>
-<Run ws="swh">kaz</Run>
+<Run ws="swh">-kaz-</Run>
 <Run ws="en"> 'tighten; persist' is read alone; no second reading is built on </Run>
-<Run ws="swh">ka</Run>
+<Run ws="swh">-ka-</Run>
 <Run ws="en"> 'stay' with the causative. Meaning: English Wiktionary, CC BY-SA 4.0.</Run>
 </Str>
 </Contents>
@@ -929739,63 +929731,63 @@
 <Run ws="en">A co-occurrence restriction bars one </Run>
 <Run ws="swh">-o</Run>
 <Run ws="en"> ending directly after one stem, or after a stem and its extension, where the word is really another: class 3/4 after </Run>
-<Run ws="swh">tamb</Run>
+<Run ws="swh">-tamb-</Run>
 <Run ws="en">, </Run>
-<Run ws="swh">gong</Run>
+<Run ws="swh">-gong-</Run>
 <Run ws="en">, </Run>
-<Run ws="swh">shind</Run>
+<Run ws="swh">-shind-</Run>
 <Run ws="en">, </Run>
 <Run ws="swh">kong</Run>
 <Run ws="en">, </Run>
 <Run ws="swh">hong</Run>
 <Run ws="en">, </Run>
-<Run ws="swh">l</Run>
+<Run ws="swh">-l-</Run>
 <Run ws="en"> with the applied ending, </Run>
-<Run ws="swh">zo</Run>
+<Run ws="swh">-zo-</Run>
 <Run ws="en"> with the causative and </Run>
 <Run ws="swh">enzi</Run>
 <Run ws="en"> with its applied form; class 5/6 after </Run>
-<Run ws="swh">komb</Run>
+<Run ws="swh">-komb-</Run>
 <Run ws="en">, </Run>
-<Run ws="swh">kop</Run>
+<Run ws="swh">-kop-</Run>
 <Run ws="en">, </Run>
-<Run ws="swh">gong</Run>
+<Run ws="swh">-gong-</Run>
 <Run ws="en">, </Run>
 <Run ws="swh">kwa</Run>
 <Run ws="en">, </Run>
-<Run ws="swh">kut</Run>
+<Run ws="swh">-kut-</Run>
 <Run ws="en">, </Run>
-<Run ws="swh">to</Run>
+<Run ws="swh">-to-</Run>
 <Run ws="en">, </Run>
-<Run ws="swh">nat</Run>
+<Run ws="swh">-nat-</Run>
 <Run ws="en">, </Run>
 <Run ws="swh">song</Run>
 <Run ws="en">, </Run>
-<Run ws="swh">kesh</Run>
+<Run ws="swh">-kesh-</Run>
 <Run ws="en">, </Run>
 <Run ws="swh">pap</Run>
 <Run ws="en">, </Run>
 <Run ws="swh">kong</Run>
 <Run ws="en">, </Run>
-<Run ws="swh">zo</Run>
+<Run ws="swh">-zo-</Run>
 <Run ws="en">, </Run>
-<Run ws="swh">laz</Run>
+<Run ws="swh">-laz-</Run>
 <Run ws="en"> with the applied ending and </Run>
-<Run ws="swh">zo</Run>
+<Run ws="swh">-zo-</Run>
 <Run ws="en"> with the causative; class 7/8 after </Run>
-<Run ws="swh">lip</Run>
+<Run ws="swh">-lip-</Run>
 <Run ws="en">, </Run>
-<Run ws="swh">gong</Run>
+<Run ws="swh">-gong-</Run>
 <Run ws="en">, </Run>
 <Run ws="swh">song</Run>
 <Run ws="en">, </Run>
-<Run ws="swh">l</Run>
+<Run ws="swh">-l-</Run>
 <Run ws="en">, </Run>
 <Run ws="swh">kong</Run>
 <Run ws="en">, </Run>
-<Run ws="swh">j</Run>
+<Run ws="swh">-j-</Run>
 <Run ws="en"> and </Run>
-<Run ws="swh">tet</Run>
+<Run ws="swh">-tet-</Run>
 <Run ws="en">. So </Run>
 <Run ws="swh">milioni</Run>
 <Run ws="en"> is no longer a noun from </Run>
@@ -933235,9 +933227,6 @@
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
 </rt>
-<rt class="Segment" guid="6a96dff4-090e-417b-9cc2-1ed85fc7a1c5" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
-<BeginOffset val="62" />
-</rt>
 <rt class="LexSense" guid="6a970a4a-3875-8475-be70-a07bb3a738eb" ownerguid="5af8cdf3-c381-811b-b40c-89d42c646e0f">
 <Definition>
 <AStr ws="en">
@@ -933772,7 +933761,7 @@
 </PartOfSpeech>
 </rt>
 <rt class="StText" guid="6aae480a-69d6-873b-bb5d-62836a6c58bd" ownerguid="01a21dbe-2fb0-4885-5ea5-5c8355c11db5">
-<DateModified val="2026-12-30 07:33:22.443" />
+<DateModified val="2026-12-30 11:41:32.917" />
 <Paragraphs>
 <objsur guid="ead72299-576b-8a09-8cdc-21e25729738d" t="o" />
 <objsur guid="7dc1a354-59f7-8968-8bdb-8eb75e23616b" t="o" />
@@ -952145,6 +952134,9 @@
 </Value>
 <ValueState val="0" />
 </rt>
+<rt class="Segment" guid="6dbfe4f3-f4e7-4107-849a-ccb4f34d86a3" ownerguid="03956be9-0171-87ca-ad22-5bf6b0f03023">
+<BeginOffset val="822" />
+</rt>
 <rt class="MoStemAllomorph" guid="6dc12135-7dc0-875f-bf42-e6137cc0a749" ownerguid="60cd8aa5-01f6-8b0b-8fa3-34caf7f50f53">
 <Form>
 <AUni ws="swh">website</AUni>
@@ -964105,7 +964097,7 @@
 <ValueState val="0" />
 </rt>
 <rt class="Segment" guid="6fd32340-0469-4657-b8d8-f6dac0d95c19" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
-<BeginOffset val="339" />
+<BeginOffset val="341" />
 </rt>
 <rt class="LexEntry" guid="6fd362be-5a17-8de6-a73f-1375b2e956b2">
 <Bibliography>
@@ -964294,7 +964286,7 @@
 </Senses>
 </rt>
 <rt class="Segment" guid="6fd88d9f-bfa3-4a4a-80ae-4f9d2a36fd03" ownerguid="cc62d4d9-4d98-81c7-8173-3aa4b2dcc821">
-<BeginOffset val="435" />
+<BeginOffset val="437" />
 </rt>
 <rt class="MoStemMsa" guid="6fd8f336-093b-8137-99df-63f2f86fcaff" ownerguid="69865e31-1332-84e7-a359-0be39bc19935">
 <InflectionClass>
@@ -978787,7 +978779,7 @@
 <Run ws="en">Set "Category" to "Verb" and type the root without the final </Run>
 <Run ws="swh">-a</Run>
 <Run ws="en">: </Run>
-<Run ws="swh">som</Run>
+<Run ws="swh">-som-</Run>
 <Run ws="en"> 'read'. The inflection class says how the verb ends:</Run>
 </Str>
 </Contents>
@@ -982058,6 +982050,9 @@
 <PartOfSpeech>
 <objsur guid="01a137b7-ea64-38f6-18ef-4b3ddac20fed" t="r" />
 </PartOfSpeech>
+</rt>
+<rt class="Segment" guid="72dffb86-417c-4dfb-a0e0-278c9904297d" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
+<BeginOffset val="69" />
 </rt>
 <rt class="LexSense" guid="72e13491-db2b-8868-8116-4d9310c4a553" ownerguid="06275c16-1673-8883-ae92-838a3f08b98f">
 <Definition>
@@ -1006008,7 +1006003,7 @@
 </Senses>
 </rt>
 <rt class="Segment" guid="76ca1101-5a7b-4894-aece-31b8961c78eb" ownerguid="69fa30ec-ce4e-8de0-b1a2-00155072c068">
-<BeginOffset val="456" />
+<BeginOffset val="496" />
 </rt>
 <rt class="MoStemMsa" guid="76ca3fb7-f3b0-82b2-bf79-9c8bca5c4340" ownerguid="b6a717d4-8c72-8ba0-8a93-bebd426cb19d">
 <InflectionClass>
@@ -1014603,20 +1014598,18 @@
 <Run ws="swh">isipokuwa</Run>
 <Run ws="en">). The verb </Run>
 <Run ws="swh">pa</Run>
-<Run ws="en"> 'give' no longer carries </Run>
-<Run ws="swh">kustem</Run>
-<Run ws="en"> or a </Run>
-<Run ws="swh">kup</Run>
+<Run ws="en"> 'give' no longer carries kustem or a </Run>
+<Run ws="swh">-kup-</Run>
 <Run ws="en"> alternate; its stem </Run>
-<Run ws="swh">p</Run>
+<Run ws="swh">-p-</Run>
 <Run ws="en"> carries </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a14357-4909-30ec-6536-ab6ab000fadd%26tag%3d" namedStyle="Hyperlink" ws="en">PLAINOM</Run>
 <Run ws="en"> directly and requires an object marker (</Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a14357-3f92-3c93-7028-237108eaf507%26tag%3d" namedStyle="Hyperlink" ws="en">omctx=om</Run>
 <Run ws="en"> on all 16 object markers, including </Run>
-<Run ws="swh">ku</Run>
+<Run ws="swh">ku-</Run>
 <Run ws="en"> and </Run>
-<Run ws="swh">mu</Run>
+<Run ws="swh">mu-</Run>
 <Run ws="en">).</Run>
 </Str>
 </Contents>
@@ -1032310,6 +1032303,9 @@
 <objsur guid="1f964088-b530-88a0-8e73-77ce28c4ef75" t="o" />
 </Senses>
 </rt>
+<rt class="Segment" guid="7b4ec70a-47f4-4645-a622-ed6d8bb4b660" ownerguid="56db7944-0108-88d1-808a-5fdff5cd876c">
+<BeginOffset val="383" />
+</rt>
 <rt class="FsFeatStruc" guid="7b4ecfc1-ca3c-836b-9739-10ef223d6b74" ownerguid="698138a7-b406-8783-9e00-a21f9a191460">
 <FeatureSpecs>
 <objsur guid="c9a2f49a-c829-8bc2-9694-a26076fddadb" t="o" />
@@ -1039565,7 +1039561,7 @@
 </MorphoSyntaxAnalysis>
 </rt>
 <rt class="Segment" guid="7c7b6598-e23c-44d8-8abf-277569ae78c4" ownerguid="2c04b106-5ae7-8330-9fbc-494aa4d5f934">
-<BeginOffset val="137" />
+<BeginOffset val="141" />
 </rt>
 <rt class="LexSense" guid="7c7fc0f4-ace6-8d0f-86fb-76fade459382" ownerguid="563edb50-2b20-82ff-8e4f-0f00ec3b8d54">
 <Definition>
@@ -1043957,6 +1043953,9 @@
 <objsur guid="01a13dda-b9f6-0396-7e60-cfea3e401c71" t="r" />
 </Value>
 <ValueState val="0" />
+</rt>
+<rt class="Segment" guid="7d3430a8-50ad-4320-912c-6159eedb6fbb" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
+<BeginOffset val="105" />
 </rt>
 <rt class="MoStemAllomorph" guid="7d34e374-291d-86f8-b3e0-a4783297407b" ownerguid="a95a6bde-0bee-86bd-9ece-80c37459d46c">
 <Form>
@@ -1057915,7 +1057914,7 @@
 <Run ws="en"> are not. Set "transitivity" to "intransitive" as well, to record the fact; on its own it keeps no object prefix out, and </Run>
 <Run ws="swh">nimemlala</Run>
 <Run ws="en"> is read although </Run>
-<Run ws="swh">lal</Run>
+<Run ws="swh">-lal-</Run>
 <Run ws="en"> 'sleep' is marked intransitive. Some verbs that are classed as intransitive do take an object, so close only what the texts never show. See </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a21829-2320-832f-292a-039865d9a6e8%26tag%3d" namedStyle="Hyperlink" ws="en">Object markers</Run>
 <Run ws="en">.</Run>
@@ -1061253,7 +1061252,7 @@
 </MorphoSyntaxAnalysis>
 </rt>
 <rt class="Segment" guid="80587026-8bc9-47b2-ad28-ce5fa9f0033e" ownerguid="e3306a1e-1c63-891a-a510-bc00c9216135">
-<BeginOffset val="457" />
+<BeginOffset val="487" />
 </rt>
 <rt class="MoStemMsa" guid="8058ccba-451d-869b-9789-20c3cd640e85" ownerguid="6b45faed-a03c-8ae7-9db5-b6207d3df1c8">
 <InflectionClass>
@@ -1113772,9 +1113771,6 @@
 </Value>
 <ValueState val="0" />
 </rt>
-<rt class="Segment" guid="8951b4ed-6379-4ba2-b539-8879dcaea722" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
-<BeginOffset val="253" />
-</rt>
 <rt class="Segment" guid="89521793-e8bc-43d2-aae1-749dde745c90" ownerguid="9f093daf-4900-812b-ae5c-eeb4c2ce512d">
 <BeginOffset val="0" />
 </rt>
@@ -1136739,7 +1136735,7 @@
 </MorphoSyntaxAnalysis>
 </rt>
 <rt class="Segment" guid="8d3ecd6b-80f6-42f1-8e26-f3087ca38dc4" ownerguid="ac24873d-2b55-8109-9ad6-10e0710de1fa">
-<BeginOffset val="135" />
+<BeginOffset val="137" />
 </rt>
 <rt class="FsFeatStruc" guid="8d40af8a-0956-8175-b8ad-ae3adc18fe66" ownerguid="b396c3f4-63fe-8334-8695-d9415ae3d3eb">
 <FeatureSpecs>
@@ -1143276,7 +1143272,7 @@
 <ValueState val="0" />
 </rt>
 <rt class="Segment" guid="8e72e5d4-f18e-4182-82a9-c594710b67c3" ownerguid="0ce375c5-ba2d-84be-adc0-f7461c7dd424">
-<BeginOffset val="173" />
+<BeginOffset val="175" />
 </rt>
 <rt class="LexEntry" guid="8e730ea5-9524-8d9a-9ef8-1deea2e1edac">
 <Bibliography>
@@ -1154809,15 +1154805,15 @@
 <Run ws="en">: the verbs </Run>
 <Run ws="swh">saidi</Run>
 <Run ws="en">, </Run>
-<Run ws="swh">vami</Run>
+<Run ws="swh">-vami-</Run>
 <Run ws="en">, </Run>
-<Run ws="swh">tanguli</Run>
+<Run ws="swh">-tanguli-</Run>
 <Run ws="en">, </Run>
-<Run ws="swh">tat</Run>
+<Run ws="swh">-tat-</Run>
 <Run ws="en">, </Run>
-<Run ws="swh">lingan</Run>
+<Run ws="swh">-lingan-</Run>
 <Run ws="en"> and </Run>
-<Run ws="swh">tumi</Run>
+<Run ws="swh">-tumi-</Run>
 <Run ws="en"> carry it. Only their causative in </Run>
 <Run ws="swh">-i</Run>
 <Run ws="en"> can stand after a noun as an adjective.</Run>
@@ -1167331,13 +1167327,7 @@
 <rt class="StTxtPara" guid="927bd476-4767-80ab-902b-b3424784df08" ownerguid="e9f50306-0f81-833c-b658-07a8a3f16d7d">
 <Contents>
 <Str>
-<Run ws="en">The letters </Run>
-<Run ws="swh">c</Run>
-<Run ws="en">, </Run>
-<Run ws="swh">x</Run>
-<Run ws="en"> and </Run>
-<Run ws="swh">q</Run>
-<Run ws="en"> are read, so a loan can keep them. A letter that is not in </Run>
+<Run ws="en">The letters c, x and q are read, so a loan can keep them. A letter that is not in </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a21dbd-fa38-caac-704f-46c51beeb9f0%26tag%3d" namedStyle="Hyperlink" ws="en">Sounds and spelling</Run>
 <Run ws="en"> stops the word from being read.</Run>
 </Str>
@@ -1171453,7 +1171443,7 @@
 </MorphoSyntaxAnalysis>
 </rt>
 <rt class="Segment" guid="9320b8c2-fbd4-465c-bc92-0f00b9a25611" ownerguid="cc62d4d9-4d98-81c7-8173-3aa4b2dcc821">
-<BeginOffset val="550" />
+<BeginOffset val="552" />
 </rt>
 <rt class="Segment" guid="93213412-e84c-4e66-91df-4ec83b4d73ec" ownerguid="e93d02c7-c3e0-84d9-ab88-53b98752eee3">
 <BeginOffset val="273" />
@@ -1191571,9 +1191561,6 @@
 </Value>
 <ValueState val="0" />
 </rt>
-<rt class="Segment" guid="96a9ae04-1c55-429a-8631-c23a20c8b340" ownerguid="515135bb-5b3a-8384-b00c-dd2be4b3577c">
-<BeginOffset val="0" />
-</rt>
 <rt class="FsClosedValue" guid="96a9e360-17f1-8a4b-915e-cbfcfe1a3ae0" ownerguid="abbe5ac6-9226-8e01-9185-4645190b1ea1">
 <Feature>
 <objsur guid="01a13dda-b9eb-c002-4b40-4ea644d619b5" t="r" />
@@ -1204754,23 +1204741,17 @@
 <Run ws="swh">-sh-</Run>
 <Run ws="en">, </Run>
 <Run ws="swh">-lesh-</Run>
-<Run ws="en"> or an </Run>
-<Run ws="swh">x1c</Run>
-<Run ws="en"> stem, the ending is </Run>
+<Run ws="en"> or an x1c stem, the ending is </Run>
 <Run ws="swh">-i</Run>
 <Run ws="en"> (</Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d4546702f-61b6-88a4-a15a-89100056e6ce%26tag%3d" namedStyle="Hyperlink" ws="en">AGT.NMLZ.i</Run>
 <Run ws="en">, </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3deb922cbf-e2dc-8cbe-a54c-c9a48fba7029%26tag%3d" namedStyle="Hyperlink" ws="en">ACT.NMLZ.i</Run>
-<Run ws="en">, </Run>
-<Run ws="swh">ADJ.i</Run>
-<Run ws="en">): </Run>
+<Run ws="en">, ADJ.i): </Run>
 <Run ws="swh">mtumishi</Run>
 <Run ws="en"> 'servant'. After ordinary </Run>
-<Run ws="swh">z</Run>
-<Run ws="en">-taking verb stems (class </Run>
-<Run ws="swh">xc</Run>
-<Run ws="en"> with </Run>
+<Run ws="swh">-z-</Run>
+<Run ws="en">-taking verb stems (class xc with </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3de91d216c-7f80-871f-a44f-dab7471e8b83%26tag%3d" namedStyle="Hyperlink" ws="en">cz=cz-ok</Run>
 <Run ws="en">), direct </Run>
 <Run ws="swh">-zi</Run>
@@ -1204792,9 +1204773,7 @@
 <Run ws="swh">-izi</Run>
 <Run ws="en"> (after consonant) before </Run>
 <Run ws="swh">-zi</Run>
-<Run ws="en"> (after vowel), replacing spurious </Run>
-<Run ws="swh">CAUS+i</Run>
-<Run ws="en"> readings on 217 types / 59,124 corpus tokens such as </Run>
+<Run ws="en"> (after vowel), replacing spurious CAUS+i readings on 217 types / 59,124 corpus tokens such as </Run>
 <Run ws="swh">waaguzi</Run>
 <Run ws="en">, </Run>
 <Run ws="swh">wakimbizi</Run>
@@ -1204816,17 +1204795,17 @@
 <ParseIsCurrent val="False" />
 <Segments>
 <objsur guid="85c5be05-84cc-4f18-b97f-ebc55188b6f7" t="o" />
-<objsur guid="16481779-6318-4a86-afe1-e3d103b098d7" t="o" />
-<objsur guid="6a96dff4-090e-417b-9cc2-1ed85fc7a1c5" t="o" />
-<objsur guid="13edf6a3-16e7-4c2d-835f-912d88c4bdd9" t="o" />
-<objsur guid="1988cfd8-938a-4775-af28-75d3cd30a727" t="o" />
-<objsur guid="52352f5f-99df-4737-8abb-a828c09c436b" t="o" />
-<objsur guid="65d6e6b0-141e-4bb1-b301-d51bb89cae30" t="o" />
-<objsur guid="8951b4ed-6379-4ba2-b539-8879dcaea722" t="o" />
-<objsur guid="f9da769a-40f1-4a33-ab65-2434482d8aad" t="o" />
-<objsur guid="59f049e9-01ff-4a48-b88f-b6d528db7267" t="o" />
-<objsur guid="2222bb47-ef83-49ca-bc43-028d55060a3e" t="o" />
-<objsur guid="29152ab5-5943-4247-b241-2626cd63ba6d" t="o" />
+<objsur guid="b011c4a9-8e86-4acc-b15f-0f477223c352" t="o" />
+<objsur guid="e0b868ee-0048-456a-84da-b9326e51b3ee" t="o" />
+<objsur guid="72dffb86-417c-4dfb-a0e0-278c9904297d" t="o" />
+<objsur guid="4c1c6f44-0150-4395-9bbb-88fa4c23b242" t="o" />
+<objsur guid="f243872a-1a3f-4f53-8162-1f7cecd16252" t="o" />
+<objsur guid="7d3430a8-50ad-4320-912c-6159eedb6fbb" t="o" />
+<objsur guid="515d81ed-263d-409c-9801-238aa6d40f29" t="o" />
+<objsur guid="5281fc86-a204-4bad-b3cf-4183ce8391b7" t="o" />
+<objsur guid="264b92f7-7ebf-41fd-93c1-8a271e4e8f5f" t="o" />
+<objsur guid="c763a0de-c0da-4693-a62c-cf5e2cabbbe5" t="o" />
+<objsur guid="ad496747-f6af-4015-bdd7-bb57590d0672" t="o" />
 <objsur guid="6fd32340-0469-4657-b8d8-f6dac0d95c19" t="o" />
 </Segments>
 <StyleRules>
@@ -1216114,7 +1216093,7 @@
 </FeatureSpecs>
 </rt>
 <rt class="StText" guid="9ae0ed92-67fa-8210-890d-4c74372fd5cc" ownerguid="01a21dbe-b0a5-e031-461b-737aa2a1255a">
-<DateModified val="2026-12-30 07:33:22.443" />
+<DateModified val="2026-12-30 11:41:32.917" />
 <Paragraphs>
 <objsur guid="631d8d5e-577c-8a3f-977f-885e3ed0aeab" t="o" />
 <objsur guid="12f83bdc-857d-8b4d-903d-109af3cad600" t="o" />
@@ -1220206,6 +1220185,9 @@
 <MorphType>
 <objsur guid="d7f713e8-e8cf-11d3-9764-00c04f186933" t="r" />
 </MorphType>
+</rt>
+<rt class="Segment" guid="9b90f5d8-4b5e-4f12-975f-08817516ca76" ownerguid="c1b978d4-d433-8d0f-bdd7-1cee826ef716">
+<BeginOffset val="87" />
 </rt>
 <rt class="FsClosedValue" guid="9b9124f9-c0aa-8954-9d11-87cc99cb11dd" ownerguid="df41f4e3-9194-8f19-8ff0-ed90f8cbd23a">
 <Feature>
@@ -1227466,6 +1227448,9 @@
 <PartOfSpeech>
 <objsur guid="01a137b7-ea64-38f6-18ef-4b3ddac20fed" t="r" />
 </PartOfSpeech>
+</rt>
+<rt class="Segment" guid="9cc4fd73-9dfa-4810-9571-348956e3f44c" ownerguid="515135bb-5b3a-8384-b00c-dd2be4b3577c">
+<BeginOffset val="0" />
 </rt>
 <rt class="MoStemMsa" guid="9cc53acb-7b6c-8b0b-8125-4db738ad29ae" ownerguid="17a69a1f-e39c-83f7-9257-d5e29c617e80">
 <InflectionClass>
@@ -1246630,6 +1246615,9 @@
 </Value>
 <ValueState val="0" />
 </rt>
+<rt class="Segment" guid="a0337fe7-c5e3-4831-90c7-e54124dc7b3b" ownerguid="56db7944-0108-88d1-808a-5fdff5cd876c">
+<BeginOffset val="0" />
+</rt>
 <rt class="MoStemMsa" guid="a0350522-18b4-8ee8-84d6-c4b8d855cf32" ownerguid="15b2d3e2-7ca4-8269-aec1-dd25785be769">
 <InflectionClass>
 <objsur guid="01a13834-94da-bc0d-d0ae-247b5028cb53" t="r" />
@@ -1262105,7 +1262093,7 @@
 </FeatureSpecs>
 </rt>
 <rt class="Segment" guid="a2e367c3-4ee8-419b-919b-db5f9012e650" ownerguid="0ec22c4a-8503-8907-9e08-bc1b86f4ddd4">
-<BeginOffset val="216" />
+<BeginOffset val="220" />
 </rt>
 <rt class="LexSense" guid="a2e40df3-d88b-86bc-9bb2-ff7d58e8ec2b" ownerguid="f68795f1-3720-84df-83bc-5c69c5ae6480">
 <Definition>
@@ -1275021,7 +1275009,7 @@
 </Senses>
 </rt>
 <rt class="Segment" guid="a5323408-e6ef-4d02-bf76-e088f62bc48a" ownerguid="0ec22c4a-8503-8907-9e08-bc1b86f4ddd4">
-<BeginOffset val="153" />
+<BeginOffset val="155" />
 </rt>
 <rt class="LexSense" guid="a5330657-624d-8f67-88dc-9722f3faef68" ownerguid="5e7a628d-824c-817f-a3dd-d27c96760154">
 <Definition>
@@ -1305537,7 +1305525,7 @@
 </MorphoSyntaxAnalysis>
 </rt>
 <rt class="Segment" guid="aa6ed588-0efb-4d79-924d-f1c98330ef35" ownerguid="691a97bd-c70b-8e81-9a24-6c1253946d8d">
-<BeginOffset val="98" />
+<BeginOffset val="102" />
 </rt>
 <rt class="FsClosedValue" guid="aa6ed771-f6c2-8860-989d-064b6d78eaa4" ownerguid="ce7428ca-3c50-8cba-b567-ca318d1aa86a">
 <Feature>
@@ -1315762,7 +1315750,7 @@
 <Run ws="en">, </Run>
 <Run ws="swh">-zi</Run>
 <Run ws="en">) direct person noun from </Run>
-<Run ws="swh">z</Run>
+<Run ws="swh">-z-</Run>
 <Run ws="en">-taking verb stems with </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3de91d216c-7f80-871f-a44f-dab7471e8b83%26tag%3d" namedStyle="Hyperlink" ws="en">cz=cz-ok</Run>
 <Run ws="en">, plus invariable adjective </Run>
@@ -1317710,7 +1317698,7 @@
 </MorphType>
 </rt>
 <rt class="Segment" guid="ac794da3-99dc-41bf-be37-d510f89a9e2e" ownerguid="7fca9766-4266-8dcc-8276-2d5c4f34ee73">
-<BeginOffset val="473" />
+<BeginOffset val="475" />
 </rt>
 <rt class="MoStemAllomorph" guid="ac79f20c-02df-8f8b-8261-faef06fcc372" ownerguid="0f68feec-68c6-8542-9f3b-78ede2d099f5">
 <Form>
@@ -1322476,6 +1322464,9 @@
 <Senses>
 <objsur guid="ef88eeb7-5b6e-870d-b920-31405eab0ffc" t="o" />
 </Senses>
+</rt>
+<rt class="Segment" guid="ad496747-f6af-4015-bdd7-bb57590d0672" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
+<BeginOffset val="312" />
 </rt>
 <rt class="MoStemMsa" guid="ad4a1377-7110-86de-b0b4-724717b85214" ownerguid="01b903c9-309e-804b-a101-c98bc0c1d302">
 <InflectionClass>
@@ -1338539,6 +1338530,9 @@
 <objsur guid="7751e3c3-f8ea-8375-a8dc-d5af6d09a175" t="o" />
 </FeatureSpecs>
 </rt>
+<rt class="Segment" guid="b011c4a9-8e86-4acc-b15f-0f477223c352" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
+<BeginOffset val="57" />
+</rt>
 <rt class="FsClosedValue" guid="b011e2b9-b3bc-8ec2-9804-52b86158f059" ownerguid="1a224dc6-acf0-8ccf-a6bb-191dce09def8">
 <Feature>
 <objsur guid="01a13dda-b9eb-c002-4b40-4ea644d619b5" t="r" />
@@ -1354575,7 +1354569,7 @@
 </rt>
 <rt class="RnResearchNbk" guid="b2de4825-a2f6-4c5d-81ea-04a02e617ca9" ownerguid="f85d9947-c22e-43a0-b175-9e6248e329e6">
 <DateCreated val="2026-10-13 19:09:07.474" />
-<DateModified val="2026-12-30 10:48:55.329" />
+<DateModified val="2026-12-30 11:40:25.046" />
 <RecTypes>
 <objsur guid="14898271-53d8-43f3-aca0-7d233fab14fe" t="o" />
 </RecTypes>
@@ -1354919,7 +1354913,7 @@
 </FeatureSpecs>
 </rt>
 <rt class="Segment" guid="b2edbc0b-c72d-456b-a9ce-400ec512e6cd" ownerguid="725735a5-c935-85ad-aba6-6d246243b57e">
-<BeginOffset val="77" />
+<BeginOffset val="79" />
 </rt>
 <rt class="FsClosedValue" guid="b2ee3973-cdf5-88f6-95bb-aa9cff04b7ee" ownerguid="57d979d4-8914-88f3-a959-14be87b515ee">
 <Feature>
@@ -1370741,20 +1370735,20 @@
 <Run ws="en"> 'head towards' and </Run>
 <Run ws="swh">elekeza</Run>
 <Run ws="en"> 'direct' are formed on the stem </Run>
-<Run ws="swh">eleke</Run>
+<Run ws="swh">-eleke-</Run>
 <Run ws="en">. They are not read as </Run>
-<Run ws="swh">ele</Run>
+<Run ws="swh">-ele-</Run>
 <Run ws="en"> 'be clear' with the stative and then the applied or causative ending. </Run>
 <Run ws="swh">kueleka</Run>
 <Run ws="en"> is still read with </Run>
-<Run ws="swh">ele</Run>
+<Run ws="swh">-ele-</Run>
 <Run ws="en"> and the stative (our own analysis).</Run>
 </Str>
 </Contents>
 <ParseIsCurrent val="False" />
 <Segments>
 <objsur guid="ba7d8cf6-dd12-4dd7-aa89-d8baf9cbcdb9" t="o" />
-<objsur guid="0329547d-2179-4625-8574-c1e78f0f388e" t="o" />
+<objsur guid="3bd24a22-d31c-4dd5-9d34-1434c7447b7e" t="o" />
 <objsur guid="3f3b9a0e-58db-413d-894b-d1d8300d621c" t="o" />
 </Segments>
 <StyleRules>
@@ -1377049,7 +1377043,7 @@
 <Run ws="en">), so </Run>
 <Run ws="swh">weni</Run>
 <Run ws="en"> is no longer read via bare </Run>
-<Run ws="swh">w</Run>
+<Run ws="swh">-w-</Run>
 <Run ws="en"> and </Run>
 <Run ws="swh">iw-</Run>
 <Run ws="en"> does not leak into </Run>
@@ -1384010,7 +1384004,7 @@
 </MorphoSyntaxAnalysis>
 </rt>
 <rt class="StText" guid="b7f141b4-b960-89c6-9231-6a767a50bc9b" ownerguid="01a21829-2320-832f-292a-039865d9a6e8">
-<DateModified val="2026-12-30 07:33:22.443" />
+<DateModified val="2026-12-30 11:41:32.917" />
 <Paragraphs>
 <objsur guid="c7e0d676-87da-8201-b442-4815b58be800" t="o" />
 <objsur guid="37ad9ded-ff77-83a3-878e-a15418ffa14a" t="o" />
@@ -1400692,7 +1400686,7 @@
 </PartOfSpeech>
 </rt>
 <rt class="StText" guid="bad07852-ba10-8387-ab21-fa6cadef1ce2" ownerguid="9380f2aa-955f-83ab-88f0-35e8a7685a70">
-<DateModified val="2026-12-30 07:33:22.443" />
+<DateModified val="2026-12-30 11:41:32.917" />
 <Paragraphs>
 <objsur guid="7ef77a9a-419d-8562-b5c2-c99ba07ea5c4" t="o" />
 <objsur guid="4aad651d-c04e-804f-819d-ca48876e6a58" t="o" />
@@ -1407971,9 +1407965,6 @@
 <PartOfSpeech>
 <objsur guid="01a137b7-ea64-38f6-18ef-4b3ddac20fed" t="r" />
 </PartOfSpeech>
-</rt>
-<rt class="Segment" guid="bc048fde-4d49-4daf-be6b-9c7250836e80" ownerguid="cc62d4d9-4d98-81c7-8173-3aa4b2dcc821">
-<BeginOffset val="198" />
 </rt>
 <rt class="MoStemAllomorph" guid="bc04fafc-640a-85c5-96c1-59e2da787eae" ownerguid="279613df-d26d-8522-8a93-37215edf8ac1">
 <Form>
@@ -1415730,7 +1415721,7 @@
 </MorphType>
 </rt>
 <rt class="StText" guid="bd587ae3-16ef-8138-bfc3-7a6c9daad2c9" ownerguid="01a2182b-2ce7-7df7-3e6e-a1dae5fd43f9">
-<DateModified val="2026-12-30 05:36:39.844" />
+<DateModified val="2026-12-30 11:41:32.917" />
 <Paragraphs>
 <objsur guid="5aaf8fd8-115e-8e8d-9e1a-ba146ff0a645" t="o" />
 <objsur guid="f9a3fa32-cc20-8efa-8f21-0e187eeaef13" t="o" />
@@ -1428722,11 +1428713,11 @@
 <Str>
 <Run bold="on" ws="en">Words of the Bible that had no entry.</Run>
 <Run ws="en"> These are verbs such as </Run>
-<Run ws="swh">kwanyu</Run>
+<Run ws="swh">-kwanyu-</Run>
 <Run ws="en"> 'pluck', </Run>
-<Run ws="swh">bambu</Run>
+<Run ws="swh">-bambu-</Run>
 <Run ws="en"> 'peel' and </Run>
-<Run ws="swh">kunyat</Run>
+<Run ws="swh">-kunyat-</Run>
 <Run ws="en"> 'crouch', and names of plants, animals, spices and objects. A plural with </Run>
 <Run ws="swh">ma-</Run>
 <Run ws="en"> or a new class on a listed noun is a second analysis, as in </Run>
@@ -1440943,9 +1440934,7 @@
 <rt class="StTxtPara" guid="c1b978d4-d433-8d0f-bdd7-1cee826ef716" ownerguid="e48a1c90-2bc6-8712-b10f-dd34c3298002">
 <Contents>
 <Str>
-<Run ws="en">Colloquial: before </Run>
-<Run ws="swh">m</Run>
-<Run ws="en">, 'you (plural)' is sometimes </Run>
+<Run ws="en">Colloquial: before m, 'you (plural)' is sometimes </Run>
 <Run ws="swh">mu-</Run>
 <Run ws="en"> (</Run>
 <Run ws="swh">mumlinde</Run>
@@ -1440963,15 +1440952,13 @@
 <Run ws="swh">mmchague</Run>
 <Run ws="en">). Neither Steere's handbook nor English Wiktionary describes </Run>
 <Run ws="swh">mu-</Run>
-<Run ws="en"> before </Run>
-<Run ws="swh">m</Run>
-<Run ws="en">; it is our own observation from news texts.</Run>
+<Run ws="en"> before m; it is our own observation from news texts.</Run>
 </Str>
 </Contents>
 <ParseIsCurrent val="False" />
 <Segments>
 <objsur guid="5969096b-23e8-46f6-bbbf-93addd0a8f75" t="o" />
-<objsur guid="eb516ee1-5c91-4bdc-83dd-5705f505e894" t="o" />
+<objsur guid="9b90f5d8-4b5e-4f12-975f-08817516ca76" t="o" />
 <objsur guid="3a783f97-c296-4d34-bff0-a2a2e4bd42df" t="o" />
 </Segments>
 <StyleRules>
@@ -1443224,6 +1443211,9 @@
 </rt>
 <rt class="Segment" guid="c211ccd8-6e07-44e5-86a6-ae661f342544" ownerguid="3d4af1f6-a606-8838-b8ce-11dcbdd51318">
 <BeginOffset val="0" />
+</rt>
+<rt class="Segment" guid="c211fdcf-f05c-4518-ad3f-3b9f584bb43e" ownerguid="03956be9-0171-87ca-ad22-5bf6b0f03023">
+<BeginOffset val="948" />
 </rt>
 <rt class="LexSense" guid="c212bd4e-d809-8b29-9bf7-392d7a7446dd" ownerguid="c7e37708-5ee4-8b25-84c8-9b01e2eeefa3">
 <Definition>
@@ -1456504,7 +1456494,7 @@
 </MorphoSyntaxAnalysis>
 </rt>
 <rt class="StText" guid="c467776c-1b6d-807d-af7e-b4caa4f2b9d1" ownerguid="01a2182b-dc14-c44a-2a6d-87f106954eaf">
-<DateModified val="2026-12-30 07:33:22.443" />
+<DateModified val="2026-12-30 11:41:32.917" />
 <Paragraphs>
 <objsur guid="5dbcee29-af90-8b9d-baba-227746e9919f" t="o" />
 <objsur guid="4f413d15-a8fa-8250-a10f-35f593ccfa96" t="o" />
@@ -1456526,6 +1456516,7 @@
 <objsur guid="74b2eac8-6963-8c1c-9e12-0a47fb9a2bd3" t="o" />
 <objsur guid="7a4ad808-a840-8aa5-94e9-eca470bd85eb" t="o" />
 <objsur guid="515135bb-5b3a-8384-b00c-dd2be4b3577c" t="o" />
+<objsur guid="56db7944-0108-88d1-808a-5fdff5cd876c" t="o" />
 <objsur guid="8c456d22-77b2-8480-9232-520d7a05fee7" t="o" />
 <objsur guid="6a6eeb38-6c06-857c-85d8-0d9d684aad44" t="o" />
 <objsur guid="d2a2cf63-fb83-8a9e-850a-1ac986617847" t="o" />
@@ -1473517,6 +1473508,9 @@
 <objsur guid="f4420755-f542-83d5-9c75-5e37b32c6db9" t="o" />
 </Senses>
 </rt>
+<rt class="Segment" guid="c763a0de-c0da-4693-a62c-cf5e2cabbbe5" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
+<BeginOffset val="285" />
+</rt>
 <rt class="FsClosedValue" guid="c763bf0b-15b4-8d96-9236-75b54797d6f1" ownerguid="a93818a3-9766-8c24-8bc6-f4415adc6671">
 <Feature>
 <objsur guid="01a13dda-b9eb-c002-4b40-4ea644d619b5" t="r" />
@@ -1479630,7 +1479624,7 @@
 </Senses>
 </rt>
 <rt class="Segment" guid="c865e6b7-bc29-4c5e-987a-c6e542ec207e" ownerguid="9072cc5b-c02a-800a-90be-0ecd94f54a88">
-<BeginOffset val="80" />
+<BeginOffset val="90" />
 </rt>
 <rt class="LexEntry" guid="c8665dc5-bf0f-846f-8c69-ac57a8bcaec1">
 <Bibliography>
@@ -1483177,9 +1483171,9 @@
 <Run ws="en">The causative </Run>
 <Run ws="swh">-z-</Run>
 <Run ws="en"> may not stand directly after </Run>
-<Run ws="swh">ka</Run>
+<Run ws="swh">-ka-</Run>
 <Run ws="en"> 'stay'. The spellings it would give are those of </Run>
-<Run ws="swh">kaz</Run>
+<Run ws="swh">-kaz-</Run>
 <Run ws="en"> 'tighten; persist' or of the listed noun </Run>
 <Run ws="swh">kazi</Run>
 <Run ws="en"> (our own analysis).</Run>
@@ -1501155,9 +1501149,6 @@
 <Prop namedStyle="Table Row"></Prop>
 </StyleRules>
 </rt>
-<rt class="Segment" guid="cc2590d1-2b95-46c0-b89b-816319277aca" ownerguid="03956be9-0171-87ca-ad22-5bf6b0f03023">
-<BeginOffset val="868" />
-</rt>
 <rt class="MoStemAllomorph" guid="cc25f20e-eb3d-8274-81bf-50e5f549b880" ownerguid="73b9c19a-78fb-8831-99dc-58e2275f60b3">
 <Form>
 <AUni ws="swh">rangi</AUni>
@@ -1502227,20 +1502218,16 @@
 <Run ws="en"> can stand after a noun as an invariable adjective with no prefix: </Run>
 <Run ws="swh">tiba saidizi</Run>
 <Run ws="en"> 'supporting treatment'. For </Run>
-<Run ws="swh">z</Run>
+<Run ws="swh">-z-</Run>
 <Run ws="en">-taking stems with </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3de91d216c-7f80-871f-a44f-dab7471e8b83%26tag%3d" namedStyle="Hyperlink" ws="en">cz=cz-ok</Run>
 <Run ws="en">, direct </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d03458bc9-248f-8b31-83c1-8dbdc902555c%26tag%3d" namedStyle="Hyperlink" ws="en">ADJ.zi</Run>
-<Run ws="en"> handles this without an intermediate causative; </Run>
-<Run ws="swh">ADJ.i</Run>
-<Run ws="en"> remains after </Run>
+<Run ws="en"> handles this without an intermediate causative; ADJ.i remains after </Run>
 <Run ws="swh">-sh-</Run>
 <Run ws="en">, </Run>
 <Run ws="swh">-lesh-</Run>
-<Run ws="en"> and </Run>
-<Run ws="swh">x1c</Run>
-<Run ws="en">. The verbs carrying this feature are </Run>
+<Run ws="en"> and x1c. The verbs carrying this feature are </Run>
 <Run ws="swh">-saidi-</Run>
 <Run ws="en"> 'help', </Run>
 <Run ws="swh">-vami-</Run>
@@ -1502271,7 +1502258,7 @@
 <Segments>
 <objsur guid="0bf32aaa-7e8a-405a-8d27-fae4e73dbb95" t="o" />
 <objsur guid="59b068ec-28f2-4e6e-9b71-906a3f9c5ca5" t="o" />
-<objsur guid="bc048fde-4d49-4daf-be6b-9c7250836e80" t="o" />
+<objsur guid="652103dd-56a1-4593-83b0-4799b1eed8df" t="o" />
 <objsur guid="eed80c10-60e0-40ca-a4cb-3105f773e576" t="o" />
 <objsur guid="f8855ca1-dc9d-43e6-a4be-14fd168e035e" t="o" />
 <objsur guid="6fd88d9f-bfa3-4a4a-80ae-4f9d2a36fd03" t="o" />
@@ -1504968,9 +1504955,7 @@
 <Run ws="swh">kutakatisha</Run>
 <Run ws="en"> is only 'to purify' and </Run>
 <Run ws="swh">atakapotoa</Run>
-<Run ws="en"> is 'when he or she gives' (Steere 1894, pp. 119 and 135, for the relative). Both relative slots also include a zero coalesced relative prefix </Run>
-<Run ws="swh">REL.o</Run>
-<Run ws="en"> in environment </Run>
+<Run ws="en"> is 'when he or she gives' (Steere 1894, pp. 119 and 135, for the relative). Both relative slots also include a zero coalesced relative prefix REL.o in environment </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a13763-e3fa-b6a6-a356-ef3f86443469%26tag%3d" namedStyle="Hyperlink" ws="en">ENV-_o</Run>
 <Run ws="en">, so orthographic o+o -&gt; o forms such as </Run>
 <Run ws="swh">utakaondoka</Run>
@@ -1532450,7 +1532435,7 @@
 </PartOfSpeech>
 </rt>
 <rt class="Segment" guid="d1b93dea-43e9-44d7-8168-b589435dcdd2" ownerguid="cc62d4d9-4d98-81c7-8173-3aa4b2dcc821">
-<BeginOffset val="617" />
+<BeginOffset val="619" />
 </rt>
 <rt class="MoStemAllomorph" guid="d1b98901-6ff9-8fb1-a24a-c909a9db5040" ownerguid="b517ebaa-8a15-8830-aeb9-928616498403">
 <Form>
@@ -1533845,6 +1533830,9 @@
 <Senses>
 <objsur guid="2c8bda43-da8e-892e-b4be-e69c0ab5349e" t="o" />
 </Senses>
+</rt>
+<rt class="Segment" guid="d20c6045-b748-45de-9c5a-e664d69b032b" ownerguid="03956be9-0171-87ca-ad22-5bf6b0f03023">
+<BeginOffset val="870" />
 </rt>
 <rt class="FsClosedValue" guid="d20cf442-3738-8847-a606-ca5b0523c314" ownerguid="bb885a8e-e3f3-8341-8697-c6ea4935ed79">
 <Feature>
@@ -1535535,7 +1535523,7 @@
 <ValueState val="0" />
 </rt>
 <rt class="Segment" guid="d2529784-4639-4bf7-addb-a6e3b4063c97" ownerguid="e3306a1e-1c63-891a-a510-bc00c9216135">
-<BeginOffset val="414" />
+<BeginOffset val="444" />
 </rt>
 <rt class="MoStemAllomorph" guid="d25336a0-25e2-8121-9f50-5937296d14d3" ownerguid="df27e56e-eb5c-8698-bd2b-477b0b4cc17d">
 <Form>
@@ -1564811,7 +1564799,9 @@
 <rt class="StTxtPara" guid="d7838620-699e-8ab8-b8c5-1bbce0628404" ownerguid="e9f50306-0f81-833c-b658-07a8a3f16d7d">
 <Contents>
 <Str>
-<Run ws="en">an organisation or a thing	9/10 abbreviation, takes no affixes	g9/10	</Run>
+<Run ws="en">an organisation or a thing	</Run>
+<Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d9529bdb0-4879-858c-bb8e-72faa6792dc2%26tag%3d" namedStyle="Hyperlink" ws="en">9/10 abbreviation, takes no affixes</Run>
+<Run ws="en">	g9/10	</Run>
 <Run ws="swh">TRA</Run>
 <Run ws="en">, the Tanzania Revenue Authority</Run>
 </Str>
@@ -1620099,6 +1620089,9 @@
 <Prop namedStyle="Bulleted List"></Prop>
 </StyleRules>
 </rt>
+<rt class="Segment" guid="e0b868ee-0048-456a-84da-b9326e51b3ee" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
+<BeginOffset val="62" />
+</rt>
 <rt class="MoStemAllomorph" guid="e0b8f514-fa83-8f00-a977-fb9eb10e5cda" ownerguid="46a8f963-a552-8d58-8bba-f93bafe38b40">
 <Form>
 <AUni ws="swh">lenchatre</AUni>
@@ -1635079,19 +1635072,19 @@
 <Run ws="en"> in any class, so the grammar marks them as making none: </Run>
 <Run ws="swh">bong</Run>
 <Run ws="en"> 'bore a hole', </Run>
-<Run ws="swh">dat</Run>
+<Run ws="swh">-dat-</Run>
 <Run ws="en"> 'crackle', </Run>
 <Run ws="swh">nam</Run>
 <Run ws="en"> 'be flexible', </Run>
-<Run ws="swh">peng</Run>
+<Run ws="swh">-peng-</Run>
 <Run ws="en"> 'blow the nose', </Run>
-<Run ws="swh">por</Run>
+<Run ws="swh">-por-</Run>
 <Run ws="en"> 'rob', </Run>
 <Run ws="swh">ti</Run>
 <Run ws="en"> 'put', </Run>
-<Run ws="swh">kond</Run>
+<Run ws="swh">-kond-</Run>
 <Run ws="en"> 'become thin', </Run>
-<Run ws="swh">wik</Run>
+<Run ws="swh">-wik-</Run>
 <Run ws="en"> 'crow', </Run>
 <Run ws="swh">pep</Run>
 <Run ws="en"> 'sway', </Run>
@@ -1635099,27 +1635092,27 @@
 <Run ws="en"> 'ascend', </Run>
 <Run ws="swh">kan</Run>
 <Run ws="en"> 'deny', </Run>
-<Run ws="swh">kam</Run>
+<Run ws="swh">-kam-</Run>
 <Run ws="en"> 'milk', </Run>
-<Run ws="swh">kok</Run>
+<Run ws="swh">-kok-</Run>
 <Run ws="en"> 'make fire', </Run>
-<Run ws="swh">zir</Run>
+<Run ws="swh">-zir-</Run>
 <Run ws="en"> 'hate', </Run>
-<Run ws="swh">tang</Run>
+<Run ws="swh">-tang-</Run>
 <Run ws="en"> 'wander', </Run>
-<Run ws="swh">amb</Run>
+<Run ws="swh">-amb-</Run>
 <Run ws="en"> 'say', </Run>
 <Run ws="swh">rand</Run>
 <Run ws="en"> 'plane', </Run>
-<Run ws="swh">ramb</Run>
+<Run ws="swh">-ramb-</Run>
 <Run ws="en"> 'lick', </Run>
-<Run ws="swh">iv</Run>
+<Run ws="swh">-iv-</Run>
 <Run ws="en"> 'ripen', </Run>
-<Run ws="swh">fus</Run>
+<Run ws="swh">-fus-</Run>
 <Run ws="en"> 'soften by beating', </Run>
-<Run ws="swh">pot</Run>
+<Run ws="swh">-pot-</Run>
 <Run ws="en"> 'lose' and </Run>
-<Run ws="swh">ju</Run>
+<Run ws="swh">-ju-</Run>
 <Run ws="en"> 'know'. The mark also covers their extended forms. A noun spelled like one, such as </Run>
 <Run ws="swh">bongo</Run>
 <Run ws="en"> 'brain', </Run>
@@ -1642450,7 +1642443,7 @@
 </FeatureSpecs>
 </rt>
 <rt class="StText" guid="e48a1c90-2bc6-8712-b10f-dd34c3298002" ownerguid="01a2182a-cf06-5560-ca40-386984db79f1">
-<DateModified val="2026-12-29 17:37:36.364" />
+<DateModified val="2026-12-30 11:41:32.917" />
 <Paragraphs>
 <objsur guid="00d1f88a-c1f2-8c52-8793-927825217470" t="o" />
 <objsur guid="cb7686dc-b799-8372-8221-2d9a60f4378f" t="o" />
@@ -1646941,9 +1646934,6 @@
 <PartOfSpeech>
 <objsur guid="01a137b7-ea64-38f6-18ef-4b3ddac20fed" t="r" />
 </PartOfSpeech>
-</rt>
-<rt class="Segment" guid="e555b27b-d3ad-433b-bd05-a8061cc9ace1" ownerguid="03956be9-0171-87ca-ad22-5bf6b0f03023">
-<BeginOffset val="687" />
 </rt>
 <rt class="MoStemMsa" guid="e555e680-3de6-8474-abf9-27ea7984943a" ownerguid="46dd6790-2e3e-8fae-a61a-7ea76c10fdbf">
 <InflectionClass>
@@ -1668771,7 +1668761,7 @@
 </MorphType>
 </rt>
 <rt class="Segment" guid="e91d7517-bffc-458f-ae88-5d83c49842ff" ownerguid="2c04b106-5ae7-8330-9fbc-494aa4d5f934">
-<BeginOffset val="101" />
+<BeginOffset val="105" />
 </rt>
 <rt class="MoStemMsa" guid="e91e1fed-f72d-8dc8-a9de-219ffdc47f06" ownerguid="744aa38a-0985-867b-bee0-e9f3eeb98337">
 <InflectionClass>
@@ -1673778,7 +1673768,7 @@
 <ValueState val="0" />
 </rt>
 <rt class="StText" guid="e9f50306-0f81-833c-b658-07a8a3f16d7d" ownerguid="01a2c2d1-bbd2-9637-83f8-eff63e4f258b">
-<DateModified val="2026-12-29 17:37:35.221" />
+<DateModified val="2026-12-30 11:41:32.917" />
 <Paragraphs>
 <objsur guid="1ad703c7-378b-87e0-ac35-4f70c126d555" t="o" />
 <objsur guid="853d458f-b26e-8f49-bc74-226ddbd3751f" t="o" />
@@ -1682142,9 +1682132,6 @@
 <objsur guid="28e3c382-d66b-8251-abfd-38081a303c52" t="o" />
 </FeatureSpecs>
 </rt>
-<rt class="Segment" guid="eb516ee1-5c91-4bdc-83dd-5705f505e894" ownerguid="c1b978d4-d433-8d0f-bdd7-1cee826ef716">
-<BeginOffset val="87" />
-</rt>
 <rt class="StTxtPara" guid="eb52c5fc-caa4-8063-a8c7-f51b3d0fb8ab" ownerguid="4b4e9d8e-2c85-8fbd-9edd-cc44a2ea1394">
 <Contents>
 <Str>
@@ -1683665,20 +1683652,18 @@
 <Run ws="en"> itself, so no object marker at all is read there. Conversely, </Run>
 <Run ws="swh">-p-</Run>
 <Run ws="en"> 'give' requires an object marker: its stem </Run>
-<Run ws="swh">p</Run>
+<Run ws="swh">-p-</Run>
 <Run ws="en"> carries </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a14357-4909-30ec-6536-ab6ab000fadd%26tag%3d" namedStyle="Hyperlink" ws="en">PLAINOM</Run>
 <Run ws="en">, matched by </Run>
 <Run externalLink="silfw://localhost/link?database%3dthis%24%26guid%3d01a14357-3f92-3c93-7028-237108eaf507%26tag%3d" namedStyle="Hyperlink" ws="en">omctx=om</Run>
 <Run ws="en"> on all 16 object marker entries (including </Run>
-<Run ws="swh">ku</Run>
+<Run ws="swh">ku-</Run>
 <Run ws="en"> and </Run>
-<Run ws="swh">mu</Run>
+<Run ws="swh">mu-</Run>
 <Run ws="en">), replacing the retired </Run>
-<Run ws="swh">kup</Run>
-<Run ws="en"> alternate and </Run>
-<Run ws="swh">kustem</Run>
-<Run ws="en"> mark. Bare </Run>
+<Run ws="swh">-kup-</Run>
+<Run ws="en"> alternate and kustem mark. Bare </Run>
 <Run ws="swh">pa</Run>
 <Run ws="en"> forms without an object marker (</Run>
 <Run ws="swh">kupa</Run>
@@ -1702494,7 +1702479,7 @@
 </PartOfSpeech>
 </rt>
 <rt class="Segment" guid="eed80c10-60e0-40ca-a4cb-3105f773e576" ownerguid="cc62d4d9-4d98-81c7-8173-3aa4b2dcc821">
-<BeginOffset val="253" />
+<BeginOffset val="255" />
 </rt>
 <rt class="FsFeatStruc" guid="eed8dfff-d805-86a7-9775-3ae1a92b79fb" ownerguid="1fcf8755-d3e6-868e-9f5e-cec91f95fd81">
 <FeatureSpecs>
@@ -1702883,7 +1702868,7 @@
 <ValueState val="0" />
 </rt>
 <rt class="Segment" guid="eee7cd2d-bb94-4eef-82fb-93e6068b2dd1" ownerguid="69fa30ec-ce4e-8de0-b1a2-00155072c068">
-<BeginOffset val="533" />
+<BeginOffset val="573" />
 </rt>
 <rt class="MoStemAllomorph" guid="eee80388-aae0-840b-b73f-404b4c82f602" ownerguid="0e0650f3-b66e-8713-95cf-80fd9230d66e">
 <Form>
@@ -1722321,6 +1722306,9 @@
 <objsur guid="f2900ff4-8f36-8a62-a309-bf4705dba0ef" t="o" />
 </FeatureSpecs>
 </rt>
+<rt class="Segment" guid="f243872a-1a3f-4f53-8162-1f7cecd16252" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
+<BeginOffset val="81" />
+</rt>
 <rt class="MoStemAllomorph" guid="f24494ce-8616-888e-8e73-157d7cf179ba" ownerguid="f567a62a-95f0-88ca-a113-359e6387c7b9">
 <Form>
 <AUni ws="swh">bushoke</AUni>
@@ -1735046,7 +1735034,7 @@
 <Str>
 <Run ws="swh">elekeza</Run>
 <Run ws="en"> 'direct' is built from </Run>
-<Run ws="swh">eleke</Run>
+<Run ws="swh">-eleke-</Run>
 <Run ws="en"> 'head for' with the causative </Run>
 <Run ws="swh">-z-</Run>
 <Run ws="en">. No separate stem is stored for it (our own analysis).</Run>
@@ -1758266,7 +1758254,7 @@
 <Uni>swh</Uni>
 </CurVernWss>
 <DateCreated val="2026-10-13 19:09:00.636" />
-<DateModified val="2026-12-30 10:53:31.997" />
+<DateModified val="2026-12-30 11:58:16.422" />
 <Description>
 <AStr ws="en">
 <Run ws="en">Kiswahili (swh) with English analysis. Placeholder seed objects are scaffolding for the sample builder. Attribution: kaikki@24fc43b2 CC-BY-SA-4.0</Run>
@@ -1759454,7 +1759442,7 @@
 <ValueState val="0" />
 </rt>
 <rt class="Segment" guid="f8855ca1-dc9d-43e6-a4be-14fd168e035e" ownerguid="cc62d4d9-4d98-81c7-8173-3aa4b2dcc821">
-<BeginOffset val="291" />
+<BeginOffset val="293" />
 </rt>
 <rt class="LexSense" guid="f885d10c-78dc-8a93-a548-76e4638b44d6" ownerguid="60ed04d6-99f7-8cfc-9f3d-3b94d827a075">
 <Gloss>
@@ -1767451,9 +1767439,6 @@
 <AUni ws="en">S-FVA-KA</AUni>
 </Name>
 <Optional val="False" />
-</rt>
-<rt class="Segment" guid="f9da769a-40f1-4a33-ab65-2434482d8aad" ownerguid="98f500ea-aa05-80b0-bab4-34e3f56078df">
-<BeginOffset val="258" />
 </rt>
 <rt class="MoStemAllomorph" guid="f9dac670-474a-885f-afe5-e9961251259a" ownerguid="af38c94c-b45e-8117-afd2-f26e70542103">
 <Form>
@@ -1794229,7 +1794214,7 @@
 </Senses>
 </rt>
 <rt class="StText" guid="fe81ca79-717d-8e0b-9a9b-4c2b030f329d" ownerguid="01a2182c-57a8-18bb-a341-f6c52a2bbe2a">
-<DateModified val="2026-12-30 07:33:22.443" />
+<DateModified val="2026-12-30 11:41:32.917" />
 <Paragraphs>
 <objsur guid="c22c0fb4-12e0-856a-887a-6e43356cf814" t="o" />
 <objsur guid="0358efeb-a06a-81bb-98f9-9c5179332939" t="o" />
