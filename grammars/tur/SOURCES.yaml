@@ -4,44 +4,50 @@ language:
 outgoing_licence: CC-BY-SA-4.0
 status: Demo
 owner: johnml1135
+texts:
+  - guid: 30632b70-387b-89ec-aca0-b8dfb4798090
+    title: "Endonezya deprem ve tsunami hazırlığı (NTREX-128)"
+    purpose: read
+    source: "NTREX-128 Turkish-English human-translated news benchmark (MicrosoftTranslator/NTREX)"
 sources:
   - name: Open Basic Turkish New Testament (eBible turobt), Biblica, Inc. and partners 2023 (original work by Biblica, Inc., www.biblica.com and open.bible; the Biblica trademark is not used; no verse text is included in the project, only lexical inventory and corpus-driven morphological analysis)
     url: https://ebible.org/turobt/copyright.htm
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "486 lexical entries (mostly proper names), each tagged ebible-turobt@2026-12-08 CC-BY-SA-4.0 in its Bibliography; the word list of the 260 chapters also decided which words to include (no sentences or Bible text in the project)"
+    copied: "486 lexical entries (363 sole + 123 multi-tag stems, mostly proper names), each tagged ebible-turobt@2026-12-08 CC-BY-SA-4.0 in its Bibliography; the word list of the 260 chapters also decided which words to include (no sentences or Bible text in the project)"
   - name: Wiktionary (English edition) via kaikki.org Wiktextract Turkish extract (text also under GFDL; the CC BY-SA 4.0 option is elected; cite Ylonen, LREC 2022)
     url: https://kaikki.org/dictionary/Turkish/
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "7,000 lexical entries (lemma, part of speech, English gloss), each tagged kaikki@2026-10-30 CC-BY-SA-4.0 in its Bibliography; the stems are ones that occur in the New Testament, news and Wikipedia texts"
+    copied: "6,997 lexical entries (6,996 stems + 1 affix; 6,971 sole + 26 multi-tag; lemma, part of speech, English gloss), each tagged kaikki@2026-10-30 CC-BY-SA-4.0 in its Bibliography; 3 compound stems removed in s102-s112 decomposition; stems are ones that occur in the New Testament, news and Wikipedia texts"
   - name: Wiktionary (Turkish edition, trwiktionary dump of 2026-10-30) via kaikki.org Wiktextract (text also under GFDL; the CC BY-SA 4.0 option is elected; cite Ylonen, LREC 2022)
     url: https://kaikki.org/trwiktionary/
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "533 lexical entries (stem, inflected forms, part of speech; meanings translated into English by the lane), each tagged kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0 in its Bibliography"
+    copied: "535 lexical entries (527 sole + 8 multi-tag stems; stem, inflected forms, part of speech; meanings translated into English by the lane), each tagged kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0 in its Bibliography"
   - name: Wikidata (Turkish and language-independent labels and aliases via the QLever endpoint, retrieved 2026-12-29)
     url: https://www.wikidata.org/wiki/Wikidata:Licensing
     licence: CC0-1.0
     use: copied
-    copied: "6,501 lexical entries (proper names and title nouns with English label as meaning), each tagged wikidata@2026-12-29 CC0-1.0 in its Bibliography"
+    copied: "6,501 lexical entries (all sole stems; proper names and title nouns with English label as meaning), each tagged wikidata@2026-12-29 CC0-1.0 in its Bibliography"
   - name: World English Bible (eBible engwebp, via BibleNLP/ebible at commit 7c76696c); "World English Bible" is a trademark of eBible.org
     url: https://ebible.org/engwebp/copyright.htm
     licence: LicenseRef-PublicDomain
     use: copied
-    copied: "English spellings of names and a few meanings on 128 entries, each tagged ebible-engwebp@7c76696c Public-Domain in its Bibliography (142 entries carry two or three source tags); also used as the aligned English text for glossing and audits (no verse text in the project)"
+    copied: "English spellings of names and a few meanings on 128 stems, each tagged ebible-engwebp@7c76696c Public-Domain in its Bibliography (142 multi-tag entries total across sources: 115 engwebp+turobt, 12 engwebp+kaikki, 7 kaikki-trwiktionary+kaikki, 7 turobt+kaikki, 1 engwebp+turobt+kaikki-trwiktionary); also used as the aligned English text for glossing and audits (no verse text in the project)"
+  - name: NTREX-128 Turkish-English human-translated news benchmark (MicrosoftTranslator/NTREX)
+    url: https://github.com/MicrosoftTranslator/NTREX
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: "One 5-sentence news paragraph (Endonezya deprem ve tsunami hazırlığı (NTREX-128), guid 30632b70-387b-89ec-aca0-b8dfb4798090, 72/72 wordforms parsed) added as a FieldWorks Text in s112; the benchmark was also used outside the project as modern news frequency and parallel audit reference"
   - name: Lane-authored entries, glosses, rules and Grammar Guide (Motif tur lane)
     url: https://github.com/johnml1135/pangloss-public-grammars
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "144 of the 145 affixes without a source tag, 2,373 lane-authored / agent-glossed stems verified to carry no copied dictionary text (1,837 audited in s82-tags, 356 in s78, 5 in s83, 22 in s84, 3 in s87, 146 in s91, 4 in s100), plus the phonological rules, affix templates, stem names, ad hoc prohibitions and Grammar Guide prose; released by the lane under the outgoing licence"
+    copied: "Live grammar as of s113 (2026-12-30; Motif 573f740d1d / PanGloss 0.59.0; 17,211 entries total = 17,050 stems + 161 affixes: 14,504 tagged [14,503 stems + 1 affix, 142 multi-tag] + 2,707 untagged lane-authored [2,547 stems + 160 affixes]; 19 affix templates, 45 slots, 11 phonological rules, 215 ad hoc rules [212 morph + 3 allo], 75 phonemes, 4 stem names, 1 inflection class, 4 exception features, 53 closed features, 1 Text [72 wordforms]; 7 Guide records, 48 sections, 613 links, 324/324 examples in sync; Active Sources 48,306/53,241 = 90.73%, NT 100%, BI-120 uncleaned ge5 94.89% running tokens / 85.11% types, Rehearsal 3 97.63% valid Turkish): 160 of the 161 affixes without a source tag, 2,547 untagged lane-authored stems (2,369 pre-s100 verified in s96-attrib-audit to carry no copied dictionary text, plus s100-s113 additions less 48 decomposed compounds), plus the phonological rules, affix templates, stem names, ad hoc prohibitions and Grammar Guide prose; released by the lane under the outgoing licence"
   - name: Tatoeba Turkish-English parallel sentences (OPUS Tatoeba v2026-07-08), used only for gloss and collocation verification outside the project
     url: https://tatoeba.org/
     licence: CC-BY-2.0-FR
-    use: consulted
-  - name: NTREX-128 Turkish-English human-translated news benchmark (MicrosoftTranslator/NTREX), used only as modern news frequency and parallel audit reference outside the project (nothing copied)
-    url: https://github.com/MicrosoftTranslator/NTREX
-    licence: CC-BY-SA-4.0
     use: consulted
   - name: OPUS Wikimedia Turkish-English parallel corpus (v20260327), used only for modern Wikipedia word-frequency ranking, parallel gloss verification, and held-out blind accuracy audits outside the project (nothing copied)
     url: https://opus.nlpl.eu/wikimedia/en&tr/v20260327/wikimedia
@@ -53,6 +59,10 @@ sources:
     use: consulted
   - name: Universal Dependencies Turkish treebanks (UD_Turkish-BOUN, UD_Turkish-Kenet, UD_Turkish-Penn), held-out evaluation reference only
     url: https://github.com/UniversalDependencies/UD_Turkish-BOUN
+    licence: CC-BY-SA-4.0
+    use: consulted
+  - name: FLORES-200 (quality-page evaluation benchmark, named by reference only; nothing copied)
+    url: https://github.com/openlanguagedata/flores
     licence: CC-BY-SA-4.0
     use: consulted
   - name: TRmorph (Coltekin), morphological analyser reference
