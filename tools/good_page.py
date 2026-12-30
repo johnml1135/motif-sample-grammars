@@ -14,6 +14,8 @@ Without --check the exit code is 0, or 2 when a LANG is unknown or there is no g
 """
 import argparse, collections, html, json, os, re, subprocess, tempfile, unicodedata
 
+import heldout
+
 AFFIX = {'prefix', 'suffix', 'infix', 'circumfix', 'simulfix', 'suprafix',
          'prefixingInterfix', 'infixingInterfix', 'suffixingInterfix'}
 MACHINE_ID = re.compile(r'[0-9a-f]{16}|[A-Za-z0-9_-]{8}pe[A-Za-z0-9_-]{6,}|saved and imported')
@@ -395,7 +397,7 @@ def measure(lang, a):
                f'no example word for {lang} in site/examples.json')
     urls = re.findall(r'url:\s*(\S+)', src_yaml)
     corpora = [c for c in json.load(open(os.path.join(a.repo, 'quality', 'corpora.json'), encoding='utf-8'))['corpora']
-               if c['lang'] == lang]
+               if c['lang'] == lang and c.get('group') != heldout.GROUP]  # never a source: heldout.py refuses that
     unlisted = [c['id'] for c in corpora if not any(m in u for m in c.get('sourceMatch', []) for u in urls)]
     put('texts_related', bool(corpora) and not unlisted, {'unknown': len(unlisted), 'of': len(corpora)}, unlisted)
     qp = os.path.join(a.quality or '', lang + '.json')
@@ -427,7 +429,7 @@ CRITERIA = [
     ('demo_words', 'Try / Scratchpad', 'must', 'every example word and clean sentence parses'),
     ('coverage', 'Quality', 'better', 'text the grammar was not built from: 80% of running words'),
     ('nonwords', 'Quality', 'better', 'at most 5% of made-up non-words accepted'),
-    ('texts_related', 'Quality', 'must', 'every measured text is named in SOURCES'),
+    ('texts_related', 'Quality', 'must', 'every measured text, except a held-out set, is named in SOURCES'),
     ('guide_links_rules', 'Guide / Rules', 'must', 'Guide links every sound rule and template'),
     ('guide_topics', 'Guide', 'better', 'Guide headings cover the main topics'),
     ('guide_examples', 'Guide', 'better', 'every Guide section has a glossed example'),
