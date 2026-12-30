@@ -6,7 +6,9 @@ the grammar gives it at least one analysis, which may be wrong.
 
 - `corpora.json`: every text, its pin, sha256, licence, attribution, and whether it counts as
   New Testament (`nt`) or other text (`other`).
-- `wordlists/`: each text's words and their counts. No running text is stored.
+- `wordlists/`: each text's words and their counts. They hold no running text.
+- `texts/`: running text, only for a text that has no other fixed address. Today that is the
+  Northern Sámi Wikipedia sample; its `.NOTICE.md` gives its licence (CC BY-SA 4.0) and articles.
 - `../tools/wordlists.py`: made the lists. Run it only when a source or its pin changes.
 - `../tools/quality.py`: measures one grammar. The Pages workflow runs it and keeps the result
   until the grammar, the PanGloss version, the word lists, the added stems, the judgements or the
