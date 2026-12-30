@@ -1,9 +1,9 @@
 # Grammar Guide export: Turkish
 
-- Source: the Turkish FieldWorks project in `../project/` (`tur.fwdata`, sha256 `10682d54e48101d6d8a594c91657e0cb84861eddac019417fc3fa083fdecdac4`)
-- Exported with Motif `715b313874` (PanGloss 0.58.0), `motif guide show --format fw-md`
-- Export date: 2026-12-29
-- File: `guide-tur.fwmd` (153446 bytes, 1045 lines), 7 Guide records (`GDR-1`..`GDR-6`, `GDR-8`) in Guide order, each with its own `fwmd: 1` header, blank line between records
-- Counts: 7 Guide records, 48 sections, 640 object links, 298/298 examples checked (`motif guide check --no-run`: `inSync: true`; 11/11 phonological rules, 17/17 affix templates, 41/41 slots, 4/4 stem names, 1/1 inflection class, 4/4 exception features, 232/232 ad hoc rules, 63/63 phonemes, 6/6 Frame glosses)
+- Source: the Turkish FieldWorks project in `../project/` (`tur.fwdata`, sha256 `b522f8097844a3ec8acaeec1153481cd15ebccbadaf51e3a4bb4780f69dd69dd`)
+- Exported with Motif `573f740d1d` (`0.2.0-beta003`, PanGloss `0.59.0`), `motif guide show --format fw-md`
+- Export date: 2026-12-30
+- File: `guide-tur.fwmd` (169860 bytes, 1080 lines), 7 Guide records (`GDR-1`..`GDR-6`, `GDR-8`) in Guide order, each with its own `fwmd: 1` header, blank line between records
+- Counts: 7 Guide records, 48 sections, 613 object links, 324/324 examples checked (`motif guide check --no-run`: `inSync: true`, 0 findings; 11/11 phonological rules, 19/19 affix templates, 45/45 slots, 4/4 stem names, 1/1 inflection class, 4/4 exception features, 215/215 ad hoc rules, 75/75 phonemes, 16/16 Frame word classes, 1/1 Frame class, 6/6 Frame glosses)
 
 The Guide is the working record of the grammar's decisions. Labels such as `tur-s29` or `BI-97` name the batch of work or backlog item a decision came from. Licence: CC BY-SA 4.0, like the grammar (see `../LICENSE` and `../SOURCES.yaml`).
