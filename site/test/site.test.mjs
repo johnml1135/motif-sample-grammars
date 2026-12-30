@@ -559,3 +559,22 @@ test('build skips grammars with published: false including their packs and home 
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test('rule cards wrap and shrink long unbroken titles and notation', () => {
+  const css = fs.readFileSync(path.join(REPO_ROOT, 'site/assets/style.css'), 'utf8');
+  const block = (selector) => {
+    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const match = css.match(new RegExp(`^${escaped}\\s*\\{([^}]*)\\}`, 'm'));
+    assert.ok(match, `missing CSS rule for ${selector}`);
+    return match[1];
+  };
+  assert.match(block('.rule-card'), /min-width:\s*0/);
+  assert.match(block('.rule-card'), /overflow-wrap:\s*anywhere/);
+  assert.match(block('.rule-card-head > *'), /min-width:\s*0/);
+  assert.match(block('.rule-card-head > *'), /max-width:\s*100%/);
+  assert.match(block('.rule-card-head .fw-obj-link'), /overflow-wrap:\s*anywhere/);
+  assert.match(block('.rule-notation'), /max-width:\s*100%/);
+  assert.match(block('.rule-notation'), /overflow-wrap:\s*anywhere/);
+  assert.match(block('.slot-box'), /max-width:\s*100%/);
+  assert.match(block('.slot-box'), /overflow-wrap:\s*anywhere/);
+});

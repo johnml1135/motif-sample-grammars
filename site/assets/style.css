@@ -852,6 +852,8 @@ code, pre { font-family: var(--font-mono); }
   padding: 0.85rem 1rem;
   margin-bottom: 0.65rem;
   background: var(--surface-alt);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .rule-card-head {
   display: flex;
@@ -860,6 +862,13 @@ code, pre { font-family: var(--font-mono); }
   gap: 0.6rem;
   flex-wrap: wrap;
   margin-bottom: 0.3rem;
+}
+.rule-card-head > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.rule-card-head .fw-obj-link {
+  overflow-wrap: anywhere;
 }
 .rule-order {
   font-family: var(--font-mono);
@@ -875,6 +884,8 @@ code, pre { font-family: var(--font-mono); }
   border-radius: 4px;
   padding: 0.25rem 0.55rem;
   display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   margin-top: 0.25rem;
 }
 
@@ -894,6 +905,8 @@ code, pre { font-family: var(--font-mono); }
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .slot-box.optional { border-style: dashed; color: var(--text-muted); }
 .slot-box.stem {
