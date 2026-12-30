@@ -19,12 +19,12 @@ sources:
     url: https://kaikki.org/dictionary/Turkish/
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "6,997 lexical entries (6,996 stems + 1 affix; 6,971 sole + 26 multi-tag; lemma, part of speech, English gloss), each tagged kaikki@2026-10-30 CC-BY-SA-4.0 in its Bibliography; 3 compound stems removed in s102-s112 decomposition; stems are ones that occur in the New Testament, news and Wikipedia texts"
+    copied: "7,001 lexical entries (7,000 stems + 1 affix; 6,975 sole + 26 multi-tag; lemma, part of speech, English gloss), each tagged kaikki@2026-10-30 CC-BY-SA-4.0 in its Bibliography; 3 compound stems removed in s102-s112 decomposition and +4 stems added in s115; stems are ones that occur in the New Testament, news and Wikipedia texts"
   - name: Wiktionary (Turkish edition, trwiktionary dump of 2026-10-30) via kaikki.org Wiktextract (text also under GFDL; the CC BY-SA 4.0 option is elected; cite Ylonen, LREC 2022)
     url: https://kaikki.org/trwiktionary/
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "535 lexical entries (527 sole + 8 multi-tag stems; stem, inflected forms, part of speech; meanings translated into English by the lane), each tagged kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0 in its Bibliography"
+    copied: "567 lexical entries (559 sole + 8 multi-tag stems; stem, inflected forms, part of speech; meanings translated into English by the lane; +32 stems added in s115), each tagged kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0 in its Bibliography"
   - name: Wikidata (Turkish and language-independent labels and aliases via the QLever endpoint, retrieved 2026-12-29)
     url: https://www.wikidata.org/wiki/Wikidata:Licensing
     licence: CC0-1.0
@@ -44,7 +44,7 @@ sources:
     url: https://github.com/johnml1135/pangloss-public-grammars
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "Live grammar as of s113 (2026-12-30; Motif 573f740d1d / PanGloss 0.59.0; 17,211 entries total = 17,050 stems + 161 affixes: 14,504 tagged [14,503 stems + 1 affix, 142 multi-tag] + 2,707 untagged lane-authored [2,547 stems + 160 affixes]; 19 affix templates, 45 slots, 11 phonological rules, 215 ad hoc rules [212 morph + 3 allo], 75 phonemes, 4 stem names, 1 inflection class, 4 exception features, 53 closed features, 1 Text [72 wordforms]; 7 Guide records, 48 sections, 613 links, 324/324 examples in sync; Active Sources 48,306/53,241 = 90.73%, NT 100%, BI-120 uncleaned ge5 94.89% running tokens / 85.11% types, Rehearsal 3 97.63% valid Turkish): 160 of the 161 affixes without a source tag, 2,547 untagged lane-authored stems (2,369 pre-s100 verified in s96-attrib-audit to carry no copied dictionary text, plus s100-s113 additions less 48 decomposed compounds), plus the phonological rules, affix templates, stem names, ad hoc prohibitions and Grammar Guide prose; released by the lane under the outgoing licence"
+    copied: "Live grammar as of s115 (2026-12-30; Motif 3979a5a355 / PanGloss 0.59.0; s114 BI-180 15 CatalogSourceId annotations [98.7% stem POS, 100% English gloss] + s115 BI-146 closed [+36 Kaikki-backed stems, orphan PhEnvironment e39 deleted]; 17,247 entries total = 17,086 stems + 161 affixes: 14,540 tagged [14,539 stems + 1 affix, 142 multi-tag] + 2,707 untagged lane-authored [2,547 stems + 160 affixes]; 19 affix templates, 45 slots, 11 phonological rules, 215 ad hoc rules [212 morph + 3 allo], 75 phonemes, 94 environments [0 orphans], 4 stem names, 1 inflection class, 4 exception features, 53 closed features, 15 CatalogSourceId annotations, 1 Text [72 wordforms]; 7 Guide records, 48 sections, 613 links, 324/324 examples in sync; Active Sources 48,306/53,241 = 90.73%, NT 100%, BI-120 uncleaned ge5 94.89%+ running tokens / 85.11%+ types, Rehearsal 3 97.63% valid Turkish): 160 of the 161 affixes without a source tag, 2,547 untagged lane-authored stems (2,369 pre-s100 verified in s96-attrib-audit to carry no copied dictionary text, plus s100-s113 additions less 48 decomposed compounds), plus the phonological rules, affix templates, stem names, ad hoc prohibitions and Grammar Guide prose; released by the lane under the outgoing licence"
   - name: Tatoeba Turkish-English parallel sentences (OPUS Tatoeba v2026-07-08), used only for gloss and collocation verification outside the project
     url: https://tatoeba.org/
     licence: CC-BY-2.0-FR
