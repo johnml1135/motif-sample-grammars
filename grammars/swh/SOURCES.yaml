@@ -29,7 +29,7 @@ sources:
     url: https://github.com/johnml1135/pangloss-public-grammars
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "Live grammar as of Apply #78 (2026-12-30; Applies #74–#78: rules-j-v2, catalog-ids, rules-k, polish-2, guide-b3; Motif 573f740d1d / PanGloss 0.59.0; 25,232 lexical entries total, 0 untagged; 21 CatalogSourceId tags; 119,424 / 143,441 = 83.26% build-corpus reach; multi-source entries carry semicolon-separated Bibliography tags): 20,345 lane-authored Bibliography tags (20,344 tagged swh-lane@2026-12-18..2026-12-30 CC-BY-SA-4.0: 12-18 (654), 12-19 (10), 12-22 (188), 12-23 (444), 12-24 (127), 12-25 (189), 12-26 (449), 12-28 (8,778), 12-29 (9,501), 12-30 (4), plus 1 tagged swh-lane@2026-12-28 CC-BY-4.0), morphological templates, phonological/ad hoc rules, and 71 Grammar Guide sections"
+    copied: "Live grammar as of Apply #83 (2026-12-30; Applies #79–#83: rules-l-v2, rules-m, guide-b4, rules-n-v2, guide-b5; Motif 573f740d1d / PanGloss 0.59.0; 25,235 lexical entries total, 0 untagged; 21 CatalogSourceId tags; 71 inflection classes; 119,424 / 143,447 = 83.25% build-corpus reach; 0/88 negative sets; multi-source entries carry semicolon-separated Bibliography tags): 20,348 lane-authored Bibliography tags (20,347 tagged swh-lane@2026-12-18..2026-12-30 CC-BY-SA-4.0: 12-18 (654), 12-19 (10), 12-22 (188), 12-23 (444), 12-24 (127), 12-25 (189), 12-26 (449), 12-28 (8,778), 12-29 (9,501), 12-30 (7), plus 1 tagged swh-lane@2026-12-28 CC-BY-4.0), morphological templates, phonological/ad hoc rules, and 71 Grammar Guide sections"
   - name: FLORES-200 (Meta / OLDI, dev + devtest eng_Latn–swh_Latn, 2,009 aligned pairs)
     url: https://github.com/facebookresearch/flores/blob/main/flores200/README.md
     licence: CC-BY-SA-4.0
