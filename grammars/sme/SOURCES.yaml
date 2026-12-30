@@ -1,0 +1,73 @@
+language:
+  code: sme
+  name: Northern Sámi
+outgoing_licence: GPL-3.0-only
+status: Demo
+owner: johnml1135
+sources:
+  - name: 'GiellaLT lang-sme (Northern Sámi morphological lexicon and paradigms, revision 9ba7be7d8733e6f0565741aaea68e121d26a5360)'
+    url: https://github.com/giellalt/lang-sme
+    licence: GPL-3.0-only
+    use: copied
+    copied: '17,653 lexical entries tagged lang-sme@9ba7be7 (stems, parts of speech, and inflectional class assignments; 1,933 also draw on giellalt/shared-smi)'
+  - name: 'GiellaLT shared-smi (shared Sámi lexicon entries used with lang-sme)'
+    url: https://github.com/giellalt/shared-smi
+    licence: GPL-3.0-only
+    use: copied
+    copied: '1,933 lexical entries tagged giellalt/shared-smi (combined with lang-sme@9ba7be7)'
+  - name: 'GiellaLT dict-sme-nob (Northern Sámi–Norwegian Bokmål dictionary, revision 59d03c2; repo-level LICENSE is CC-BY-4.0)'
+    url: https://github.com/giellalt/dict-sme-nob
+    licence: CC-BY-4.0
+    use: copied
+    copied: '605 lexical entries tagged dict-sme-nob (senses and translated English glosses verified against Northern Sámi context)'
+  - name: 'GiellaLT dict-sme-eng (Northern Sámi–English dictionary, revision 3ef42df)'
+    url: https://github.com/giellalt/dict-sme-eng
+    licence: CC-BY-4.0
+    use: copied
+    copied: '171 lexical entries tagged dict-sme-eng (senses and verified English glosses)'
+  - name: 'Google SMOL Gatitos English–Northern Sámi glossary (google/smol gatitos/en_se.jsonl, revision fdaff3a1a019f89fa30a562a85d7c1d3e9150444)'
+    url: https://huggingface.co/datasets/google/smol
+    licence: CC-BY-4.0
+    use: copied
+    copied: '147 lexical entries tagged google/smol/gatitos-en-se (senses and English glosses)'
+  - name: 'The Northern Sámi grammar authors: rules, templates, affixes, glosses and Guide written by AI agents with Motif'
+    url: https://github.com/johnml1135/pangloss-public-grammars
+    licence: GPL-3.0-only
+    use: copied
+    copied: '161 untagged entries (affixes, clitics, and closed-class stems), all 132 phonological rules, 12 word templates, 100 inflection classes, 40 ad hoc rules, 9 compound rules, and the 47-section Grammar Guide text; released under GPL-3.0-only. AI agents propose, judge and apply the changes to the grammar; our records show no review of the analyses by a human linguist or native speaker'
+  - name: 'SIKOR — UiT The Arctic University of Norway and the Norwegian Sámi Parliament''s Sámi text collection (SIKOR_sme_20151010, CLARINO 11509/100; CC-BY-3.0 applied as the stricter licence; consulted for word frequencies and coverage measurement only — 0 entries and 0 sentences copied into the project)'
+    url: https://hdl.handle.net/11509/100
+    licence: CC-BY-3.0
+    use: consulted
+  - name: 'Northern Sámi Wikipedia (sewiki dump; CC-BY-SA-4.0 option taken; consulted for word frequencies and coverage)'
+    url: https://se.wikipedia.org/
+    licence: CC-BY-SA-4.0
+    use: consulted
+  - name: 'Universal Dependencies: UD_North_Sami-Giella (v2.18; monolingual gold morphological treebank, consulted for morphological reference)'
+    url: https://github.com/UniversalDependencies/UD_North_Sami-Giella
+    licence: CC-BY-SA-4.0
+    use: consulted
+  - name: 'GiellaLT lang-sme HFST analyser (analyser-gt-desc.hfstol, 4.5.2-dev.20261115; consulted as an external morphological benchmark)'
+    url: https://github.com/giellalt/lang-sme
+    licence: GPL-3.0-only
+    use: consulted
+  - name: 'OPUS Wikimedia Finnish–Northern Sámi parallel corpus (v20260327; consulted for meaning and gloss verification)'
+    url: https://opus.nlpl.eu/wikimedia.php
+    licence: CC-BY-SA-4.0
+    use: consulted
+  - name: 'OPUS TranslateWiki English–Northern Sámi and Norwegian Bokmål–Northern Sámi (v2026-07-01 / v2025-01-01; strictly read-only for checking; 0 text copied into the project)'
+    url: https://opus.nlpl.eu/translatewiki.php
+    licence: CC-BY-3.0
+    use: consulted
+  - name: 'OPUS Tatoeba English–Northern Sámi (v2026-07-08; strictly read-only for checking; 0 text copied into the project)'
+    url: https://tatoeba.org/
+    licence: CC-BY-2.0-FR
+    use: consulted
+  - name: '1895 Northern Sámi New Testament (Giellatekno/Divvun copyright-free historical corpus, rev 10716; old orthography, strictly reference-only; 0 text or spellings copied into the project)'
+    url: https://gtsvn.uit.no/freecorpus/
+    licence: LicenseRef-PublicDomain
+    use: consulted
+  - name: 'Klaus Peter Nickel and Pekka Sammallahti, Nordsamisk grammatikk (2011); Pekka Sammallahti, The Saami Languages: An Introduction (1998); Jussi Ylikoski, North Saami (in The Oxford Guide to the Uralic Languages, 2022)'
+    url: https://openlibrary.org/search?q=The+Saami+Languages+Sammallahti
+    licence: LicenseRef-Restricted
+    use: consulted

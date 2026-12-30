@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ldml>
+  <identity>
+    <version number="" />
+    <generation date="2026-11-17T03:31:02Z" />
+    <language type="se" />
+  </identity>
+  <characters>
+    <exemplarCharacters>[\-A-PR-VZa-pr-vz\u00C1\u00E1\u010C\u010D\u0110\u0111\u014A\u014B\u0160\u0161\u0166\u0167\u017D\u017E]</exemplarCharacters>
+  </characters>
+  <layout>
+    <orientation>
+      <characterOrder>left-to-right</characterOrder>
+    </orientation>
+  </layout>
+  <special xmlns:sil="urn://www.sil.org/ldml/0.1">
+    <sil:external-resources>
+      <sil:font name="Charis SIL" />
+    </sil:external-resources>
+  </special>
+</ldml>
