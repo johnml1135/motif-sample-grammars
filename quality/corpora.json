@@ -260,6 +260,40 @@
       "short": "NTREX-128"
     },
     {
+      "id": "ud-sme-train",
+      "lang": "sme",
+      "group": "other",
+      "title": "Universal Dependencies North Sámi-Giella treebank, train part",
+      "format": "conllu",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_North_Sami-Giella/225a5e66d1f6fc35cfae9ba4d94def048e02f122/sme_giella-ud-train.conllu",
+      "pin": "UniversalDependencies/UD_North_Sami-Giella commit 225a5e66d1f6 (release r2.18)",
+      "sha256": "2da7620d329d6974f4fa4c313bde62780544ed1a0d0351b02d8999543a97dbf3",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://github.com/UniversalDependencies/UD_North_Sami-Giella/blob/225a5e66d1f6fc35cfae9ba4d94def048e02f122/LICENSE.txt",
+      "attribution": "Trond Trosterud, Lene Antonsen and Francis Tyers; Giellatekno, UiT The Arctic University of Norway.",
+      "sourceMatch": [
+        "UniversalDependencies/UD_North_Sami-Giella"
+      ],
+      "short": "UD Giella train"
+    },
+    {
+      "id": "ud-sme-test",
+      "lang": "sme",
+      "group": "other",
+      "title": "Universal Dependencies North Sámi-Giella treebank, test part",
+      "format": "conllu",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_North_Sami-Giella/225a5e66d1f6fc35cfae9ba4d94def048e02f122/sme_giella-ud-test.conllu",
+      "pin": "UniversalDependencies/UD_North_Sami-Giella commit 225a5e66d1f6 (release r2.18)",
+      "sha256": "b276ad5df5cad1b11412cbab1d89a8bf6e3983cddcf3c62140912c0a0bde0ecc",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://github.com/UniversalDependencies/UD_North_Sami-Giella/blob/225a5e66d1f6fc35cfae9ba4d94def048e02f122/LICENSE.txt",
+      "attribution": "Trond Trosterud, Lene Antonsen and Francis Tyers; Giellatekno, UiT The Arctic University of Norway.",
+      "sourceMatch": [
+        "UniversalDependencies/UD_North_Sami-Giella"
+      ],
+      "short": "UD Giella test"
+    },
+    {
       "id": "turobt",
       "lang": "tur",
       "group": "nt",

@@ -85,6 +85,8 @@ def lines_of(corpus, cache):
                 match = re.match(r"(\w{3}) \d+:\d+\s(.*)", line)
                 if match and match[1] in NT_BOOKS:
                     yield match[2]
+    elif kind == "conllu":
+        yield from conllu_forms(data.decode("utf-8-sig"))
     elif kind == "flores":
         with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
             for part in ("dev", "devtest"):
@@ -92,6 +94,25 @@ def lines_of(corpus, cache):
                 yield from member.read().decode("utf-8-sig").splitlines()
     else:
         raise SystemExit(f"{corpus['id']}: unknown format {kind}")
+
+
+def conllu_forms(text):
+    """The surface FORM of each token of a CoNLL-U file, never a lemma or an analysis.
+
+    A multiword-token range gives its own form in place of its words. Empty nodes (decimal ids)
+    are not in the text and give nothing.
+    """
+    covered = 0
+    for line in text.split("\n"):
+        if not line.strip():
+            covered = 0
+        elif not line.startswith("#"):
+            number, form = line.split("\t")[:2]
+            if "-" in number:
+                covered = int(number.split("-")[1])
+                yield form
+            elif "." not in number and int(number) > covered:
+                yield form
 
 
 def list_path(corpus):

@@ -89,6 +89,19 @@ def test_tokens_keep_inner_apostrophes_and_hyphens_only():
     assert list(W.tokens("'Ng'ombe' wa-pili - 12a, b.")) == ["Ng'ombe", "wa-pili", "a", "b"]
 
 
+def test_conllu_gives_surface_words_only(tmp_path):
+    rows = ["# text = Vuolgge, mannat!", "1-2\tVuolgge\t_", "1\tvuol\tLEMMA", "2\tgge\tLEMMA", "3\t,\t,",
+            "3.1\tghost\tLEMMA", "4\tmannat\tLEMMA", "5\t!\t!", "", "# sent_id = 2", "1\tdola\tLEMMA",
+            "2\t2026\t2026", ""]
+    url = "https://example.org/sample.conllu"
+    data = "\n".join(rows).encode("utf-8")
+    (tmp_path / hashlib.sha256(url.encode()).hexdigest()[:16]).write_bytes(data)
+    corpus = {"id": "c", "url": url, "format": "conllu", "sha256": hashlib.sha256(data).hexdigest()}
+    words = W.count_words(corpus, W.lines_of(corpus, tmp_path))[0]
+    # The range's own form stands for its parts; the empty node, lemmas, punctuation and digits are left out.
+    assert words == {"Vuolgge": 1, "mannat": 1, "dola": 1}
+
+
 def test_every_listed_corpus_has_its_committed_list():
     root = Path(__file__).resolve().parent.parent
     for lang_dir in (root / "grammars").iterdir():
