@@ -110,6 +110,8 @@ translation: shine
 - [ng'ara]{.v} and [ng'ala]{.v} 'shine': no sound rule changes l to r, because the two contrast elsewhere ([kula]{.v} 'to eat', [kura]{.v} 'vote').
 - [vema]{.v} and [vyema]{.v} 'well', [salamu]{.v} and [salaam]{.v} as greetings.
 - ng' and ng’, the same sound written with two apostrophes; one phoneme, not two.
+- [raia]{.v} and [raiya]{.v} 'citizen'. [raiya]{.v} is a spelling found in use and in no source that was opened.
+- [suala]{.v} and [swala]{.v} 'matter'; [dharura]{.v} and [dharula]{.v} 'emergency'; [lipuk]{.v} and [ripuk]{.v} 'burst'.
 - [mu-]{.v} beside [mw-]{.v} ([muuguzi]{.v}, [mwuguzi]{.v}), described [with people nouns](/objects/01a21829-06f0-a7ba-e18c-37849b6f4b79).
 
 ### Dictionary alternatives
@@ -408,9 +410,9 @@ The numeral [-wili]{.v} is marked plural, so [mwili]{.v} 'body' is not read as '
 
 Exempting single words or whole noun classes from the change does not work, because the [m-]{.v} words still harden. Tying the change to the nasal alone needs no exceptions, and it must come before the nasal turns into m, or it is no longer there to find.
 
-### Open question
+### nw at the start of a word
 
-Is any word beginning with nw a real Swahili exception?
+No Swahili word beginning with nw has been found. Such forms in the corpus are names, typing errors and words run together.
 
 ### Sources
 
@@ -462,9 +464,9 @@ Under each chapter are sections on single topics, with examples read by the gram
 
 ### What the grammar reads today
 
-- Of 143,509 different word forms collected from Swahili texts, it reads 120,090 (83.68%, 2026-12-30; 25,847 lexicon entries, 0 untagged, PanGloss 0.59.0, with 21 CatalogSourceIds set for word-level free translation, 71 inflection classes, 0/91 negative sets, 1.226x running parser-work total).
+- Of 143,839 different word forms, collected from Swahili texts and from our test lists, it gives at least one reading to 120,264 (83.6%, 2026-12-31; 25,985 lexicon entries, 72 inflection classes, PanGloss 0.62.0). The list also holds forms that should not be read.
 - In the Bible text it reads 99.9% of running words: at most 426 of 589,258 were not read with the Bible names in the lexicon (2026-12-29), counting word forms seen twice or more.
-- In the news text it reads 96.5% of running words (269,197 of 7,733,184 not read, 2026-12-28, when the Bible names and the compounds with [mwana-]{.v} were not yet listed; words seen only once are left out of this count, so it is higher than a count of every word). A word that is read is not always read rightly: some word forms have only a wrong reading, such as [arusha]{.v} read as 'throw', mostly names with no entry and missing meanings. In one set of 2,000 frequent word forms of the news and Bible texts, checked by one reader and not yet confirmed, 5.2% of their running uses had only a wrong reading (2026-12-29). How large this fault is over all text has not been measured.
+- In the news text it reads 96.5% of running words (269,197 of 7,733,184 not read, 2026-12-28, when the Bible names and the compounds with [mwana-]{.v} were not yet listed; words seen only once are left out of this count, so it is higher than a count of every word). A word that is read is not always read rightly: some word forms have only a wrong reading, mostly names with no entry and missing meanings. In one set of 2,000 frequent word forms of the news and Bible texts, checked by one reader and not yet confirmed, 5.2% of their running uses had only a wrong reading (2026-12-29). How large this fault is over all text has not been measured.
 
 Both texts were used to build the grammar, so these figures are not a test on new text. A reading shows that the rules allow a word, not that the reading is the right one.
 
@@ -541,7 +543,7 @@ position: 8
 
 [Second round of words read only as another word.]{bold=on} The same rule as before: a word that only a form built from another stem reaches is listed, so [ugani]{.v} 'extension work' stands beside [uga]{.v} 'courtyard' with [-ni]{.v}, and [kujikimu]{.v} 'make a living' beside [kimu]{.v} 'prepare for prayer' with [ji-]{.v}. A spelling variant is a second form of the listed word, as [hususani]{.v} of [hususan]{.v}. Where only the order of the senses was wrong, the senses are reordered: [kaya]{.v} is first 'household'.
 
-[Words read only as another word.]{bold=on} A word that the grammar builds from a listed stem may mean something its parts do not give: [eneo]{.v} 'area' beside the verb 'spread', [toka]{.v} 'since', [unga]{.v} 'flour'. Such a word is listed, and both readings stand. Where a verb with an extension has a meaning of its own and the plain verb is in use, the verb is listed and both readings stand: [pambana]{.v} 'fight' beside 'decorate each other', [jifungua]{.v} 'give birth' beside 'open oneself'. Where the plain verb has no use of its own, as under [zindua]{.v} 'launch' and [pongeza]{.v} 'congratulate', the derived verb is listed and the plain one is not kept. A further meaning of a listed word is a further sense, and the first sense is the one the texts use most, since a reading shows the first: [sare]{.v} is first 'draw', then 'uniform'.
+[Words read only as another word.]{bold=on} A word that the grammar builds from a listed stem may mean something its parts do not give: [toka]{.v} 'since', [unga]{.v} 'flour'. Such a word is listed, and both readings stand. Where a verb with an extension has a meaning of its own and the plain verb is in use, the verb is listed and both readings stand: [pambana]{.v} 'fight' beside 'decorate each other', [kujifungua]{.v} 'to give birth' beside 'to open oneself'. Where the plain verb has no use of its own, as under [zindua]{.v} 'launch' and [pongeza]{.v} 'congratulate', the derived verb is listed and the plain one is not kept. A further meaning of a listed word is a further sense, and the first sense is the one the texts use most, since a reading shows the first: [sare]{.v} is first 'draw', then 'uniform'.
 
 [Words of the Bible that had no entry.]{bold=on} These are verbs such as [-kwanyu-]{.v} 'pluck', [-bambu-]{.v} 'peel' and [-kunyat-]{.v} 'crouch', and names of plants, animals, spices and objects. A plural with [ma-]{.v} or a new class on a listed noun is a second analysis, as in [makesha]{.v} 'watches of the night'. A word for a quality that was listed only as a noun also has an adjective: [tiifu]{.v}, [gomvi]{.v}, [tukufu]{.v}. A prefixed form such as [mtiifu]{.v} then reads as the noun or as the agreeing adjective.
 
@@ -584,6 +586,7 @@ For some nouns manner [ki-]{.v} would give a wrong reading. They stand in copies
 - [Classes 7 and 8, nouns made from verbs with&#x20;](/objects/db3fac3e-e7a5-81cc-ad05-cdc09fb57091)[-o](/objects/db3fac3e-e7a5-81cc-ad05-cdc09fb57091){.v}
 - [Classes 9 and 10](/objects/01a13834-94da-bc0d-d0ae-247b5028cb53)
 - [Class 9 in the singular, class 6 in the plural](/objects/01a13834-94da-aaad-db2b-04fb1af0b060)
+- [Abbreviations, classes 9 and 10, no affixes](/objects/9529bdb0-4879-858c-bb8e-72faa6792dc2)
 - [Classes 11 and 10](/objects/01a13834-94db-b533-dc87-b33de5e16120): [u-]{.v} in the singular.
 - [Classes 11 and 10,&#x20;](/objects/01a1962b-fcde-21a6-97b7-790cc8009b45)[u-](/objects/01a1962b-fcde-21a6-97b7-790cc8009b45){.v}[&#x20;before a vowel](/objects/01a1962b-fcde-21a6-97b7-790cc8009b45)
 - [Classes 11 and 10, a plural with no nasal](/objects/d684926b-0037-843c-b15f-6c90c8cf0cfb)
@@ -601,7 +604,7 @@ For some nouns manner [ki-]{.v} would give a wrong reading. They stand in copies
 - [Place names](/objects/8a94f252-0f5b-87bc-8a67-052e65350c36): classes 9 and 10.
 - [Place names that take no manner&#x20;](/objects/8e6faa68-4eb3-850b-b726-934657ec91f1)[ki-](/objects/8e6faa68-4eb3-850b-b726-934657ec91f1){.v}
 
-A name of a person takes no prefix and is in classes 1 and 2. A name of a place is in classes 9 and 10, and so are organisations and competitions such as [Ham]{.v} (West Ham) and [Europa]{.v} (the league). A word is read as such a name only if it is listed as one. A name or a missing word is listed beside a reading the word already has when the texts use it: ten uses or more, and, for a name, the name is the main use of the capitalised word. The other reading stays where it is a real word, as [juma]{.v} 'week' beside [Juma]{.v}.
+A name of a person takes no prefix and is in classes 1 and 2. A name of a place is in classes 9 and 10, and so are organisations and competitions such as [Ham]{.v} (West Ham) and [Europa]{.v} (the league). A word is read as such a name only if it is listed as one. A missing word is listed beside a reading the word already has when the texts use it ten times or more. A name is listed however rare it is, when a verse or an article shows it. The other reading stays where it is a real word, as [juma]{.v} 'week' beside [Juma]{.v}.
 
 Some names are both. [Yuda]{.v} and [Efraimu]{.v} are persons and lands; [Amoni]{.v}, [Luanda]{.v}, [Masaka]{.v}, [Houston]{.v} and [Bumbuli]{.v} are places and persons, and [Ramadhani]{.v} is the month Ramadan and a person. [Buddha]{.v} and [Islam]{.v} read bare as names of persons, while the follower and the religion keep their prefixes ([Mbudha]{.v}, [Uislamu]{.v}).
 
@@ -612,6 +615,10 @@ Where the texts also write a people or country name without a prefix, the same e
 The persons and places of the Bible that had no reading are listed, a person as a class 1/9 personal name and a place as a class 9 place name. A god or goddess is listed as a person, a month or a feast as a class 9/10 name.
 
 A people is listed once, as a stem in a people noun class, and read through its prefixes: [Mtekoa]{.v} 'Tekoite', [Wazabuloni]{.v} 'Zebulunites'. A stem that is also the name of its land or its forefather has both readings on one entry; a place beside a people noun takes no manner [ki-]{.v}. The plurals [Mabaali]{.v} and [Maashtorethi]{.v} are class 5/6 nouns on the names [Baali]{.v} and [Ashtorethi]{.v}.
+
+Many names are spelled like another word: [Noa]{.v} 'Noah' and [noa]{.v} 'sharpen!', [Lea]{.v} 'Leah' and [lea]{.v} 'raise!', [Gadi]{.v} 'Gad' and [gadi]{.v} 'guard'. Both readings are given, because the entries are written in small letters and a capital letter does not choose between them. [Bashani]{.v} is read only as Bashan. Some names still have a second reading that is no real word, as [Punoni]{.v} and [Madoni]{.v}, read also as nouns in [-o]{.v} with [-ni]{.v}. Some names that are spelled like a very common word are not listed yet: [Ana]{.v} 'Anna, Anah' is read only as 'he or she has', [Hana]{.v} 'Hannah' only as 'he or she does not have'.
+
+Five peoples of the Bible take only [m-]{.v} and [wa-]{.v}, with no [ki-]{.v} or [u-]{.v}: [mkeni]{.v} 'Kenite', [msini]{.v} 'Sinite', [msufi]{.v} 'Zuphite', [wakora]{.v} 'Korahites' and [wazuzi]{.v} 'Zuzites'. They stand in the class without manner [ki-]{.v} listed below, so [ukeni]{.v} is not read as 'being a Kenite'.
 
 A hyphenated personal or place name is one name and is listed whole ([Beth-anothi]{.v}, [Abel-maimu]{.v}).
 
@@ -644,6 +651,8 @@ A word used both for a person and for a place carries both readings on one entry
 - [What may follow a z causative](/objects/1122dfa7-e1d7-84db-8d2b-68821b54f4d1) (x1cz): blocks chaining into [-zi]{.v} or a second [-z-]{.v} via [cz=cz-no](/objects/dd91a972-b297-8219-b0aa-f0ab0cc9b611) while keeping [-z-lesh-]{.v} intact.
 - [What may follow the applied ending of loans](/objects/01a23161-c059-b302-b20b-40fb5ecba3e2)
 - [The same, with no reciprocal](/objects/20b8b2a9-2de1-8beb-8760-46ab6cf3515f)
+- [What may follow the applied ending of consonant-final loans](/objects/85222279-4292-816d-adac-6fe3cd4335c4)
+- [Verb stems with a zero ending after a subject prefix, as&#x20;](/objects/6eb250cb-a208-89ba-81f2-ad60861649b4)[ngali](/objects/6eb250cb-a208-89ba-81f2-ad60861649b4){.v}
 - [What may follow a reversive](/objects/71907d68-2c43-82ef-a18b-b2188f361b34)
 - [What may follow a reciprocal](/objects/01a23161-c05c-2695-73ee-ccc6c00a10bc)
 - [What may follow a stative](/objects/01a23161-c05b-27d8-9bf3-ae3652a6fcec)
@@ -687,7 +696,7 @@ A word used both for a person and for a place carries both readings on one entry
 - [karibuni](/objects/01a13a6d-fae5-f981-24d9-eac691d25617){.v}: 'recently', and 'welcome' to several people.
 - [lete](/objects/9119472a-c8bc-8fa0-91e2-dde2a32b578c){.v}[&#x20;'bring!'](/objects/9119472a-c8bc-8fa0-91e2-dde2a32b578c)
 
-[kisufuria]{.v} 'small pot' (classes 7 and 8, on [sufuria]{.v}; Steere 1894), [kisiagi]{.v} 'grinder', [kisaa]{.v} 'clothing' and [Tinini]{.v} 'Draco' (the last in classes 9 and 10; these three from the English Wiktionary, CC BY-SA 4.0) are listed. Their older readings ('like a pan', 'like butter', 'like an hour', 'among the figs') stay, because both are real.
+[kisufuria]{.v} 'small pot' (classes 7 and 8, on [sufuria]{.v}; Steere 1894), [kisiagi]{.v} 'grinder', [kisaa]{.v} 'clothing' and [Tinini]{.v} 'Draco' (the last in classes 9 and 10; these three from the English Wiktionary, CC BY-SA 4.0) are listed. [Tinini]{.v} keeps its older reading 'among the figs'; the other three are read only with the listed meaning.
 
 Titles such as [maalim]{.v} and [alhaji]{.v} are in the class of [sheikh]{.v}. [misheni]{.v}, [sanitaiza]{.v} and [supastaa]{.v}, and [vigelegele]{.v} 'ululation' and [majaruba]{.v} 'rice plots', whose plural shows the class, are listed too. A spelling that edited texts use, as [kondom]{.v} beside [kondomu]{.v}, is a second form of the same word. [chapuchapu]{.v}, [papohapo]{.v} and [vipandevipande]{.v} are listed whole, because a repeating rule cannot repeat a class prefix. Two English loan verbs are now accepted without a final [-i]{.v} as unconditioned spelling variants: [post]{.v} (of [posti]{.v}; [post]{.v}, [kupost]{.v}, [kumpost]{.v}, [alipost]{.v}, [amepost]{.v}, [walipost]{.v}) and [bet]{.v} (of [beti]{.v}; [kubet]{.v}, [alibet]{.v}, [amebet]{.v}, [wanabet]{.v}).
 
@@ -899,6 +908,9 @@ translation: nurse
 
 - Peoples are class 1/2 nouns, and [ki-]{.v} on the same stem names the language: [mrundi]{.v}, [warundi]{.v}, [kirundi]{.v}. A stem beginning with a vowel takes [wa-]{.v} before the vowel ([waangola]{.v}); [muethiopia]{.v} and [muargentina]{.v} are written with [mu-]{.v}.
 - [mu-]{.v} and [wa-]{.v} as class prefixes stand only at the start of a word.
+- [wandugu]{.v} is [wa-]{.v} with the kinship noun [ndugu]{.v}, beside plain [ndugu]{.v}; [mndugu]{.v} is not read, by [a prohibition](/objects/23e98242-fcaf-80b4-89c8-f004d141d22e). The form is listed because it is in use; no source that was opened has it.
+- [mrithi]{.v} 'heir', [mfadhili]{.v} 'sponsor', [mhitaji]{.v} 'one in need' and [mpanzi]{.v} 'sower' are class 1/2 nouns. [mpanzi]{.v} is not also [m-]{.v} with [panzi]{.v} 'grasshopper', by [a prohibition](/objects/dbe89185-f23a-8428-b5d0-41760a29f315).
+- [wacha]{.v} 'let' is not read as [wa-]{.v} with [-ach-]{.v} 'leave' and the person ending [-a]{.v}, by [a prohibition](/objects/5e813c16-6131-8132-80dd-6f4eaba48608). [waacha]{.v} is still read.
 
 Meanings: [mtoto]{.v}, [watoto]{.v}, [mwalimu]{.v}, [walimu]{.v}, [mzuri]{.v}, [wazuri]{.v}, [muuguzi]{.v}: English Wiktionary (Kaikki extract), CC BY-SA 4.0.
 
@@ -1064,7 +1076,8 @@ The singular is [mw-]{.v} and the plural [mi-]{.v}: [mwaka]{.v} is 'year' and [m
 
 ### Exceptions
 
-- [mzao]{.v} 'descendant' is read both as a class 1 person and as a class 3 noun from [za]{.v} 'give birth'.
+- [mzao]{.v} 'descendant' is the class 1 person only; it is not also read as a class 3 noun from [za]{.v} 'give birth'.
+- [muujiza]{.v} 'miracle' is read once, by [a prohibition](/objects/ada5084c-89a1-808f-8cce-24239b74b1c0) on the other split.
 - [miundombinu]{.v} 'infrastructure' is a class 4 plural.
 - [miungu]{.v} 'gods' is the class 4 plural of [mungu]{.v} 'god', which agrees as class 1.
 
@@ -1146,7 +1159,8 @@ A noun of class 9 can have both a zero plural, with class 10 agreement ([benki h
 
 ### Exceptions
 
-- Some class 5/6 nouns for people, such as [waziri]{.v} 'minister' and [bwana]{.v} 'master', take [ma-]{.v} in the plural and are not listed a second time as class 9/10, which would give the bare word two readings.
+- Some class 5/6 nouns for people, such as [waziri]{.v} 'minister', take [ma-]{.v} in the plural and are not listed a second time as class 9/10, which would give the bare word two readings.
+- [bwana]{.v} 'master' is not one of these. It takes no prefix in the singular and [ma-]{.v} in the plural, with the agreement of classes 1 and 2 ([bwana wake]{.v} 'his master', [mabwana wawili]{.v} 'two masters'). [ubwana]{.v} 'lordship' is class 14.
 - A plural that needs a sound rule, or a noun whose own stem would double another word, is listed as a whole word with the gender of its agreement: [waalimu]{.v} 'teachers' (class 2), [unyayo]{.v} 'sole of the foot' (class 11).
 
 Meanings: [tunda]{.v}, [matunda]{.v}, [jiwe]{.v}, [mawe]{.v}, [jicho]{.v}, [macho]{.v}: English Wiktionary (Kaikki extract), CC BY-SA 4.0.
@@ -1209,6 +1223,13 @@ A native stem may have a nasal prefix [n-]{.v}. [nyuzi]{.v} 'threads' and [nyufa
 - Loans with their own class 9/10 agreement, such as [corona]{.v} and [laptop]{.v}, are ordinary nouns of this class.
 - Acronyms that behave as words are unsplit nouns: [ukimwi]{.v} 'AIDS' is class 11 singular, [vvu]{.v} 'HIV' class 8 plural, [tehama]{.v} 'ICT' class 9/10. [ukimwi]{.v} is not cut as [u-]{.v} and [kimwi]{.v}, because there is no stem [kimwi]{.v}.
 - A plural that only takes class 10 agreement without a nasal is listed by itself: [balozi]{.v} 'embassy', [bongo]{.v} 'brain', [jumbe]{.v} 'message'.
+- [dharau]{.v} 'scorn', [haraka]{.v} 'haste' and [pango]{.v} 'rent' are listed nouns of classes 9 and 10. [pango]{.v} 'rent' is in English Wiktionary (Kaikki extract, CC BY-SA 4.0); [Madan 1903](https://archive.org/details/swahilienglishdi00madauoft) has [pango]{.v} as 'cave'.
+- [deni]{.v} 'debt' is read in classes 9 and 10 and in classes 5 and 6, both of which [Madan 1903](https://archive.org/details/swahilienglishdi00madauoft) gives.
+- [chango]{.v} 'contribution' (classes 5 and 6) and [kiango]{.v} 'lamp stand' (classes 7 and 8) are listed nouns ([Madan 1903](https://archive.org/details/swahilienglishdi00madauoft)).
+
+### No second n-
+
+[ngozi]{.v} 'skin' and [timilifu]{.v} 'complete' begin with their own letters and take no class 10 [n-]{.v}. They are read once, by the feature [takes class 10 n-](/objects/558f9c4c-52f2-80e7-b44a-50b93071cb8d) (our own analysis).
 
 Meanings: [nyumba]{.v}, [mbuzi]{.v}, [pwani]{.v}: English Wiktionary (Kaikki extract), CC BY-SA 4.0.
 
@@ -1249,6 +1270,8 @@ translation: David
 
 A place name takes no prefix and belongs to classes 9 and 10: [misri]{.v} 'Egypt', [ulaya]{.v} 'Europe', [kenya]{.v}, [israeli]{.v}. A name takes no locative ending, so [kenyani]{.v} and [dodomani]{.v} are not read. Names of clubs, companies and brands are in classes 9 and 10 too, without manner [ki-]{.v}, for example [Prisons]{.v}, a sports club. A name of two words is stored word by word, as [Ivory]{.v} and [Coast]{.v} are.
 
+[Siria]{.v} 'Syria', [Akila]{.v} 'Aquila', [Likia]{.v} 'Lycia', [Dema]{.v} 'Demas', [Atalia]{.v} 'Attalia', [Kidroni]{.v} 'Kidron', [Apolo]{.v} 'Apollos' and [Mkananayo]{.v} 'the Zealot' are stored. [Likia]{.v} takes no manner [ki-]{.v}, so [Kilikia]{.v} is only Cilicia. [salaam]{.v} in the name Dar es Salaam has an entry of its own, apart from the greeting.
+
 ::: {.interlinear}
 word: [misri]{.v}
 morphemes: [misri]{.v}
@@ -1283,7 +1306,7 @@ translation: the English language
 
 ### Limits
 
-Only stored names are read, and many rarer names in the Bible and the news are not stored yet. [arusha]{.v}, the town, is not stored as a name and is read only as a form of a verb. A dictionary word that the texts use mostly as a name is not added with its dictionary meaning.
+Only stored names are read, and many rarer names in the Bible and the news are not stored yet. A dictionary word that the texts use mostly as a name is not added with its dictionary meaning.
 
 Meanings: [ulaya]{.v}, [kiingereza]{.v}: English Wiktionary (Kaikki extract), CC BY-SA 4.0; [daudi]{.v}: Ruth 4:17, Biblica (CC BY-SA 4.0); [misri]{.v}: Genesis 12:10, Biblica (CC BY-SA 4.0); [uyahudi]{.v}: Matthew 2:5, Biblica (CC BY-SA 4.0).
 
@@ -1341,6 +1364,8 @@ gloss: NC.7b-the.Arabic.language
 translation: Arabic (the language)
 :::
 
+[Kingereza]{.v} 'English' is [ki-]{.v} with [ngereza]{.v} 'the English language' (classes 7 and 8), beside [Kiingereza]{.v}. Both spellings are printed: [Kiingereza]{.v} is in English Wiktionary (Kaikki extract, CC BY-SA 4.0) and [Burt 1910](https://archive.org/details/swahiligrammarvo00burtiala) has [Kingereza]{.v}.
+
 ### Vowels and variants
 
 A stem beginning with a vowel takes [wa-]{.v} before it: [waangola]{.v} 'Angolans'. [muethiopia]{.v} and [muargentina]{.v} are written with [mu-]{.v}. [mbrazil]{.v} 'Brazilian' and [wanaccm]{.v} 'members of the CCM party' are class 1/2; the second is listed whole. An older people may also have a class 7/8 noun for its language. [swahili]{.v} is a class 1/2 noun, so that [mswahili]{.v} and [waswahili]{.v} are the people and [kiswahili]{.v} the language.
@@ -1389,7 +1414,11 @@ The second is built on the noun stem of [mtoto]{.v}.
 
 ### Which class
 
-A noun whose plural is not attested is not therefore class 14: the plural it has decides. Nouns with a singular only, such as [umoja]{.v} 'unity', [umeme]{.v} 'electricity', [usiku]{.v} 'night' and [umri]{.v} 'age', are class 14 with no noun-class value, so [siku]{.v} is read only as 'day'.
+A noun whose plural is not attested is not therefore class 14: the plural it has decides. Nouns with a singular only, such as [umoja]{.v} 'unity', [umeme]{.v} 'electricity', [usiku]{.v} 'night' and [umri]{.v} 'age', are class 14 with no noun-class value, so [siku]{.v} is read only as 'day'. [utii]{.v} 'obedience' and [ukomo]{.v} 'limit' are listed here too.
+
+### ua 'yard'
+
+[ua]{.v} 'courtyard, fence' has no [u-]{.v} before its stem: singular [ua]{.v}, plural [nyua]{.v} ([Madan 1903](https://archive.org/details/swahilienglishdi00madauoft)). The class prefix has an empty form for it ([before ua](/objects/72f7d57f-e963-8119-a03b-00591dbe29ef)). [wua]{.v} is not read. [ua]{.v} is also 'flower' and 'kill!'.
 
 ### Exceptions
 
@@ -1455,7 +1484,7 @@ The dictionary marks these as invariable. Fourteen stems tagged that way do take
 
 ### Interjections and fixed words
 
-Greetings and calls such as [hodi]{.v}, [pole]{.v} 'sorry' and [karibu]{.v} 'welcome' are one word. [salamu]{.v} and [salaam]{.v} are two listed spellings of one greeting. A fixed word keeps the word class its source gives, and no general prefix or spelling rule is drawn from it. The words built from [na]{.v} and a pronoun, such as [nao]{.v} and [nayo]{.v}, are listed as prepositions meaning 'and' or 'with'.
+Greetings and calls such as [hodi]{.v}, [pole]{.v} 'sorry' and [karibu]{.v} 'welcome' are one word. [salamu]{.v} and [salaam]{.v} are two listed spellings of one greeting. [o]{.v} 'O' in address, [rabboni]{.v}, [raka]{.v} and [sabakthani]{.v} are interjections, [ingine]{.v} 'other' without agreement is an invariable adjective, and [kikamilifu]{.v} 'completely' is an adverb. A fixed word keeps the word class its source gives, and no general prefix or spelling rule is drawn from it. The words built from [na]{.v} and a pronoun, such as [nao]{.v} and [nayo]{.v}, are listed as prepositions meaning 'and' or 'with'.
 
 ::: {.interlinear}
 word: [salamu]{.v}
@@ -1538,6 +1567,8 @@ In [S-AC](/objects/01a137c9-3a2d-7c3b-ea62-574b47720273), the class 5 prefix [li
 
 Some agreement shapes belong to particular sounds. A class 1 adjective takes [mu-]{.v} before w ([muwazi]{.v}). Class 4 takes [mi-]{.v} before o ([miovu]{.v}), and before e for [-embamba]{.v}, [-epesi]{.v}, [-eusi]{.v}, [-ekundu]{.v}, [-eupe]{.v} and [-ema]{.v} ([miembamba]{.v}, [mieupe]{.v}); [my-]{.v} is also read before e ([myeupe]{.v}, [myembamba]{.v}). Class 7 has [ki-]{.v} before o ([kiororo]{.v}, [kiovu]{.v}). [-ingine]{.v} can take the reference ending [-o]{.v}, as in [vinginevyo]{.v} 'otherwise'.
 
+Two adjective stems are barred from some prefixes. [-ke]{.v} 'female' takes no class 11 or 14 prefix ([prohibition](/objects/06f24aae-0966-8c13-8f43-6fabbc4730c2)) and no class 16 prefix ([prohibition](/objects/afb1e241-30fc-893f-b91b-7d5d6fb13aca)). The class 15 and 17 adjective prefix does not go on [-shiriki]{.v} 'associate', so [kushiriki]{.v} is the verb ([prohibition](/objects/ed83f640-f8ca-87f7-afb2-aa8b7112834d)).
+
 Meanings: [mzuri]{.v}, [wazuri]{.v}: English Wiktionary (Kaikki extract), CC BY-SA 4.0.
 
 Abbreviations in the glosses: [the outline](/objects/01a21828-ec99-a964-6919-d70c99e91e7b).
@@ -1594,7 +1625,9 @@ translation: at the court
 
 ### Which nouns take it
 
-Nouns take [-ni]{.v}; verbs take the endings in [locative endings](/objects/01a2182c-a95d-3642-65dc-e4804bbb4cc7). Personal nouns made with [-a]{.v} do not take [-ni]{.v}. [mahali]{.v} 'place' is a noun with no prefix that takes class 16 agreement, not a locative form in [-ni]{.v}.
+Nouns take [-ni]{.v}; verbs take the endings in [locative endings](/objects/01a2182c-a95d-3642-65dc-e4804bbb4cc7). Personal nouns made with [-a]{.v} do not take [-ni]{.v}. Neither do [Kristo]{.v}, [ami]{.v}, [siti]{.v}, [lizi]{.v} and [bwana]{.v}, so [kristoni]{.v} and [bwanani]{.v} are not read. The same holds for [zama]{.v}, [reha]{.v}, because [zamani]{.v} 'long ago' and [rehani]{.v} 'pledge' are whole words, for [basha]{.v}, because [Bashani]{.v} is Bashan, for the five Bible peoples [mkeni]{.v}, [msini]{.v}, [msufi]{.v}, [wakora]{.v} and [wazuzi]{.v}, and for the nouns for people [mwabudu]{.v}, [mtii]{.v}, [mkaidi]{.v}, [mhubiri]{.v}, [mshtaki]{.v}, [mshauri]{.v}, [mlawiti]{.v}: [mwabuduni]{.v} is only 'worship him' and [watiini]{.v} only 'obey them'. The sources differ on living beings: [Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c) (p. 22) lets all substantives take [-ni]{.v}, while [Wikipedia, Swahili grammar](https://en.wikipedia.org/wiki/Swahili_grammar) (CC BY-SA 4.0) leaves out animate nouns. The grammar bars the first five because in the texts such spellings are two words run together; that is its own judgement. [mahali]{.v} 'place' is a noun with no prefix that takes class 16 agreement, not a locative form in [-ni]{.v}.
+
+Most other nouns for people are still open to [-ni]{.v}, which is wrong by the second source. Twelve forms with [m-]{.v} or [wa-]{.v} in the word list are read that way; [wamerikani]{.v} 'Americans' has no other reading.
 
 ### Demonstratives and possessives
 
@@ -1811,9 +1844,9 @@ translation: everywhere (of a place)
 
 The forms [kotee]{.v}, [koote]{.v} and [kopote]{.v} are wrong.
 
-### Limit
+### kolo and kongo
 
-[kolo]{.v} is read only as the place name Kolo; [kongo]{.v} is read as a noun built from [-kong-]{.v} 'age', which is not the intended word.
+[kolo]{.v} is read only as the place name Kolo, and [kongo]{.v} only as the place name Kongo (Congo).
 
 Meanings: [wangu]{.v}, [changu]{.v}, [wote]{.v}, [yote]{.v}, [hiki]{.v}, [kote]{.v}: English Wiktionary (Kaikki extract), CC BY-SA 4.0.
 
@@ -1852,6 +1885,7 @@ A template lists, in order, the places that one kind of word has. The sections b
 - [Short future before a relative, with an object marker](/objects/a8851268-34d0-8121-b014-1d998696a4ba)
 - [Future -taka- with obligatory relative (T-IND-TAKA)](/objects/a2f7157c-a4a1-832f-b3c2-115f35657986)
 - [Future -taka- with obligatory relative and object marker (T-IND-TAKA-OM)](/objects/8149adc1-90e1-849c-8d9d-37472785998c)
+- [Statement of&#x20;](/objects/be0dc20e-a593-80db-b74c-d26e47c8e648)[ngali](/objects/be0dc20e-a593-80db-b74c-d26e47c8e648){.v}[&#x20;'still' with no tense prefix, as in&#x20;](/objects/be0dc20e-a593-80db-b74c-d26e47c8e648)[tungali](/objects/be0dc20e-a593-80db-b74c-d26e47c8e648){.v}
 - [The old past&#x20;](/objects/1b4e44ae-9618-8c6d-b833-989583300d2a)[nali-](/objects/1b4e44ae-9618-8c6d-b833-989583300d2a){.v}[&#x20;'I'](/objects/1b4e44ae-9618-8c6d-b833-989583300d2a)
 - [The old&#x20;](/objects/4273535c-6955-81e6-9d41-7681cf370b29)[nali-](/objects/4273535c-6955-81e6-9d41-7681cf370b29){.v}[&#x20;past with an object marker](/objects/4273535c-6955-81e6-9d41-7681cf370b29)
 - [General present with a joined subject](/objects/01a13bce-61c5-40c4-e0a0-136137b2921b)
@@ -1872,7 +1906,6 @@ A template lists, in order, the places that one kind of word has. The sections b
 - [The same with a joined negative subject and an object marker](/objects/ec88f113-5ada-8379-9467-55c6ecabf145)
 - ['If not' with&#x20;](/objects/01a20b52-e077-321b-e285-7142c74c9cea)[si-](/objects/01a20b52-e077-321b-e285-7142c74c9cea){.v}[&#x20;before&#x20;](/objects/01a20b52-e077-321b-e285-7142c74c9cea)[nge-](/objects/01a20b52-e077-321b-e285-7142c74c9cea){.v}
 - ['If not' with&#x20;](/objects/95645f47-a958-846d-88f7-27bd1a48883f)[nge-](/objects/95645f47-a958-846d-88f7-27bd1a48883f){.v}[&#x20;and an object marker](/objects/95645f47-a958-846d-88f7-27bd1a48883f)
-- ['If not' with&#x20;](/objects/01a139f4-b88a-4e4a-bb8a-97cd9e032513)[sipo-](/objects/01a139f4-b88a-4e4a-bb8a-97cd9e032513){.v}
 - [Negative relative](/objects/01a19700-33c4-dd83-c874-4a0bd5eaf561)
 - [Negative relative before an object marker, where the thing referred to is the object: only&#x20;](/objects/01a19b8a-de2d-391a-65d5-2e3c5e79b1ac)[-ye-](/objects/01a19b8a-de2d-391a-65d5-2e3c5e79b1ac){.v}[, a person in the singular](/objects/01a19b8a-de2d-391a-65d5-2e3c5e79b1ac)
 - [Negative relative before an object marker with any of the relatives, whether it refers to the subject or the object](/objects/01a22d90-a7a5-b4c0-dcc4-8a7236ee68d1)
@@ -1970,7 +2003,7 @@ A verb is built from left to right in fixed places. The grammar holds one templa
 
 ([ha-]{.v}), subject, ([si-]{.v}), tense, relative, object, stem, extensions, final vowel, endings.
 
-[ha-]{.v} or a fused negative subject stands first ([hatusomi]{.v}; [tuhasomi]{.v} is not read). [si-]{.v} follows the subject in the subjunctive, the relative and the negative conditional ([tusisome]{.v}; [sitususome]{.v} is not read). [to-]{.v} follows [ku-]{.v} in the infinitive ([kutosoma]{.v}; [tokusoma]{.v} is not read).
+[ha-]{.v} or a fused negative subject stands first ([hatusomi]{.v}; [tuhasomi]{.v} is not read). [si-]{.v} follows the subject in the subjunctive and the relative, where [-po-]{.v} after it gives 'if not' ([tusisome]{.v}; [sitususome]{.v} is not read). [to-]{.v} follows [ku-]{.v} in the infinitive ([kutosoma]{.v}; [tokusoma]{.v} is not read).
 
 ::: {.interlinear}
 word: [anasoma]{.v}
@@ -2001,11 +2034,11 @@ translation: have you not read?
 
 ### Kinds of template
 
-Affirmative indicative, with or without an object or relative; subjunctive; several negative templates; negative conditional with [sipo-]{.v}; gnomic [a-]{.v} and habitual [hu-]{.v}; infinitive; imperative; relative copula and other defective verbs such as [ni]{.v}, [si]{.v} and [-na]{.v}. Relative templates put the relative before the stem or after the final vowel. A closing [-je]{.v} can follow most verb forms, affirmative and negative.
+Affirmative indicative, with or without an object or relative; subjunctive; several negative templates; gnomic [a-]{.v} and habitual [hu-]{.v}; infinitive; imperative; relative copula and other defective verbs such as [ni]{.v}, [si]{.v} and [-na]{.v}. Relative templates put the relative before the stem or after the final vowel. A closing [-je]{.v} can follow most verb forms, affirmative and negative.
 
 ### Exceptions
 
-After a tense prefix, a verb closes with the plural [-eni]{.v} only when its object is [wa-]{.v} ([nawaambieni]{.v}). The one exception is the present [na-]{.v} of 'I' ([naombeni]{.v}). Concessive [japo-]{.v} (as in [wajapojificha]{.v}) fills a tense place; [ijapokuwa]{.v} 'although' is also listed as one word.
+After a tense prefix, a verb closes with the plural [-eni]{.v} only when its object is [wa-]{.v} ([nawaambieni]{.v}). The one exception is the present [na-]{.v} of 'I' ([naombeni]{.v}). Before this [-ni]{.v} an indicative verb writes its final [-a]{.v} as [-e]{.v} ([nawaambieni]{.v}); a loan verb keeps its own vowel. Concessive [japo-]{.v} (as in [wajapojificha]{.v}) fills a tense place; [ijapokuwa]{.v} 'although' is also listed as one word.
 
 ### Sources
 
@@ -2033,7 +2066,7 @@ Short verbs: when ku- stays, and words that read two ways
 :::
 
 ::: {field=discussion}
-A few verbs have a stem of one syllable or less: [-l-]{.v} 'eat', [-nyw-]{.v} 'drink', [-j-]{.v} 'come', [-f-]{.v} 'die', [-p-]{.v} 'give', [-w-]{.v} 'be' and [-pw-]{.v} 'ebb, subside'. After the prefixes [na-]{.v}, [me-]{.v}, [li-]{.v}, [ta-]{.v}, [nge-]{.v}, [ngali-]{.v} and [sipo-]{.v} the five stems [-l-]{.v}, [-nyw-]{.v}, [-j-]{.v}, [-f-]{.v} and [-w-]{.v} keep the infinitive [ku-]{.v} as part of the stem ([anakula]{.v}, [amekula]{.v}; [anala]{.v} and [amela]{.v} are not read). [-pw-]{.v} 'ebb, subside' ([pw](/objects/bfc5ccfe-6fa5-8cbf-9fca-cfc294fb157b)) uses the same short-stem class and carries a bound-root alternate [kupw-]{.v}, so [yanapokupwa]{.v} and [kupwa]{.v} parse without a spurious [ku-]{.v} object marker. [-p-]{.v} 'give' is different: it takes no [ku-]{.v} stem and no kustem mark, and instead requires an object marker ([PLAINOM](/objects/01a14357-4909-30ec-6536-ab6ab000fadd), with [omctx=om](/objects/01a14357-3f92-3c93-7028-237108eaf507) on all 16 object markers, including [ku-]{.v} and [mu-]{.v}). A prefix of the general present drops it ([chala]{.v}, [wala]{.v}); only [na-]{.v} may keep it, since it also stands for [nina-]{.v} ([nakula]{.v} 'I am eating'). [chakula]{.v} is 'food' or 'eats you', not 'it eats'. Before the applied ending [-ia]{.v} the verb 'eat' drops [ku-]{.v} (see [the applicative](/objects/01a21829-a0ef-ce03-0229-b9b6268e081f)). After [ka-]{.v} and [ki]{.v} the bare stem stands ([akala]{.v}, [akila]{.v}; [akakuja]{.v} and [akikuja]{.v} are not read), as it does after [hu-]{.v} and the general present. Before a relative, [ki]{.v} keeps [ku-]{.v}: [akiyekuwa]{.v}, [ikivyokuwa]{.v}. After [ja-]{.v} both are read ([hajala]{.v}, [hajakula]{.v}).
+A few verbs have a stem of one syllable or less: [-l-]{.v} 'eat', [-nyw-]{.v} 'drink', [-j-]{.v} 'come', [-f-]{.v} 'die', [-p-]{.v} 'give', [-w-]{.v} 'be' and [-pw-]{.v} 'ebb, subside'. After the prefixes [na-]{.v}, [me-]{.v}, [li-]{.v}, [ta-]{.v}, [nge-]{.v}, [ngali-]{.v}, and after [si-]{.v} with the relative [-po-]{.v} 'if not', the five stems [-l-]{.v}, [-nyw-]{.v}, [-j-]{.v}, [-f-]{.v} and [-w-]{.v} keep the infinitive [ku-]{.v} as part of the stem ([anakula]{.v}, [amekula]{.v}; [anala]{.v} and [amela]{.v} are not read). [-pw-]{.v} 'ebb, subside' ([pw](/objects/bfc5ccfe-6fa5-8cbf-9fca-cfc294fb157b)) uses the same short-stem class and carries a bound-root alternate [kupw-]{.v}, so [yanapokupwa]{.v} and [kupwa]{.v} parse without a spurious [ku-]{.v} object marker. [-p-]{.v} 'give' is different: it takes no [ku-]{.v} stem and no kustem mark, and instead requires an object marker ([PLAINOM](/objects/01a14357-4909-30ec-6536-ab6ab000fadd), with [omctx=om](/objects/01a14357-3f92-3c93-7028-237108eaf507) on all 16 object markers, including [ku-]{.v} and [mu-]{.v}). A prefix of the general present drops it ([chala]{.v}, [wala]{.v}); only [na-]{.v} may keep it, since it also stands for [nina-]{.v} ([nakula]{.v} 'I am eating'). [chakula]{.v} is 'food' or 'eats you', not 'it eats'. Before the applied ending [-ia]{.v} the verb 'eat' drops [ku-]{.v} (see [the applicative](/objects/01a21829-a0ef-ce03-0229-b9b6268e081f)). After [ka-]{.v} and [ki]{.v} the bare stem stands ([akala]{.v}, [akila]{.v}; [akakuja]{.v} and [akikuja]{.v} are not read), as it does after [hu-]{.v} and the general present. Before a relative, [ki]{.v} keeps [ku-]{.v}: [akiyekuwa]{.v}, [ikivyokuwa]{.v}. After [ja-]{.v} both are read ([hajala]{.v}, [hajakula]{.v}).
 
 ### The two stems
 
@@ -2138,6 +2171,8 @@ gloss: SM.3SG.1-PRF-REFL-hide-IND
 translation: he or she has hidden (himself or herself)
 :::
 
+The reflexive has a switch of its own, [takes the reflexive](/objects/1fe00390-e9ab-8935-b50f-019aaf426f51), because a verb that takes no marker for things may still take [ji-]{.v}: [anajiendelea]{.v} 'he just carries on', [kujiondoka]{.v} 'to take oneself out of'. It is off for [-w-]{.v} 'be' and [-ungan-]{.v} 'join together', and after an ending that closes the markers for things, such as the passive (our own analysis).
+
 ### Which verbs take one
 
 Intransitive, stative, reciprocal and passive verbs take no object marker: [nilimpatikana]{.v}, [tulikionekana]{.v}, [alimfanikiwa]{.v} and [ninakupendana]{.v} are wrong. Some verbs classed as intransitive do take one, among them [-ch-]{.v} 'fear, revere' ([kumcha]{.v}), [-ibu-]{.v} ('emerge', also 'raise, uncover': [kuwaibua]{.v}), [-torok-]{.v} 'flee' ([kumtoroka]{.v}), [-reje-]{.v} ('return', also 'refer to': [kumrejea]{.v}) and [-ruk-]{.v} 'jump' ([kumruka]{.v}). Markers for people and markers for things are switched off separately, so a verb may keep one set and lose the other. After [-pew-]{.v} 'be given' a marker is still allowed ([ameyapewa]{.v}), and so is it on [-shindw-]{.v} 'fail at' ([aliishindwa]{.v}). No object marker stands before [-w-]{.v} 'be', while with an applicative it takes one ([alimwia]{.v}). The bar is on the verb [-w-]{.v} itself, so no object marker at all is read there. Conversely, [-p-]{.v} 'give' requires an object marker: its stem [-p-]{.v} carries [PLAINOM](/objects/01a14357-4909-30ec-6536-ab6ab000fadd), matched by [omctx=om](/objects/01a14357-3f92-3c93-7028-237108eaf507) on all 16 object marker entries (including [ku-]{.v} and [mu-]{.v}), replacing the retired [-kup-]{.v} alternate and kustem mark. Bare [pa]{.v} forms without an object marker ([kupa]{.v}, [ape]{.v}, [hupa]{.v}, [peni]{.v}, [sitapa]{.v}) are no longer read.
@@ -2151,6 +2186,14 @@ In [alipate]{.v} 'that he get it', [li]{.v} is the class 5 object marker: the pa
 The colloquial and locative uses of [mw-]{.v} and [mu-]{.v} (him or her; class 18) share one prefix form and are not separated here.
 
 The stems [-lik-]{.v} 'be edible', [-lew-]{.v} 'be drunk', [-low-]{.v} 'be soaked' and [-pagaw-]{.v} 'be possessed' behave as passives and take no object marker ([anamlewa]{.v} is not read). A causative or applicative allows one again: [kumlewesha]{.v}, [anawapagawisha]{.v}.
+
+The grammar also gives no object marker to these listed stems, until an applicative or causative is added: [-adimik-]{.v}, [-ajabu-]{.v}, [-ambilik-]{.v}, [-babaik-]{.v}, [-betuk-]{.v}, [-bobe-]{.v}, [-borek-]{.v}, [-changamk-]{.v}, [-charuk-]{.v}, [-chipuk-]{.v}, [-dhalilik-]{.v}, [-dhikik-]{.v}, [-dhoofu-]{.v}, [-duwa-]{.v}, [-enend-]{.v}, [-fanik-]{.v}, [-fedhehek-]{.v}, [-ficham-]{.v}, [-fufuk-]{.v}, [-fungam-]{.v}, [-furahi-]{.v}, [-ghafilik-]{.v}, [-halisi-]{.v}, [-hamaki-]{.v}, [-hangaik-]{.v}, [-huik-]{.v}, [-iv-]{.v}, [-jihimu-]{.v}, [-jivun-]{.v}, [-katik-]{.v}, [-kengeuk-]{.v}, [-kond-]{.v}, [-kunjaman-]{.v}, [-lainik-]{.v}, [-lema-]{.v}, [-nam-]{.v}, [-neemek-]{.v}, [-nenep-]{.v}, [-ng'ok-]{.v}, [-nog-]{.v}, [-non-]{.v}, [-nyama-]{.v}, [-nyanyuk-]{.v}, [-nyook-]{.v}, [-nywek-]{.v}, [-okok-]{.v}, [-ondok-]{.v}, [-ongok-]{.v}, [-pa-]{.v}, [-pasuk-]{.v}, [-pevuk-]{.v}, [-pofuk-]{.v}, [-punguk-]{.v}, [-raruk-]{.v}, [-refuk-]{.v}, [-ruzu-]{.v}, [-salimik-]{.v}, [-shib-]{.v}, [-shikam-]{.v}, [-shtuk-]{.v}, [-shupa-]{.v}, [-sisimk-]{.v}, [-sonon-]{.v}, [-staarabu-]{.v}, [-sumbuk-]{.v}, [-tabasamu-]{.v}, [-taharuki-]{.v}, [-tahayari-]{.v}, [-tajirik-]{.v}, [-takabari-]{.v}, [-tapaka-]{.v}, [-tekete-]{.v}, [-tengema-]{.v}, [-tepet-]{.v}, [-timi-]{.v}, [-tindik-]{.v}, [-tobok-]{.v}, [-toshelek-]{.v}, [-tukuk-]{.v}, [-zimba-]{.v}, [-zoelek-]{.v}. The choice rests on the texts used, where none of them was found with an object. It is this grammar's choice and is no statement that the language forbids one. [-end-]{.v} 'go' keeps the markers for people, as in [moyo kumuenda mbio]{.v}, and takes no marker for things. [-chomek-]{.v}, [-kwe-]{.v}, [-futik-]{.v} and [-kom-]{.v} stay open: [Madan 1903](https://archive.org/details/swahilienglishdi00madauoft) shows an object with [-kwe-]{.v}, [-futik-]{.v} and [-kom-]{.v}, and [ilijichomeka]{.v} has the reflexive.
+
+Some stems lose only part of the markers, by what [Madan 1903](https://archive.org/details/swahilienglishdi00madauoft) and English Wiktionary (Kaikki extract, CC BY-SA 4.0) say of each. [-nuk-]{.v} 'smell' and [-pungu-]{.v} 'grow less' take them for people only ([akili zimempungua]{.v}), so [kuinuka]{.v} is 'to rise' and [kupanuka]{.v} 'to widen', with no reading 'to smell it'. [-ka-]{.v} 'stay' and [-sali-]{.v} 'pray' take none for people. These take none at all until an applicative or causative is added: [-endele-]{.v}, [-kaw-]{.v}, [-kesh-]{.v}, [-simam-]{.v}, [-potok-]{.v}, [-sit-]{.v}, [-dondok-]{.v}, [-ng'a-]{.v}, [-bubujik-]{.v}, [-ning'ini-]{.v}, [-metamet-]{.v}, [-ngali]{.v}. So [akiendelea]{.v} is only 'if, while he continues', and [wakamsimama]{.v}, found once in a Bible translation, is not read.
+
+A few single markers are also barred. No [li]{.v} or [ki]{.v} object stands before [-tok-]{.v} 'come out' ([li](/objects/2cb14e43-0034-86bf-800e-eec332786a94), [ki](/objects/e61f0fbf-cea1-8a27-bf43-357293b34d68)), so [walitoka]{.v} has no object reading, nor before [-ish-]{.v} 'finish' ([li](/objects/fad4f8bb-b32c-8c73-b550-5f686f20bbde), [ki](/objects/6edac36d-4d9b-8b2f-b7d6-788ca281763e)). No [wa]{.v} object stands before [-ishi]{.v} 'live' in [waishi]{.v} ([prohibition](/objects/a861395c-b196-8ddf-be34-9db324f8e47e)). Before [-rudi]{.v} 'return' with nothing but the final vowel after it, the markers [u]{.v}, [li]{.v} and [ki]{.v} are barred ([u, negative present](/objects/7f06d61f-d828-8aad-a2d3-fe4a5111d22b), [u, subjunctive](/objects/179f3494-3066-896b-8479-d2f7a3143d0e), [li, indicative](/objects/3b622eb8-ff7e-89ed-8acf-7a7af19cef07), [li, subjunctive](/objects/6b558e3a-d474-8456-8e72-d648213705f7), [ki, indicative](/objects/bd051261-d7a7-872f-8eea-fc4d8b41c8b3), [ki, subjunctive](/objects/48c4eec3-d607-82b7-9ce0-4dd03b32eb92)), because [walirudi]{.v} is the past. [kumrudi]{.v}, [kujirudi]{.v} and [akirudisha]{.v} are still read.
+
+[-tuli-]{.v} 'calm', [-tumik-]{.v} 'be used; serve', [-hudumu-]{.v} 'serve' and [-zini-]{.v} 'fornicate' take no object marker ([walimtumika]{.v} and [alimzini]{.v} are not read). An applicative allows one again: [kumtumikia]{.v}, [kuwahudumia]{.v}.
 
 Before [-amb-]{.v} 'say' the object markers for 'you' and 'them' are short: [nakwambia]{.v} 'I tell you', [nawambia]{.v} 'I tell them'. The marker for 'him or her' is [mu-]{.v} before w or h, as in [amuweka]{.v}.
 
@@ -2182,6 +2225,12 @@ A copula joins a subject to a description without a full verb. [ni]{.v} means 'i
 
 [ni]{.v} and [si]{.v} are whole words.
 
+[si]{.v} is already negative ([Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c): 'is or are not'), and the copula [li]{.v} has it as its negative. Neither takes [ha-]{.v}, by the feature [takes negative ha-](/objects/698cb60e-9d28-89a4-9f43-d59ec0e0784e): [halisi]{.v} is only 'genuine' or the loan verb, and [hawali]{.v} only a form of 'eat'.
+
+### ngali 'be still'
+
+[ngali]{.v} follows the subject directly: [tungali]{.v} 'we are still', [ningali]{.v} 'I am still'. It is indicative and ends in nothing, so it has a class of its own ([defective zero ending](/objects/6eb250cb-a208-89ba-81f2-ad60861649b4)), a slot ([S-FVNG](/objects/66b6dea3-c091-83ce-b518-4434e400ff36)) and a template ([T-IND-NGALI](/objects/be0dc20e-a593-80db-b74c-d26e47c8e648): subject, then this ending). It takes no subjunctive, object marker or causative (English Wiktionary (Kaikki extract, CC BY-SA 4.0)).
+
 ### Being somewhere
 
 ::: {.interlinear}
@@ -2205,13 +2254,14 @@ gloss: SM.3SG.1-be.there
 translation: he or she is there (in a question: where is he or she?)
 :::
 
-The stem is [-ko]{.v}, [-po]{.v} or [-mo]{.v}, and the subject prefix stands before it. These can take the relative: [kipo]{.v}, [ulio]{.v}.
+The stem is [-ko]{.v}, [-po]{.v} or [-mo]{.v}, and the subject prefix stands before it. These can take the relative: [kipo]{.v}, [ulio]{.v}. In [lililoko]{.v} or [aliyeko]{.v} the [li]{.v} before the relative is the relative copula and not the past.
 
 ### Exceptions
 
 - [si]{.v} 'not be' also takes a relative ending directly ([siye]{.v}, [sio]{.v}): it carries a mark ([negative copula](/objects/01a19a0b-a127-a225-b8e7-e3fa9b0df436)) that those endings ask for.
+- The relative of class 7 is [-cho]{.v} ([Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c)), so [kilicho]{.v} is 'which is' and [kilio]{.v} is only 'crying' ([prohibition](/objects/c91222b7-4902-85df-b60f-aa0fe172c41c)).
 - [i]{.v} alone can be a whole predicate, 'it is', for a noun of class 4 or 9 ([Gibson and others, section 2.2](https://eprints.soas.ac.uk/24561/1/gibson-variation-in-bantu-copula-constructions_OUP.pdf)).
-- The words [wapo]{.v}, [wako]{.v} and [wamo]{.v} are read as parts, not as whole stems. A second ending on them ([wapopo]{.v}) is read as the relative suffix.
+- The words [wapo]{.v}, [wako]{.v} and [wamo]{.v} are read as parts, not as whole stems. No relative ending follows [-po]{.v}, [-ko]{.v} or [-mo]{.v}, so a second ending on them is not read as one.
 
 Meanings: [niko]{.v}, [yupo]{.v}: English Wiktionary (Kaikki extract), CC BY-SA 4.0; [yuko]{.v}: Psalms 115:2, Biblica (CC BY-SA 4.0).
 
@@ -2327,7 +2377,7 @@ No object marker stands before [-w-]{.v}, while with an applicative it takes one
 
 ### Related
 
-See [short verbs](/objects/01a21828-f8c8-7958-a838-086374291ba3) for when [ku-]{.v} is kept.
+See [short verbs](/objects/01a21828-f8c8-7958-a838-086374291ba3) for when [ku-]{.v} is kept. Before a relative and a locative stem, [li]{.v} is the relative copula, in a place of its own (see [The relative](/objects/01a2182d-54d1-aeaa-7786-e11a2bb0399a)).
 
 Meanings: [kuwa]{.v}, [alikuwa]{.v}, [kitakuwa]{.v}: English Wiktionary (Kaikki extract), CC BY-SA 4.0.
 
@@ -2389,6 +2439,8 @@ translation: it will be
 - Before a vowel or w, 'you (plural)' is [mu-]{.v} ([muwe]{.v}, [hamuwezi]{.v}), and before some vowels [mw-]{.v} ([mwache]{.v}).
 - Colloquial: before m, 'you (plural)' is sometimes [mu-]{.v} ([mumlinde]{.v}, [mumpokee]{.v}, [mumchague]{.v}). The standard form is [m-]{.v} ([mmlinde]{.v}, [mmpokee]{.v}, [mmchague]{.v}). Neither Steere's handbook nor English Wiktionary describes [mu-]{.v} before m; it is our own observation from news texts.
 - [tw-]{.v} stands for [tu-]{.v} before a vowel ([twende]{.v}).
+- The class 15 and 17 subject [ku-]{.v} takes no subjunctive without an ending. So [kumhubiri]{.v} and other such loan verb forms are read as the infinitive only. A subjunctive with that subject would be spelled the same; reading only the infinitive is the grammar's choice. [kupambazuke]{.v} is not affected.
+- [kukawia]{.v} is read with [-kaw-]{.v} 'delay' and the applicative, not as [ku-]{.v}, [ka-]{.v} and 'be' with the applicative ([prohibition](/objects/1aa2b984-0f76-8182-a9ff-fc55eb3e3801)).
 - A general present has [a-]{.v} or [wa-]{.v} fused with the subject (see [present tenses](/objects/01a2182b-1d59-27d6-a8e7-d7d21e458203)).
 
 Meanings: [ninapika]{.v}, [wanapika]{.v}, [kitakuwa]{.v}: English Wiktionary (Kaikki extract), CC BY-SA 4.0.
@@ -2462,7 +2514,7 @@ gloss: SM.2PL/18-NEG-fear-SBJV
 translation: do not be afraid (to several)
 :::
 
-The conditional has [sipo-](/objects/01a2182b-2ce7-7df7-3e6e-a1dae5fd43f9){.v}.
+'If not' or 'when not' is [si-]{.v} followed by the relative [-po-]{.v}, as in [asipokuja]{.v} (see [Future and conditional](/objects/01a2182b-2ce7-7df7-3e6e-a1dae5fd43f9)).
 
 ### Exceptions
 
@@ -2534,6 +2586,7 @@ translation: he or she has not arrived
 
 - Short verbs keep [ku-]{.v} after some of these prefixes (see [short verbs](/objects/01a21828-f8c8-7958-a838-086374291ba3)).
 - [li-]{.v} in the subjunctive is an object marker, not a past (see [object markers](/objects/01a21829-2320-832f-292a-039865d9a6e8)).
+- [li]{.v} before a relative and a locative stem ([lililoko]{.v}, [yaliyopo]{.v}, [aliyeko]{.v}) is the relative copula, not the past. The past of 'be' there is [-li-]{.v}, the relative and [kuwa]{.v}: [aliyekuwa]{.v}.
 - An old 'I' past [nali-]{.v} ([nalijua]{.v}) is accepted and reads beside the general present.
 - Before [enda]{.v} and [isha]{.v} the negative past prefix [ku-]{.v} ([S-NTAM](/objects/01a13851-503d-260b-9862-7f366d6ff41b) / [S-NTAMB](/objects/aef9eeb7-baa8-8eca-806e-d7d82b422119)) also takes [kw-]{.v} in free fluctuation: [ENV-\_enda#](/objects/8cbb15d4-eff7-8051-b47a-5a37586a2961) (/ _ e n d a #; [hakwenda]{.v} beside [hakuenda]{.v}) and a separate adjacent pair conditioned on [ENV-\_isha#](/objects/45022af2-582a-8079-887b-910f8ca0726d) (/ _ i sh a #; [halikwisha]{.v}, [haikwisha]{.v}, [hawakwisha]{.v} and [hakwisha]{.v} beside [halikuisha]{.v} and [haikuisha]{.v}). Forms ending in [-ishi]{.v} or [-ishia]{.v} stay on unconditioned [ku-]{.v} ([hakuishi]{.v}, [hakuishia]{.v}; [hakwishi]{.v} is not read).
 
@@ -2620,7 +2673,7 @@ Future and conditional
 :::
 
 ::: {field=discussion}
-The future is [ta-]{.v}. Conditions use [nge-]{.v} and [ngeli-]{.v} (or [ngali-]{.v}), and [sipo-]{.v} for 'if not'.
+The future is [ta-]{.v}. Conditions use [nge-]{.v} and [ngeli-]{.v} (or [ngali-]{.v}), and [si-]{.v} with the relative [-po-]{.v} for 'if not'.
 
 ### Future
 
@@ -2656,7 +2709,7 @@ Source: [A Handbook of the Swahili Language as Spoken at Zanzibar](/objects/01a2
 
 ### -taka- requires a relative
 
-The future [-taka-]{.v} stands only in templates with an obligatory relative slot: [T-IND-TAKA](/objects/a2f7157c-a4a1-832f-b3c2-115f35657986) (with [S-TAMTAKA](/objects/515f3845-dde2-875f-930c-f818713b454e) and [S-REL-TAKA](/objects/686d19c6-cf73-832e-891a-7086c56214a9)) and [T-IND-TAKA-OM](/objects/8149adc1-90e1-849c-8d9d-37472785998c) (with [S-TAMTAKAB](/objects/a13dba56-1b84-8b04-9ebb-21186b3b506d) and [S-REL-TAKA-OM](/objects/33bf7bac-0f34-8241-bdf5-ea2852e538cb)). These replace the earlier ad hoc prohibitions against [-taka-]{.v} before bare stems, so [kutakatisha]{.v} is only 'to purify' and [atakapotoa]{.v} is 'when he or she gives' (Steere 1894, pp. 119 and 135, for the relative). Both relative slots also include a zero coalesced relative prefix REL.o in environment [ENV-\_o](/objects/01a13763-e3fa-b6a6-a356-ef3f86443469), so orthographic o+o -> o forms such as [utakaondoka]{.v}, [watakaongozwa]{.v}, [watakaongoza]{.v} and [utakaondoa]{.v} parse without affecting [T-IND](/objects/01a13864-6fed-0f3b-5030-8bdf1afa6438).
+The future [-taka-]{.v} stands only in templates with an obligatory relative slot: [T-IND-TAKA](/objects/a2f7157c-a4a1-832f-b3c2-115f35657986) (with [S-TAMTAKA](/objects/515f3845-dde2-875f-930c-f818713b454e) and [S-REL-TAKA](/objects/686d19c6-cf73-832e-891a-7086c56214a9)) and [T-IND-TAKA-OM](/objects/8149adc1-90e1-849c-8d9d-37472785998c) (with [S-TAMTAKAB](/objects/a13dba56-1b84-8b04-9ebb-21186b3b506d) and [S-REL-TAKA-OM](/objects/33bf7bac-0f34-8241-bdf5-ea2852e538cb)). These replace the earlier ad hoc prohibitions against [-taka-]{.v} before bare stems, so [kutakatisha]{.v} is not read with [-taka-]{.v} (it is 'to purify', and also a future of [-kat-]{.v} 'cut'), and [atakapotoa]{.v} is 'when he or she gives' (Steere 1894, pp. 119 and 135, for the relative). Both relative slots also include a zero coalesced relative prefix REL.o in environment [ENV-\_o](/objects/01a13763-e3fa-b6a6-a356-ef3f86443469), so orthographic o+o -> o forms such as [utakaondoka]{.v}, [watakaongozwa]{.v}, [watakaongoza]{.v} and [utakaondoa]{.v} parse without affecting [T-IND](/objects/01a13864-6fed-0f3b-5030-8bdf1afa6438).
 
 ### Conditional
 
@@ -2673,8 +2726,8 @@ The forms [ngeli-]{.v} and [ngali-]{.v} express a condition that did not happen.
 
 ::: {.interlinear}
 word: [msipotubu]{.v}
-morphemes: [m-sipo-tubu]{.v}
-gloss: SM.2PL/18-NEG.COND-repent
+morphemes: [m-si-po-tubu]{.v}
+gloss: SM.2PL/18-NEG-REL.16-repent
 translation: unless you (several) repent
 :::
 
@@ -2755,6 +2808,8 @@ The relative negative has [si-]{.v}: [wasiokuwepo]{.v} 'who are not there', [asi
 
 Forms keeping [ku-]{.v} after [ka-]{.v} or [ki-]{.v}, such as [wakikuja]{.v} and [akakuwa]{.v}, are not read; the standard forms are [wakija]{.v} and [akawa]{.v}.
 
+The short verbs [li]{.v} 'be' and [si]{.v} 'not be' take no [ha-]{.v}, by the feature [takes negative ha-](/objects/698cb60e-9d28-89a4-9f43-d59ec0e0784e).
+
 Meanings: [sipiki]{.v}: English Wiktionary (Kaikki extract), CC BY-SA 4.0; [sijaona]{.v}: Psalms 37:25, Biblica (CC BY-SA 4.0); [hatakuja]{.v}: John 11:56, Biblica (CC BY-SA 4.0).
 
 Abbreviations in the glosses: [the outline](/objects/01a21828-ec99-a964-6919-d70c99e91e7b).
@@ -2796,7 +2851,7 @@ After [a]{.v} and before [enda]{.v} 'go', [-ka-]{.v} may run together with [enda
 
 Colloquial: [ka-]{.v} can stand with no subject prefix. The subject is then a single person, as with [a-]{.v}: [kafanya]{.v} 'and he or she did' or 'he or she has done', [kasema]{.v}, [kaniambia]{.v} 'he or she told me'. The standard forms are [akafanya]{.v} and [amefanya]{.v}.
 
-The verb ends in [-a]{.v} and may have an object marker ([kampa]{.v}, [kajiteka]{.v}). It takes no negation, no relative and no second tense prefix. It is not read with [ti]{.v} 'put', so that [katika]{.v} stays the word for 'in'. Some surnames look like such a verb and can be read as one.
+The verb ends in [-a]{.v} and may have an object marker ([kampa]{.v}, [kajiteka]{.v}). It takes no negation, no relative and no second tense prefix. It is not read with [ti](/objects/03bb4dd9-2136-890c-b9c2-5251953aa604){.v} 'put', so that [katika]{.v} stays the word for 'in'. Some surnames look like such a verb and can be read as one.
 
 English Wiktionary (Kaikki extract, CC BY-SA 4.0) gives [ka-]{.v} as a marker of the recent past for he or she. Steere's handbook does not describe the use without a subject.
 
@@ -2901,9 +2956,11 @@ An imperative with an object marker ends in [-e]{.v}: [mpeni]{.v} 'give him or h
 
 [kuleni]{.v}, [kunyweni]{.v}, [kufeni]{.v} and [kuweni]{.v} 'eat, drink, die, be (to several)' keep [ku-]{.v}; the class 15 and 17 subject [ku-]{.v} takes no plural [-ni]{.v}, so they are not also read as its subjunctive. The singular [kula]{.v}, [kunywa]{.v} and [kufa]{.v} is read only as the infinitive.
 
+[-siri-]{.v} 'become' and [-kusudi]{.v} 'intend' make no imperative with a zero ending, because [siri]{.v} 'secret' and [kusudi]{.v} 'purpose' are nouns ([siri](/objects/55888fae-e09b-806e-a27c-dc240c1df079), [kusudi](/objects/b6ab9e5d-2313-8bb2-ade6-1dab21d6158d)). Their forms in [-a]{.v} are still read. [Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c) (pp. 140-141) and [Polomé](/objects/01a2a575-c637-76bb-5225-cf7b70209d6f) (p. 114) give the imperative for verbs in general and name neither of these two as an exception ([Polomé](/objects/01a2a575-c637-76bb-5225-cf7b70209d6f), p. 126, says that 'be' has none), so this is the grammar's choice.
+
 For 'be', [iweni]{.v} 'be! (to several)' is read from the alternate stem [iw-]{.v} with environment [ENV-#\_eni#](/objects/19e4066d-c6e2-8fcc-b823-00b5cc65b091) via [T-IMPP](/objects/01a1419c-dc14-9390-2680-f86499905958) ([iw-e=ni]{.v}), so [weni]{.v} is no longer read via bare [-w-]{.v} and [iw-]{.v} does not leak into [iwa]{.v}, [iwe]{.v}, [niweni]{.v}, [kuiwa]{.v} or [niwa]{.v}.
 
-The grammar also reads [leni]{.v}, [feni]{.v}, [jeni]{.v} and [peni]{.v} without [ku-]{.v}, although speakers would not use them. [nyweni]{.v} 'drink! (to several)' is grammatical and attested in Matthew 26:27 ([Nyweni nyote katika kikombe hiki]{.v}), so [T-IMPP](/objects/01a1419c-dc14-9390-2680-f86499905958) stays unchanged.
+The grammar also reads [leni]{.v}, [feni]{.v} and [jeni]{.v} without [ku-]{.v}, although speakers would not use them. [nyweni]{.v} 'drink! (to several)' is grammatical and attested in Matthew 26:27 ([Nyweni nyote katika kikombe hiki]{.v}), so [T-IMPP](/objects/01a1419c-dc14-9390-2680-f86499905958) stays unchanged.
 
 [ka-]{.v}, an optional object marker, a stem and [-e]{.v} make 'go and ...': [kafanye]{.v}, [kawaambie]{.v}, [katafuteni]{.v}. Only stems with a bare imperative take it, so [la]{.v}, [wa]{.v}, [cha]{.v} and [pa]{.v} do not; loan verbs do not either.
 
@@ -3111,6 +3168,10 @@ translation: do not be afraid
 
 In [alipate]{.v}, [li]{.v} is the class 5 object marker: past [li-]{.v} does not take [-e]{.v}. Object [ki-]{.v} occurs too ([akipate]{.v}).
 
+### No ku- subject without an ending
+
+The class 15 and 17 subject [ku-]{.v} is not read with a loan verb's subjunctive, which has no ending: the spelling is read as the infinitive (see [Subject prefixes](/objects/01a2182a-cf06-5560-ca40-386984db79f1)).
+
 ### Locative endings
 
 The subjunctive takes none, except after 'be', so [alipatepo]{.v}, [alisememo]{.v} and [aliandikwepo]{.v} are wrong.
@@ -3120,6 +3181,8 @@ The subjunctive takes none, except after 'be', so [alipatepo]{.v}, [alisememo]{.
 The subjunctive repeats the stem with [-e-]{.v} between: [msihamehame]{.v}, [tuwakatekate]{.v}. [-a-]{.v} between is also read ([msihamahame]{.v}).
 
 Plural [-ni]{.v} is no longer open on [T-SBJV](/objects/01a139f4-b817-a113-2332-c3228bcec486) or the consecutive subjunctive. It is restricted to two templates: [T-SBJV-PL](/objects/602c5fb2-1e61-84d1-97d8-7e8d23dc9308) for the first-person plural hortative ([S-SM-1PL](/objects/7591e855-acbb-84ef-9a78-91795c83e885) with [tu-]{.v}/[tw-]{.v} and [S-POST-PL](/objects/c1fd1c2e-0f07-8f88-8617-369f968dcf1e), without [sp]{.v}), and [T-SBJV-OM-ENI](/objects/da415f46-6e02-87c2-aed5-ee4d2342076d) for non-1PL subjects ([S-SM-NON1PL](/objects/a634a77e-4ed7-849b-8a01-1faef949d475)) with an object marker and [-e=ni]{.v} (such as [niwaambieni]{.v}, [niwahakikishieni]{.v} and [niwapongezeni]{.v}). With the plural [-ni]{.v}, [m-]{.v} is read as the object 'him or her', not as 'you (plural)': [msomeni]{.v}.
+
+The indicative templates that take [-ni]{.v} are separate. There the final [-a]{.v} is written [-e]{.v} ([nawaambieni]{.v}, [awapeni]{.v}), a vowel of its own that is indicative and not subjunctive, so the general present [a-]{.v} takes no subjunctive [-e]{.v} before this [-ni]{.v}. With the third person subject [a-]{.v} the subjunctive reading stays, so [awapeni]{.v} has both. [Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c) (p. 108, [Na-wa-ambia-ni]{.v}) shows the indicative with [-ni]{.v}, written there with [a]{.v}; [Polomé](/objects/01a2a575-c637-76bb-5225-cf7b70209d6f) gives [a]{.v} with [i]{.v} as [e]{.v} (p. 59, with limits on where it happens), the second person plural [-ini]{.v} with the object [wa-]{.v} (p. 113), and [-ini]{.v} after [a]{.v} but [-ni]{.v} after other vowels (pp. 188-189, note 77). A loan verb keeps its own vowel.
 
 Meanings: [asome]{.v}: Luke 4:16, Biblica (CC BY-SA 4.0); [tumwimbie]{.v}: Psalms 95:1, Biblica (CC BY-SA 4.0); [usiogope]{.v}: Lamentations 3:57, Biblica (CC BY-SA 4.0).
 
@@ -3145,7 +3208,7 @@ kwisha and finishing
 ::: {field=discussion}
 [-isha]{.v} 'finish' has a second form [kwisha]{.v}, and works as 'already' or 'had'.
 
-### After na, me, li, ta, nge and sipo
+### After na, me, li, ta, nge and si- with -po-
 
 Both forms are read ([amekwisha]{.v} and [ameisha]{.v}, [atakwisha]{.v} and [ataisha]{.v}).
 
@@ -3186,7 +3249,7 @@ In the negative past, [ku-]{.v} ([S-NTAM](/objects/01a13851-503d-260b-9862-7f366
 
 ### Wrong forms
 
-[akikwisha]{.v}, [akakwisha]{.v}, [amekwishaa]{.v}, [kwishakwisha]{.v} and [amekwishashatoa]{.v} are wrong. The first has one reading, with [ki]{.v} as an object marker before [-kwish-]{.v}, and not the sense 'when he or she had finished'.
+[akikwisha]{.v}, [akakwisha]{.v}, [amekwishaa]{.v}, [kwishakwisha]{.v} and [amekwishashatoa]{.v} are wrong. [akikwisha]{.v} has no reading.
 
 Meanings: [amekwisha]{.v}: Luke 8:53, Biblica (CC BY-SA 4.0); [alikwisha]{.v}: Numbers 31:17, Biblica (CC BY-SA 4.0); [akiisha]{.v}: John 7:9, Biblica (CC BY-SA 4.0).
 
@@ -3280,6 +3343,16 @@ gloss: SM.3PL.2-PST-REL.2/3/11/14/PL-do-IND
 translation: who had made
 :::
 
+No relative ending follows [-po]{.v}, [-ko]{.v}, [-mo]{.v} or the [-e]{.v} of 'be' before them: the order is relative, then place, as in [aliyepo]{.v}. The relative [-ye-]{.v} in its use for a place or a role does not stand beside an object marker; the object relative does, as in [tunayemjua]{.v}.
+
+### li before a place
+
+[li]{.v} with a relative and [-ko]{.v}, [-po]{.v} or [-mo]{.v} is the present of 'be' in a relative: [walioko]{.v}, [lililoko]{.v}, [yaliyopo]{.v}, [aliyeko]{.v} ([Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c), p. 118). It has a place of its own and is not the past [li-]{.v}.
+
+### Relatives written without y
+
+[iliopita]{.v}, [alioondoka]{.v} and [yaliofanyika]{.v} are older or regional ways of writing and speaking, not misprints: [Krapf 1882](https://archive.org/details/dictionaryofsuah00krap) writes [alie]{.v} and [Burt 1910](https://archive.org/details/swahiligrammarvo00burtiala) [ajae]{.v} and [afanyae]{.v}. The words in [-o-]{.v} are read with the object relative, which is left open on any verb so that they keep a reading. The label 'object' on them is wrong; it is an exception until this way of writing has its own analysis. Spellings in [-ae]{.v}, such as [atokae]{.v}, are not read as relatives yet: [atokae]{.v} has no reading, and [ajae]{.v} is read only as a subjunctive of [-ja-]{.v} 'be full', which is wrong.
+
 ### With intransitives
 
 The relatives are not limited to verbs with an object: [siku aliyofika]{.v}, [alipolala]{.v}.
@@ -3291,6 +3364,8 @@ In the future [ta-]{.v} takes a relative only as [taka-]{.v}, the standard form 
 ### Limits
 
 Contracted [-o]{.v}, [-lo]{.v}, [-cho]{.v} and [-zo]{.v} after [ta-]{.v} are not read. [-ye]{.v} agrees with a singular person, so [watayekuja]{.v} is not read.
+
+After [ki-]{.v} the relative [-o-]{.v} is read only before an object marker ([akiompiga]{.v}); standard Swahili has no such form, so this reading is too wide.
 
 The present [na-]{.v} of 'I' also takes a relative, as in [nachoweza]{.v} and [nayompa]{.v}.
 
@@ -3318,19 +3393,25 @@ position: 46
 ::: {field=discussion}
 ### How it works
 
-[Causative of a stem in -k or -t.]{bold=on} In pairs such as [-anguk-]{.v} 'fall' and [-angush-]{.v} 'topple', or [-pat-]{.v} 'get' and [-pas-]{.v}, the causative takes the place of the last consonant. Most such pairs are listed as two stems, and so are [-towesh-]{.v}, [-chipush-]{.v}, [-nyaush-]{.v} and [-pukutish-]{.v}: a general process that writes [-sh-]{.v} for k would slow down every parse and serve only these four verbs.
+[Causative of a stem in -k or -t.]{bold=on} In pairs such as [-anguk-]{.v} 'fall' and [-angush-]{.v} 'topple', or [-pat-]{.v} 'get' and [-pas-]{.v}, the causative takes the place of the last consonant. Most such pairs are listed as two stems. [-towek-]{.v}, [-chipuk-]{.v}, [-nyauk-]{.v} and [-pukutik-]{.v} are not: a [process](/objects/7f575cbd-d498-8c28-8b82-6d4aba3c3712) on stems with the exception feature [xk](/objects/3ba8600d-b497-8a77-a1bf-2a50fb6cd98b) writes [-sh]{.v} for the k (see [The causative](/objects/01a2182b-dc14-c44a-2a6d-87f106954eaf)).
 
-[Adjectives whose abstract noun is listed.]{bold=on} [utukufu]{.v}, [udanganyifu]{.v}, [ugomvi]{.v}, [utiifu]{.v}, [utimilifu]{.v} and [ulinganifu]{.v} are listed nouns with meanings of their own. An ad hoc rule keeps the empty abstract-noun ending off [tukufu]{.v}, [danganyifu]{.v}, [gomvi]{.v}, [tiifu]{.v}, [timilifu]{.v} and [linganifu]{.v}, as it already does for [-ingi]{.v} and [ema]{.v}; an exception feature can only require a mark, not forbid one.
+[Adjectives whose abstract noun is listed.]{bold=on} [utukufu]{.v}, [udanganyifu]{.v}, [ugomvi]{.v}, [utiifu]{.v}, [utimilifu]{.v} and [ulinganifu]{.v} are listed nouns with meanings of their own. An ad hoc rule keeps the empty abstract-noun ending off [tukufu](/objects/33e27a02-7ffb-87c4-86b5-5085ba06c2c6){.v}, [danganyifu](/objects/3e8812d3-d2ec-8898-8eae-8af424ce2883){.v}, [gomvi](/objects/aea24905-47dc-859b-a530-76a3e578ec00){.v}, [tiifu](/objects/bd5ef209-c1c2-8d72-8efd-a7ba767ca2ab){.v}, [timilifu](/objects/7e384942-ffe0-8193-a2e2-f4a3d809e671){.v} and [linganifu](/objects/06648ad8-804d-82c0-b0f1-416f511a5ceb){.v}, as it already does for [-ingi]{.v} and [ema]{.v}; an exception feature can only require a mark, not forbid one.
 
 [post and bet.]{bold=on} The verbs [posti]{.v} and [beti]{.v} have unconditioned spelling variants [post]{.v} (with [ENV-V\_]{.v} removed so [kumpost]{.v} parses alongside [kupost]{.v}, [alipost]{.v}, [amepost]{.v}, [walipost]{.v} and bare [post]{.v}) and [bet]{.v} (so [kubet]{.v}, [alibet]{.v}, [amebet]{.v} and [wanabet]{.v} parse separately from the noun abbreviation [BET]{.v}).
 
 [C-final loan applicative and passive.]{bold=on} Class [EXT after C-final loan APPL](/objects/85222279-4292-816d-adac-6fe3cd4335c4) ([xapo-l]{.v}) sits under [EXT any verb stem (after PASS)](/objects/01a23161-c02c-6313-7f83-2df44ca3aadf) for consonant-final loan verbs after the applicative suffix [-i-]{.v} ([APPL](/objects/1200e16f-7b00-8388-ac2a-22b9a76fae36), [ENV-C\_](/objects/01a19662-d86f-3b33-e2c2-c376e5ef09a9)). It connects to [RECP](/objects/01a13f74-1772-207d-3100-4c4c203a4b24) and [AGT.NMLZ.a (applied)](/objects/f0b37910-4424-85e0-be23-ca6ac3513079) (restoring [mhudumia]{.v}), while the loan passive carries alternate [-iw-]{.v} ([ENV-C\_](/objects/01a19662-d86f-3b33-e2c2-c376e5ef09a9)) and the zero loan applicative drops its [ENV-C_iw]{.v} and [ENV-C_iV]{.v} environments to avoid redundant chains.
 
-After a consonant both [-ish-]{.v} and [-iz-]{.v} occur, and the sound before does not say which, so a stem is marked when it takes no [-z-]{.v}. [-tum-]{.v} 'send' is one: so [matumizi]{.v} comes from [-tumi-]{.v} 'use' alone. So are marked [-nyong-]{.v} 'strangle', [-tu-]{.v} 'halt', [-fuku-]{.v} 'dig up', [-kom-]{.v} 'stop', [-low-]{.v} 'be soaked', [-sindik-]{.v} 'extract', [-chu-]{.v} 'rub', [-ti-]{.v} 'put' and [-zoelek-]{.v} 'be accustomed'.
+After a consonant both [-ish-]{.v} and [-iz-]{.v} occur, and the sound before does not say which, so a stem is marked when it takes no [-z-]{.v}. [-tum-]{.v} 'send' is one: so [matumizi]{.v} comes from [-tumi-]{.v} 'use' alone. So are marked [-nyong-]{.v} 'strangle', [-tu-]{.v} 'halt', [-fuku-]{.v} 'dig up', [-kom-]{.v} 'stop', [-low-]{.v} 'be soaked', [-sindik-]{.v} 'extract', [-chu-]{.v} 'rub', [-ti-]{.v} 'put' and [-zoelek-]{.v} 'be accustomed'. [-to-]{.v} 'give', [-lip-]{.v} 'pay', [-pot-]{.v} 'lose' and [-choko-]{.v} 'poke' take no [-z-]{.v} without a vowel.
+
+[-tumi-]{.v} 'use' also takes no causative in [-sh-]{.v}, so [mtumishi]{.v} 'servant' is not read from it (see [The causative](/objects/01a2182b-dc14-c44a-2a6d-87f106954eaf)).
 
 No reciprocal or passive attaches directly to [-j-]{.v} 'come', so [jana]{.v} is not 'come to each other'. After the applicative it does: [jiana]{.v} and [jiwa]{.v} are read.
 
+No reciprocal attaches directly to [-ch-](/objects/01a140fc-f2bf-ee85-da00-fe1cc57a314b){.v} 'fear, revere; dawn' either (see [Prohibited combinations](/objects/01a21dbe-b0a5-e031-461b-737aa2a1255a)).
+
 [kutokana]{.v} 'come from' is [-tok-]{.v} with the reciprocal and [tatizo]{.v} 'problem' is [-tat-]{.v} 'tangle' with the causative; neither [-tokan-]{.v} nor [-tatiz-]{.v} is listed as a stem.
+
+[One word, one reading.]{bold=on} A derived verb or noun that has a meaning of its own stays listed, and the split of the same spelling into a shorter stem with endings is barred. Where the parts already give the meaning, the listed word is retired, as with [onekana]{.v}, [patikana]{.v}, [husika]{.v}, [andikisha]{.v}, [fanikiwa]{.v}, [jisifu]{.v} and [simamia]{.v}. So [elewa]{.v}, [potea]{.v}, [paswa]{.v}, [shindwa]{.v}, [angalia]{.v}, and [tembelea]{.v} are words of their own here. [sitisha]{.v} is read once, as [-sit-]{.v} with the causative. [tuzo]{.v} keeps its listed reading beside the built one.
 
 New words are made from a verb stem by extensions (applicative, causative, stative, reciprocal, reversive, passive), by an ending that makes a noun, or by repeating the stem. Manner [ki-]{.v} makes an adverb from a noun and some other words. The sections below describe each one; the class of a stem says which may follow. A word whose meaning is not that of its parts is stored whole.
 
@@ -3369,7 +3450,7 @@ New words are made from a verb stem by extensions (applicative, causative, stati
 - [The empty ending of abstract nouns from adjectives](/objects/ce0c1f06-1b88-8e2c-9064-a6f9e26cd801)
 - [The empty applicative of loan verbs](/objects/01a20bfc-18b0-c47e-4c0a-179f3986e64c)
 
-A verb with the exception feature [adjective in -i](/objects/fe2a7c90-6749-8c53-ae75-f9fa6800ed41) can stand after a noun as an invariable adjective with no prefix: [tiba saidizi]{.v} 'supporting treatment'. For [-z-]{.v}-taking stems with [cz=cz-ok](/objects/e91d216c-7f80-871f-a44f-dab7471e8b83), direct [ADJ.zi](/objects/03458bc9-248f-8b31-83c1-8dbdc902555c) handles this without an intermediate causative; ADJ.i remains after [-sh-]{.v}, [-lesh-]{.v} and x1c. The verbs carrying this feature are [-saidi-]{.v} 'help', [-vami-]{.v} 'attack', [-tanguli-]{.v} 'precede', [-tat-]{.v} 'tangle', [-lingan-]{.v} 'be equal' and [-tumi-]{.v} 'use'. Without the mark, common words such as [kazi]{.v} 'work' and [juzi]{.v} 'the day before yesterday' would get a second reading. The empty abstract-noun ending does not follow either [ADJ.i](/objects/254db4d4-3105-87aa-ac5a-4269696778f6) or [ADJ.zi](/objects/6fdb91c8-9775-8840-812c-9d4be38f7940), so that [usaidizi]{.v} 'assistance' and [utumizi]{.v} 'use' have one reading, from the verb.
+A verb with the exception feature [adjective in -i](/objects/fe2a7c90-6749-8c53-ae75-f9fa6800ed41) can stand after a noun as an invariable adjective with no prefix: [tiba saidizi]{.v} 'supporting treatment'. For [-z-]{.v}-taking stems with [cz=cz-ok](/objects/e91d216c-7f80-871f-a44f-dab7471e8b83), direct [ADJ.zi](/objects/03458bc9-248f-8b31-83c1-8dbdc902555c) handles this without an intermediate causative; ADJ.i remains after [-sh-]{.v}, [-lesh-]{.v} and x1c. The verbs carrying this feature are [-saidi-]{.v} 'help', [-vami-]{.v} 'attack', [-tanguli-]{.v} 'precede', [-tat-]{.v} 'tangle', [-ling-]{.v} 'compare' and [-tumi-]{.v} 'use'. Without the mark, common words such as [kazi]{.v} 'work' and [juzi]{.v} 'the day before yesterday' would get a second reading. The empty abstract-noun ending does not follow either [ADJ.i](/objects/254db4d4-3105-87aa-ac5a-4269696778f6) or [ADJ.zi](/objects/6fdb91c8-9775-8840-812c-9d4be38f7940), so that [usaidizi]{.v} 'assistance' and [utumizi]{.v} 'use' have one reading, from the verb.
 
 ### Manner ki-
 
@@ -3457,11 +3538,14 @@ gloss: SM.3SG.1-PST-be.killed-IND
 translation: he or she was killed
 :::
 
+[tawaliwa]{.v} 'be ruled' is read twice: as the plain passive of [-tawal-]{.v} with [-iw-]{.v} ([after tawal](/objects/75a959e2-e7e0-8253-9553-f13ae16558d7)), and as the passive of the applied [tawalia]{.v}. [Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c) (p. 161) gives [-liwa]{.v} to the passive of both the simple and the applied form.
+
 ### Limits
 
 - A passive takes no object marker, except [-pew-]{.v} and [-shindw-]{.v}.
 - A passive cannot be passivised again: [kuchukuliwewa]{.v} is wrong.
 - [-w-]{.v} is not added directly to [-l-]{.v} 'eat', [-f-]{.v} 'die', [-nyw-]{.v} 'drink' or [-j-]{.v} 'come'.
+- [-ja-]{.v} 'be full' takes no [-liw-]{.v}: its passive is [jawa]{.v} ([Madan 1903](https://archive.org/details/swahilienglishdi00madauoft)). So [amejaliwa]{.v} is read with [-jali-]{.v} 'grant' or the applied form of [-ja-]{.v}. The feature is [takes -liw-](/objects/cc704330-95df-8360-9514-6a91e095c3f4); an extension switches it on again.
 - A dictionary passive such as [zikwa]{.v} 'be buried' is read as [-zik-]{.v} with [-w]{.v}, not entered as a new root.
 
 [u]{.v} 'kill' and [chuku]{.v} 'take' do not add the bare [-w-]{.v} after their final vowel. They have second forms [uw-]{.v} and [chukuw-]{.v}, and their usual passives are the listed [uawa]{.v} and [chukuliwa]{.v}.
@@ -3524,11 +3608,13 @@ translation: to study (a subject); to read to someone
 - Loans ending in [-au]{.v} form [-li-]{.v}.
 - A loan verb ending in [u]{.v} drops it (see [loan verbs](/objects/01a2182d-3dbd-8a57-a1f5-f81c582bd1cf)).
 
+[-p-]{.v} 'give' takes no applied [-i-]{.v}, so [kulipia]{.v} is only 'to pay for' and [katupia]{.v} only 'threw at'. [Madan 1903](https://archive.org/details/swahilienglishdi00madauoft) gives the applied form as [-pea]{.v}, which the grammar does not read yet.
+
 ### A barred pair
 
 The applicative [-li-]{.v} is barred between [-p-]{.v} 'give to' and the reciprocal.
 
-Before the applied ending [-ia]{.v} the root [la]{.v} 'eat' drops [ku-]{.v} under the tenses that otherwise keep it, as [fa]{.v} 'die' and [ja]{.v} 'come' do: [analia]{.v} 'eats at or with' (the same spelling as 'cries'), [walilia]{.v}, [analiana]{.v}. [anakulia]{.v} is still read. [anala]{.v} alone is not. Which readings of [kulia]{.v} and [analia]{.v} are real (eat with or at, cry at, grow for) is an open question.
+Before the applied ending [-ia]{.v} the root [la]{.v} 'eat' drops [ku-]{.v} under the tenses that otherwise keep it, as [fa]{.v} 'die' and [ja]{.v} 'come' do: [analia]{.v} 'eats at or with' (the same spelling as 'cries'), [walilia]{.v}, [analiana]{.v}. [anakulia]{.v} is still read. [anala]{.v} alone is not. [kulia]{.v} and [analia]{.v} have more than one reading, and each reading is real Swahili, so none is barred.
 
 A loan verb in [-e]{.v} takes a silent applicative before the final [-a]{.v}: [samehea]{.v}, from [samehe]{.v} 'forgive'.
 
@@ -3595,6 +3681,16 @@ Not every verb makes an [-o]{.v} noun by rule: some are marked as making none, a
 
 Some verb stems have no noun in [-o]{.v} in any class, so the grammar marks them as making none: [bong]{.v} 'bore a hole', [-dat-]{.v} 'crackle', [nam]{.v} 'be flexible', [-peng-]{.v} 'blow the nose', [-por-]{.v} 'rob', [ti]{.v} 'put', [-kond-]{.v} 'become thin', [-wik-]{.v} 'crow', [pep]{.v} 'sway', [pa]{.v} 'ascend', [kan]{.v} 'deny', [-kam-]{.v} 'milk', [-kok-]{.v} 'make fire', [-zir-]{.v} 'hate', [-tang-]{.v} 'wander', [-amb-]{.v} 'say', [rand]{.v} 'plane', [-ramb-]{.v} 'lick', [-iv-]{.v} 'ripen', [-fus-]{.v} 'soften by beating', [-pot-]{.v} 'lose' and [-ju-]{.v} 'know'. The mark also covers their extended forms. A noun spelled like one, such as [bongo]{.v} 'brain', [kidato]{.v} 'step' or [pengo]{.v} 'gap', is a listed noun (our own analysis).
 
+### Stems marked on the ending
+
+Some stems are marked as making no noun in [-o]{.v} of one class pair, or of more than one. The mark holds for the bare stem only; after an extension the noun can be built again. A stem is marked where the spelling is another word with its own meaning, or where no use of the built noun is known. This is the grammar's choice.
+
+- No class 3/4 noun: [-fum-]{.v}, [-za-]{.v}.
+- No class 5/6 noun: [-chang-]{.v}, [-ene-]{.v}, [-fuj-]{.v}, [-fumb-]{.v}, [-j-]{.v}, [-kit-]{.v}, [-nyong-]{.v}, [-pang-]{.v}, [-siki-]{.v}.
+- No class 7/8 noun: [-ang-]{.v}, [-fund-]{.v}, [-nyong-]{.v}, [-shind-]{.v}, [-singizi-]{.v}, [-tamb-]{.v}, [-ung-]{.v}, [-wang-]{.v}.
+
+Where one stem mark cannot say it, a prohibition does: [ufunguo]{.v} and [funguo]{.v} are listed ([-fung- with the reversive](/objects/ff234e42-6b9a-8e08-9083-020e0b9b5c7d)), [jioni]{.v} is listed ([-j- with the applied ending](/objects/037a5eef-8711-8bce-b779-61f03e63b4cf)), and so is the noun on [-l-]{.v} ([-l- with the applied ending](/objects/6cd22044-a88c-8cc9-a6cc-6d6e61d15297)). The bare class 5 noun is barred on [-pak-]{.v} ([pako](/objects/557fee52-750c-8715-a67f-2dfda40ef4d8)) and [-pind-]{.v} ([pindo](/objects/3bb85f19-e52e-83dd-9a68-818be87efc49)), while [mapako]{.v} and [mapindo]{.v} are still read. [chango]{.v} 'contribution', [kiango]{.v} 'lamp stand' and [pango]{.v} 'rent' are listed nouns.
+
 ### Stems that make no noun in -o in one class
 
 Other stems make a noun in [-o]{.v} in one class or after an extension, and not in another. [mkopo]{.v} 'loan' is made from [-kop-]{.v} 'borrow', but [makopo]{.v} is only 'tins'. [malipo]{.v} 'payments' is from [-lip-]{.v} 'pay', but no class 7/8 noun is. [mshindo]{.v} 'bang' is a listed noun, while [shindano]{.v} 'competition' is made after the reciprocal. The restriction does not reach past an extension (our own analysis).
@@ -3652,6 +3748,8 @@ translation: various
 ### Listed reduplications
 
 Nouns and adjectives that repeat with their own meaning, such as [mbogamboga]{.v}, are listed whole. Repeated agreeing adjectives ([ndogondogo]{.v}) are listed too, because an adjective prefix that repeats with the stem cannot be derived without losing the plain adjectives. Capitalised names are not listed.
+
+[kuukuu]{.v} is listed, so [-kuu]{.v} is marked as not repeating by rule.
 
 Adjectives that take agreement and invariable adjectives each have their own repetition by rule, so [tayaritayari]{.v} is read as one invariable word.
 
@@ -3721,6 +3819,10 @@ translation: teaching (as a profession)
 ### Limits
 
 [-ingi]{.v} 'many' and [-ema]{.v} 'good' take no empty abstract ending, so that the same word is not read twice; [uingi]{.v} and [uema]{.v} are not read, so write [wingi]{.v} and [wema]{.v}. A repeated adjective takes none ([uzurizuri]{.v} is wrong).
+
+The nouns on [-ema]{.v} and [-erevu]{.v} are ordinary class 14 nouns, with [w-]{.v} as in [wizi]{.v}: [wema]{.v} 'goodness' and [werevu]{.v} 'cleverness' are read, and [kiuema]{.v} and [kiuerevu]{.v} are not.
+
+These stems take no bare abstract ending: [bora]{.v}, [-gonjwa]{.v}, [jana]{.v}, [janja]{.v}, [-ovu]{.v}, [pungufu]{.v}, [-zima]{.v}. The spelling is another word, or no use of the built noun is known. It is the grammar's choice.
 
 The adjective [imara](/objects/01a139e7-3610-3fff-c76e-8c0953991302) 'strong' already derives [uimara]{.v} with the empty abstract ending; the redundant class 11/10 noun [imara]{.v} 'firmness' was deleted so [uimara]{.v} keeps a single reading and [wimara]{.v} is rejected.
 
@@ -3882,15 +3984,15 @@ gloss: NEG-SM.4/9-get-STAT-RECP-NEG.PRS
 translation: is not to be found
 :::
 
-The verb 'be found' is read both as [-pat-]{.v} with stative and reciprocal and as a listed stem.
+The verb 'be found' is read by rule, as [-pat-]{.v} with stative and reciprocal, and no longer also as a listed stem.
 
 ### eleke before the applied and causative endings
 
-[elekea]{.v} 'head towards' and [elekeza]{.v} 'direct' are formed on the stem [-eleke-]{.v}. They are not read as [-ele-]{.v} 'be clear' with the stative and then the applied or causative ending. [kueleka]{.v} is still read with [-ele-]{.v} and the stative (our own analysis).
+[elekea]{.v} 'head towards' and [elekeza]{.v} 'direct' are formed on the stem [-eleke-]{.v}. They are not read as [-ele-]{.v} 'be clear' with the stative and then [the applied](/objects/fe959b9d-828d-8f1c-92f5-4ef09d692634) or [causative ending](/objects/96628b99-6d79-88fc-8d8f-d188be78705e). [kueleka]{.v} is still read with [-ele-]{.v} and the stative (our own analysis).
 
 ### What does not follow the stative
 
-A verb with the stative ending does not form a person noun in [-a]{.v}, and does not take the passive ending directly. [mtasikia]{.v} is only 'you will hear', and [walishikwa]{.v} only 'they were held'. After an applied ending that follows the stative, the passive is read as usual: [kulalamikiwa]{.v} 'to be complained about' (our own analysis).
+A verb with the stative ending does not form a person noun in [-a]{.v}, and does not take the passive ending directly. Prohibitions keep the person noun ending of applied verbs off [the stative of VC-B stems](/objects/b6384a96-5b0b-875d-8336-b7327cc32e85), [the stative of VC-A stems](/objects/e76e2680-a775-8427-944d-fd6277861670) and [the stative in -lik-](/objects/803426f1-811b-8206-a89e-fbe650408eac). Others keep the passive from directly following [the stative of VC-B stems](/objects/087bc16e-c6b7-8e38-86f3-1a945edf36af), [the stative of VC-A stems](/objects/67ca2cee-cb07-8564-bc56-8dc52bd9c2ca) and [the stative in -lik-](/objects/eb7904ca-782e-80ed-9ccc-9d9ecec62743). [mtasikia]{.v} is only 'you will hear', and [walishikwa]{.v} only 'they were held'. After an applied ending that follows the stative, the passive is read as usual: [kulalamikiwa]{.v} 'to be complained about' (our own analysis).
 
 Some verbs look like a stative but are verbs of their own, with a passive: [tungika]{.v} 'hang up', [chomeka]{.v} 'stick in', [futika]{.v} 'tuck in' and [kandika]{.v} 'plaster' (Steere 1894 lists [tungika]{.v}, [futika]{.v} and [kandika]{.v}). So [wametungikwa]{.v} is 'they have been hung'. Their active forms can also be read as the stative of the shorter verb, as [futika]{.v} 'be wiped out' from [futa]{.v}.
 
@@ -3898,9 +4000,15 @@ A passive made on [fanyika]{.v}, as in [umefanyikwa]{.v}, is not standard and is
 
 The [Object](/objects/01a22e42-bbbe-cc4a-228f-87e8897261e2) feature blocks the stative on [ishi]{.v} 'live' and [-ish-]{.v} 'finish': both are marked [noobj](/objects/01a22e42-bbd4-2096-501f-d70587549177) ('No object'), while [STAT](/objects/01a23161-c120-94d8-3891-b13d7ff38874) on VC-A requires [obj](/objects/01a22e42-bbd3-7609-5bf8-069a5cca061a) ('Takes object'), matching VC-B. This retires spurious stative readings on forms such as [waishikao]{.v}, [kuishika]{.v}, [haishiki]{.v} and [yameishika]{.v} and blocks [kuishwa]{.v} and [kuishana]{.v}, while leaving the other VC-A verbs (whose feature is unset) unaffected.
 
+[-pand-]{.v} 'climb; plant' and [-dak-]{.v} 'snatch' take no stative either. [pandikiza]{.v} 'transplant' is a stem of its own, and [dakika]{.v} is only 'minute' (our own analysis).
+
+[-one-]{.v} 'oppress, bully; feel (pity, jealousy) toward' takes no stative: it is marked stat-no, and every stative ending requires stat-ok. So [onekana]{.v} is not read on [-one-]{.v}.
+
 ### Listed stems
 
 [fanyika]{.v} 'be done' is [-fany-]{.v} with the stative, not a root [-fanyik-]{.v}. The root [-tumik-]{.v} is kept, because [zinatumikika]{.v} needs the stative twice.
+
+[tumika]{.v} 'be used' is read once: [-tum-]{.v} and [-tumi-]{.v} take no stative here, and neither does [-siri-]{.v}, so [kasirika]{.v} is not built on it. Other listed verbs are kept from a second split by prohibitions: [olewa]{.v} ([marry with the applicative and passive](/objects/7172acd3-b574-83ff-9ca4-5a4f0ef9ca5f)), [jivunia]{.v} ([the reflexive with harvest](/objects/67634cf9-1daf-88fe-a722-4eabe3b66cfe)) and [pendekeza]{.v} ([love with stative and causative](/objects/bc02004c-66ff-8dfa-8ce0-0a9fa9a0b1fe)). [lew]{.v} 'be drunk' is not [-le-]{.v} with the passive ([prohibition](/objects/f7c6fe24-57e3-8a42-b1f9-ccebd42627ff)).
 
 Meanings: [kukatika]{.v}: English Wiktionary (Kaikki extract), CC BY-SA 4.0; [ikavunjika]{.v}: 1 Samuel 4:18, Biblica (CC BY-SA 4.0); [haipatikani]{.v}: Job 28:12, Biblica (CC BY-SA 4.0).
 
@@ -3972,7 +4080,7 @@ translation: friendly
 
 [kiuema]{.v}, [kiuingi]{.v} and [kimadanguro]{.v} are wrong. [kimwafaka]{.v} is read, as manner [ki-]{.v} on [mwafaka]{.v} 'agreement': it is a regular form, although no text used here has it.
 
-A noun or adjective whose parts are in the lexicon is read with manner [ki-]{.v} by rule and is not listed again. Some unwanted readings remain on words built from a verb: [kizazi]{.v}, [kipaji]{.v} and [kinywaji]{.v} are also read with manner [ki-]{.v}.
+A noun or adjective whose parts are in the lexicon is read with manner [ki-]{.v} by rule and is not listed again. [kinywaji]{.v} 'drink' is read only as a class 7 noun ([prohibition](/objects/4f0d59c3-0273-81ae-9c2f-d6a8968a6b21)). [kindugu]{.v} is read once, on the kinship noun ([prohibition](/objects/8152b0a3-9a07-847f-837a-4f1931263561)), and [kiungu]{.v} once, from the word for divinity and not from [-ungu]{.v} 'god' ([prohibition](/objects/aac65e62-6ea4-8b5f-aba8-761e2486682e)).
 
 Meanings: [kimataifa]{.v}, [kitoto]{.v}, [kivita]{.v}: English Wiktionary (Kaikki extract), CC BY-SA 4.0; [kirafiki]{.v}: Judges 4:17, Biblica (CC BY-SA 4.0).
 
@@ -4023,7 +4131,7 @@ translation: to fight
 
 ### Limits
 
-A reciprocal verb takes no object marker. It does not follow [-f-]{.v} 'die'. After the applicative of loans such as [heshimu]{.v} it follows only a second applicative [-i-]{.v} ([kuheshimiana]{.v}; [kuheshimana]{.v} is not read).
+A reciprocal verb takes no object marker. It does not follow [-f-]{.v} 'die'. After the applicative of loans such as [heshimu]{.v} it follows only a second applicative [-i-]{.v} ([kuheshimiana]{.v}; [kuheshimana]{.v} is not read). The listed [kutana]{.v} 'meet', [ungana]{.v} 'join up', [ungamana]{.v} and [fanana]{.v} 'resemble' are read once, so [-kut-]{.v}, [-kutan-]{.v}, [-ung-]{.v}, [-ungam-]{.v} and [-fan-]{.v} take no reciprocal of their own. [kutiana]{.v} is [ku-]{.v}, [-ti-]{.v} and [-an-]{.v}, not 'meet' with the applicative and reciprocal ([prohibition](/objects/a4584145-e9b0-8a43-b832-cb9ec9ce4fc8)).
 
 Meanings: [kupigana]{.v}: English Wiktionary (Kaikki extract), CC BY-SA 4.0; [tupendane]{.v}: 1 John 4:7, Biblica (CC BY-SA 4.0); [wakapigana]{.v}: 1 Samuel 31:1, Biblica (CC BY-SA 4.0).
 
@@ -4081,6 +4189,8 @@ translation: and he brought her in
 
 A few are listed whole rather than split, such as [kulisha]{.v}, whose stem [lish-]{.v} 'feed' is one entry.
 
+Some verbs in [-k]{.v} make the causative by writing [-sh]{.v} in place of the [k]{.v}: [towesha]{.v} from [toweka]{.v}, [chipusha]{.v}, [nyausha]{.v} and [pukutisha]{.v}. A [process](/objects/7f575cbd-d498-8c28-8b82-6d4aba3c3712) does this on stems that carry the exception feature [xk](/objects/3ba8600d-b497-8a77-a1bf-2a50fb6cd98b): [-towek-]{.v}, [-chipuk-]{.v}, [-nyauk-]{.v}, [-pukutik-]{.v}. [Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c) (p. 162) gives the pattern, as in [waka]{.v} and [washa]{.v}. [Madan 1903](https://archive.org/details/swahilienglishdi00madauoft) gives [chipukisha]{.v} and [chipuza]{.v} and not [chipusha]{.v}, which is kept because the texts use it; no source was found for [nyausha]{.v}.
+
 ### Chaining
 
 The causative [-z-]{.v} ([z](/objects/01a14394-17ed-4787-fc20-5a6b8e95421a)) outputs the inflection class [EXT after z-CAUS](/objects/1122dfa7-e1d7-84db-8d2b-68821b54f4d1) (x1cz) and sets feature [cz=cz-no](/objects/dd91a972-b297-8219-b0aa-f0ab0cc9b611). This prevents [-z-]{.v} from chaining into the direct [-zi]{.v}/[-ezi]{.v}/[-izi]{.v} nominalizers ([waelezezi]{.v} has no reading; [maozezi]{.v} keeps only its direct [ma-oz-ezi]{.v} reading) or a second [-z-]{.v}, while keeping [-z-]{.v} followed by [-lesh-]{.v} ([kuwanyamazisha]{.v}, [kuozeshwa]{.v}) intact because [-lesh-]{.v} checks only caus=caus-ok. Class x1c ([EXT after CAUS](/objects/01a23161-c05b-0980-af49-bb8119eb81fd)) remains for [-lesh-]{.v} and the five x1c stems ([-chunguz-]{.v}, [-chuuz-]{.v}, [-lish-]{.v}, [-kuz-]{.v}, [-liz-]{.v}).
@@ -4092,6 +4202,10 @@ The causative [-z-]{.v} ([z](/objects/01a14394-17ed-4787-fc20-5a6b8e95421a)) out
 - A family with irregular changes, such as [levya]{.v}, is listed.
 
 Some verbs are marked as taking no causative, among them [-u-]{.v} 'kill' and [-ag-]{.v} 'say goodbye' ([kuagisha]{.v} is not read).
+
+[-onya-]{.v} 'warn' and [-tumi-]{.v} 'use' take no causative in [-sh-]{.v} (in any of its shapes). [onyesha]{.v} 'show' is read on its own stem, and [simamisha]{.v} 'make stand' on [-simam-]{.v}.
+
+Three stems take no causative in [-sh-]{.v}: [-liz-]{.v} 'make cry', [-pot-]{.v} 'lose' and [-tani-]{.v} 'tease'. Four take none in [-z-]{.v}: [-lip-]{.v} 'pay', [-to-]{.v} 'give', [-pot-]{.v} 'lose' and [-choko-]{.v} 'poke'. So [kulipiza]{.v} and [kutoza]{.v} on their own stems [-lipiz-]{.v} and [-toz-]{.v}. [poteza]{.v} 'lose' is [-pote-]{.v} 'be lost' with [-z-]{.v}, as in [Madan 1903](https://archive.org/details/swahilienglishdi00madauoft), and [chokoza]{.v} is [-chokoz-]{.v} 'provoke'. There is one verb [-furahi-]{.v} 'be happy'; its applied form [furahia]{.v} is 'rejoice at, enjoy'.
 
 [-ka-]{.v} 'stay' takes no causative [-z-]{.v} directly, so [kaza]{.v} 'tighten; persist' is read once, on the stem [-kaz-]{.v}. The causative of 'stay' is [kalisha]{.v}. People such as [wakazi]{.v} 'residents' and places such as [makazi]{.v} 'residence' are read on the listed noun [kazi]{.v} (our own analysis).
 
@@ -4159,9 +4273,13 @@ The ending [-a]{.v} also makes [muumba]{.v} 'creator' (class 1/2a, which takes n
 
 Stems used with no prefix, some vowel-initial roots and words with a sense of their own, such as [-pangaji]{.v} 'tenant', stay listed. Without them real words would be lost.
 
-Agent nouns are also made from applied verbs in [-i-]{.v}: [mpigania]{.v} 'fighter for', [mchangia]{.v} 'contributor'. An applied [-e-]{.v} takes none, because [mgombea]{.v} 'candidate' would be read twice. Five short stems take none ([-l-]{.v}, [-ku-]{.v}, [-ka-]{.v}, [-li-]{.v}, [-tu-]{.v}). Passive verbs also make person nouns: [mshtakiwa]{.v} 'the accused', [msemwa]{.v} 'the one spoken of'. A few stems keep their vowel before a bare passive [-w-]{.v}, such as [ja]{.v} 'be full' ([kujawa]{.v}) and [tanzu]{.v} 'resolve'; that passive makes none.
+Agent nouns are also made from applied verbs in [-i-]{.v}: [mpigania]{.v} 'fighter for', [mchangia]{.v} 'contributor'. An applied [-e-]{.v} takes none, so that [mgombea]{.v} 'candidate' gets no further reading. Five short stems take none ([-l-]{.v}, [-ku-]{.v}, [-ka-]{.v}, [-li-]{.v}, [-tu-]{.v}). Passive verbs also make person nouns: [mshtakiwa]{.v} 'the accused', [msemwa]{.v} 'the one spoken of'. A few stems keep their vowel before a bare passive [-w-]{.v}, such as [ja]{.v} 'be full' ([kujawa]{.v}) and [tanzu]{.v} 'resolve'; that passive makes none.
 
-After [-sh-]{.v}, [-lesh-]{.v} or an x1c stem, the ending is [-i]{.v} ([AGT.NMLZ.i](/objects/4546702f-61b6-88a4-a15a-89100056e6ce), [ACT.NMLZ.i](/objects/eb922cbf-e2dc-8cbe-a54c-c9a48fba7029), ADJ.i): [mtumishi]{.v} 'servant'. After ordinary [-z-]{.v}-taking verb stems (class xc with [cz=cz-ok](/objects/e91d216c-7f80-871f-a44f-dab7471e8b83)), direct [-zi]{.v}/[-ezi]{.v}/[-izi]{.v} nominalizers apply without an intermediate causative reading: [AGT.NMLZ.zi](/objects/a8c78d8e-cb77-8365-bce3-d88223d51fde) (class 1/2), [ACT.NMLZ.zi](/objects/856ff127-2a47-86f4-a4b2-c3f9eae38589) (class 11uV/6), and [ADJ.zi](/objects/03458bc9-248f-8b31-83c1-8dbdc902555c) (for stems marked [adj-i](/objects/fe2a7c90-6749-8c53-ae75-f9fa6800ed41)). Their alternates are ordered [-ezi]{.v} (after mid vowel + consonant cluster) before [-izi]{.v} (after consonant) before [-zi]{.v} (after vowel), replacing spurious CAUS+i readings on 217 types / 59,124 corpus tokens such as [waaguzi]{.v}, [wakimbizi]{.v}, [mnunuzi]{.v}, [mwombezi]{.v}, [uchaguzi]{.v}, [uamuzi]{.v}, [mtetezi]{.v} and [kipandikizi]{.v}.
+After [-sh-]{.v}, [-lesh-]{.v} or an x1c stem, the ending is [-i]{.v} ([AGT.NMLZ.i](/objects/4546702f-61b6-88a4-a15a-89100056e6ce), [ACT.NMLZ.i](/objects/eb922cbf-e2dc-8cbe-a54c-c9a48fba7029), ADJ.i). [mtumishi]{.v} 'servant' is now read only as a listed noun. After ordinary [-z-]{.v}-taking verb stems (class xc with [cz=cz-ok](/objects/e91d216c-7f80-871f-a44f-dab7471e8b83)), direct [-zi]{.v}/[-ezi]{.v}/[-izi]{.v} nominalizers apply without an intermediate causative reading: [AGT.NMLZ.zi](/objects/a8c78d8e-cb77-8365-bce3-d88223d51fde) (class 1/2), [ACT.NMLZ.zi](/objects/856ff127-2a47-86f4-a4b2-c3f9eae38589) (class 11uV/6), and [ADJ.zi](/objects/03458bc9-248f-8b31-83c1-8dbdc902555c) (for stems marked [adj-i](/objects/fe2a7c90-6749-8c53-ae75-f9fa6800ed41)). Their alternates are ordered [-ezi]{.v} (after mid vowel + consonant cluster) before [-izi]{.v} (after consonant) before [-zi]{.v} (after vowel), replacing spurious CAUS+i readings on 217 types / 59,124 corpus tokens such as [waaguzi]{.v}, [wakimbizi]{.v}, [mnunuzi]{.v}, [mwombezi]{.v}, [uchaguzi]{.v}, [uamuzi]{.v}, [mtetezi]{.v} and [kipandikizi]{.v}.
+
+A stem is marked as making no person noun in [-a]{.v} where the spelling is another word or no use of the noun is known: [-amb-]{.v}, [-ang-]{.v}, [-azim-]{.v}, [-chan-]{.v}, [-chang-]{.v}, [-ib-]{.v}, [-kand-]{.v}, [-kaw-]{.v}, [-lim-]{.v}, [-og-]{.v}, [-vu-]{.v}, [-wak-]{.v}, [-wang-]{.v}, [-zuk-]{.v}. An extension removes the mark. The language forms these nouns freely ([Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c), pp. 229-232); leaving these out is the grammar's choice. [Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c) (p. 230) shows the other way the language avoids a clash: [mkulima]{.v} 'cultivator' keeps [ku-]{.v}, apart from [mlima]{.v} 'mountain'.
+
+Listed words are also kept from a second split by prohibitions: [mtumishi]{.v} ([person noun](/objects/bcfc7795-1aa2-83d7-bcb7-65e4a6f6cbbe), [action noun](/objects/568cc4f1-a54e-8f12-920e-234a1bc5d4a0)), [mtumwa]{.v} ([prohibition](/objects/64b194a6-6997-8ccc-928d-12862d6aad60)), [zoezi]{.v} ([prohibition](/objects/6d67a71b-3500-811e-be28-d9edc6f30a68)), [kizazi]{.v} ([prohibition](/objects/519e0e73-fb61-8ba7-9974-1b7287ce3c66)) and [kizuizi]{.v} ([after [-z-]](/objects/d1ba1913-1af1-8ac5-bb5d-6378afccf1f1), [direct](/objects/a80b058a-f9ec-893d-95d8-76ae79ae22d5)). Marks on the stem do the same for [vazi]{.v}, [uchunguzi]{.v} and [utendaji]{.v}. [utetezi]{.v} and [usimamizi]{.v} still have two readings, the listed noun and the stem [-tet-]{.v} or [-simam-]{.v} with [-zi]{.v}. Their prohibitions ([prohibition](/objects/e533a089-a4b4-83be-b345-200d28b0ef35), [prohibition](/objects/da159de7-9bec-8ff7-81b9-1298109996b8)) stop only the split through the causative and [-i]{.v}.
 
 [mla]{.v} 'eater' is a listed person noun, kept apart from manner [ki-]{.v}, so that [kila]{.v} 'every' is not read as 'in the way of an eater'.
 
@@ -4207,7 +4325,7 @@ gloss: INF-permit-APPL-PASS-IND
 translation: to be allowed
 :::
 
-The same holds for [hudumu]{.v}, [hesabu]{.v}, [hukumu]{.v}, [haribu]{.v}, [heshimu]{.v}, [fahamu]{.v}, [jaribu]{.v} and a few others. It is not a sound rule, which could not be limited to these verbs. [nusuru]{.v}, [dumu]{.v}, [kufuru]{.v} and [busu]{.v} do not drop it, because dropping it would confuse them with other words. Applied and passive forms of [busu]{.v}, [kufuru]{.v} and [nusuru]{.v} that keep the [u]{.v} are not read today.
+The same holds for [hudumu]{.v}, [hesabu]{.v}, [hukumu]{.v}, [haribu]{.v}, [heshimu]{.v}, [fahamu]{.v}, [jaribu]{.v} and a few others. It is not a sound rule, which could not be limited to these verbs. [nusuru]{.v}, [dumu]{.v}, [kufuru]{.v} and [busu]{.v} do not drop it, because dropping it would confuse them with other words. Applied and passive forms of [busu]{.v}, [kufuru]{.v} and [nusuru]{.v} that keep the [u]{.v} are not read today. [kunusuriwa]{.v} is read, but on the stem [-nusuri-]{.v} 'survive, be spared'.
 
 ### Special
 
@@ -4521,15 +4639,16 @@ position: 65
 
 Irregularities that no rule covers are listed: special spellings, second forms of a stem, and classes with a single stem. Some forms are tied to a whole word, for example the verb of [nendeni]{.v} and [nenda]{.v} 'go', [wajawazito]{.v} 'pregnant women', [wazimu]{.v} 'madness', [-teremk-]{.v} 'go down' with the applicative, and the possessive [-o]{.v} after [-me]{.v}, [-ke]{.v} and [-kwe]{.v}. That form of the verb for 'go' and [wajawazito]{.v} are each one word with no others like it, so no general condition covers them.
 
-Five marks on stems and affixes select special behaviour. Three more serve the compounds with [mwana-]{.v}; see [Word classes and inflection classes](/objects/01a21dbe-2fb0-4885-5ea5-5c8355c11db5).
+Six marks on stems and affixes select special behaviour. Three more serve the compounds with [mwana-]{.v}; see [Word classes and inflection classes](/objects/01a21dbe-2fb0-4885-5ea5-5c8355c11db5).
 
-The five are:
+The six are:
 
 - [Negative copula si](/objects/01a19a0b-a127-a225-b8e7-e3fa9b0df436): the stem [si]{.v} 'not be' carries it, and the relative suffixes of the negative copula require it.
 - [Non-object relative head](/objects/01a19b8b-c231-417d-f1a5-57083048934f): verb stems such as [-fany-]{.v}, [-sem-]{.v} and [-tak-]{.v} carry it, and one form of the relative [-ye]{.v} requires it.
 - [Name written with a hyphen](/objects/1b3b10a5-c28a-8086-9e8d-91b704b16fc4): religions, a few other nouns for people and names of languages carry it, so that a class prefix may be joined to them with a hyphen.
 - [ku stem](/objects/3bf8156d-c23e-8da7-b2c2-b92fcfa8fa38): the stems [-kuw-]{.v}, [-j-]{.v}, [-kul-]{.v}, [-f-]{.v} and [-nyw-]{.v} carry it. These one-syllable verbs keep [ku-]{.v} after some tense markers ([hajakuwa]{.v}, [amekwisha]{.v}, [isipokuwa]{.v}). The verb [pa]{.v} 'give' no longer carries kustem or a [-kup-]{.v} alternate; its stem [-p-]{.v} carries [PLAINOM](/objects/01a14357-4909-30ec-6536-ab6ab000fadd) directly and requires an object marker ([omctx=om](/objects/01a14357-3f92-3c93-7028-237108eaf507) on all 16 object markers, including [ku-]{.v} and [mu-]{.v}).
-- [adjective in -i](/objects/fe2a7c90-6749-8c53-ae75-f9fa6800ed41): the verbs [saidi]{.v}, [-vami-]{.v}, [-tanguli-]{.v}, [-tat-]{.v}, [-lingan-]{.v} and [-tumi-]{.v} carry it. Only their causative in [-i]{.v} can stand after a noun as an adjective.
+- [xk](/objects/3ba8600d-b497-8a77-a1bf-2a50fb6cd98b): [-towek-]{.v}, [-chipuk-]{.v}, [-nyauk-]{.v} and [-pukutik-]{.v} carry it, and their causative writes [-sh-]{.v} in place of the k: [towesha]{.v}.
+- [adjective in -i](/objects/fe2a7c90-6749-8c53-ae75-f9fa6800ed41): the verbs [saidi]{.v}, [-vami-]{.v}, [-tanguli-]{.v}, [-tat-]{.v}, [-ling-]{.v} and [-tumi-]{.v} carry it. Only their causative in [-i]{.v} can stand after a noun as an adjective.
 
 ### Words built from short verbs
 
@@ -4555,14 +4674,15 @@ Agreement errors, unattested vowel sequences and over-generated combinations are
 The grammar also rejects:
 
 - object markers on intransitive, stative and reciprocal verbs ([nilimpatikana]{.v}, [tulikionekana]{.v}, [alimfanikiwa]{.v}, [amenilazimika]{.v}, [ninakupendana]{.v} are wrong);
+- object markers on the listed stems named under [object markers](/objects/01a21829-2320-832f-292a-039865d9a6e8), which is the grammar's choice;
 - the reversive on verbs with no attested reversive stem ([kuimbua]{.v}, [kulalua]{.v}, [kusimamua]{.v}, [kufikua]{.v}, [kuulizua]{.v} are wrong);
 - bare one-syllable imperatives and fragments ([ja]{.v}, [nywa]{.v}, [chwa]{.v}, [chia]{.v}, [lwa]{.v}, [piana]{.v}; bare imperative [-a]{.v} requires [ENV-V\_](/objects/01a13764-0fda-7630-75f7-578f0aff93ad), [ENV-V-C](/objects/2492526a-f75f-8969-8112-3e4752eda002), [ENV-V-CC](/objects/d655caf4-ad81-839d-ae90-9583a73ed178) or [ENV-V-CCC](/objects/7e534aef-6ae4-838e-b3aa-eea6a980e8d3); see [The imperative](/objects/01a2182b-825d-fd41-8a34-7601ad92c4ab));
 - [lingi]{.v} and [zingi]{.v}, rejected because class 5 [li-]{.v} and class 10 [zi-]{.v} in [S-AC](/objects/01a137c9-3a2d-7c3b-ea62-574b47720273) and [S-AC-REF](/objects/4e1e203d-825c-8690-81e5-f4bed117724b) require [ENV-\_ngine](/objects/32d7883e-ba3f-890a-866b-de4df0394aaf) rather than [ENV-\_ng](/objects/01a1e752-67c8-9301-5b32-8b4756b09934) (see [Adjective agreement](/objects/01a2182a-93e2-05e3-1926-a46622aec944) and [Pronominals and demonstratives](/objects/01a2182c-76b6-ed07-fa83-e474b6f745d9));
 - [wimara]{.v}, retired by deleting the redundant class 11/10 noun [imara]{.v} 'firmness' while [uimara]{.v} keeps its single reading from the adjective [imara](/objects/01a139e7-3610-3fff-c76e-8c0953991302) 'strong' (see [Abstract nouns from adjectives and person nouns](/objects/01a2182a-bc02-f590-9327-7fc923bacb74));
 - malformed negative and tense combinations ([atoweza]{.v}, [amekwishashatoa]{.v}, [akamwabia]{.v}, [hakwambia]{.v});
 - a second possessive on kinship nouns ([babayeko]{.v}, [bintiyeko]{.v}, [mamayeko]{.v}, [mkeweko]{.v}, [mumeweko]{.v});
-- unattested nouns in [-o]{.v} and related combinations ([chiko]{.v}, [likoni]{.v}, [hasioni]{.v}, [fanio]{.v}, [kiombo]{.v}, [mafanio]{.v}, [mafano]{.v}, [ajambo]{.v}, [hakaribu]{.v}, [hakoje]{.v});
-- the manner prefix [ki-]{.v} on stems that do not take it ([kiuema]{.v}, [kiuingi]{.v}, [kiuivu]{.v}, [kiuizi]{.v}, [kimadanguro]{.v}, [kimaishani]{.v}, [kimkoani]{.v}). [kiuoga]{.v} and [kimwafaka]{.v} are not among them: they are read as manner [ki-]{.v} on a noun, which is a regular form, although no text used here has them;
+- unattested nouns in [-o]{.v} and related combinations ([chiko]{.v}, [hasioni]{.v}, [fanio]{.v}, [mafanio]{.v}, [mafano]{.v}, [ajambo]{.v}, [hakaribu]{.v}, [hakoje]{.v});
+- the manner prefix [ki-]{.v} on stems that do not take it ([kiuema]{.v}, [kiuerevu]{.v}, [kiuingi]{.v}, [kiuivu]{.v}, [kiuizi]{.v}, [kimadanguro]{.v}, [kimaishani]{.v}, [kimkoani]{.v}). [kiuoga]{.v} and [kimwafaka]{.v} are not among them: they are read as manner [ki-]{.v} on a noun, which is a regular form, although no text used here has them;
 - double [u-]{.v} or an unmerged [uw-]{.v} or [wu-]{.v} on abstract nouns ([uuzuri]{.v}, [uufupi]{.v}, [uwfupi]{.v}, [wufupi]{.v}, [wovu]{.v}).
 
 ### Non-standard forms left unread
@@ -4587,8 +4707,8 @@ Source of the meaning: Wiktionary (English edition, Kaikki extract, CC BY-SA 4.0
 
 ::: {.interlinear}
 word: [isipokuwa]{.v}
-morphemes: [i-sipo-kuw-a]{.v}
-gloss: SM.4/9-NEG.COND-be-IND
+morphemes: [i-si-po-kuw-a]{.v}
+gloss: SM.4/9-NEG-REL.16-be-IND
 translation: unless, except
 :::
 
@@ -4600,10 +4720,9 @@ This is a sample by kind, not a complete list. The rules behind them are right f
 
 - A word also read as 'go and ...' with [ka-]{.v}: [kabambe]{.v} 'enormous', [katilieni]{.v}, [kafeni]{.v}.
 - [kamisheni]{.v} 'commission' is also read as a command to several, 'make (them) milk'.
-- A listed noun also read as a person noun made from a verb: [mpwa]{.v} 'nephew, niece' and [wapwa]{.v}; [mchwa]{.v} 'termite'.
-- A verb also read as a person noun of an applied verb: [mtasikia]{.v}, [wanasikia]{.v}, [wapigania]{.v}, [mtawalia]{.v}.
-- A verb also read as a person noun of a passive verb: [walialikwa]{.v}, [walishikwa]{.v}, [walizikwa]{.v}.
-- A second noun beside the right one: [mshukiwa]{.v} 'suspect' and [washukiwa]{.v} on 'go down'; [walikwa]{.v} on [-lik-]{.v} 'be edible'; [muolewa]{.v} on 'marry'.
+- A listed noun also read as a person noun made from a verb: [wapwa]{.v} 'nephews, nieces'; [mchwa]{.v} 'termite'.
+- A verb also read as a person noun of an applied verb: [wapigania]{.v}, [mtawalia]{.v}.
+- A second noun beside the right one: [mshukiwa]{.v} 'suspect' and [washukiwa]{.v} on 'go down'.
 - [kakaze]{.v} is also read as 'go and' with 'stay'.
 :::
 
@@ -4638,7 +4757,7 @@ Some words have two analyses because a stem is stored although a shorter stem wi
 
 ### Verbs with a pair of real roots
 
-[-tum-]{.v} (as in [tuma]{.v} 'send') and [-tumi-]{.v} (as in [tumia]{.v} 'use') are two verbs. [matumizi]{.v}, [watumizi]{.v}, [mtumizi]{.v}, [utumizi]{.v} belong to [-tumi-]{.v}; [watumishi]{.v}, [mtumishi]{.v}, [utumishi]{.v}, [matumishi]{.v} to [-tum-]{.v}. [-tum-]{.v} takes no causative [-z-]{.v}, so the first four have one reading.
+[-tum-]{.v} (as in [tuma]{.v} 'send') and [-tumi-]{.v} (as in [tumia]{.v} 'use') are two verbs. [matumizi]{.v}, [watumizi]{.v}, [mtumizi]{.v}, [utumizi]{.v} belong to [-tumi-]{.v}; [watumishi]{.v}, [mtumishi]{.v}, [utumishi]{.v}, [matumishi]{.v} to [-tum-]{.v}. The first three are now read as the listed noun, and [matumishi]{.v} has no reading. [-tum-]{.v} takes no causative [-z-]{.v}, so the first four have one reading. [-tumi-]{.v} takes no causative in [-sh-]{.v}, so the last four are not read from it.
 
 ### The stored stem is right and the other analysis is not
 
@@ -4655,8 +4774,6 @@ Also stored: [-kutan-]{.v} 'meet' ([kutanisha]{.v} and [kutanika]{.v}, which als
 |---|---|
 | [-wekez-]{.v} | invest |
 | [-agiz-]{.v} | order |
-| [-simami-]{.v} | manage |
-| [-fungw-]{.v} | be defeated |
 | [-tambu-]{.v} | recognize |
 | [-endesh-]{.v} | drive |
 | [-onyesh-]{.v} | show |
@@ -4665,9 +4782,7 @@ Also stored: [-kutan-]{.v} 'meet' ([kutanisha]{.v} and [kutanika]{.v}, which als
 | [-pendekez-]{.v} | to recommend |
 | [-toz-]{.v} | to charge |
 | [-chunguz-]{.v} | investigate |
-| [-agan-]{.v} | to agree |
 | [-andaman-]{.v} | go in procession |
-| [-andikish-]{.v} | register |
 | [-fukuz-]{.v} | dismiss |
 | [-gombe-]{.v} | compete |
 | [-fanan-]{.v} | resemble |
@@ -4680,7 +4795,7 @@ Also stored: [-kutan-]{.v} 'meet' ([kutanisha]{.v} and [kutanika]{.v}, which als
 | [-sindikiz-]{.v} | escort |
 | [paki]{.v} | load |
 | [-ambu-]{.v} | benefit |
-| [-tandik-]{.v} | beat |
+| [-tandik-]{.v} | beat; spread, lay out |
 | [-pasu-]{.v} | split |
 | [-fyatu-]{.v} | discharge |
 | [-anik-]{.v} | put out to dry |
@@ -4719,7 +4834,6 @@ The direct [-zi]{.v}/[-ezi]{.v}/[-izi]{.v} nominalizers (or [-i]{.v} after [-sh-
 | [chunguzi]{.v} | examination | [uchunguzi]{.v}, [wachunguzi]{.v}, [mchunguzi]{.v}, [kichunguzi]{.v} |
 | [kazi]{.v} | work | [mkazi]{.v}, [makazi]{.v}, [wakazi]{.v}, [kikazi]{.v}, [makazini]{.v}, [wakazini]{.v} |
 | [zoezi]{.v} | training | [mazoezi]{.v}, [mazoezini]{.v} |
-| [-zazi]{.v} | parent | [wazazi]{.v}, [kizazi]{.v}, [mzazi]{.v}, [uzazi]{.v} |
 | [simamizi]{.v} | oversight | [usimamizi]{.v}, [msimamizi]{.v}, [wasimamizi]{.v} |
 | [kaguzi]{.v} | inspection | [ukaguzi]{.v}, [mkaguzi]{.v}, [wakaguzi]{.v}, [kikaguzi]{.v} |
 | [vazi]{.v} | a garment of clothing | [mavazi]{.v} |
@@ -4727,8 +4841,6 @@ The direct [-zi]{.v}/[-ezi]{.v}/[-izi]{.v} nominalizers (or [-i]{.v} after [-sh-
 | [shambulizi]{.v} | attack | [mashambulizi]{.v}, [mshambulizi]{.v}, [washambulizi]{.v} |
 | [tetezi]{.v} | defense | [utetezi]{.v}, [watetezi]{.v}, [mtetezi]{.v} |
 | [-andamizi]{.v} | senior | [mwandamizi]{.v} |
-| [juzi]{.v} | day before yesterday | [ujuzi]{.v}, [wajuzi]{.v}, [mjuzi]{.v} |
-| [kombozi]{.v} | liberation | [ukombozi]{.v}, [mkombozi]{.v}, [kikombozi]{.v}, [wakombozi]{.v} |
 | [-lezi]{.v} | upbringing | [walezi]{.v}, [malezi]{.v}, [mlezi]{.v}, [ulezi]{.v} |
 | [chambuzi]{.v} | analysis | [uchambuzi]{.v}, [wachambuzi]{.v}, [mchambuzi]{.v} |
 | [-uguzi]{.v} | nurse | [wauguzi]{.v} |
@@ -4738,7 +4850,6 @@ The direct [-zi]{.v}/[-ezi]{.v}/[-izi]{.v} nominalizers (or [-i]{.v} after [-sh-
 | [majuzi]{.v} | recently | [majuzi]{.v} |
 | [-zuizi]{.v} | a barrier | [kizuizi]{.v} |
 | [-chuzi]{.v} | sauce | [mchuzi]{.v} |
-| [-angalizi]{.v} | care, attention, supervision | [mwangalizi]{.v}, [maangalizi]{.v}, [wangalizi]{.v} |
 | [andazi]{.v} | a kind of fried bread | [maandazi]{.v} |
 | [-kohozi]{.v} | a cough | [kikohozi]{.v} |
 | [pishi]{.v} | cook | [wapishi]{.v} |
@@ -4778,7 +4889,7 @@ Source of the meaning: Wiktionary (English edition, Kaikki extract, CC BY-SA 4.0
 
 ### Listed person nouns beside the passive noun
 
-- [mfungwa]{.v} 'prisoner', [mtumwa]{.v} 'slave', [mzaliwa]{.v} 'native, firstborn', [mpakwa]{.v} 'anointed one', [mheshimiwa]{.v} 'the Honourable': the listed sense is not what verb and passive give, so the second reading stays.
+- [mtumwa]{.v} 'slave' stays listed and is read once. [mfungwa]{.v}, [mzaliwa]{.v}, [mpakwa]{.v} and [mheshimiwa]{.v} are no longer stored as whole person nouns; they are built from the verb and the passive.
 - [mchwa]{.v} 'termite' and [mpwa]{.v} 'nephew, niece' also read as passive person nouns of [cha]{.v} and [pa]{.v}: the rule reads too much here.
 :::
 
@@ -4801,7 +4912,7 @@ position: 67
 ::: {field=discussion}
 ### How it works
 
-A prohibition forbids one sequence of morphemes where no general property explains the gap. It is the last resort: stem classes and grammatical features are used first. The numbered list below gives twenty-two of them; others are described in the sections after it and in the chapters on the words concerned.
+A prohibition forbids one sequence of morphemes where no general property explains the gap. It is the last resort: stem classes and grammatical features are used first. The numbered list below gives twenty-four of them; others are described in the sections after it and in the chapters on the words concerned.
 
 1. [No applied&#x20;](/objects/01a20e2a-6f82-d4bb-2ba8-017d8c519df0)[-li](/objects/01a20e2a-6f82-d4bb-2ba8-017d8c519df0){.v}[&#x20;between&#x20;](/objects/01a20e2a-6f82-d4bb-2ba8-017d8c519df0)[-p-](/objects/01a20e2a-6f82-d4bb-2ba8-017d8c519df0){.v}[&#x20;and the reciprocal](/objects/01a20e2a-6f82-d4bb-2ba8-017d8c519df0). [kupana]{.v} 'give one another' takes no [-li-]{.v}. [-p-]{.v} alone and [-an]{.v} alone are not barred.
 2. [No causative&#x20;](/objects/01a20f32-c3ee-c19d-1f09-fc184b5a3e2a)[-sh](/objects/01a20f32-c3ee-c19d-1f09-fc184b5a3e2a){.v}[&#x20;after&#x20;](/objects/01a20f32-c3ee-c19d-1f09-fc184b5a3e2a)[-ti-](/objects/01a20f32-c3ee-c19d-1f09-fc184b5a3e2a){.v}. [-ti-]{.v} is 'put'.
@@ -4825,20 +4936,31 @@ A prohibition forbids one sequence of morphemes where no general property explai
 20. [No direct agent ending AGT.NMLZ.zi immediately after&#x20;](/objects/07379962-f9ec-8a86-b0d0-71d9a5aee344)[-ele-]{.v} + stative [-lek-]{.v} (mirrors the [-z-]{.v} bar so [mwelekezi]{.v} is not doubled).
 21. [No direct action ending ACT.NMLZ.zi immediately after&#x20;](/objects/bf4640c2-c1f6-8db3-820e-aaa370d3fbba)[-ele-]{.v} + stative [-lek-]{.v} (mirrors the [-z-]{.v} bar).
 22. [No empty abstract ending after direct adjective ending ADJ.zi](/objects/6fdb91c8-9775-8840-812c-9d4be38f7940) (mirrors rule 17 for ADJ.i).
+23. [No reciprocal directly after&#x20;](/objects/afb74659-dd88-889d-b96d-3a8529cac143)[-ch-](/objects/afb74659-dd88-889d-b96d-3a8529cac143){.v}. [-ch-]{.v} is 'fear, revere; dawn'.
+24. [No passive after&#x20;](/objects/89fc0c06-8166-8ac7-bf00-4b796445a6bc)[-lik-](/objects/89fc0c06-8166-8ac7-bf00-4b796445a6bc){.v}. [-lik-]{.v} is 'be edible'.
 
 Where the manner prefix is wrong for a whole group of nouns ([kitu]{.v}, [kikubwa]{.v}, [kipindi]{.v}, [kikosi]{.v}, [kiasi]{.v}), their noun classes exclude it and no prohibition is needed. [kiongozi]{.v} is read on the listed stem [-ongozi]{.v}.
 
 ### Nouns in -o barred for one stem and one class
 
-A co-occurrence restriction bars one [-o]{.v} ending directly after one stem, or after a stem and its extension, where the word is really another: class 3/4 after [-tamb-]{.v}, [-gong-]{.v}, [-shind-]{.v}, [kong]{.v}, [hong]{.v}, [-l-]{.v} with the applied ending, [-zo-]{.v} with the causative and [enzi]{.v} with its applied form; class 5/6 after [-komb-]{.v}, [-kop-]{.v}, [-gong-]{.v}, [kwa]{.v}, [-kut-]{.v}, [-to-]{.v}, [-nat-]{.v}, [song]{.v}, [-kesh-]{.v}, [pap]{.v}, [kong]{.v}, [-zo-]{.v}, [-laz-]{.v} with the applied ending and [-zo-]{.v} with the causative; class 7/8 after [-lip-]{.v}, [-gong-]{.v}, [song]{.v}, [-l-]{.v}, [kong]{.v}, [-j-]{.v} and [-tet-]{.v}. So [milioni]{.v} is no longer a noun from [-la]{.v} 'eat', and [kesho]{.v} is only 'tomorrow'. An extension between the stem and [-o]{.v} is not barred unless named (our own analysis).
+A co-occurrence restriction bars one [-o]{.v} ending directly after one stem, or after a stem and its extension, where the word is really another: class 3/4 after [-tamb-](/objects/cf257e40-fcd0-80af-b972-8f2d2e729a05){.v}, [-gong-](/objects/d84afcbf-5be1-85bb-9e31-0df2698cb93b){.v}, [-shind-](/objects/cbc4a8fc-2807-8767-a040-dc412b843921){.v}, [kong](/objects/6285839d-a72d-8e8f-bfd8-890efe290db8){.v}, [hong](/objects/c4ea3116-4707-8f1a-8d57-acc4bb6572ad){.v}, [-l-](/objects/417eb746-18de-81a6-bfba-875625b85b32){.v} with the applied ending, [-zo-](/objects/319d6daf-d7bf-8de7-9863-4be246849164){.v} with the causative and [enzi](/objects/3b04e5f6-b7e7-855a-8002-9b27335b5aeb){.v} with its applied form; class 5/6 after [-komb-](/objects/188e564c-e5cf-8b5b-a4b2-8d9b70fbd254){.v}, [-kop-](/objects/009f8e0e-b8d0-8d0e-862f-302a9216f281){.v}, [-gong-](/objects/e9d75cd9-ac09-85b0-9837-b3e12bc45f24){.v}, [kwa](/objects/a9bb90df-79ee-8ea0-903f-992feb299e3a){.v}, [-kut-](/objects/6433f25a-d87d-82a7-9032-71d25ca90595){.v}, [-to-](/objects/e3a32e05-9c74-82eb-8375-245df81982be){.v}, [-nat-](/objects/e567669a-8f0b-8e89-bb33-fe53efcfa847){.v}, [song](/objects/9658990c-8e1b-8d6e-a072-f26cc14e0876){.v}, [-kesh-](/objects/afe4d5de-e7e4-8d55-ba5f-32035488f407){.v}, [pap](/objects/be43b42d-971c-87bf-abff-cc37d574fe17){.v}, [kong](/objects/fe67cd08-3b11-8022-a0b3-8e783b50aad8){.v}, [-zo-](/objects/4b00666d-18f8-85fc-a8f9-ea005fb12332){.v}, [-laz-](/objects/f0aae65c-a03a-88c0-a56b-a2ee81176b1b){.v} with the applied ending and [-zo-](/objects/f6cee7cc-cf0e-8160-9ad8-66ad6b298148){.v} with the causative; class 7/8 after [-lip-](/objects/cd8ff2af-4cec-866a-9dcf-ef59166e6886){.v}, [-gong-](/objects/949de889-d580-8fa2-80f8-71908cccb641){.v}, [song](/objects/45d2f5ef-0c6a-8f9e-a374-1035f5c49bbc){.v}, [-l-](/objects/216f2fe2-1e7a-8b9e-9137-187da92ff3d1){.v}, [kong](/objects/4cc02bbb-aa67-82a7-84e7-47010e9cff5b){.v}, [-j-](/objects/3ade4571-257f-8b23-afcc-febae11fc97f){.v} and [-tet-](/objects/d330df63-dab8-8c0b-b384-6fccf98d0c5b){.v}. So [milioni]{.v} is no longer a noun from [-la]{.v} 'eat', and [kesho]{.v} is only 'tomorrow'. An extension between the stem and [-o]{.v} is not barred unless named (our own analysis).
 
 ### No causative -z- after ka
 
-The causative [-z-]{.v} may not stand directly after [-ka-]{.v} 'stay'. The spellings it would give are those of [-kaz-]{.v} 'tighten; persist' or of the listed noun [kazi]{.v} (our own analysis).
+The causative [-z-](/objects/3a41b965-a50c-87c1-a8f1-ff0e5418c89e){.v} may not stand directly after [-ka-]{.v} 'stay'. The spellings it would give are those of [-kaz-]{.v} 'tighten; persist' or of the listed noun [kazi]{.v} (our own analysis).
 
 ### Object markers before 'be'
 
 No object marker may stand before [-w-]{.v} 'be' ([ikiwepo]{.v} holds no object [ki-]{.v}). This is done with a feature, not a prohibition: [-w-]{.v} takes no object marker of any kind, and the applicative [-le]{.v} takes one.
+
+### Words split into the wrong parts
+
+- [kitani]{.v} 'linen' is not [ki-]{.v} with [-ta-]{.v} 'war' and [-ni]{.v} ([prohibition](/objects/1d7455d3-ab21-8a3e-b88a-b6bd13321deb)); [vitani]{.v} 'in war' stays.
+- [changizo]{.v} 'contribution' is [-chang-]{.v} 'collect' with [-iz-]{.v} and [-o]{.v}, not [ch-]{.v} with [-ang-]{.v} 'fly' ([prohibition](/objects/e5176726-305e-85c1-8021-bfd13e01061b)).
+- [kinywaji]{.v} 'drink' has no manner [ki-]{.v} ([prohibition](/objects/4f0d59c3-0273-81ae-9c2f-d6a8968a6b21)).
+- [kilio]{.v} 'crying' is not [ki-]{.v}, the copula [li]{.v} and a relative [-o]{.v} ([prohibition](/objects/c91222b7-4902-85df-b60f-aa0fe172c41c)).
+
+Prohibitions that concern one pair of a stem and an ending are given with the ending: [stems kept beside a derivation](/objects/9380f2aa-955f-83ab-88f0-35e8a7685a70), object markers and people nouns.
 
 ### Example
 
@@ -5066,6 +5188,7 @@ What was decided while this grammar was built, with the date. The rules themselv
 
 ### Noun classes and stored words
 
+- **A noun moves class where its agreement shows it** (2026-12-30). [bwana]{.v} 'master' takes class 1 and 2 agreement, with no prefix in the singular and [ma-]{.v} in the plural; [pepo]{.v} 'spirit' also takes class 1 and 2 agreement; [utukufu]{.v} 'glory' and [wajibu]{.v} 'duty' are class 14.
 - [Tighten ENV-\_ng to ENV-\_ngine for class 5 li- and class 10 zi-]{bold=on} (2026-12-30). [ENV-\_ngine](/objects/32d7883e-ba3f-890a-866b-de4df0394aaf) (/ _ n g i n e) replaces [ENV-\_ng](/objects/01a1e752-67c8-9301-5b32-8b4756b09934) on [AC.5 li-](/objects/01a1e752-86fd-7757-cb10-0f157f3c1ca9), [AC.10 zi-](/objects/01a1e752-8a44-e5fa-d6c3-7081ae838e74), [ACREF.5li li-](/objects/bfc9de94-512d-88c7-b7b4-7ffd18a39831) and [ACREF.10zi zi-](/objects/9f728170-98d2-80c2-9ff5-63a46951241d), retiring [lingi]{.v} and [zingi]{.v} while keeping [lingine]{.v}, [zingine]{.v} and [zinginezo]{.v}.
 - [Delete redundant class 11/10 noun imara 'firmness']{bold=on} (2026-12-30). Zero real corpus words need it; removing it retires [wimara]{.v} while [uimara]{.v} keeps its single reading derived from the adjective [imara](/objects/01a139e7-3610-3fff-c76e-8c0953991302) 'strong'.
 - **Bounded everyday/people stems and missing verb roots batch** (2026-12-30). Added 25 build-KWIC-verified entries (15 everyday, loan and people stems plus 10 verb roots including [-pw-]{.v} with bound-root alternate [kupw-]{.v} and [-tope-]{.v} in the after-passive class to avoid colliding with [kutopewa]{.v}), 3 live alternates ([ustadhi]{.v}, [kanani]{.v}, [aremi]{.v}), 4 live class 1/2 people analyses ([tanganyika]{.v}, [denmark]{.v}, [liberia]{.v}, [senegal]{.v}), and moved [kavazi](/objects/467738de-fbd8-8c53-858d-5c104272d42d) 'archive' from class 6 to [G5/6-Ø](/objects/01a13834-94c4-a292-9c87-acf210a246ca).
@@ -5083,7 +5206,8 @@ What was decided while this grammar was built, with the date. The rules themselv
 
 ### Verbs, derivation and extensions
 
-- **Four causatives of stems in -k are listed, not derived** (2026-12-29). A process that puts -sh- in place of k would cost about 4 percent more parser work for four verbs, and a sound rule would change every k before sh.
+- **A stem that takes no causative -sh- or no stative is marked** (2026-12-30). One feature bars [-sh-]{.v} from [-tumi-]{.v}, [-onya-]{.v} and [-simami-]{.v}, and another bars the stative from [-one-]{.v}. Stem classes and sound contexts could not separate these stems from others that take the endings.
+- **Four causatives of stems in -k are listed, not derived** (2026-12-29). A process that puts -sh- in place of k would cost about 4 percent more parser work for four verbs, and a sound rule would change every k before sh. Replaced on 2026-12-30: the four are now derived (see below).
 - **The verb posti has a form post that stands only after a vowel** (2026-12-29). The word post on its own is nearly always English.
 - **A derived stem with a meaning of its own is listed** (2026-12-29). The plain verb is kept where it is used and dropped where it is not, and a wrong meaning of pung and fur was corrected.
 - **A dictionary passive is not a new verb** (2026-11-18). Passive headwords are not entered as stems, because the passive ending would then attach twice. A word such as [levya]{.v} make drunk, attested as a causative in Lodhi (2002), [Verbal extensions in Bantu](https://gupea.ub.gu.se/server/api/core/bitstreams/bede6809-8826-401d-8027-ba4ad8bb4830/content), is listed; a general rule turning w into v was not added.
@@ -5094,6 +5218,7 @@ What was decided while this grammar was built, with the date. The rules themselv
 
 ### Templates, clitics and relatives
 
+- [The relative -o- is not in the relative place after ki-]{bold=on} (2026-12-30). After situative [ki-]{.v} the relative [-o-]{.v} is now read only before an object marker. [akiompiga]{.v} is still read in that way, although standard Swahili has no such form.
 - **Keep plural monosyllabic imperative nyweni** (2026-12-30). [nyweni]{.v} 'drink! (to several)' is attested in Matthew 26:27 ([Nyweni nyote katika kikombe hiki]{.v}), so [T-IMPP](/objects/01a1419c-dc14-9390-2680-f86499905958) was left unchanged.
 - **Bare imperative -a requires a preceding vowel** (2026-12-30). Four mutually exclusive phonological environments ([ENV-V\_](/objects/01a13764-0fda-7630-75f7-578f0aff93ad), [ENV-V-C](/objects/2492526a-f75f-8969-8112-3e4752eda002), [ENV-V-CC](/objects/d655caf4-ad81-839d-ae90-9583a73ed178), [ENV-V-CCC](/objects/7e534aef-6ae4-838e-b3aa-eea6a980e8d3)) on [S-FVI](/objects/46b8f195-fa01-8e8e-a0b4-2f12b508641e) [a](/objects/6231d041-beac-8991-bbf2-4ff9bdad7b65) ([T-IMP](/objects/01a13bd0-3c4c-9d4f-cb5e-1e2e5233f0d5)) retire bare monosyllabic imperatives ([fa]{.v}, [ja]{.v}, [nywa]{.v}, [chwa]{.v}) while keeping derived polysyllabic imperatives ([fia]{.v}, [jia]{.v}, [jiana]{.v}, [jiwa]{.v}, [nywesha]{.v}) and [kua]{.v}. Existing [imp=imp-no]{.v} on [-ch-]{.v}, [-l-]{.v}, [-p-]{.v} and [-w-]{.v} stays intact.
 - **Negative past kw- before isha# uses a separate adjacent pair** (2026-12-30). [ENV-\_isha#](/objects/45022af2-582a-8079-887b-910f8ca0726d) (/ _ i sh a #) conditions an adjacent [kw-]{.v}/[ku-]{.v} pair on [ku-]{.v} ([S-NTAM](/objects/01a13851-503d-260b-9862-7f366d6ff41b) / [S-NTAMB](/objects/aef9eeb7-baa8-8eca-806e-d7d82b422119)) after the untouched [ENV-\_enda#](/objects/8cbb15d4-eff7-8051-b47a-5a37586a2961) pair, allowing [halikwisha]{.v}, [haikwisha]{.v}, [hawakwisha]{.v} and [hakwisha]{.v} beside [halikuisha]{.v} and [haikuisha]{.v} while keeping [hakuenda]{.v}, [hakuishi]{.v} and [hakuishia]{.v} and rejecting [hakwishi]{.v}.
@@ -5101,7 +5226,7 @@ What was decided while this grammar was built, with the date. The rules themselv
 - **sha, already, follows only me, li and ki** (2026-11-20). The first version banned the other tense prefixes one by one. It was replaced on 3 December 2026 by a feature that each tense prefix carries, as Black's FLEx parsing introduction advises for two markers that exclude each other.
 - **The -e- before a locative after be is a second shape of the final vowel** (2026-11-24). Both shapes of the vowel share one condition, a [-w-]{.v} before and a locative ending after, so that [alikuwepo]{.v} is read and [wapo]{.v} is still read. A condition on any consonant was rejected because it gave false readings.
 - **alipatepo and forms like it are not read** (2026-11-20). [alipatepo]{.v}, a subjunctive with a locative ending, has no reading. It was first accepted, as a subjunctive with the object marker [-li-]{.v}; later the locative endings were removed from the subjunctive except after 'be'.
-- **Finish has a short stem kwish after some tense prefixes** (2026-11-20). [-kwish-]{.v} is a second shape of the verb [-ish-]{.v}, shared with the pattern of 'be', so [amekwisha]{.v} is read without a new rule. The negative [sipo]{.v}, the negative perfect [ja-]{.v} and [na-]{.v} also take these short stems. The other general present prefixes were given them at first and no longer do, so [akwisha]{.v} has no reading.
+- **Finish has a short stem kwish after some tense prefixes** (2026-11-20). [-kwish-]{.v} is a second shape of the verb [-ish-]{.v}, shared with the pattern of 'be', so [amekwisha]{.v} is read without a new rule. The negative [sipo]{.v} (since 2026-12-30 [si-]{.v} with [-po-]{.v}), the negative perfect [ja-]{.v} and [na-]{.v} also take these short stems. The other general present prefixes were given them at first and no longer do, so [akwisha]{.v} has no reading.
 - **A relative on both sides of have** (2026-11-21). Object relatives were added so that forms such as [aliyonayo]{.v} are read; two earlier attempts failed and were not applied. Mixed pairs such as [aliyonacho]{.v} were still read then and have no reading now.
 - **Relatives may stand on verbs with no object** (2026-11-26). Time and place relatives such as [alipolala]{.v} needed this; a few spellings with u and o are now read two ways, which was accepted. A contracted [ta-]{.v} before a relative got its own templates with a required relative place, replacing conditions on the next sound.
 
@@ -5120,6 +5245,181 @@ What was decided while this grammar was built, with the date. The rules themselv
 - **A parse is not proof; approval needs a person** (2026-11-19). That the grammar reads a word does not show the reading is right. Only a reading that a person approved in FieldWorks counts as approved, although a sourced reading with its meaning is enough to count the word as understood.
 - **Names from open lists carry their licence** (2026-11-27). Place and person names taken from an open list come from Wikidata labels (CC0) only. Proper names found in Bible translations were then recorded as names rather than entered as nouns, a choice that later name entries replaced.
 - **New words must not make a rejected form readable** (2026-11-18). The verbs [cheki]{.v} check and [teka]{.v} capture were first held back, because they made forms readable that had been listed as wrong. Both have been entered since; [kuchekika]{.v} still has no reading. The verb readings of [mbako]{.v} were also kept until its relation to [ambako]{.v} is understood; it has no reading now.
+
+### One reading where the language has one (2026-12-30)
+
+[Verbs that take no object marker.]{bold=on}
+
+- Language: The object prefix stands for a direct or indirect object. A simple verb can often be used with and without one, so this is a fact about each verb. An applied or causative ending can give an object to a verb that had none.
+- Grammar: Person and thing marking are closed on the named stems; an applicative or causative opens them again. The list is in the section on object markers.
+- Why: Without this a tense or subject prefix is also read as an object, as [li]{.v} in [walitoka]{.v}. The choice of stems rests on the texts used, where no object-marked form was found. It is the grammar's choice.
+- Words: 81 listed stems, and [-end-]{.v} 'go' for things only. [-chomek-]{.v}, [-kwe-]{.v}, [-futik-]{.v}, [-nuk-]{.v} and [-kom-]{.v} stay open.
+- The exception ends when: an object-marked form of a named stem is found in a source or in use.
+- Source: [Madan 1903](https://archive.org/details/swahilienglishdi00madauoft), introduction p. xii and the headwords Kwea, Futika, Nuka, Koma; [Polomé](/objects/01a2a575-c637-76bb-5225-cf7b70209d6f) pp. 84-85, 87-89, 112; [Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c) pp. 161-163.
+
+[ku- is not read with a loan verb's subjunctive.]{bold=on}
+
+- Language: [ku-]{.v} with a stem is the infinitive, and is also the subject prefix of classes 15 and 17. A loan verb in -i, -e or -u keeps that vowel in the subjunctive, so the two are spelled alike.
+- Grammar: The class 15 and 17 subject takes no zero-ending subjunctive; only the infinitive is read.
+- Why: One reading for one spelling. No source says the subjunctive reading is impossible or rare; this is the grammar's choice.
+- Words: [kumhubiri]{.v}, [kuubuni]{.v}, [kuzifahamu]{.v}, [kuhusu]{.v}, [kuhani]{.v} and the other loan verb forms.
+- The exception ends when: such a subjunctive is found in use, or the two can be told apart.
+- Source: [Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c) pp. 22, 141; [Polomé](/objects/01a2a575-c637-76bb-5225-cf7b70209d6f) p. 112.
+
+[The indicative before -ni ends in -e.]{bold=on}
+
+- Language: The general present is subject, [-a-]{.v} and the verb in [-a]{.v}. With the object [wa-]{.v}, address to several adds [-ni]{.v} to the indicative too, and [a]{.v} with [i]{.v} gives [e]{.v}.
+- Grammar: The indicative templates that take [-ni]{.v} have a final vowel place of their own: [-e]{.v} indicative, or nothing after a loan verb. With the third person subject [a-]{.v} the subjunctive reading stays beside the indicative one, as in [awapeni]{.v}.
+- Why: The same spelling was before read as a subjunctive after a tense or general present prefix, which is not a Swahili form.
+- Words: [nawaambieni]{.v}, [nawaagizeni]{.v}, [awapeni]{.v}, [awajalieni]{.v}
+- The exception ends when: no end is expected.
+- Source: [Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c) p. 108 (writes Na-wa-ambia-ni), pp. 131, 141; [Polomé](/objects/01a2a575-c637-76bb-5225-cf7b70209d6f) pp. 59 (a + i gives e, with limits), 113 (the plural -ini with the object wa-), 115 (-a- is indicative) and 188-189, note 77 (-ini after a, -ni after other vowels).
+
+[Relatives with a place, and li before them.]{bold=on}
+
+- Language: The present of 'be' in a relative is [-li-]{.v} with the relative, and [-po]{.v}, [-ko]{.v} or [-mo]{.v} may follow. The past is [-li-]{.v}, the relative and [kuwa]{.v}. A relative for the object agrees with it and stands with its object marker.
+- Grammar: [li]{.v} before a relative and a place stem is a relative copula in its own place. No relative ending follows a place ending. The relative [ye]{.v} for a place or role is barred beside an object marker.
+- Why: The past [li-]{.v} is a different word, and a place ending takes no second relative. The bar on [ye]{.v} removes one of two labels for one spelling, not the construction.
+- Words: [walioko]{.v}, [lililoko]{.v}, [aliyeko]{.v}, [iliyoko]{.v}, [yaliyopo]{.v}, [uliyeko]{.v}, [tunayemjua]{.v}, [wanayemtaka]{.v}
+- The exception ends when: the two labels of [ye]{.v} are joined.
+- Source: [Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c) pp. 118-121, 154; [Polomé](/objects/01a2a575-c637-76bb-5225-cf7b70209d6f) pp. 116, 123-126.
+
+[Relatives written without y.]{bold=on}
+
+- Language: Standard forms have y. Older and coastal writing often has none, and Zanzibar speech is reported to use [-o]{.v} as the general relative.
+- Grammar: The object relative [o-]{.v} is still allowed on any verb.
+- Why: It gives these words their only reading. The label 'object' on them is wrong, and is kept as an exception.
+- Words: [iliopita]{.v}, [alioondoka]{.v}, [yaliofanyika]{.v}, [ziliofanyika]{.v}, [anaokwenda]{.v}, [iliodhihirishwa]{.v},
+- The exception ends when: the relative without y has its own subject analysis.
+- Source: [Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c) p. 118; [Krapf 1882](https://archive.org/details/dictionaryofsuah00krap), outline of grammar; [Burt 1910](https://archive.org/details/swahiligrammarvo00burtiala), reading passages. [ajae]{.v} and [afanyae]{.v} there show the spelling in -ae. The grammar does not read that spelling as a relative yet: [atokae]{.v} has no reading.
+
+[No -ni on five person nouns.]{bold=on}
+
+- Language: [-ni]{.v} makes a noun name a place. Sources differ on living beings: one lets all substantives take it, another leaves out animate nouns.
+- Grammar: [kristo]{.v}, [ami]{.v}, [siti]{.v}, [lizi]{.v} and [bwana]{.v} carry a mark that [-ni]{.v} does not accept.
+- Why: In the texts used, spellings such as [kristoni]{.v} are two words run together. That is the grammar's judgement, not a source's.
+- Words: [kristoni]{.v}, [bwanani]{.v} are no longer read.
+- The exception ends when: a real -ni form of one of them is found.
+- Source: [Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c) p. 22; [Polomé](/objects/01a2a575-c637-76bb-5225-cf7b70209d6f) pp. 131-132; [Wikipedia, Swahili grammar](https://en.wikipedia.org/wiki/Swahili_grammar) (CC BY-SA 4.0).
+
+[Person nouns, -o nouns and abstracts not built on named stems.]{bold=on}
+
+- Language: These nouns are formed freely: a person in [-a]{.v} or [-i]{.v}, a result or tool in [-o]{.v}, an abstract with [u-]{.v}. Where the plain form would be a common word with another meaning, the language can keep [ku]{.v}, as in [mkulima]{.v} beside [mlima]{.v} 'mountain'.
+- Grammar: Marks on the bare stem; an extended stem may still derive. The stems are listed with nouns in -o and agent nouns.
+- Why: The spelling is another word with its own meaning, or no use of the built noun is known. It is the grammar's choice, and no source says the noun cannot be formed.
+- Words: [mchanga]{.v}, [mwanga]{.v}, [mwoga]{.v}, [mwaka]{.v}, [mchana]{.v}, [mwamba]{.v}, [mlima]{.v}, [mpaka]{.v}, [mfumo]{.v}, [fujo]{.v}, [fumbo]{.v}, [kifundo]{.v}, [kishindo]{.v}, [kitambo]{.v}, [kiungo]{.v}, [kiwango]{.v}, [uzima]{.v}, [ujana]{.v}
+- The exception ends when: the built noun is found in a source or in use: the mark is taken off that stem.
+- Source: [Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c) pp. 229-232; [Polomé](/objects/01a2a575-c637-76bb-5225-cf7b70209d6f) pp. 77-78, 91 (mwoga), 102; [Madan 1903](https://archive.org/details/swahilienglishdi00madauoft), the headwords.
+
+[-sh causative of four verbs in -k.]{bold=on}
+
+- Language: Many verbs in [-ka]{.v} make the causative with [-sha]{.v} in its place, as [waka]{.v} and [washa]{.v}. Not every verb in -k does.
+- Grammar: A process under the exception feature xk writes [-sh]{.v} for the k.
+- Why: Listed causative stems hid the rule.
+- Words: [towesha]{.v}, [chipusha]{.v}, [nyausha]{.v}, [pukutisha]{.v}. [Madan 1903](https://archive.org/details/swahilienglishdi00madauoft) gives [chipukisha]{.v} and [chipuza]{.v}, not [chipusha]{.v}, which the texts use. No source was found for [nyausha]{.v}.
+- The exception ends when: a stem's causative is shown to be different: the feature is taken off it.
+- Source: [Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c) p. 162; [Polomé](/objects/01a2a575-c637-76bb-5225-cf7b70209d6f) pp. 89, 92; [Madan 1903](https://archive.org/details/swahilienglishdi00madauoft), Toweka, Pukutika, Chipuka, Nyauka.
+
+[A derived word with its own meaning is one word.]{bold=on}
+
+- Language: Derived verbs are used as words of their own and extended again, and their meaning often cannot be told from the parts.
+- Grammar: Where stem and ending cannot give the listed word's meaning or forms, the word is listed and the split is barred, for that pair only. Where the parts give the meaning, the listed word is retired.
+- Why: The aim is one reading for one word. This is the grammar's choice of which analysis to keep. [poteza]{.v}, [utetezi]{.v} and [usimamizi]{.v} are still read twice: the prohibitions on the last two stop only the split through the causative and -i.
+- Words: [kutana]{.v}, [elewa]{.v}, [tumika]{.v}, [potea]{.v}, [olewa]{.v}, [jivunia]{.v}, [kasirika]{.v}, [toza]{.v}, [lipiza]{.v}, [paswa]{.v}, [pendekeza]{.v}, [ungamana]{.v}, [ungana]{.v}, [fanana]{.v}, [shindwa]{.v}, [kuukuu]{.v}, [kutiana]{.v}, [sitisha]{.v}, [liza]{.v}, [tania]{.v}, [kukawia]{.v}, [angalia]{.v}, [zoezi]{.v}, [mtumishi]{.v}, [mtumwa]{.v}, [vazi]{.v}, [uchunguzi]{.v}, [utendaji]{.v}, [ufunguo]{.v}, [mpanzi]{.v}, [muujiza]{.v}, [kiungu]{.v}, [jioni]{.v}, [tembelea]{.v}
+- The exception ends when: the listed word is retired, or the program can exclude by feature.
+- Source: [Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c) p. 163; [Madan 1903](https://archive.org/details/swahilienglishdi00madauoft), introduction pp. xii-xiv and the headwords Kuta, Elea, Tumia, Potea, Tembea; [Polomé](/objects/01a2a575-c637-76bb-5225-cf7b70209d6f) pp. 86-89; English Wiktionary (Kaikki extract, CC BY-SA 4.0). The sources were not checked word by word for the whole list.
+
+[sipo- is si- with -po-.]{bold=on}
+
+- Language: The negative relative is subject, [-si-]{.v}, relative and verb, with no tense prefix. With [-po-]{.v} it means 'if not'.
+- Grammar: The listed [sipo-]{.v}, its place and its template are retired.
+- Why: The same morphemes were entered twice.
+- Words: [asipokuwa]{.v}, [isipokuwa]{.v}, [asipomfunga]{.v}, [msipotubu]{.v}, [asipokaa]{.v}, [asiposhindana]{.v}, [asiponifafanulia]{.v}
+- The exception ends when: no end is expected.
+- Source: [Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c) pp. 120-121; [Polomé](/objects/01a2a575-c637-76bb-5225-cf7b70209d6f) p. 124 and p. 189, note 84.
+
+[Zero-ending imperative of siri and kusudi.]{bold=on}
+
+- Language: The imperative is the plain stem, with [-ni]{.v} for several. Loan verbs keep their vowel. The sources give it for verbs in general and name neither of these two as an exception; one says 'be' has none.
+- Grammar: No imperative with a zero ending on [-siri-]{.v} and [-kusudi-]{.v}; the forms in [-a]{.v} stay.
+- Why: [siri]{.v} 'secret' and [kusudi]{.v} 'purpose' are nouns. It is the grammar's choice.
+- Words: [siri]{.v}, [kusudi]{.v}
+- The exception ends when: a command with the bare form is found in use.
+- Source: [Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c) pp. 140-141; [Polomé](/objects/01a2a575-c637-76bb-5225-cf7b70209d6f) pp. 113-114, 126; English Wiktionary (Kaikki extract, CC BY-SA 4.0).
+
+[Variant spellings and words listed on use.]{bold=on}
+
+- Language: [ndugu]{.v} is the same in both numbers. [Kiingereza]{.v} and [Kingereza]{.v} are both printed. [raia]{.v} is written [rayia]{.v} in older books.
+- Grammar: [raiya]{.v} is a variant of [raia]{.v}; [wandugu]{.v} is [wa-]{.v} with [ndugu]{.v}; [Kingereza]{.v} is [ki-]{.v} with [ngereza]{.v}.
+- Why: [raiya]{.v} and [wandugu]{.v} are in use; neither is in any source that was opened, and no region is claimed for them.
+- Words: [raia]{.v}, [raiya]{.v}, [ndugu]{.v}, [wandugu]{.v}, [Kiingereza]{.v}, [Kingereza]{.v}
+- The exception ends when: a source shows a variant to be an error, when it is removed, or attests it, when it is cited here.
+- Source: [Madan 1903](https://archive.org/details/swahilienglishdi00madauoft), Rayia, Ndugu, Ingereza; [Krapf 1882](https://archive.org/details/dictionaryofsuah00krap), Raya; [Burt 1910](https://archive.org/details/swahiligrammarvo00burtiala), Rayia and the list of languages; [Polomé](/objects/01a2a575-c637-76bb-5225-cf7b70209d6f) pp. 101 (ki- with language names), 108 (plural of ndugu); English Wiktionary (Kaikki extract, CC BY-SA 4.0).
+
+[Noun classes of goodness, cleverness, debt and a few new nouns.]{bold=on}
+
+- Language: [deni]{.v} is found in classes 9 and 10 and in classes 5 and 6. [chango]{.v} is a class 5 and 6 noun and [kiango]{.v} a class 7 and 8 noun.
+- Grammar: [deni]{.v} has both; [wema]{.v} and [werevu]{.v} are ordinary class 14 nouns; [pango]{.v} 'rent' is in classes 9 and 10.
+- Why: The class 14 shape for stems with an initial vowel read [kiuema]{.v}, which is not wanted. [pango]{.v} 'rent' rests on Wiktionary alone.
+- Words: [deni]{.v}, [wema]{.v}, [werevu]{.v}, [chango]{.v}, [kiango]{.v}, [pango]{.v}
+- The exception ends when: a source shows another class.
+- Source: [Madan 1903](https://archive.org/details/swahilienglishdi00madauoft), Deni, Chango, Kiango, Panga, Pango; [Krapf 1882](https://archive.org/details/dictionaryofsuah00krap), Deni; English Wiktionary (Kaikki extract, CC BY-SA 4.0).
+
+### Listed stems against their parts (2026-12-31)
+
+[Object markers closed on more stems.]{bold=on}
+
+- Language: Verbs such as [endelea]{.v} 'continue' and [simama]{.v} 'stand' have no object; [nuka]{.v} and [pungua]{.v} can take a person.
+- Grammar: The markers for people and for things are closed on each stem as the dictionary describes it. The reflexive has its own switch.
+- Why: The prefixes [ki]{.v}, [li]{.v}, [i]{.v} and [pa]{.v} were also read as objects, as [i]{.v} in [kuinuka]{.v}. When the reflexive shared the switch, [anajiendelea]{.v} was lost.
+- Words: About 580 word forms lose a second reading in this and the other changes of the day.
+- The exception ends when: a text shows one of these verbs with an object that is not a misprint.
+- Source: [Madan 1903](https://archive.org/details/swahilienglishdi00madauoft) and English Wiktionary (Kaikki extract, CC BY-SA 4.0), under each verb
+
+[wakamsimama is not read.]{bold=on}
+
+- Language: [simama]{.v} is 'stand', with no object; 'stop someone' is the causative [simamisha]{.v}.
+- Grammar: [wakamsimama]{.v} has no reading.
+- Why: It is found once, in one translation of Judges 18:3, where the sense is 'they stopped him' or 'they stood by him'. Reading it would need the object markers open on [-simam-]{.v}.
+- Words: One word form, used once.
+- The exception ends when: a second text or a dictionary gives [simama]{.v} an object.
+- Source: [Madan 1903](https://archive.org/details/swahilienglishdi00madauoft), Simama
+
+[tawaliwa is read twice.]{bold=on}
+
+- Language: The passives of the simple [tawala]{.v} and the applied [tawalia]{.v} are spelled alike.
+- Grammar: Both readings are kept.
+- Why: Only the sentence tells them apart.
+- Words: The passive forms of [tawala]{.v}.
+- The exception ends when: it does not end; the two forms are spelled the same.
+- Source: [Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c), p. 161
+
+[pea is not read.]{bold=on}
+
+- Language: The applied form of [pa]{.v} 'give' is [pea]{.v}.
+- Grammar: The wrong form [pia]{.v} is no longer built, and [pea]{.v} is not yet built.
+- Why: The wrong form gave a second reading to words such as [kulipia]{.v}. [walinipia]{.v} in one news text is a slip for [walinipigia]{.v} 'they called me'.
+- Words: 55 word forms lose the wrong reading.
+- The exception ends when: [pea]{.v} is added with examples from texts.
+- Source: [Madan 1903](https://archive.org/details/swahilienglishdi00madauoft), Pa
+
+[New nouns for people take no -ni.]{bold=on}
+
+- Language: A place at a person is said with [kwa]{.v}, as in [kwa mhubiri]{.v}. The sources differ on [-ni]{.v}: Steere lets every noun take it, Wikipedia's Swahili grammar leaves out animate nouns.
+- Grammar: The seven nouns for people added with this change take no [-ni]{.v}. Older nouns for people still can.
+- Why: With [-ni]{.v} open, the commands [mwabuduni]{.v} 'worship him' and [watiini]{.v} 'obey them' were also read as 'at the worshipper' and 'at the obedient people'. Every use of these two in the texts is the command.
+- Words: [mwabuduni]{.v}, [mtiini]{.v}, [watiini]{.v}. Twelve forms of older nouns are still read this way.
+- The exception ends when: all nouns for people are closed to [-ni]{.v} together.
+- Source: [Steere](/objects/01a2a575-b403-1e19-5374-cf17fb29ea5c), p. 22; [Wikipedia, Swahili grammar](https://en.wikipedia.org/wiki/Swahili_grammar) (CC BY-SA 4.0)
+
+[Names spelled like another word are listed.]{bold=on}
+
+- Language: Capital letters mark names in writing. A name and a common word can have the same letters.
+- Grammar: 136 names that were read only as another word are entries of their own, and [kurani]{.v} is a second spelling of [quran]{.v}. A real other word keeps its reading.
+- Why: The text means the name, and a missing name shows the reader only a wrong word. Some of the wrong readings were offensive.
+- Words: [Noa]{.v} (Matthew 24:37), [Refani]{.v} (Acts 7:43), [Yafa]{.v} (Acts 9:36), [Bashani]{.v}.
+- The exception ends when: the parser can use the capital letter to choose.
+- Source: the verses themselves, in the Biblica Swahili Bible and a second open Swahili Bible (the Unlocked Literal Bible), both CC BY-SA 4.0; the choice is our own analysis.
 :::
 
 ---
@@ -5171,7 +5471,7 @@ Word classes (25):
 - Relative word (word class)
 - Verb (word class)
 
-Affix slots (88):
+Affix slots (90):
 
 - S-AC adjectival concord (slot)
 - S-AC-8 (slot)
@@ -5203,7 +5503,7 @@ Affix slots (88):
 - S-INF2 (slot)
 - S-INFNEG (slot)
 - S-KAS (slot)
-- S-SIPO (slot)
+- S-COPREL (slot)
 - S-SNEG (slot)
 - S-ASM (slot)
 - S-KWIB (slot)
@@ -5231,6 +5531,10 @@ Affix slots (88):
 - S-TAMX (slot)
 - S-TAMB (slot)
 - S-TAMXB (slot)
+- S-REL-TAKA-OM (slot)
+- S-TAMTAKAB (slot)
+- S-REL-TAKA (slot)
+- S-TAMTAKA (slot)
 - S-SM (slot)
 - S-FVS-KU (slot)
 - S-FVS-BE (slot)
@@ -5243,7 +5547,11 @@ Affix slots (88):
 - S-OMKU (slot)
 - S-RELA (slot)
 - S-ASM1 (slot)
+- S-SM-1PL (slot)
+- S-SM-NON1PL (slot)
 - S-FVS (slot)
+- S-FVENI (slot)
+- S-FVNG (slot)
 - S-POSTO (slot)
 - S-POSTR (slot)
 - S-POST (slot)
@@ -5251,18 +5559,12 @@ Affix slots (88):
 - S-NAENC (slot)
 - S-RELSUF (slot)
 - S-LOCENC (slot)
-- S-JE (slot)
-- S-FVA-KA (slot)
-- S-KA-COLL (slot)
 - S-POST-PL (slot)
-- S-REL-TAKA (slot)
-- S-REL-TAKA-OM (slot)
-- S-SM-1PL (slot)
-- S-SM-NON1PL (slot)
-- S-TAMTAKA (slot)
-- S-TAMTAKAB (slot)
+- S-JE (slot)
+- S-KA-COLL (slot)
+- S-FVA-KA (slot)
 
-Inflection classes (71):
+Inflection classes (72):
 
 - 9/10 abbreviation, takes no affixes (class)
 - CONCORD-OVERT (class)
@@ -5335,6 +5637,7 @@ Inflection classes (71):
 - EXT passive output (class)
 - EXT after C-final loan APPL (class)
 - EXT after z-CAUS (class)
+- defective zero ending (ngali) (class)
 
 Phonemes (46):
 
@@ -5385,7 +5688,7 @@ Phonemes (46):
 - ũ (phoneme)
 - ø (phoneme)
 
-Gloss abbreviations (85):
+Gloss abbreviations (128):
 
 - 1 (gloss)
 - 10 (gloss)
@@ -5403,6 +5706,12 @@ Gloss abbreviations (85):
 - 7 (gloss)
 - 8 (gloss)
 - 9 (gloss)
+- abstr-no (gloss)
+- abstr-ok (gloss)
+- actix-no (gloss)
+- actix-ok (gloss)
+- actx-no (gloss)
+- actx-ok (gloss)
 - af-con (gloss)
 - af-inv (gloss)
 - ag-cho-n (gloss)
@@ -5417,8 +5726,16 @@ Gloss abbreviations (85):
 - ag-yo-y (gloss)
 - ag-zo-n (gloss)
 - ag-zo-y (gloss)
+- agta-no (gloss)
+- agta-ok (gloss)
+- applx-no (gloss)
+- applx-ok (gloss)
 - caus-no (gloss)
 - caus-ok (gloss)
+- caussh-no (gloss)
+- caussh-ok (gloss)
+- causx-no (gloss)
+- causx-ok (gloss)
 - cond (gloss)
 - cons (gloss)
 - ctrf (gloss)
@@ -5442,19 +5759,48 @@ Gloss abbreviations (85):
 - imp-no (gloss)
 - imp-ok (gloss)
 - ku (gloss)
+- kusbj-ku (gloss)
+- kusbj-other (gloss)
+- lewx-no (gloss)
+- lewx-ok (gloss)
+- locni-no (gloss)
+- locni-ok (gloss)
 - neg (gloss)
+- negx-no (gloss)
+- negx-ok (gloss)
 - ngi (gloss)
+- nmix-no (gloss)
+- nmix-ok (gloss)
 - no-sha (gloss)
 - noku (gloss)
 - noobj (gloss)
+- nten-no (gloss)
+- nten-ok (gloss)
+- o34-no (gloss)
+- o34-ok (gloss)
+- o56-no (gloss)
+- o56-ok (gloss)
+- o78-no (gloss)
+- o78-ok (gloss)
 - obj (gloss)
+- object-unmarked (gloss)
 - om (gloss)
+- passx-no (gloss)
+- passx-ok (gloss)
 - pl (gloss)
 - pm-c (gloss)
 - pm-o (gloss)
 - prf (gloss)
 - prs (gloss)
 - pst (gloss)
+- recx-no (gloss)
+- recx-ok (gloss)
+- redupx-no (gloss)
+- redupx-ok (gloss)
+- relsuf-no (gloss)
+- relsuf-ok (gloss)
+- rfl-no (gloss)
+- rfl-ok (gloss)
 - rg-cho (gloss)
 - rg-lo (gloss)
 - rg-o (gloss)
@@ -5466,14 +5812,23 @@ Gloss abbreviations (85):
 - sit (gloss)
 - sp-2pl (gloss)
 - sp-ok (gloss)
+- stat-no (gloss)
+- stat-ok (gloss)
+- statx-no (gloss)
+- statx-ok (gloss)
 - tm-c (gloss)
 - tm-o (gloss)
 - tr-i (gloss)
 - tr-t (gloss)
 - vp-c (gloss)
 - vp-o (gloss)
+- zcausx-no (gloss)
+- zcausx-ok (gloss)
+- zix-no (gloss)
+- zix-ok (gloss)
 
 Exception features with a gloss abbreviation (not all of them; see [Exceptions and rejected forms](/objects/01a21dbe-981d-d2cc-8910-dd88b6377f69)):
 
 - adj-i (exception feature)
+- xk (exception feature)
 :::

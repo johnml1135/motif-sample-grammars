@@ -1902,6 +1902,13 @@
         "link": "Articles and licence"
       }
     ],
+    "swh": [
+      {
+        "text": "FLORES-200 and NTREX-128 are known text for this grammar. Until 2026-12-30 some missing words were chosen from their unread words, 37 entries are tagged with them as a source, and 19 glosses were corrected after reading FLORES-200 sentences. Their figures show coverage of known text and must not be read as a score on new text.",
+        "url": "https://github.com/johnml1135/pangloss-public-grammars/blob/main/grammars/swh/README.md",
+        "link": "Sources of the Swahili grammar"
+      }
+    ],
     "tam": [
       {
         "text": "NTREX-128 and FLORES-200 are known text for this grammar. 128 stems were added from words it could not read in a sample of 291 of their sentences, and the meanings of at least 115 more words were written from their sentences. Their figures show coverage of known text and must not be read as a score on new text.",

@@ -9,12 +9,12 @@ sources:
     url: https://ebible.org/swhonen/copyright.htm
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "82 lexical entry Bibliography tags (swhonen@2bde52b4 CC-BY-SA-4.0) and build-split corpus frequency used to choose lemma forms and rank grammar gaps (no sentences copied). Provenance note (2026-12-29): during the 2026-12-28 rules-c2 / unread-1 inspection, 7 unread words from the held-out bible_h split (4 bible_h-only: dinariniione, kristohuyu, tajirikuingia, wanaong'ang'ana; 3 shared with swhonmm: korbani, shigionothi, wanoogopwa) appeared in a working unread list (run/rules-c2/bible-unread-now.txt), so bible_h is not strictly unseen."
+    copied: "82 lexical entry Bibliography tags (swhonen@2bde52b4 CC-BY-SA-4.0) and word counts used to choose lemma forms and rank grammar gaps (no sentences copied). Bible names in the lexicon were read in its verses, whole Bible. No book of it is unseen text for this grammar, the books once held out (Ruth, Jonah, Habakkuk, Mark, Philippians, James, 1 John) included."
   - name: Door43 Unlocked Literal Bible Swahili (eBible swhulb), Door43 2019 (source 2021-03-16 / 2025-12-12)
     url: https://ebible.org/swhulb/copyright.htm
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "5 lexical entry Bibliography tags (swhulb@2bde52b4 CC-BY-SA-4.0), 4 single-word spelling-evidence Text entries (no sentences), and build-split corpus frequency used to choose lemma forms"
+    copied: "5 lexical entry Bibliography tags (swhulb@2bde52b4 CC-BY-SA-4.0), 4 single-word spelling-evidence Text entries (no sentences), and word counts used to choose lemma forms. Bible names were read in its verses too, so it is not unseen text"
   - name: Swahili News Classification Dataset v0.2 (Zenodo 10.5281/zenodo.5514203)
     url: https://zenodo.org/records/5514203
     licence: CC-BY-4.0
@@ -24,22 +24,22 @@ sources:
     url: https://en.wiktionary.org/wiki/Wiktionary:Copyrights
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "5,238 lexical entry Bibliography tags (lemma, part of speech, English gloss) across 5 extracts: kaikki@24fc43b2 (4,931), kaikki-en@f5859f14 (289), kaikki-ru@c4a5bc57 (14), kaikki-fr@93f82754 (3), kaikki-pt@85cd565e (1), each tagged CC-BY-SA-4.0 in its Bibliography"
+    copied: "5,194 lexical entry Bibliography tags (lemma, part of speech, English gloss) across 5 extracts: kaikki@24fc43b2 (4,887), kaikki-en@f5859f14 (289), kaikki-ru@c4a5bc57 (14), kaikki-fr@93f82754 (3), kaikki-pt@85cd565e (1), each tagged CC-BY-SA-4.0 in its Bibliography"
   - name: Lane-authored entries and glosses (Motif swh lane)
     url: https://github.com/johnml1135/pangloss-public-grammars
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "Live grammar as of Apply #89 (2026-12-30; Applies #84–#89: rules-o, words-b3, guide-b6, names-b7, guide-b7, guide-b8; Motif 3979a5a355 / PanGloss 0.59.0; 25,847 lexical entries total, 0 untagged; 21 CatalogSourceId tags; 71 inflection classes, 71/71 linked in Guide; 120,090 / 143,509 = 83.68% build-corpus reach; 0/91 negative sets; 1.226x running parser-work total; BI-180 prose-only Guide markup/link refresh — 22 non-Swahili/code {.v} marks removed, 86 bare stems/affixes hyphenated across 17 sections, GDR-43 Examples cleared, GDR-72 linked to 9/10 abbreviation, takes no affixes; BI-31 & BI-123 closed; multi-source entries carry semicolon-separated Bibliography tags): 20,966 lane-authored Bibliography tags (20,965 tagged swh-lane@2026-12-18..2026-12-30 CC-BY-SA-4.0: 12-18 (654), 12-19 (10), 12-22 (188), 12-23 (444), 12-24 (127), 12-25 (189), 12-26 (449), 12-28 (8,778), 12-29 (9,501), 12-30 (625), plus 1 tagged swh-lane@2026-12-28 CC-BY-4.0), morphological templates, phonological/ad hoc rules, and 71 Grammar Guide sections"
+    copied: "The grammar rules, 21,135 of the 25,985 lexical entries, and the 71 sections of the Grammar Guide, as of 2026-12-31 (Motif 2fc597728a, PanGloss 0.62.0). Every entry names its source in its Bibliography, except one spelling variant whose main entry names it. Some entries name two sources. Added since the last published version: corrections of wrong readings in the New Testament, 136 names that were read only as another word (128 from the two Bible translations, with the English forms from the verses, and 8 from the news texts), a second spelling of the word for the Quran, and corrected Guide sections. Of 143,839 word forms in the word list used to build the grammar, 120,264 (83.6%) get at least one reading; the list also holds forms that should not be read, and a reading is not always the right one"
   - name: FLORES-200 (Meta / OLDI, dev + devtest eng_Latn–swh_Latn, 2,009 aligned pairs)
     url: https://github.com/facebookresearch/flores/blob/main/flores200/README.md
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "35 lexical entry Bibliography tags (flores-200@dev-devtest CC-BY-SA-4.0) for gloss/lemma verification (no sentences copied)"
+    copied: "35 lexical entry Bibliography tags (flores-200@dev-devtest CC-BY-SA-4.0) for gloss/lemma verification (no sentences copied). 19 more glosses were corrected after reading its sentences. Some missing words were also chosen from its unread words. Used for building until 2026-12-30 and only for measuring since then, so figures on it are not figures on unseen text"
   - name: NTREX-128 (Microsoft Translator, newstest2019 eng–swa, 1,997 aligned pairs)
     url: https://github.com/MicrosoftTranslator/NTREX
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "2 lexical entry Bibliography tags (ntrex-128@468c6b69 CC-BY-SA-4.0) for gloss/lemma verification (no sentences copied)"
+    copied: "2 lexical entry Bibliography tags (ntrex-128@468c6b69 CC-BY-SA-4.0) for gloss/lemma verification (no sentences copied). Some missing words were also chosen from its unread words. Used for building until 2026-12-30 and only for measuring since then, so figures on it are not figures on unseen text"
   - name: TICO-19 (OPUS v2020-10-28, en–sw, 3,071 aligned pairs)
     url: https://tico-19.github.io/LICENSE.md
     licence: CC0-1.0
@@ -68,7 +68,7 @@ sources:
     url: https://github.com/openscriptures/morphhb
     licence: CC-BY-4.0
     use: consulted
-  - name: Biblica Toleo Wazi Neno / Open Neno 2024 (eBible swhonmm), used as an evaluation corpus outside the project; provenance note (2026-12-29) — 5 unread words (korbani, shigionothi, wanoogopwa, metheg-amma, nimerushwa-rushwa) appeared in a 2026-12-28 working unread list (run/rules-c2/bible-unread-now.txt), so swhonmm is not strictly unseen
+  - name: Biblica Toleo Wazi Neno / Open Neno 2024 (eBible swhonmm), used as an evaluation corpus outside the project; some of its unread words were seen while the grammar was built, so it is not unseen text
     url: https://ebible.org/swhonmm/copyright.htm
     licence: CC-BY-SA-4.0
     use: consulted
