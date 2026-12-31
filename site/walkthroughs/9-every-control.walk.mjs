@@ -9,6 +9,10 @@ import { grammarPage } from './pages/grammar.mjs';
 import { scratchpad } from './pages/scratchpad.mjs';
 
 const BY_SIZE = [...SMALL].sort((a, b) => a.packBytes - b.packBytes);
+const ANY_SIZE = [...GRAMMARS].sort((a, b) => a.packBytes - b.packBytes);
+const TAB_IDS = [...new Set(GRAMMARS.flatMap((g) => tabIds(g.code)))];
+// These tabs start the parser, which a large grammar asks about first; the others never do.
+const NEEDS_PARSER = ['try', 'scratchpad'];
 const HTML = new Map(GRAMMARS.map((g) => [g.code, readText(`${g.code}/index.html`)]));
 
 /** Half way down a Guide or Issues page, the contents list and the text do not lie over each other. */
@@ -266,7 +270,7 @@ const OPENED = [
     name: 'phonology with columns to show',
     scope: '[data-tab-panel="phonology"] .ph-view:not([hidden]) .ph-toggle',
     // It needs no parser, so a large grammar will do.
-    from: [...GRAMMARS].sort((a, b) => a.packBytes - b.packBytes),
+    from: ANY_SIZE,
     has: (g) => HTML.get(g.code).includes('data-show-aside'),
     lacking: 'no Phonology tab keeps columns out of the way',
     async arrange(page, grammar) {
@@ -349,17 +353,29 @@ function panelControlEstimate(html, id) {
   return (panel.match(/<(?:a\b[^>]*\bhref=|button\b|input\b|select\b|textarea\b|summary\b)|\brole="button"/gi) || []).length;
 }
 
-/** Of the grammars that have the tab, the one whose data promises the most kinds of control on it. */
-function richest(id, size) {
-  const has = BY_SIZE.filter((g) => tabIds(g.code).includes(id));
-  const promised = (g) => required(`${id} tab`, HTML.get(g.code), size, g).length;
+/**
+ * The grammars a tab's controls are used on: the one whose data promises the most kinds of control
+ * on it, then any that adds a kind those before it lack.
+ */
+function walkedOn(id, size) {
+  const has = (NEEDS_PARSER.includes(id) ? BY_SIZE : ANY_SIZE).filter((g) => tabIds(g.code).includes(id));
+  const promised = (g) => required(`${id} tab`, HTML.get(g.code), size, g);
   const fallback = (g) => panelControlEstimate(HTML.get(g.code), id);
-  return has.reduce((best, g) => {
-    const p = promised(g);
-    const bp = promised(best);
+  const richest = has.reduce((best, g) => {
+    const p = promised(g).length;
+    const bp = promised(best).length;
     if (p !== bp) return p > bp ? g : best;
     return fallback(g) > fallback(best) ? g : best;
   }, has[0]);
+  const chosen = richest ? [richest] : [];
+  const covered = new Set(chosen.flatMap(promised));
+  for (const g of has) {
+    const more = promised(g).filter((name) => !covered.has(name));
+    if (!more.length) continue;
+    chosen.push(g);
+    more.forEach((name) => covered.add(name));
+  }
+  return chosen;
 }
 
 for (const { name: size, ...screen } of VIEWPORTS) {
@@ -438,27 +454,28 @@ for (const { name: size, ...screen } of VIEWPORTS) {
       });
     }
 
-    for (const id of [...new Set(SMALL.flatMap((g) => tabIds(g.code)))]) {
-      const grammar = richest(id, size);
-      test(`${grammar.name}, ${id} tab: using each control does something`, async ({ page }) => {
-        const expected = required(`${id} tab`, HTML.get(grammar.code), size, grammar);
-        if (!expected.length && panelControlEstimate(HTML.get(grammar.code), id) === 0) {
-          notWalked(test, `${grammar.code} ${id} clicks`, 'no grammar has controls on this tab');
-          test.skip(true, `no grammar has controls on the ${id} tab`);
-        }
-        test.setTimeout(180_000);
-        await expectClicksDoSomething(page, {
-          where: `${grammar.code} ${id}`,
-          // The header, tabs and footer are the same round every tab: used once.
-          frame: id === 'try',
-          expected,
-          restore: async () => {
-            // A fresh page each time keeps one click from hiding the next one's effect.
-            await onTab(page, grammar, id);
-            await TABS[id]?.(page, grammar);
-          },
+    for (const id of TAB_IDS) {
+      for (const grammar of walkedOn(id, size)) {
+        test(`${grammar.name}, ${id} tab: using each control does something`, async ({ page }) => {
+          const expected = required(`${id} tab`, HTML.get(grammar.code), size, grammar);
+          if (!expected.length && panelControlEstimate(HTML.get(grammar.code), id) === 0) {
+            notWalked(test, `${grammar.code} ${id} clicks`, 'no grammar has controls on this tab');
+            test.skip(true, `no grammar has controls on the ${id} tab`);
+          }
+          test.setTimeout(180_000);
+          await expectClicksDoSomething(page, {
+            where: `${grammar.code} ${id}`,
+            // The header, tabs and footer are the same round every tab: used once.
+            frame: id === 'try',
+            expected,
+            restore: async () => {
+              // A fresh page each time keeps one click from hiding the next one's effect.
+              await onTab(page, grammar, id);
+              await TABS[id]?.(page, grammar);
+            },
+          });
         });
-      });
+      }
     }
 
     for (const state of OPENED) {
@@ -498,9 +515,8 @@ test('every kind of control is used in some state, or says why it is skipped', (
   const add = (names) => names.forEach((name) => clicked.add(name));
   for (const { name: size } of VIEWPORTS) {
     for (const [state, , file] of PAGES) add(required(state, readText(file), size));
-    for (const id of new Set(SMALL.flatMap((g) => tabIds(g.code)))) {
-      const grammar = richest(id, size);
-      add(required(`${id} tab`, HTML.get(grammar.code), size, grammar));
+    for (const id of TAB_IDS) {
+      for (const grammar of walkedOn(id, size)) add(required(`${id} tab`, HTML.get(grammar.code), size, grammar));
     }
     for (const state of OPENED) {
       const grammar = !state.screens || state.screens.includes(size) ? grammarFor(state) : undefined;
