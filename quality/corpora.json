@@ -1901,6 +1901,13 @@
         "url": "https://github.com/johnml1135/pangloss-public-grammars/blob/main/quality/corpora.json",
         "link": "Articles and licence"
       }
+    ],
+    "tam": [
+      {
+        "text": "NTREX-128 and FLORES-200 are known text for this grammar. 128 stems were added from words it could not read in a sample of 291 of their sentences, and the meanings of at least 115 more words were written from their sentences. Their figures show coverage of known text and must not be read as a score on new text.",
+        "url": "https://github.com/johnml1135/pangloss-public-grammars/blob/main/grammars/tam/README.md",
+        "link": "Sources of the Tamil grammar"
+      }
     ]
   }
 }
