@@ -51,7 +51,8 @@ sources:
   - name: NTREX-128 (Microsoft Translator, newstest2019-ref.isl), parallel reference sentences
     url: https://github.com/MicrosoftTranslator/NTREX
     licence: CC-BY-SA-4.0
-    use: consulted
+    use: copied
+    copied: "about 546 lexical entries: 529 proper names whose gender, case class or meaning was read from its sentences, and 17 other words glossed from its aligned sentences; its unread words were also used to choose other entries, whose meanings come from Kaikki. No sentence is copied. These entries do not yet carry an NTREX-128 tag of their own. Figures on NTREX-128 are therefore not figures on unseen text"
   - name: Wikipedia and Wiktionary grammar reference pages (Icelandic grammar, Icelandic orthography, Template:is-ndecl/documentation, Template:is-adecl/documentation, Hljóðvarp, Hljóðskipti, Miðmynd)
     url: https://en.wikipedia.org/wiki/Icelandic_grammar
     licence: CC-BY-SA-4.0

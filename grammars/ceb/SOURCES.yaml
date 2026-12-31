@@ -51,10 +51,11 @@ sources:
     licence: LicenseRef-Unknown
     use: copied
     copied: phonological rules (31), compound rule (1, Compass hyphen compound), ad hoc prohibitions (14), exception features (50), parts of speech (15, incl. cmpL), affix templates (4), inflection class (1), affix processes (54), and 19 Grammar Guide records (66 sections); released by the lane under the outgoing licence. Of the 28,346 total LexEntry records, 949 carry no `<Bibliography>` tag (567 stems, 246 bound stems, 108 prefixes, 15 suffixes, 6 circumfixes, 4 infixes, 3 enclitics). The 382 untagged non-stems (affixes, clitics and bound stems) are primarily lane-authored; the remaining 567 untagged stems await source tagging or removal
-  - name: FLORES-200 Cebuano-English parallel dataset (dev + devtest, 2,009 aligned pairs, Meta / OLDI), used only as modern non-biblical parallel reference outside the project
+  - name: FLORES-200 Cebuano-English parallel dataset (dev + devtest, 2,009 aligned pairs, Meta / OLDI)
     url: https://github.com/facebookresearch/flores/blob/main/flores200/README.md
     licence: CC-BY-SA-4.0
-    use: consulted
+    use: copied
+    copied: "about 220 entries were added because the word occurs in FLORES-200 (their glosses and definitions come from other sources), and one compound rule, its word category and one use of the prefix di- are based on FLORES-200 examples, a few of which are quoted as single words in definitions; no FLORES-200 sentences or translations were knowingly copied. Figures on FLORES-200 are therefore not figures on unseen text"
   - name: Tatoeba Cebuano-English parallel sentences (OPUS Tatoeba v2026-07-08, 424 pairs), used only as colloquial reference outside the project
     url: https://tatoeba.org/
     licence: CC-BY-2.0-FR
