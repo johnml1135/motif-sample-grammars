@@ -1895,6 +1895,13 @@
     }
   ],
   "notes": {
+    "isl": [
+      {
+        "text": "NTREX-128 is known text for this grammar. From 2026-12-24 to 2026-12-29 it was a building text: 546 entries were made from its sentences, and other words were chosen because the grammar could not read them there. Since then it is used only for measuring. Its figure shows coverage of known text and must not be read as a score on new text.",
+        "url": "https://github.com/johnml1135/pangloss-public-grammars/blob/main/grammars/isl/README.md",
+        "link": "Sources of the Icelandic grammar"
+      }
+    ],
     "sme": [
       {
         "text": "The Wikipedia sample is known text: the grammar’s word list was built from this text. Its figure shows coverage of known text and must not be read as a score on new text.",
