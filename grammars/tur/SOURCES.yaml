@@ -19,12 +19,12 @@ sources:
     url: https://kaikki.org/dictionary/Turkish/
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "7,226 lexical entries (7,225 stems + 1 affix; 7,200 sole + 26 multi-tag; lemma, part of speech, English gloss), each tagged kaikki@2026-10-30 CC-BY-SA-4.0 in its Bibliography; 3 compound stems removed in s102-s112 decomposition and +4 stems added in s115; stems are ones that occur in the New Testament, news and Wikipedia texts, except part of the 225 common verbs added on 2026-12-30, which come from the dictionary itself"
+    copied: "7,254 lexical entries (7,253 stems + 1 affix; 7,228 sole + 26 multi-tag; lemma, part of speech, English gloss), each tagged kaikki@2026-10-30 CC-BY-SA-4.0 in its Bibliography; 3 compound stems removed in s102-s112 decomposition and +4 stems added in s115; stems are ones that occur in the New Testament, news and Wikipedia texts, except part of the common verbs added on 2026-12-30, which come from the dictionary itself"
   - name: Wiktionary (Turkish edition, trwiktionary dump of 2026-10-30) via kaikki.org Wiktextract (text also under GFDL; the CC BY-SA 4.0 option is elected; cite Ylonen, LREC 2022)
     url: https://kaikki.org/trwiktionary/
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "567 lexical entries (559 sole + 8 multi-tag stems; stem, inflected forms, part of speech; meanings translated into English by the lane; +32 stems added in s115), each tagged kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0 in its Bibliography"
+    copied: "566 lexical entries (558 sole + 8 multi-tag stems; stem, inflected forms, part of speech; meanings translated into English by the lane; +32 stems added in s115), each tagged kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0 in its Bibliography"
   - name: Wikidata (Turkish and language-independent labels and aliases via the QLever endpoint, retrieved 2026-12-29)
     url: https://www.wikidata.org/wiki/Wikidata:Licensing
     licence: CC0-1.0
@@ -44,7 +44,7 @@ sources:
     url: https://github.com/johnml1135/pangloss-public-grammars
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "Live grammar as of 2026-12-30 (Motif 3979a5a355 / PanGloss 0.59.0; dictionary forms on 10,188 entries, readable affix template names, 225 common verbs added; 17,472 entries total = 17,311 stems + 161 affixes: 14,765 tagged [14,764 stems + 1 affix, 142 multi-tag] + 2,707 untagged lane-authored [2,547 stems + 160 affixes]; 19 affix templates, 45 slots, 11 phonological rules, 215 ad hoc rules [212 morph + 3 allo], 75 phonemes, 94 environments [0 orphans], 4 stem names, 1 inflection class, 4 exception features, 53 closed features, 15 CatalogSourceId annotations, 1 Text [72 wordforms]; 7 Guide records, 48 sections, 612 links, 324/324 examples in sync; Active Sources 48,306/53,241 = 90.73%, New Testament 99.98% of running words by the Quality page, BI-120 uncleaned ge5 94.89%+ running tokens / 85.11%+ types, Rehearsal 3 97.63% valid Turkish): 160 of the 161 affixes without a source tag, 2,547 untagged lane-authored stems (2,369 pre-s100 verified in s96-attrib-audit to carry no copied dictionary text, plus s100-s113 additions less 48 decomposed compounds), plus the phonological rules, affix templates, stem names, ad hoc prohibitions and Grammar Guide prose; released by the lane under the outgoing licence"
+    copied: "Live grammar as of 2026-12-30 (Motif 3979a5a355 / PanGloss 0.59.0; dictionary forms on 10,188 entries, readable affix template names; case, tense, aspect, mood and evidentiality marked as features; 17,499 entries total = 17,338 stems + 161 affixes: 14,792 tagged [14,791 stems + 1 affix, 142 multi-tag] + 2,707 untagged lane-authored [2,547 stems + 160 affixes]; 22 affix templates, 52 slots, 11 phonological rules, 221 ad hoc rules [218 morph + 3 allo], 75 phonemes, 94 environments [0 orphans], 4 stem names, 1 inflection class, 4 exception features, 61 closed features, 33 CatalogSourceId annotations, 1 Text [72 wordforms]; 7 Guide records, 48 sections, 632 links, 342 example words checked and in sync; New Testament 99.98% of running words by the Quality page): 160 of the 161 affixes without a source tag, 2,547 untagged lane-authored stems (2,369 pre-s100 verified in s96-attrib-audit to carry no copied dictionary text, plus s100-s113 additions less 48 decomposed compounds), plus the phonological rules, affix templates, stem names, ad hoc prohibitions and Grammar Guide prose; released by the lane under the outgoing licence"
   - name: Tatoeba Turkish-English parallel sentences (OPUS Tatoeba v2026-07-08), used only for gloss and collocation verification outside the project
     url: https://tatoeba.org/
     licence: CC-BY-2.0-FR
@@ -92,4 +92,16 @@ sources:
   - name: Wikipedia, Turkish phonology (rev. 1389891455), consulted for sounds and spelling (Guide GDR-1); nothing copied
     url: https://en.wikipedia.org/w/index.php?title=Turkish_phonology&oldid=1389891455
     licence: CC-BY-SA-4.0
+    use: consulted
+  - name: Universal Dependencies, documentation of the Turkish features Case, Tense, Aspect, Mood and Evident, consulted for the names and values of the case and verb features; nothing copied
+    url: https://universaldependencies.org/tr/feat/Evident.html
+    licence: LicenseRef-Unknown
+    use: consulted
+  - name: 'Kappler and Tsiplakou 2018, "Miş and miʃimu: An instance of language contact in Cyprus", consulted for the ending -mIş and for what it quotes from Göksel and Kerslake 2005; nothing copied'
+    url: https://iris.unive.it/bitstream/10278/3689382/5/Kappler_Tsiplakou%202018_mis.pdf
+    licence: LicenseRef-Unknown
+    use: consulted
+  - name: 'Meriçli, "Indirect Evidence in Denotation & Discourse: At Best Second-Best" (IULC Working Papers), consulted for the ending -mIş before -DIr; nothing copied'
+    url: https://scholarworks.iu.edu/journals/index.php/iulcwp/article/view/26056
+    licence: LicenseRef-Unknown
     use: consulted
