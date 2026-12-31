@@ -9,12 +9,12 @@ sources:
     url: https://ebible.org/tam2017/copyright.htm
     licence: CC-BY-SA-4.0
     use: copied
-    copied: '5 entries tagged tam2017 (words and senses from its verses, including proper names); word frequencies used to choose dictionary forms. No sentences are copied into the project'
+    copied: '12 entries tagged tam2017 (words and senses from its verses, including proper names); word frequencies used to choose dictionary forms. No sentences are copied into the project'
   - name: 'Biblica Open Indian Tamil Contemporary Version (eBible tamtcv), Biblica, Inc. 2005, 2020, 2022 (original work by Biblica, Inc., www.biblica.com and open.bible; the Biblica trademark is not used)'
     url: https://ebible.org/tamtcv/copyright.htm
     licence: CC-BY-SA-4.0
     use: copied
-    copied: '1,007 entries tagged tamtcv: the word and its sense come from its verses, and the English gloss is mostly the wording of an AI agent; word frequencies used to choose dictionary forms; example sentences and words in the Grammar Guide'
+    copied: '1,099 entries tagged tamtcv: the word and its sense come from its verses, and the English gloss is mostly the wording of an AI agent; word frequencies used to choose dictionary forms; example sentences and words in the Grammar Guide'
   - name: 'Tamil Wikipedia (tawiki pages-articles dump of 2026-10-01; text is also under GFDL, the CC BY-SA option is taken; text contributed before June 2023 was CC BY-SA 3.0, tagged 4.0 on the current terms of Wikimedia)'
     url: https://en.wikipedia.org/wiki/Tamil_Wikipedia
     licence: CC-BY-SA-4.0
@@ -24,7 +24,7 @@ sources:
     url: https://kaikki.org/
     licence: CC-BY-SA-4.0
     use: copied
-    copied: '3,253 entries tagged in their Bibliography (lemma, part of speech, English gloss): 2,856 with 14277cb7, 381 with 6c34b416, 16 with both'
+    copied: '3,252 entries tagged in their Bibliography (lemma, part of speech, English gloss): 2,855 with 14277cb7, 381 with 6c34b416, 16 with both'
   - name: 'Sarveswaran 2024, Morphology and Syntax of the Tamil Language (arXiv 2401.08367)'
     url: https://arxiv.org/abs/2401.08367
     licence: CC-BY-SA-4.0
@@ -44,21 +44,22 @@ sources:
     url: https://github.com/johnml1135/pangloss-public-grammars
     licence: CC-BY-SA-4.0
     use: copied
-    copied: '2,579 entries without a source tag, with 2,688 English glosses written by AI agents, and the Grammar Guide text; released under the outgoing licence. AI agents propose, judge and apply the changes to the grammar. A reading that the Guide calls approved was judged by an AI agent, and our records show no review of the analyses by a person'
-  - name: 'Leipzig Corpora Collection: Tamil news corpus based on material from 2020 (tam_news_2020_100K), https://corpora.uni-leipzig.de/. D. Goldhahn, T. Eckart, U. Quasthoff (2012): Building Large Monolingual Dictionaries at the Leipzig Corpora Collection: From 100 to 200 Languages. LREC 2012. Consulted for names and glosses, and measured (3 entries are tagged with it); it is not a held-out set'
+    copied: '2,588 entries without a source tag, with 2,696 English glosses written by AI agents, and the Grammar Guide text; released under the outgoing licence. AI agents propose, judge and apply the changes to the grammar. A reading that the Guide calls approved was judged by an AI agent, and our records show no review of the analyses by a person. The Text titled held-out-sample-300 is an old list of 300 words; the name is out of date, it is not held out and measures nothing'
+  - name: 'Leipzig Corpora Collection: Tamil news corpus based on material from 2020 (tam_news_2020_100K), https://corpora.uni-leipzig.de/. D. Goldhahn, T. Eckart, U. Quasthoff (2012): Building Large Monolingual Dictionaries at the Leipzig Corpora Collection: From 100 to 200 Languages. LREC 2012'
     url: https://wortschatz.uni-leipzig.de/en/download/Tamil
     licence: CC-BY-4.0
-    use: consulted
+    use: copied
+    copied: '528 entries tagged with it: words and names taken from its word list, with glosses by AI agents. No sentences are copied. The published version of 2026-12-29 named it as consulted only. It is not a held-out set, and figures on it are not figures on unseen text'
   - name: 'FLORES-200 dev and devtest sentences, Meta AI (NLLB Team) and OLDI'
     url: https://github.com/facebookresearch/flores
     licence: CC-BY-SA-4.0
     use: copied
-    copied: 'Some missing words were chosen from its unread words, and the meanings of at least 33 entries were written from its sentences (4 entries are tagged with it). Figures on it are therefore not figures on unseen text'
+    copied: 'Some missing words were chosen from its unread words, and the meanings of at least 33 entries were written from its sentences (5 entries are tagged with it). 128 more stems were added for words that the grammar could not read in 291 sentences, 156 of them from FLORES-200 devtest and 135 from NTREX-128. Figures on it are therefore not figures on unseen text'
   - name: 'NTREX-128 news translations, Federmann, Kocmi and Xin (2022), Microsoft Translator'
     url: https://github.com/MicrosoftTranslator/NTREX
     licence: CC-BY-SA-4.0
     use: copied
-    copied: 'Some missing words were chosen from its unread words, and the meanings of at least 82 entries were written from its sentences. Figures on it are therefore not figures on unseen text'
+    copied: 'Some missing words were chosen from its unread words, and the meanings of at least 82 entries were written from its sentences (1 entry is tagged with it). 128 more stems were added for words that the grammar could not read in 291 sentences, 135 of them from NTREX-128 and 156 from FLORES-200 devtest. Figures on it are therefore not figures on unseen text'
   - name: 'World English Bible (eBible engwebp), the English beside the Tamil verses'
     url: https://ebible.org/engwebp
     licence: LicenseRef-PublicDomain
@@ -87,13 +88,21 @@ sources:
     url: https://tamilcourse.uchicago.edu/node/59
     licence: LicenseRef-Unknown
     use: consulted
-  - name: 'Madras Tamil Lexicon (University of Madras; DSAL), looked at for 3 words whose glosses were later rewritten from Bible verses'
+  - name: 'Madras Tamil Lexicon (University of Madras; DSAL), looked at for a few words and for the ending -mai; the glosses are in our own words'
     url: https://dsal.uchicago.edu/dictionaries/tamil-lex/
     licence: CC-BY-NC-ND-2.0
     use: consulted
-  - name: 'Lehmann 1989, A Grammar of Modern Tamil; Schiffman 1999, A Reference Grammar of Spoken Tamil; Asher 1982, Tamil; Steever (ed.), The Dravidian Languages'
+  - name: 'Lehmann 1993, A Grammar of Modern Tamil; Schiffman 1999, A Reference Grammar of Spoken Tamil; Asher 1982, Tamil; Steever (ed.), The Dravidian Languages'
     url: https://openlibrary.org/search?q=schiffman+reference+grammar+of+spoken+tamil
     licence: LicenseRef-Restricted
+    use: consulted
+  - name: 'M. S. Andronov 1989, A Grammar of Modern and Classical Tamil; the grammars of Caldwell and Rhenius; Nannul; Tamil Virtual Academy, course C021'
+    url: https://openlibrary.org/search?q=andronov+grammar+of+modern+and+classical+tamil
+    licence: LicenseRef-Unknown
+    use: consulted
+  - name: 'J. P. Fabricius, Tamil and English Dictionary (DSAL)'
+    url: https://dsal.uchicago.edu/dictionaries/fabricius/
+    licence: LicenseRef-Unknown
     use: consulted
   - name: 'AI4Bharat Sangraha'
     url: https://huggingface.co/datasets/ai4bharat/sangraha
@@ -106,4 +115,7 @@ sources:
 texts:
   - guid: 56886416-cc62-5775-95ae-96350c59d3b3
     title: "Placeholder"
+    purpose: evidence
+  - guid: 01a13fb7-014c-103a-870f-b30392b3cefe
+    title: "held-out-sample-300"   # an old name; the text is not held out (sillsdev/motif#2836)
     purpose: evidence
