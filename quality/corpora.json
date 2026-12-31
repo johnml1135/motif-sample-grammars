@@ -1915,6 +1915,13 @@
         "url": "https://github.com/johnml1135/pangloss-public-grammars/blob/main/grammars/tam/README.md",
         "link": "Sources of the Tamil grammar"
       }
+    ],
+    "tur": [
+      {
+        "text": "Turkish Wikipedia is known text: words were chosen from what the grammar could not read in it. On 2026-12-31 the grammar read 1,444,994 of 1,644,393 running words of that text (87.9%). 6,770 of the unread ones are only endings written after a figure, such as the ’da of 1990’da, which the word list cut off as words. Without them the figure is 88.2%, with no change in the grammar. It shows coverage of known text and must not be read as a score on new text.",
+        "url": "https://github.com/johnml1135/pangloss-public-grammars/blob/main/grammars/tur/README.md",
+        "link": "Sources of the Turkish grammar"
+      }
     ]
   }
 }
