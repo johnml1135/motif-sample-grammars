@@ -17,14 +17,14 @@ Material copied from the sources listed in SOURCES keeps its original licence, a
 | [ThamizhiMorph (sarves/thamizhi-morph, revision adbacced)](https://github.com/sarves/thamizhi-morph) | Apache-2.0 | 190 tagged entries, and stems and affixes derived from its paradigms |
 | [A. H. Arden, A Progressive Grammar of Common Tamil (1910)](https://archive.org/details/progressivegramm00ardeiala) | LicenseRef-PublicDomain | 199 entries tagged arden-1910, and rules and affixes taken from its paradigms |
 | [The Tamil grammar authors: entries, glosses and Guide written by AI agents with Motif](https://github.com/johnml1135/pangloss-public-grammars) | CC-BY-SA-4.0 | 2,579 entries without a source tag, with 2,688 English glosses written by AI agents, and the Grammar Guide text; released under the outgoing licence. AI agents propose, judge and apply the changes to the grammar. A reading that the Guide calls approved was judged by an AI agent, and our records show no review of the analyses by a person |
+| [FLORES-200 dev and devtest sentences, Meta AI (NLLB Team) and OLDI](https://github.com/facebookresearch/flores) | CC-BY-SA-4.0 | Some missing words were chosen from its unread words, and the meanings of at least 33 entries were written from its sentences (4 entries are tagged with it). Figures on it are therefore not figures on unseen text |
+| [NTREX-128 news translations, Federmann, Kocmi and Xin (2022), Microsoft Translator](https://github.com/MicrosoftTranslator/NTREX) | CC-BY-SA-4.0 | Some missing words were chosen from its unread words, and the meanings of at least 82 entries were written from its sentences. Figures on it are therefore not figures on unseen text |
 
 ## Sources consulted (cited, not copied)
 
 | Name | Licence |
 | --- | --- |
 | [Leipzig Corpora Collection: Tamil news corpus based on material from 2020 (tam_news_2020_100K), https://corpora.uni-leipzig.de/. D. Goldhahn, T. Eckart, U. Quasthoff (2012): Building Large Monolingual Dictionaries at the Leipzig Corpora Collection: From 100 to 200 Languages. LREC 2012. Consulted for names and glosses, and measured (3 entries are tagged with it); it is not a held-out set](https://wortschatz.uni-leipzig.de/en/download/Tamil) | CC-BY-4.0 |
-| [FLORES-200 dev and devtest sentences, Meta AI (NLLB Team) and OLDI. Consulted (4 entries are tagged with it) and measured](https://github.com/facebookresearch/flores) | CC-BY-SA-4.0 |
-| [NTREX-128 news translations, Federmann, Kocmi and Xin (2022), Microsoft Translator. Consulted and measured](https://github.com/MicrosoftTranslator/NTREX) | CC-BY-SA-4.0 |
 | [World English Bible (eBible engwebp), the English beside the Tamil verses](https://ebible.org/engwebp) | LicenseRef-PublicDomain |
 | [Tatoeba contributors, tatoeba.org (Tamil and English sentence pairs, consulted for the meanings of words)](https://tatoeba.org/) | CC-BY-2.0-FR |
 | [J. P. Fabricius and K. Graul, weak verb conjugation table](https://dsal.uchicago.edu/dictionaries/fabricius/frontmatter/preface.html) | LicenseRef-Unknown |

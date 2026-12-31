@@ -49,14 +49,16 @@ sources:
     url: https://wortschatz.uni-leipzig.de/en/download/Tamil
     licence: CC-BY-4.0
     use: consulted
-  - name: 'FLORES-200 dev and devtest sentences, Meta AI (NLLB Team) and OLDI. Consulted (4 entries are tagged with it) and measured'
+  - name: 'FLORES-200 dev and devtest sentences, Meta AI (NLLB Team) and OLDI'
     url: https://github.com/facebookresearch/flores
     licence: CC-BY-SA-4.0
-    use: consulted
-  - name: 'NTREX-128 news translations, Federmann, Kocmi and Xin (2022), Microsoft Translator. Consulted and measured'
+    use: copied
+    copied: 'Some missing words were chosen from its unread words, and the meanings of at least 33 entries were written from its sentences (4 entries are tagged with it). Figures on it are therefore not figures on unseen text'
+  - name: 'NTREX-128 news translations, Federmann, Kocmi and Xin (2022), Microsoft Translator'
     url: https://github.com/MicrosoftTranslator/NTREX
     licence: CC-BY-SA-4.0
-    use: consulted
+    use: copied
+    copied: 'Some missing words were chosen from its unread words, and the meanings of at least 82 entries were written from its sentences. Figures on it are therefore not figures on unseen text'
   - name: 'World English Bible (eBible engwebp), the English beside the Tamil verses'
     url: https://ebible.org/engwebp
     licence: LicenseRef-PublicDomain
