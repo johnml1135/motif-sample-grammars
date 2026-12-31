@@ -19,12 +19,12 @@ sources:
     url: https://kaikki.org/dictionary/Turkish/
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "7,254 lexical entries (7,253 stems + 1 affix; 7,228 sole + 26 multi-tag; lemma, part of speech, English gloss), each tagged kaikki@2026-10-30 CC-BY-SA-4.0 in its Bibliography; 3 compound stems removed in s102-s112 decomposition and +4 stems added in s115; stems are ones that occur in the New Testament, news and Wikipedia texts, except part of the common verbs added on 2026-12-30, which come from the dictionary itself"
+    copied: "8,570 lexical entries (8,569 stems + 1 affix; 8,544 sole + 26 multi-tag; lemma, part of speech, English gloss), each tagged kaikki@2026-10-30 CC-BY-SA-4.0 in its Bibliography; stems are ones that occur in the New Testament, news and Wikipedia texts, except part of the common verbs added on 2026-12-30, which come from the dictionary itself; 1,311 everyday words were added on 2026-12-31, chosen from the words of Wikipedia text that the grammar could not read"
   - name: Wiktionary (Turkish edition, trwiktionary dump of 2026-10-30) via kaikki.org Wiktextract (text also under GFDL; the CC BY-SA 4.0 option is elected; cite Ylonen, LREC 2022)
     url: https://kaikki.org/trwiktionary/
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "566 lexical entries (558 sole + 8 multi-tag stems; stem, inflected forms, part of speech; meanings translated into English by the lane; +32 stems added in s115), each tagged kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0 in its Bibliography"
+    copied: "566 lexical entries (558 sole + 8 multi-tag stems; stem, inflected forms, part of speech; meanings translated into English by the lane), each tagged kaikki-trwiktionary@2026-10-30 CC-BY-SA-4.0 in its Bibliography"
   - name: Wikidata (Turkish and language-independent labels and aliases via the QLever endpoint, retrieved 2026-12-29)
     url: https://www.wikidata.org/wiki/Wikidata:Licensing
     licence: CC0-1.0
@@ -44,17 +44,21 @@ sources:
     url: https://github.com/johnml1135/pangloss-public-grammars
     licence: CC-BY-SA-4.0
     use: copied
-    copied: "Live grammar as of 2026-12-30 (Motif 3979a5a355 / PanGloss 0.59.0; dictionary forms on 10,188 entries, readable affix template names; case, tense, aspect, mood and evidentiality marked as features; 17,499 entries total = 17,338 stems + 161 affixes: 14,792 tagged [14,791 stems + 1 affix, 142 multi-tag] + 2,707 untagged lane-authored [2,547 stems + 160 affixes]; 22 affix templates, 52 slots, 11 phonological rules, 221 ad hoc rules [218 morph + 3 allo], 75 phonemes, 94 environments [0 orphans], 4 stem names, 1 inflection class, 4 exception features, 61 closed features, 33 CatalogSourceId annotations, 1 Text [72 wordforms]; 7 Guide records, 48 sections, 632 links, 342 example words checked and in sync; New Testament 99.98% of running words by the Quality page): 160 of the 161 affixes without a source tag, 2,547 untagged lane-authored stems (2,369 pre-s100 verified in s96-attrib-audit to carry no copied dictionary text, plus s100-s113 additions less 48 decomposed compounds), plus the phonological rules, affix templates, stem names, ad hoc prohibitions and Grammar Guide prose; released by the lane under the outgoing licence"
+    copied: "The grammar as of 2026-12-31 (Motif 2fc597728a, PanGloss 0.62.0): 18,834 entries = 18,671 stems + 163 affixes. 16,108 entries name a source (16,107 stems + 1 affix; 142 name more than one) and 2,726 are written by the lane (2,564 stems + 162 affixes). 10,432 dictionary forms, 25 affix templates, 53 slots, 11 phonological rules, 245 ad hoc rules (242 for morphemes + 3 for allomorphs), 75 phonemes, 95 environments, 4 stem names, 1 inflection class, 4 exception features, 62 closed features, 33 CatalogSourceId annotations, 1 Text; 7 Guide records with 48 sections, 666 links and 333 example words, checked and in sync. By the lane: 162 of the 163 affixes, 2,564 stems, plus the phonological rules, affix templates, stem names, ad hoc prohibitions and Grammar Guide prose; released by the lane under the outgoing licence"
   - name: Tatoeba Turkish-English parallel sentences (OPUS Tatoeba v2026-07-08), used only for gloss and collocation verification outside the project
     url: https://tatoeba.org/
     licence: CC-BY-2.0-FR
     use: consulted
-  - name: OPUS Wikimedia Turkish-English parallel corpus (v20260327), used only for modern Wikipedia word-frequency ranking, parallel gloss verification, and held-out blind accuracy audits outside the project (nothing copied)
+  - name: "OPUS Wikimedia Turkish-English parallel corpus (v20260327), building text: its word counts and its unread words decided which modern words were added, and its sentences were read to check meanings and spellings; a part was kept apart for blind audits; no sentence is in the project"
     url: https://opus.nlpl.eu/wikimedia/en&tr/v20260327/wikimedia
     licence: CC-BY-SA-4.0
     use: consulted
   - name: OPUS SETIMES Turkish-English news corpus (v2), consulted only for modern news word-frequency ranking outside the project (nothing copied)
     url: https://opus.nlpl.eu/SETIMES/en&tr/v2/SETIMES
+    licence: LicenseRef-Unknown
+    use: consulted
+  - name: OPUS GlobalVoices Turkish-English corpus (2018Q4), consulted only for whether a few word forms are in use; nothing copied
+    url: https://opus.nlpl.eu/GlobalVoices/en&tr/v2018q4/GlobalVoices
     licence: LicenseRef-Unknown
     use: consulted
   - name: Universal Dependencies Turkish treebanks (UD_Turkish-BOUN, UD_Turkish-Kenet, UD_Turkish-Penn), held-out evaluation reference only
@@ -81,7 +85,7 @@ sources:
     url: https://tdk.gov.tr/icerik/yazim-kurallari/
     licence: LicenseRef-Unknown
     use: consulted
-  - name: Turkish Language Association (TDK), Guncel Turkce Sozluk (sozluk.gov.tr), consulted only for whether a word is a headword, its spelling (spacing, circumflex) and its word class; no definition or example copied
+  - name: Turkish Language Association (TDK), Guncel Turkce Sozluk (sozluk.gov.tr), consulted only for whether a word is a headword, its spelling (spacing, circumflex), its word class and the accusative ending it prints; no definition or example copied
     url: https://sozluk.gov.tr/
     licence: LicenseRef-Restricted
     use: consulted
@@ -103,5 +107,13 @@ sources:
     use: consulted
   - name: 'Meriçli, "Indirect Evidence in Denotation & Discourse: At Best Second-Best" (IULC Working Papers), consulted (passages read by the rig lead, not by the lane) for the ending -mIş before -DIr; nothing copied'
     url: https://scholarworks.iu.edu/journals/index.php/iulcwp/article/view/26056
+    licence: LicenseRef-Unknown
+    use: consulted
+  - name: 'Kirby and Sevgi 2022, "Plural Possession in Turkish and Sakha" (Proceedings of the Workshop on Turkic and Languages in Contact with Turkic 7), consulted (examples read by the rig lead, not by the lane) for the ending -lArI; nothing copied'
+    url: https://doi.org/10.3765/ptu.v7i1.5320
+    licence: LicenseRef-Unknown
+    use: consulted
+  - name: '"A Word Grammar of Turkish with Morphophonemic Rules" (arXiv cmp-lg/9608013), consulted for the order of the endings after -ki and for the ending -lArI; nothing copied'
+    url: https://arxiv.org/abs/cmp-lg/9608013
     licence: LicenseRef-Unknown
     use: consulted
