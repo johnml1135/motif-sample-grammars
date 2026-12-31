@@ -9,7 +9,7 @@ sources:
     url: https://kaikki.org/dictionary/Icelandic/
     licence: CC-BY-SA-4.0
     use: copied
-    copied: '6,072 lexical entries (lemma, part of speech, gloss, inflectional patterns), each tagged kaikki@2026-10-01 CC-BY-SA-4.0 in its Bibliography. Some glosses are shortened, combined or reworded'
+    copied: '6,124 lexical entries (lemma, part of speech, gloss, inflectional patterns), each tagged kaikki@2026-10-01 CC-BY-SA-4.0 in its Bibliography. Some glosses are shortened, combined or reworded'
   - name: Kaikki French Wiktionary Icelandic extract (fr-islandais, 2026-12-01 dump; dual CC BY-SA 4.0 / GFDL, CC BY-SA 4.0 elected)
     url: https://kaikki.org/dictionary/Icelandic/
     licence: CC-BY-SA-4.0
@@ -29,7 +29,7 @@ sources:
     url: https://github.com/johnml1135/pangloss-public-grammars
     licence: CC-BY-SA-4.0
     use: copied
-    copied: 'The grammar rules, 139 lexical entries (82 tagged isl-lane@2026-12-29 CC-BY-SA-4.0 and 57 tagged isl-lane-variant@2026-12-29 CC-BY-SA-4.0 in their Bibliography) and the 66 sections of the Grammar Guide, as of 2026-12-31 (Motif 2fc597728a, PanGloss 0.62.0). The lexicon has 9,328 entries. Every stem names its source; some name two. The 177 untagged entries are 174 suffixes and 3 prefixes, written for this grammar. Corrected since isl-v0.4.0: 194 listed names in -son had a false nominative in -sonur (Jónssonur) and lacked the right one (Jónsson); 185 nouns had no gender, so that 173 wrong forms with the article were read among our test words; more than 70 masculine nouns had no dative singular, and about 60 now have one'
+    copied: 'The grammar rules, 139 lexical entries (82 tagged isl-lane@2026-12-29 CC-BY-SA-4.0 and 57 tagged isl-lane-variant@2026-12-29 CC-BY-SA-4.0 in their Bibliography) and the 67 sections of the Grammar Guide, as of 2026-12-31 (Motif 2fc597728a, PanGloss 0.62.0). The lexicon has 9,397 entries. Every stem names its source; some name two. The 177 untagged entries are 174 suffixes and 3 prefixes, written for this grammar. Corrected since isl-v0.5.0: many compounds read with the wrong one of two like-spelled words, many nouns also read as a particle and a verb, and many small words that lacked a reading. Some of each kind remain'
   - name: English Wiktionary Icelandic inflection (paradigm) tables, read through Kaikki (dual CC BY-SA 4.0 / GFDL, CC BY-SA 4.0 elected)
     url: https://en.wiktionary.org/wiki/Wiktionary:Copyrights
     licence: CC-BY-SA-4.0
@@ -62,12 +62,17 @@ sources:
     url: https://is.wikipedia.org/
     licence: CC-BY-SA-4.0
     use: copied
-    copied: 'spelling, inflection or meaning of 9 lexical entries, each tagged is-wikipedia@2026-12-31 CC-BY-SA-4.0 in its Bibliography. No article text is copied'
+    copied: 'spelling, inflection or meaning of 19 lexical entries, each tagged is-wikipedia@2026-12-31 CC-BY-SA-4.0 in its Bibliography. No article text is copied'
   - name: Icelandic Wiktionary
     url: https://is.wiktionary.org/
     licence: CC-BY-SA-4.0
     use: copied
-    copied: 'inflection or meaning of 8 lexical entries, each tagged is-wiktionary@2026-12-31 CC-BY-SA-4.0 in its Bibliography'
+    copied: 'inflection or meaning of 11 lexical entries, each tagged is-wiktionary@2026-12-31 CC-BY-SA-4.0 in its Bibliography'
+  - name: English Wiktionary, pages read online
+    url: https://en.wiktionary.org/
+    licence: CC-BY-SA-4.0
+    use: copied
+    copied: 'meaning or inflection of 4 lexical entries, each tagged en-wiktionary@2026-12-31 CC-BY-SA-4.0 in its Bibliography'
   - name: Icelandic Wikisource
     url: https://is.wikisource.org/
     licence: CC-BY-SA-4.0
