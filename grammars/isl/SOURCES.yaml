@@ -29,7 +29,7 @@ sources:
     url: https://github.com/johnml1135/pangloss-public-grammars
     licence: CC-BY-SA-4.0
     use: copied
-    copied: 'The grammar rules, 139 lexical entries (82 tagged isl-lane@2026-12-29 CC-BY-SA-4.0 and 57 tagged isl-lane-variant@2026-12-29 CC-BY-SA-4.0 in their Bibliography) and the 67 sections of the Grammar Guide, as of 2026-12-31 (Motif 2fc597728a, PanGloss 0.62.0). The lexicon has 9,397 entries. Every stem names its source; some name two. The 177 untagged entries are 174 suffixes and 3 prefixes, written for this grammar. Corrected since isl-v0.5.0: compounds read with the wrong one of two like-spelled words, nouns also read as a particle and a verb, and small words that lacked a reading'
+    copied: 'The grammar rules, 139 lexical entries (82 tagged isl-lane@2026-12-29 CC-BY-SA-4.0 and 57 tagged isl-lane-variant@2026-12-29 CC-BY-SA-4.0 in their Bibliography) and the 67 sections of the Grammar Guide, as of 2026-12-31 (Motif 2fc597728a, PanGloss 0.62.0). The lexicon has 9,397 entries. Every stem names its source; some name two. The 177 untagged entries are 174 suffixes and 3 prefixes, written for this grammar. Corrected since isl-v0.5.0: many compounds read with the wrong one of two like-spelled words, many nouns also read as a particle and a verb, and many small words that lacked a reading. Some of each kind remain'
   - name: English Wiktionary Icelandic inflection (paradigm) tables, read through Kaikki (dual CC BY-SA 4.0 / GFDL, CC BY-SA 4.0 elected)
     url: https://en.wiktionary.org/wiki/Wiktionary:Copyrights
     licence: CC-BY-SA-4.0

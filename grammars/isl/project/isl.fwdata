@@ -18591,7 +18591,7 @@ Reason: bare digits in the New Testament text, no ending</Run>
 </MorphType>
 </rt>
 <rt class="Segment" guid="065f5eb1-586d-427e-92cd-8f3660d760d8" ownerguid="7299a8bf-80db-85e2-9520-ef2c8e2acb00">
-<BeginOffset val="211" />
+<BeginOffset val="225" />
 </rt>
 <rt class="LexSense" guid="065f95cc-afb3-89a6-bb27-2ec69f2962e6" ownerguid="25e5a737-4bd2-8b99-8a36-45d89481fc62">
 <Gloss>
@@ -19469,7 +19469,7 @@ Reason: bare digits in the New Testament text, no ending</Run>
 <objsur guid="1ee09905-63dd-4c7a-a9bd-1d496743ccd6" t="o" />
 </ComplexEntryTypes>
 <DateCreated val="2026-12-22 01:12:00.659" />
-<DateModified val="2026-12-31 18:06:20.257" />
+<DateModified val="2026-12-31 18:29:52.792" />
 <DialectLabels>
 <objsur guid="a3a8188b-ab00-4a43-b925-a1eed62287ba" t="o" />
 </DialectLabels>
@@ -19528,6 +19528,7 @@ Reason: bare digits in the New Testament text, no ending</Run>
 <objsur guid="797607db-6e59-4c48-9732-76535782be35" t="o" />
 <objsur guid="7c0563e1-488e-4213-a992-b46f86c5dfb7" t="o" />
 <objsur guid="8e898157-964f-4ec4-801a-5f9bf700db8b" t="o" />
+<objsur guid="9d702711-0cd4-4ea3-9f35-3bb35f00385f" t="o" />
 <objsur guid="9e82e5de-735f-4576-b424-5a8037e521db" t="o" />
 <objsur guid="a5fabea4-61f8-4b9f-9772-aca40d70a6b1" t="o" />
 <objsur guid="a6135c78-843d-4003-8030-9396fe710126" t="o" />
@@ -35023,7 +35024,7 @@ Reason: bare digits in the New Testament text, no ending</Run>
 </MorphoSyntaxAnalysis>
 </rt>
 <rt class="StText" guid="0c001a7a-35e1-8d0a-b080-d6c4a244b5ce" ownerguid="01a2a629-9f06-e445-c256-d6da7ad86747">
-<DateModified val="2026-12-31 17:45:30.836" />
+<DateModified val="2026-12-31 18:29:52.791" />
 <Paragraphs>
 <objsur guid="59965d2e-b460-82e0-b236-217058f990dc" t="o" />
 <objsur guid="344ff737-f65a-8c6f-a0a5-d2ba30b5d74d" t="o" />
@@ -79044,7 +79045,7 @@ Reason: bare digits in the New Testament text, no ending</Run>
 <Uni>is</Uni>
 </CurVernWss>
 <DateCreated val="2026-12-22 01:11:50.983" />
-<DateModified val="2026-12-31 18:04:49.418" />
+<DateModified val="2026-12-31 18:27:54.985" />
 <Description>
 <AStr ws="en">
 <Run ws="en">Attribution: kaikki@2026-10-01 CC-BY-SA-4.0</Run>
@@ -127225,7 +127226,7 @@ Reason: Second reader blind to the first agreed 2026-12-30; New Testament MAT 2:
 </rt>
 <rt class="RnResearchNbk" guid="2d2eff07-45df-4480-82da-4abe08b3dd02" ownerguid="1c2a3fde-fd0a-45fe-a6d9-015c11d6ff91">
 <DateCreated val="2026-12-22 01:12:00.657" />
-<DateModified val="2026-12-31 18:04:49.417" />
+<DateModified val="2026-12-31 18:27:54.984" />
 <RecTypes>
 <objsur guid="738110d6-f6e1-4b4e-a7e9-bd5cd81c9612" t="o" />
 </RecTypes>
@@ -162369,11 +162370,11 @@ Reason: Second reader blind to the first agreed 2026-12-30; New Testament LUK 3:
 <Run ws="is">verðmet</Run>
 <Run ws="en"> and </Run>
 <Run ws="is">verðskulda</Run>
-<Run ws="en">. Fifty-two ad hoc rules remain across the whole project (none set to </Run>
+<Run ws="en">. No ad hoc rule in the project is set to </Run>
 <Run italic="on" ws="en">anywhere</Run>
-<Run ws="en">): forty-two use </Run>
+<Run ws="en">. Most use </Run>
 <Run italic="on" ws="en">adjacent-to-left</Run>
-<Run ws="en"> (the first morpheme directly precedes the second) and ten (the three with </Run>
+<Run ws="en"> (the first morpheme directly precedes the second). A few (among them the three with </Run>
 <Run ws="is">lag</Run>
 <Run ws="en"> "tune", </Run>
 <Run ws="is">nýlenda</Run>
@@ -162410,6 +162411,8 @@ Reason: Second reader blind to the first agreed 2026-12-30; New Testament LUK 3:
 <Segments>
 <objsur guid="34b4809e-4fb1-4e61-ab03-8510c5cdba36" t="o" />
 <objsur guid="4b830b47-9d62-4c2a-a269-0f547d01c272" t="o" />
+<objsur guid="dbc84e30-1381-4772-8758-780645d2877c" t="o" />
+<objsur guid="592c308d-809b-42af-943c-2f160220f924" t="o" />
 </Segments>
 <StyleRules>
 <Prop namedStyle="Normal"></Prop>
@@ -240917,7 +240920,7 @@ Reason: Second reader blind to the first agreed 2026-12-30; New Testament LUK 2:
 </MorphType>
 </rt>
 <rt class="Segment" guid="55ea1931-3606-4d5e-8a64-d48136ac0278" ownerguid="7299a8bf-80db-85e2-9520-ef2c8e2acb00">
-<BeginOffset val="286" />
+<BeginOffset val="300" />
 </rt>
 <rt class="MoStemMsa" guid="55ea29a9-8b30-8834-bd24-7b5d2bb92431" ownerguid="0f8f93ca-d38f-886c-bf84-ff34b0d4b532">
 <InflectionClass>
@@ -244408,7 +244411,7 @@ Reason: Second reader blind to the first agreed 2026-12-30; New Testament LUK 2:
 <Run ws="is">fé</Run>
 <Run ws="en"> + </Run>
 <Run ws="is">lag</Run>
-<Run ws="en">. Both readings are kept: the second is a duplicate, not an error, and no ban is made for it. A mark on such readings is asked of the parser (PanGloss#2120).</Run>
+<Run ws="en">. Both readings are kept: the second is a duplicate, not an error, and no ban is made for it. The parser cannot yet mark the second reading as a duplicate of the listed word, so both are shown side by side.</Run>
 </Str>
 </Contents>
 <ParseIsCurrent val="False" />
@@ -250840,6 +250843,9 @@ Reason: Second reader blind to the first agreed 2026-12-30; New Testament LUK 2:
 <ProdRestrict>
 <objsur guid="b5bbe3f4-af6e-8263-886d-0e61fb4a943b" t="r" />
 </ProdRestrict>
+</rt>
+<rt class="Segment" guid="592c308d-809b-42af-943c-2f160220f924" ownerguid="39d2ed7f-5158-8559-aa09-b184e5ddc49c">
+<BeginOffset val="481" />
 </rt>
 <rt class="LexSense" guid="592c69cc-e378-81fa-bb2f-4f1e2e391c13" ownerguid="d7d759a6-b7c3-8b18-a472-1d9de29e2282">
 <Gloss>
@@ -264225,7 +264231,7 @@ Reason: Second reader blind to the first agreed 2026-12-30; New Testament LUK 2:
 </MorphType>
 </rt>
 <rt class="StText" guid="5e21896e-0fe5-8cf6-a050-9cd7d396fbbb" ownerguid="01a2aa6f-a9a6-752c-abe6-d59a6d57ba44">
-<DateModified val="2026-12-31 18:06:20.257" />
+<DateModified val="2026-12-31 18:29:52.792" />
 <Paragraphs>
 <objsur guid="c119ab38-863c-8794-929a-2b673ae4419d" t="o" />
 <objsur guid="52cea9e4-42bb-80c8-9090-31bb3cca9553" t="o" />
@@ -287517,7 +287523,7 @@ Reason: Second reader blind to the first agreed 2026-12-30; New Testament LUK 2:
 </MorphoSyntaxAnalysis>
 </rt>
 <rt class="Segment" guid="665b38e0-ce4b-4e8a-a44e-c703fc131359" ownerguid="7299a8bf-80db-85e2-9520-ef2c8e2acb00">
-<BeginOffset val="220" />
+<BeginOffset val="234" />
 </rt>
 <rt class="FsClosedValue" guid="665c578f-3f0d-8963-b4d3-a5aca87ebeb7" ownerguid="4015a6b7-4d11-88ff-b588-65b53634d11c">
 <Feature>
@@ -321386,7 +321392,7 @@ Reason: PHP 4:20, P.S. (postscript)</Run>
 <rt class="StTxtPara" guid="7299a8bf-80db-85e2-9520-ef2c8e2acb00" ownerguid="0c001a7a-35e1-8d0a-b080-d6c4a244b5ce">
 <Contents>
 <Str>
-<Run ws="en">These types have no affix slot, because a type with a slot raises the parser's work on every word (PanGloss#1820). Pronouns, numerals and listed verbs have no template, so no ending can be added to them anyway. "IND.PRS.SG listed variant" is the slot-less one for these verbs; "IND.PRS.SG variant" keeps its slots for </Run>
+<Run ws="en">These types have no affix slot, because a type with a slot makes the parser do more work on every word, not only on these forms. Pronouns, numerals and listed verbs have no template, so no ending can be added to them anyway. "IND.PRS.SG listed variant" is the slot-less one for these verbs; "IND.PRS.SG variant" keeps its slots for </Run>
 <Run ws="is">hefi</Run>
 <Run ws="en">, </Run>
 <Run ws="is">hefir</Run>
@@ -441115,6 +441121,12 @@ Reason: bare digits in the New Testament text, no ending</Run>
 <objsur guid="c230dce2-62ba-888d-ba52-a3a5920c2b07" t="o" />
 </Senses>
 </rt>
+<rt class="CmResource" guid="9d702711-0cd4-4ea3-9f35-3bb35f00385f" ownerguid="06aa4839-bf61-46cf-8d5f-198a8cdd13d3">
+<Name>
+<Uni>Motif|2|20261231T182948Z||e03ca7c6d05ddc8ad5ba394aef9b19f9f19746e64ddc267a6b98b4ada96f454b|autonomous|</Uni>
+</Name>
+<Version val="01a2cd5b-6b74-4a92-4f8e-80eef4e30346" />
+</rt>
 <rt class="MoStemAllomorph" guid="9d70432d-a6d8-87e7-809b-f9c9a240d8a6" ownerguid="f2d0fa94-cadb-8fa7-98f4-157f71f721a3">
 <Form>
 <AUni ws="is">Hjálmarsson</AUni>
@@ -465695,7 +465707,7 @@ Reason: bare digits in the New Testament text, no ending</Run>
 </PhoneEnv>
 </rt>
 <rt class="Segment" guid="a6713697-4674-43e2-87a8-3cd1f4c1151b" ownerguid="7299a8bf-80db-85e2-9520-ef2c8e2acb00">
-<BeginOffset val="115" />
+<BeginOffset val="129" />
 </rt>
 <rt class="FsClosedValue" guid="a6715d89-8e61-8ff3-8bb4-0b8abd260907" ownerguid="9b104707-eab4-8322-a34d-e0a82cdd51f9">
 <Feature>
@@ -618477,6 +618489,9 @@ Reason: Second reader blind to the first agreed 2026-12-30; New Testament ACT 22
 <Prop namedStyle="Table Row"></Prop>
 </StyleRules>
 </rt>
+<rt class="Segment" guid="dbc84e30-1381-4772-8758-780645d2877c" ownerguid="39d2ed7f-5158-8559-aa09-b184e5ddc49c">
+<BeginOffset val="404" />
+</rt>
 <rt class="LexEntry" guid="dbc8fe45-604a-815e-ac73-f66136037746">
 <Bibliography>
 <AStr ws="en">
@@ -622203,7 +622218,7 @@ Reason: Second reader blind to the first agreed 2026-12-30; New Testament ACT 22
 <ValueState val="0" />
 </rt>
 <rt class="Segment" guid="dd218d02-a2ab-4892-ad54-6cda52c9e881" ownerguid="7299a8bf-80db-85e2-9520-ef2c8e2acb00">
-<BeginOffset val="282" />
+<BeginOffset val="296" />
 </rt>
 <rt class="MoStemMsa" guid="dd21db10-97de-8fca-a1fd-bfe59c6a4a71" ownerguid="34315411-e842-84ae-ab0f-4181dc99112a">
 <InflectionClass>
@@ -676863,7 +676878,7 @@ Reason: Second reader blind to the first agreed 2026-12-30; New Testament Mount 
 <ValueState val="0" />
 </rt>
 <rt class="Segment" guid="f11a36dc-f704-4bf9-b0d6-a9188f0ec4c8" ownerguid="7299a8bf-80db-85e2-9520-ef2c8e2acb00">
-<BeginOffset val="216" />
+<BeginOffset val="230" />
 </rt>
 <rt class="FsClosedValue" guid="f11b7136-acc9-8ab5-a151-1fb4c61b6497" ownerguid="127c4ce8-50bd-8d11-bc8a-62cb777b1293">
 <Feature>
