@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 import {
   SPELLER_SCHEMA,
+  SPELLER_SCHEMA_V1,
+  readContextualBench,
   readSpellerBench,
   renderSpellerPanel,
   renderSpellerScoreboard,
@@ -763,4 +765,271 @@ test('build-site action builds keyboard cost tables and filters English fallback
   }
   assert.match(step.run, /cldr:en-windows/);
   assert.match(step.run, /cldr:en-t-k0-windows/);
+});
+
+function sampleBenchV1(overrides = {}) {
+  return {
+    schema: SPELLER_SCHEMA_V1,
+    schemaVersion: 1,
+    lang: 'tr',
+    seed: 42,
+    maxCandidates: 20000,
+    maxEdits: 2,
+    topK: 5,
+    suggestBudgetMs: 2000,
+    sampleSize: 200,
+    panglossVersion: '0.67.0',
+    grammarSha: 'd'.repeat(64),
+    incumbent: {
+      kind: 'hunspell',
+      name: 'tr_TR',
+      version: 'unknown',
+      licence: 'unknown',
+      sourceUrl: null,
+      sourceSha256: 'e'.repeat(64),
+    },
+    corpus: {
+      id: 'tur',
+      name: 'tur.tsv',
+      licence: 'unknown',
+      url: null,
+      relation: 'consulted',
+    },
+    grammar: {
+      coverage: { typePct: 99.9, tokenPct: 99.98 },
+      far: null,
+      suggest: {
+        tier0_diacritic: { count: 100, top1Pct: 82.0, top5Pct: 94.0, completePct: 99.0, latencyP50Ms: 1.5, latencyP95Ms: 8.2 },
+        tier0_case: { count: 100, top1Pct: 0.0, top5Pct: 0.0, completePct: 100.0, latencyP50Ms: 0.2, latencyP95Ms: 1.0 },
+        d1_kbd_alpha: { count: 200, top1Pct: 76.0, top5Pct: 88.5, completePct: 60.0, latencyP50Ms: 3.1, latencyP95Ms: 22.0 },
+        d1_rand: { count: 200, top1Pct: 26.5, top5Pct: 54.0, completePct: 52.0, latencyP50Ms: 3.9, latencyP95Ms: 34.9 },
+        d2: { count: 200, top1Pct: 10.5, top5Pct: 22.5, completePct: 36.5, latencyP50Ms: 10.7, latencyP95Ms: 1159.6 },
+        rare_inflected_d1: { count: 200, top1Pct: 90.0, top5Pct: 93.0, completePct: 84.5, latencyP50Ms: 6.9, latencyP95Ms: 70.5 },
+      },
+      fuzz: { cases: 16, crashes: 0, timeouts: 0, unexpectedAccepts: 0, maxMs: 6.7 },
+    },
+    incumbentResults: {
+      coverage: { typePct: 93.78, tokenPct: 93.46 },
+      far: null,
+      suggest: {
+        tier0_diacritic: { count: 100, top1Pct: 35.0, top5Pct: 50.0, completePct: 100.0, latencyP50Ms: 39.0, latencyP95Ms: 48.0 },
+        d1_kbd_alpha: { count: 200, top1Pct: 24.5, top5Pct: 57.0, completePct: 100.0, latencyP50Ms: 38.0, latencyP95Ms: 44.1 },
+      },
+      fuzz: { cases: 16, crashes: 0, timeouts: 0, unexpectedAccepts: 1, maxMs: 0.01 },
+    },
+    ...overrides,
+  };
+}
+
+test('readSpellerBench ingests PanGloss 0.67.0 camelCase schema, BCP-47 aliases, and rejects invalid v1 payloads', (t) => {
+  const dir = makeTempDir(t);
+  const f = writeJson(path.join(dir, 'tur.json'), sampleBenchV1());
+  const ok = readSpellerBench(f, 'tur', {
+    expectedGrammarSha: 'd'.repeat(64),
+    expectedPanglossVersion: '0.67.0',
+  });
+  assert.ok(ok.data, ok.reason);
+  assert.equal(ok.data.coverage.pangloss.type_pct, 99.9);
+  assert.equal(ok.data.coverage.incumbent.token_pct, 93.46);
+  assert.equal(ok.data.fuzz.n, 16);
+  assert.equal(ok.data.fuzz.unexpected_accepts, 0);
+  assert.equal(ok.data.suggest.d1_kbd_alpha.pangloss.top5_pct, 88.5);
+  assert.equal(ok.data.suggest.d1_kbd_alpha.incumbent.top5_pct, 57.0);
+
+  // Freshness mismatch marks mismatchKind: 'freshness' and still parses with allowUnmatched.
+  const stale = readSpellerBench(f, 'tur', {
+    expectedGrammarSha: 'f'.repeat(64),
+    expectedPanglossVersion: '0.59.0',
+  });
+  assert.equal(stale.data, undefined);
+  assert.equal(stale.mismatchKind, 'freshness');
+  assert.equal(stale.mismatch.grammar, true);
+  assert.equal(stale.mismatch.version, true);
+
+  const allowed = readSpellerBench(f, 'tur', {
+    expectedGrammarSha: 'f'.repeat(64),
+    expectedPanglossVersion: '0.59.0',
+    allowUnmatched: true,
+  });
+  assert.ok(allowed.data, allowed.reason);
+  assert.equal(allowed.mismatch.grammar, true);
+  assert.equal(allowed.mismatch.version, true);
+
+  const html = renderSpellerPanel(allowed.data, 'Turkish', { snapshotMismatch: allowed.mismatch });
+  assert.match(html, /Measured on a separate snapshot/);
+  assert.match(html, /PanGloss 0\.67\.0/);
+  assert.match(html, /PanGloss 0\.59\.0/);
+  assert.match(html, /0 unexpected accepts/);
+  assert.match(html, /unknown licence/);
+  assert.doesNotMatch(html, /tr_TR unknown/);
+
+  // Invalid schemaVersion and bad v1 fields fail cleanly.
+  const badCases = [
+    ['bad schemaVersion', sampleBenchV1({ schemaVersion: 2 }), /schemaVersion/],
+    ['bad coverage', sampleBenchV1({ grammar: { coverage: { typePct: 120 } } }), /grammar\.coverage/],
+    ['bad fuzz', sampleBenchV1({ grammar: { coverage: { typePct: 90 }, fuzz: { cases: -1, crashes: 0, timeouts: 0, maxMs: 1 } } }), /grammar\.fuzz/],
+    ['wrong lang', sampleBenchV1({ lang: 'sw' }), /sw/],
+  ];
+  for (const [label, payload, re] of badCases) {
+    const bf = writeJson(path.join(dir, `${label.replace(/\W+/g, '-')}.json`), payload);
+    const res = readSpellerBench(bf, 'tur');
+    assert.equal(res.data, undefined, `${label} should fail`);
+    assert.match(res.reason, re);
+  }
+});
+
+test('renderSpellerPanel supports tier0_diacritic, tier0_case, d1_kbd_alpha, and legacy tier0 footnote', () => {
+  const splitHtml = renderSpellerPanel(readSpellerBenchFromObj(sampleBenchV1()), 'Turkish');
+  assert.match(splitHtml, /Diacritic only/);
+  assert.match(splitHtml, /Case only/);
+  assert.match(splitHtml, /1-edit keyboard \(alpha\)/);
+  assert.doesNotMatch(splitHtml, /accepts case-only variants as valid/);
+
+  // Home scoreboard falls back to d1_kbd_alpha when d1_kbd is absent.
+  const board = renderSpellerScoreboard([{ code: 'tur', name: 'Turkish', bench: readSpellerBenchFromObj(sampleBenchV1()) }]);
+  assert.match(board, /88\.5% \(vs 57\.0%\)/);
+  assert.match(board, /Measured on PanGloss 0\.67\.0\./);
+
+  // Legacy combined tier0 shows plain-English footnote explaining case-only acceptance.
+  const legacyHtml = renderSpellerPanel(sampleBench(), 'Swahili');
+  assert.match(legacyHtml, /Diacritic \/ case/);
+  assert.match(legacyHtml, /accepts case-only variants as valid with no suggestions needed/);
+
+  // Empty tier0 (count: 0) omits both row and footnote.
+  const emptyTier0 = sampleBenchV1({
+    grammar: {
+      coverage: { typePct: 75.3, tokenPct: 89.2 },
+      far: null,
+      suggest: {
+        tier0: { count: 0, top1Pct: null, top5Pct: null, completePct: null, latencyP50Ms: 0, latencyP95Ms: 0 },
+        d1_kbd: { count: 200, top1Pct: 81.5, top5Pct: 92.5, completePct: 76.0, latencyP50Ms: 134.1, latencyP95Ms: 1558.6 },
+        rare_inflected_d1: { count: 0, top1Pct: null, top5Pct: null, completePct: null, latencyP50Ms: 0, latencyP95Ms: 0 },
+      },
+      fuzz: { cases: 16, crashes: 0, timeouts: 0, unexpectedAccepts: 0, maxMs: 0.7 },
+    },
+    incumbentResults: null,
+  });
+  const emptyTier0Html = renderSpellerPanel(readSpellerBenchFromObj(emptyTier0), 'Tamil');
+  assert.doesNotMatch(emptyTier0Html, /Diacritic \/ case/);
+  assert.doesNotMatch(emptyTier0Html, /accepts case-only variants as valid/);
+  assert.doesNotMatch(emptyTier0Html, /Out-of-dictionary inflected forms/);
+});
+
+function readSpellerBenchFromObj(obj) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'speller-obj-'));
+  try {
+    const file = path.join(dir, 'b.json');
+    fs.writeFileSync(file, JSON.stringify(obj), 'utf8');
+    const lang = obj.corpus?.id || obj.lang;
+    const res = readSpellerBench(file, lang, { allowUnmatched: true });
+    assert.ok(res.data, res.reason);
+    return res.data;
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test('readContextualBench and renderSpellerPanel render PGMLM1 reranking table', (t) => {
+  const dir = makeTempDir(t);
+  const mkCtx = (lmUnitsPerNat, top1Pct, top5Pct, p50, applied, grammarSha = 'a'.repeat(64)) =>
+    sampleBenchV1({
+      grammarSha,
+      lmUnitsPerNat,
+      contextual: {
+        contextual: {
+          count: 200,
+          top1Pct,
+          top5Pct,
+          completePct: 70.0,
+          latencyP50Ms: p50,
+          latencyP95Ms: p50 * 4,
+          ...(applied !== undefined ? { morphLmAppliedCount: applied } : {}),
+        },
+      },
+    });
+  writeJson(path.join(dir, 'ctx_tur_w0.json'), mkCtx(0, 53.0, 86.0, 7.261));
+  writeJson(path.join(dir, 'ctx_tur_base.json'), mkCtx(30, 69.5, 92.0, 17.366, 200));
+  writeJson(path.join(dir, 'ctx_tur_large.json'), mkCtx(30, 70.0, 92.0, 18.128, 200, 'c'.repeat(64)));
+
+  const ctx = readContextualBench(dir, 'tur');
+  assert.ok(ctx);
+  assert.equal(ctx.count, 200);
+  assert.equal(ctx.variants.w0.top1Pct, 53.0);
+  assert.equal(ctx.variants.base.appliedCount, 200);
+  assert.equal(ctx.variants.large.top1Pct, 70.0);
+
+  const html = renderSpellerPanel(readSpellerBenchFromObj(sampleBenchV1()), 'Turkish', { contextual: ctx });
+  assert.match(html, /Contextual reranking \(PGMLM1\)/);
+  assert.match(html, /Baseline \(w=0\)/);
+  assert.match(html, /\+16\.5 pp/);
+  assert.match(html, /\+17\.0 pp/);
+  assert.match(html, /\+6\.0 pp/);
+  assert.match(html, /200 \/ 200/);
+  assert.match(html, /17\.4 ms/);
+  assert.match(html, /Large model measured on pack snapshot/);
+
+  assert.equal(readContextualBench(dir, 'isl'), null);
+});
+
+test('ingested quality/speller JSONs parse cleanly with no local paths and render contextual tables', () => {
+  const spellerDir = path.join(REPO_ROOT, 'quality', 'speller');
+  assert.ok(fs.existsSync(spellerDir), 'quality/speller directory should exist');
+  const stdFiles = fs.readdirSync(spellerDir).filter((f) => f.endsWith('.json') && !f.startsWith('ctx_')).sort();
+  assert.ok(stdFiles.length > 0, 'expected ingested speller JSON files');
+  for (const name of stdFiles) {
+    const lang = name.slice(0, -'.json'.length);
+    const res = readSpellerBench(path.join(spellerDir, name), lang, { allowUnmatched: true });
+    assert.ok(res.data, `${name} failed validation: ${res.reason}`);
+    const ctx = readContextualBench(spellerDir, lang);
+    assert.ok(ctx, `expected contextual PGMLM1 files for ${lang}`);
+    const html = renderSpellerPanel(res.data, lang, { contextual: ctx });
+    assert.match(html, /Contextual reranking \(PGMLM1\)/);
+  }
+});
+
+test('build.mjs renders camelCase 0.67.0 speller snapshot honestly when build version differs', (t) => {
+  const tmp = makeTempDir(t, 'site-speller-v1-build-');
+  const grammars = path.join(tmp, 'grammars');
+  const speller = path.join(tmp, 'speller');
+  const out = path.join(tmp, 'out');
+  fs.cpSync(path.join(SITE_DIR, 'test/fixtures/issues-grammar'), grammars, { recursive: true });
+  writeJson(path.join(speller, 'zzz.json'), sampleBenchV1({ lang: 'zzz', corpus: { id: 'zzz', name: 'zzz.tsv', licence: 'unknown', url: null, relation: 'consulted' } }));
+  writeJson(
+    path.join(speller, 'ctx_zzz_w0.json'),
+    sampleBenchV1({
+      lang: 'zzz',
+      lmUnitsPerNat: 0,
+      contextual: { contextual: { count: 10, top1Pct: 50.0, top5Pct: 80.0, latencyP50Ms: 5.0 } },
+    }),
+  );
+  writeJson(
+    path.join(speller, 'ctx_zzz_base.json'),
+    sampleBenchV1({
+      lang: 'zzz',
+      lmUnitsPerNat: 30,
+      contextual: { contextual: { count: 10, top1Pct: 70.0, top5Pct: 90.0, latencyP50Ms: 8.5, morphLmAppliedCount: 10 } },
+    }),
+  );
+
+  execFileSync(
+    process.execPath,
+    [
+      path.join(SITE_DIR, 'build.mjs'),
+      '--out', out,
+      '--grammars', grammars,
+      '--packs', path.join(tmp, 'no-packs'),
+      '--wasm', path.join(tmp, 'no-wasm'),
+      '--speller', speller,
+      '--snapshots', path.join(SITE_DIR, 'test/fixtures/issues-snapshots'),
+    ],
+    { env: { ...process.env, PANGLOSS_VERSION: 'v0.59.0' }, stdio: 'pipe' },
+  );
+
+  const langHtml = fs.readFileSync(path.join(out, 'zzz', 'index.html'), 'utf8');
+  assert.match(langHtml, /Measured on a separate snapshot/);
+  assert.match(langHtml, /PanGloss 0\.67\.0/);
+  assert.match(langHtml, /PanGloss 0\.59\.0/);
+  assert.match(langHtml, /Contextual reranking \(PGMLM1\)/);
+  assert.match(langHtml, /\+20\.0 pp/);
+  assert.match(langHtml, /10 \/ 10/);
 });

@@ -16,7 +16,7 @@ import { renderIssuesSection } from './lib/issues-section.mjs';
 import { makeProjectZip, readChanged, readReleases, renderDownloads, zipFooter } from './lib/download.mjs';
 import { loadPanGloss, renderPanGlossMain } from './lib/pangloss.mjs';
 import { loadQuality, inputsOf, renderQualityCard, renderQualityPanel } from './lib/quality.mjs';
-import { readSpellerBench } from './lib/speller-bench.mjs';
+import { readContextualBench, readSpellerBench } from './lib/speller-bench.mjs';
 import { renderHome } from './lib/home.mjs';
 import { renderBanner, statusBadge } from './lib/banner.mjs';
 import { buildPhonology } from './lib/phonology.mjs';
@@ -119,7 +119,7 @@ const DEMO_NOTE = 'This is a demo. Everything runs on your device, and nothing y
 
 const readText = (file) => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '');
 
-function renderGrammarPage({ code, name, sources, guide, extracted, examples, sentences, hasPack, hasWasm, hasCostTable, packBytes, readme, guideReadme, issues, quality, spellerBench, phonology, downloads }) {
+function renderGrammarPage({ code, name, sources, guide, extracted, examples, sentences, hasPack, hasWasm, hasCostTable, packBytes, readme, guideReadme, issues, quality, spellerBench, spellerContextual, spellerMismatch, phonology, downloads }) {
   const sum = extracted.summary;
   const outLic = sources.outgoing_licence;
   const licDisplay = LICENCE_DISPLAY[outLic] || outLic;
@@ -278,7 +278,7 @@ function renderGrammarPage({ code, name, sources, guide, extracted, examples, se
     </section>
 
     <section class="tab-panel" data-tab-panel="quality" role="tabpanel">
-      ${renderQualityPanel(quality, { spellerBench, langName: name })}
+      ${renderQualityPanel(quality, { spellerBench, spellerContextual, spellerMismatch, langName: name })}
     </section>
 
     <section class="tab-panel" data-tab-panel="guide" role="tabpanel">
@@ -645,16 +645,38 @@ async function main() {
 
     const spellerFile = path.join(args.speller, `${code}.json`);
     let spellerBench = null;
+    let spellerMismatch = null;
+    let spellerContextual = null;
     if (fs.existsSync(spellerFile)) {
       const expectedGrammarSha =
         quality.data?.inputs?.grammarSha256 ||
         (version ? inputsOf(REPO_ROOT, code, version, args.grammars).grammarSha256 : undefined);
-      const spellerRes = readSpellerBench(spellerFile, code, {
+      let spellerRes = readSpellerBench(spellerFile, code, {
         expectedGrammarSha,
         expectedPanglossVersion: version || undefined,
       });
-      if (spellerRes.data) spellerBench = spellerRes.data;
-      else warn(`${code}: speller benchmark ignored (${spellerRes.reason})`);
+      if (!spellerRes.data && spellerRes.mismatchKind === 'freshness') {
+        const mismatchReason = spellerRes.reason;
+        spellerRes = readSpellerBench(spellerFile, code, {
+          expectedGrammarSha,
+          expectedPanglossVersion: version || undefined,
+          allowUnmatched: true,
+        });
+        if (spellerRes.data) {
+          spellerBench = spellerRes.data;
+          spellerMismatch = spellerRes.mismatch;
+          warn(`${code}: speller benchmark shown as separate snapshot (${mismatchReason})`);
+        } else {
+          warn(`${code}: speller benchmark ignored (${spellerRes.reason})`);
+        }
+      } else if (spellerRes.data) {
+        spellerBench = spellerRes.data;
+      } else {
+        warn(`${code}: speller benchmark ignored (${spellerRes.reason})`);
+      }
+    }
+    if (spellerBench) {
+      spellerContextual = readContextualBench(args.speller, code);
     }
 
     const zip = makeProjectZip(gDir, langOut, code);
@@ -675,6 +697,8 @@ async function main() {
       issues,
       quality,
       spellerBench,
+      spellerContextual,
+      spellerMismatch,
       phonology,
       downloads: renderDownloads({ code, zip, pack: hasPack ? { size: packBytes } : null, changed: await readChanged(remote, code), releases }),
     });

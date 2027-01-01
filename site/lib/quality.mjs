@@ -449,8 +449,11 @@ export function renderQualityCard(quality, href) {
   return `<div class="card-quality"><a href="${esc(href)}">Quality</a>${body}</div>`;
 }
 
-export function renderQualityPanel(quality, { spellerBench = null, langName = '' } = {}) {
-  const spellerHtml = renderSpellerPanel(spellerBench, langName);
+export function renderQualityPanel(quality, { spellerBench = null, spellerContextual = null, spellerMismatch = null, langName = '' } = {}) {
+  const spellerHtml = renderSpellerPanel(spellerBench, langName, {
+    contextual: spellerContextual,
+    snapshotMismatch: spellerMismatch,
+  });
   if (!quality.data) {
     return `<div class="panel"><h2 style="margin-top:0">Quality</h2><p>${NOT_MEASURED}.</p>${spellerHtml}</div>`;
   }

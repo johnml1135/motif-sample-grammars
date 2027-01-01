@@ -1,0 +1,165 @@
+{
+  "schema": "pangloss.spellerBench",
+  "schemaVersion": 1,
+  "lang": "ceb",
+  "seed": 42,
+  "maxCandidates": 20000,
+  "maxEdits": 2,
+  "topK": 5,
+  "suggestBudgetMs": 2000,
+  "sampleSize": 200,
+  "timestamp": "2027-01-01T17:57:34Z",
+  "panglossVersion": "0.67.0",
+  "grammarSha": "abcf396abb876d5af9f91adc2d6fe06a5044c054c790aa5b49229499102828d4",
+  "grammarId": "pg1:35a451245bfb6d037c5130f02044b5f1:32deeab92469a5f7:0.67.0+6a2d5e9ef012",
+  "configHash": "47b8db8cecdacc59",
+  "inputsStamp": "6775b10e44178972cd044715d0e1165fafbe39fcaf8dab60046ba65b01f42ec4",
+  "costTableId": "cldr:en-t-k0-windows@42",
+  "warmupScreen": true,
+  "screenStates": [
+    "used"
+  ],
+  "corpus": {
+    "id": "ceb",
+    "name": "ceb.tsv",
+    "licence": "unknown",
+    "url": null,
+    "relation": "consulted"
+  },
+  "incumbent": null,
+  "grammar": {
+    "coverage": {
+      "typesTotal": 10317,
+      "tokensTotal": 194027,
+      "typesAccepted": 10104,
+      "tokensAccepted": 193786,
+      "typePct": 97.94,
+      "tokenPct": 99.88,
+      "incompleteCount": 0,
+      "statusBreakdown": {
+        "accepted": 10104,
+        "misspelled": 213
+      }
+    },
+    "far": null,
+    "suggest": {
+      "d1_kbd": {
+        "count": 200,
+        "top1": 136,
+        "top3": 159,
+        "top5": 164,
+        "top1Pct": 68.0,
+        "top3Pct": 79.5,
+        "top5Pct": 82.0,
+        "completeCount": 90,
+        "completePct": 45.0,
+        "latencyP50Ms": 24.063,
+        "latencyP95Ms": 492.302,
+        "limitCounts": {
+          "ball_capped": 1,
+          "ball_capped_forward_states": 1,
+          "ball_stopped": 4,
+          "ball_stopped_forward": 3,
+          "ball_stopped_forward_det": 1,
+          "diacritic_variants_capped": 6
+        },
+        "stopReasonCounts": {
+          "max_suggestions": 110
+        }
+      },
+      "d1_rand": {
+        "count": 200,
+        "top1": 33,
+        "top3": 62,
+        "top5": 78,
+        "top1Pct": 16.5,
+        "top3Pct": 31.0,
+        "top5Pct": 39.0,
+        "completeCount": 83,
+        "completePct": 41.5,
+        "latencyP50Ms": 44.272,
+        "latencyP95Ms": 663.42,
+        "limitCounts": {
+          "ball_capped": 3,
+          "ball_capped_forward_states": 3,
+          "ball_stopped": 3,
+          "ball_stopped_forward": 2,
+          "ball_stopped_forward_det": 1,
+          "diacritic_variants_capped": 6
+        },
+        "stopReasonCounts": {
+          "max_suggestions": 117
+        }
+      },
+      "d2": {
+        "count": 200,
+        "top1": 17,
+        "top3": 28,
+        "top5": 31,
+        "top1Pct": 8.5,
+        "top3Pct": 14.0,
+        "top5Pct": 15.5,
+        "completeCount": 61,
+        "completePct": 30.5,
+        "latencyP50Ms": 99.249,
+        "latencyP95Ms": 2000.691,
+        "limitCounts": {
+          "ball_capped": 5,
+          "ball_capped_forward_states": 5,
+          "ball_stopped": 41,
+          "ball_stopped_backward": 2,
+          "ball_stopped_forward": 34,
+          "ball_stopped_forward_det": 7,
+          "cost_generation_stopped": 26,
+          "diacritic_variants_capped": 10,
+          "root_ngram_capped": 38
+        },
+        "stopReasonCounts": {
+          "deadline": 20,
+          "max_suggestions": 113,
+          "work_limit": 6
+        }
+      },
+      "rare_inflected_d1": {
+        "count": 0,
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "top1Pct": null,
+        "top3Pct": null,
+        "top5Pct": null,
+        "completeCount": 0,
+        "completePct": null,
+        "latencyP50Ms": 0.0,
+        "latencyP95Ms": 0.0
+      },
+      "tier0": {
+        "count": 200,
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "top1Pct": 0.0,
+        "top3Pct": 0.0,
+        "top5Pct": 0.0,
+        "completeCount": 200,
+        "completePct": 100.0,
+        "latencyP50Ms": 0.677,
+        "latencyP95Ms": 2.628
+      }
+    },
+    "fuzz": {
+      "cases": 16,
+      "crashes": 0,
+      "timeouts": 0,
+      "unexpectedAccepts": 0,
+      "maxMs": 29.75997
+    }
+  },
+  "incumbentResults": null,
+  "lmUnitsPerNat": 0.0,
+  "morphlm": {
+    "status": "loaded",
+    "grammarHash": "35a451245bfb6d037c5130f02044b5f1299b4bb02afdce58e25df24d99ca0505",
+    "vocabHash": "eba1fc6f110f8afcc2633259171fd5404a3799e938b18825703de474d7eb7306"
+  }
+}

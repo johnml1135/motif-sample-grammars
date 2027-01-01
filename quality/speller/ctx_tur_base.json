@@ -1,0 +1,158 @@
+{
+  "schema": "pangloss.spellerBench",
+  "schemaVersion": 1,
+  "lang": "tr",
+  "seed": 42,
+  "maxCandidates": 20000,
+  "maxEdits": 2,
+  "topK": 5,
+  "suggestBudgetMs": 2000,
+  "sampleSize": 1,
+  "timestamp": "2027-01-01T18:28:03Z",
+  "panglossVersion": "0.67.0",
+  "grammarSha": "47f02edfaa56ef9f69a4581d90476633956f8a2456c395c3392d5c604ad62c7e",
+  "grammarId": "pg1:3176d576d140ac0d6fe446a9ca7fa35c:b29a83adb147c206:0.67.0+6a2d5e9ef012",
+  "configHash": "47b8db8cecdacc59",
+  "inputsStamp": "d2a884973ec06b0126459c307c9854325158049f85e9fb90bd4b6b30c0e57095",
+  "costTableId": "cldr:tr-t-k0-windows@42",
+  "warmupScreen": true,
+  "screenStates": [
+    "used"
+  ],
+  "corpus": {
+    "id": "tiny_tur",
+    "name": "tiny_tur.tsv",
+    "licence": "unknown",
+    "url": null,
+    "relation": "consulted"
+  },
+  "incumbent": null,
+  "grammar": {
+    "coverage": {
+      "typesTotal": 1,
+      "tokensTotal": 2735,
+      "typesAccepted": 1,
+      "tokensAccepted": 2735,
+      "typePct": 100.0,
+      "tokenPct": 100.0,
+      "incompleteCount": 0,
+      "statusBreakdown": {
+        "accepted": 1
+      }
+    },
+    "far": null,
+    "suggest": {
+      "d1_kbd": {
+        "count": 1,
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "top1Pct": 0.0,
+        "top3Pct": 100.0,
+        "top5Pct": 100.0,
+        "completeCount": 1,
+        "completePct": 100.0,
+        "latencyP50Ms": 22.841,
+        "latencyP95Ms": 22.841,
+        "morphLmAppliedCount": 1
+      },
+      "d1_rand": {
+        "count": 1,
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "top1Pct": 0.0,
+        "top3Pct": 0.0,
+        "top5Pct": 0.0,
+        "completeCount": 0,
+        "completePct": 0.0,
+        "latencyP50Ms": 14.043,
+        "latencyP95Ms": 14.043,
+        "stopReasonCounts": {
+          "max_suggestions": 1
+        },
+        "morphLmAppliedCount": 1
+      },
+      "d2": {
+        "count": 1,
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "top1Pct": 0.0,
+        "top3Pct": 0.0,
+        "top5Pct": 0.0,
+        "completeCount": 0,
+        "completePct": 0.0,
+        "latencyP50Ms": 3.715,
+        "latencyP95Ms": 3.715,
+        "stopReasonCounts": {
+          "max_suggestions": 1
+        },
+        "morphLmAppliedCount": 1
+      },
+      "rare_inflected_d1": {
+        "count": 0,
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "top1Pct": null,
+        "top3Pct": null,
+        "top5Pct": null,
+        "completeCount": 0,
+        "completePct": null,
+        "latencyP50Ms": 0.0,
+        "latencyP95Ms": 0.0
+      },
+      "tier0": {
+        "count": 1,
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "top1Pct": 0.0,
+        "top3Pct": 0.0,
+        "top5Pct": 0.0,
+        "completeCount": 1,
+        "completePct": 100.0,
+        "latencyP50Ms": 0.356,
+        "latencyP95Ms": 0.356
+      }
+    },
+    "fuzz": {
+      "cases": 16,
+      "crashes": 0,
+      "timeouts": 0,
+      "unexpectedAccepts": 0,
+      "maxMs": 6.8274989999999995
+    }
+  },
+  "incumbentResults": null,
+  "lmUnitsPerNat": 30.0,
+  "contextual": {
+    "contextual": {
+      "count": 200,
+      "top1": 139,
+      "top3": 156,
+      "top5": 184,
+      "top1Pct": 69.5,
+      "top3Pct": 78.0,
+      "top5Pct": 92.0,
+      "completeCount": 146,
+      "completePct": 73.0,
+      "latencyP50Ms": 17.366,
+      "latencyP95Ms": 100.02,
+      "limitCounts": {
+        "diacritic_variants_capped": 131
+      },
+      "stopReasonCounts": {
+        "max_suggestions": 53,
+        "work_limit": 1
+      },
+      "morphLmAppliedCount": 200
+    }
+  },
+  "morphlm": {
+    "status": "loaded",
+    "grammarHash": "3176d576d140ac0d6fe446a9ca7fa35c7f670a129d170c3d69a83fc2b49b906e",
+    "vocabHash": "e002eae2ceca660b328dadaf0c2837887a3e0487bd6c8fc89981b6d6ec07b563"
+  }
+}

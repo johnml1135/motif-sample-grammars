@@ -1,0 +1,162 @@
+{
+  "schema": "pangloss.spellerBench",
+  "schemaVersion": 1,
+  "lang": "ceb",
+  "seed": 42,
+  "maxCandidates": 20000,
+  "maxEdits": 2,
+  "topK": 5,
+  "suggestBudgetMs": 2000,
+  "sampleSize": 1,
+  "timestamp": "2027-01-01T18:30:46Z",
+  "panglossVersion": "0.67.0",
+  "grammarSha": "94efc0d93c97db29da629a6883514215e322afc85d4e2f45dccfb7f4d575ef5a",
+  "grammarId": "pg1:35a451245bfb6d037c5130f02044b5f1:32deeab92469a5f7:0.67.0+6a2d5e9ef012",
+  "configHash": "47b8db8cecdacc59",
+  "inputsStamp": "6775b10e44178972cd044715d0e1165fafbe39fcaf8dab60046ba65b01f42ec4",
+  "costTableId": "cldr:en-t-k0-windows@42",
+  "warmupScreen": true,
+  "screenStates": [
+    "used"
+  ],
+  "corpus": {
+    "id": "tiny_ceb",
+    "name": "tiny_ceb.tsv",
+    "licence": "unknown",
+    "url": null,
+    "relation": "consulted"
+  },
+  "incumbent": null,
+  "grammar": {
+    "coverage": {
+      "typesTotal": 1,
+      "tokensTotal": 19279,
+      "typesAccepted": 1,
+      "tokensAccepted": 19279,
+      "typePct": 100.0,
+      "tokenPct": 100.0,
+      "incompleteCount": 0,
+      "statusBreakdown": {
+        "accepted": 1
+      }
+    },
+    "far": null,
+    "suggest": {
+      "d1_kbd": {
+        "count": 1,
+        "top1": 0,
+        "top3": 1,
+        "top5": 1,
+        "top1Pct": 0.0,
+        "top3Pct": 100.0,
+        "top5Pct": 100.0,
+        "completeCount": 0,
+        "completePct": 0.0,
+        "latencyP50Ms": 17.516,
+        "latencyP95Ms": 17.516,
+        "stopReasonCounts": {
+          "max_suggestions": 1
+        },
+        "morphLmAppliedCount": 1
+      },
+      "d1_rand": {
+        "count": 1,
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "top1Pct": 0.0,
+        "top3Pct": 0.0,
+        "top5Pct": 0.0,
+        "completeCount": 1,
+        "completePct": 100.0,
+        "latencyP50Ms": 0.334,
+        "latencyP95Ms": 0.334
+      },
+      "d2": {
+        "count": 1,
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "top1Pct": 0.0,
+        "top3Pct": 0.0,
+        "top5Pct": 0.0,
+        "completeCount": 0,
+        "completePct": 0.0,
+        "latencyP50Ms": 11.152,
+        "latencyP95Ms": 11.152,
+        "stopReasonCounts": {
+          "max_suggestions": 1
+        },
+        "morphLmAppliedCount": 1
+      },
+      "rare_inflected_d1": {
+        "count": 0,
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "top1Pct": null,
+        "top3Pct": null,
+        "top5Pct": null,
+        "completeCount": 0,
+        "completePct": null,
+        "latencyP50Ms": 0.0,
+        "latencyP95Ms": 0.0
+      },
+      "tier0": {
+        "count": 1,
+        "top1": 0,
+        "top3": 0,
+        "top5": 0,
+        "top1Pct": 0.0,
+        "top3Pct": 0.0,
+        "top5Pct": 0.0,
+        "completeCount": 1,
+        "completePct": 100.0,
+        "latencyP50Ms": 0.283,
+        "latencyP95Ms": 0.283
+      }
+    },
+    "fuzz": {
+      "cases": 16,
+      "crashes": 0,
+      "timeouts": 0,
+      "unexpectedAccepts": 0,
+      "maxMs": 18.320393
+    }
+  },
+  "incumbentResults": null,
+  "lmUnitsPerNat": 30.0,
+  "contextual": {
+    "contextual": {
+      "count": 200,
+      "top1": 100,
+      "top3": 130,
+      "top5": 152,
+      "top1Pct": 50.0,
+      "top3Pct": 65.0,
+      "top5Pct": 76.0,
+      "completeCount": 77,
+      "completePct": 38.5,
+      "latencyP50Ms": 111.413,
+      "latencyP95Ms": 1228.769,
+      "limitCounts": {
+        "ball_capped": 3,
+        "ball_capped_forward_states": 3,
+        "ball_stopped": 10,
+        "ball_stopped_forward": 8,
+        "ball_stopped_forward_det": 2,
+        "diacritic_variants_capped": 19
+      },
+      "stopReasonCounts": {
+        "deadline": 1,
+        "max_suggestions": 122
+      },
+      "morphLmAppliedCount": 199
+    }
+  },
+  "morphlm": {
+    "status": "loaded",
+    "grammarHash": "35a451245bfb6d037c5130f02044b5f1299b4bb02afdce58e25df24d99ca0505",
+    "vocabHash": "eba1fc6f110f8afcc2633259171fd5404a3799e938b18825703de474d7eb7306"
+  }
+}
